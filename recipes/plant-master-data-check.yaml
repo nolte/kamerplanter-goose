@@ -68,7 +68,12 @@ prompt: |
     `mcp__kamerplanter__create_substrate_mix`,
     `mcp__kamerplanter__set_plant_substrate`,
     `mcp__kamerplanter__assign_nutrient_plan`,
-    `mcp__kamerplanter__assign_species_phase_sequence`.
+    `mcp__kamerplanter__assign_species_phase_sequence`,
+    `mcp__kamerplanter__create_location`,
+    `mcp__kamerplanter__create_plant`,
+    `mcp__kamerplanter__create_planting_run`,
+    `mcp__kamerplanter__create_succession_plan`,
+    `mcp__kamerplanter__generate_succession_runs`.
   - Call NO Home Assistant tool at all. Sensor readings say nothing about
     whether a record is filled in.
   - Forbidden on Home Assistant: turning anything on or off, setting a value,

@@ -36,7 +36,12 @@ prompt: |
   `mcp__kamerplanter__create_substrate_mix`,
   `mcp__kamerplanter__set_plant_substrate`,
   `mcp__kamerplanter__assign_nutrient_plan`,
-  `mcp__kamerplanter__assign_species_phase_sequence`.
+  `mcp__kamerplanter__assign_species_phase_sequence`,
+  `mcp__kamerplanter__create_location`,
+  `mcp__kamerplanter__create_plant`,
+  `mcp__kamerplanter__create_planting_run`,
+  `mcp__kamerplanter__create_succession_plan`,
+  `mcp__kamerplanter__generate_succession_runs`.
   Every read tool on that server is forbidden here too.
   Call NO home_assistant tool. Call NO github tool. The servers are loaded because the shared
   configuration loads them, not because this inventory uses them — and calling

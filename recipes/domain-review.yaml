@@ -93,7 +93,12 @@ prompt: |
     `mcp__kamerplanter__assign_nutrient_plan`,
     `mcp__kamerplanter__assign_species_phase_sequence`,
     `mcp__kamerplanter__get_plant`, `mcp__kamerplanter__get_species_info`,
-    `mcp__kamerplanter__list_pests`.
+    `mcp__kamerplanter__list_pests`,
+    `mcp__kamerplanter__create_location`,
+    `mcp__kamerplanter__create_plant`,
+    `mcp__kamerplanter__create_planting_run`,
+    `mcp__kamerplanter__create_succession_plan`,
+    `mcp__kamerplanter__generate_succession_runs`.
     This review reads files, not a garden.
   - Call NO Home Assistant tool. Forbidden on Home Assistant: turning anything
     on or off, setting a value, and running a script, scene, or automation.
