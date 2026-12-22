@@ -3,14 +3,14 @@ title: Saisonplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-06
+last_updated: 2026-12-22
 ---
 
 # Saisonplan
 
 Derselbe Plan, auf ein Jahr gelegt. [`garden-plan`](garden-plan.md) mit `view=months` erstellt seinen Plan für die genannten Kulturen und zeigt die Durchläufe Monat für Monat, mit den Folgesaaten, die der Plan nennt. Er entsteht nur aus dem Plan: Er fügt kein Datum hinzu.
 
-Er wendet nichts an, und unter den Kamerplanter-Werkzeugen, die dieses Repository gemessen hat, ist keines, das es könnte ([#59](https://github.com/nolte/kamerplanter-goose/issues/59)).
+Er wendet nichts an. Die Ansicht führt den Anwendungsvertrag des Plans, sodass ein Plan, den Sie in dieser Ansicht genehmigt haben, genauso angewendet wird wie einer in der Durchlaufansicht: siehe [Einen genehmigten Plan anwenden](garden-plan.md#einen-genehmigten-plan-anwenden).
 
 Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 
@@ -56,6 +56,7 @@ Die aufgeführten Folgesaaten sind die, die der Plan nennt (`precedes` und `foll
 |--------------|----------|
 | `SEASON: <r> runs, <s> successions — <slug>` | wie viele Durchläufe die Ansicht zeigt und wie viele Folgesaaten der Plan nennt |
 | `NOT PLACED: <Fenster>` | jedes Fenster, das sich nicht in den Kalender eintragen ließ, mit seinem Grund |
+| `APPLY: garden-plan-apply, after review` | der Plan wird von einem eigenen Rezept angewendet, sobald Sie ihn geprüft haben |
 
 ## Quellen
 

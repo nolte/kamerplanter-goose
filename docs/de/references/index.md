@@ -44,9 +44,12 @@ Zu jedem Rezept gibt es eine eigene Anleitung, verlinkt über seinen Namen.
 | [`planting-calendar`](../guides/planting-calendar.md) | nein | Wann jede gewählte Kultur an einem Garten gesät, umgepflanzt und geerntet werden kann |
 | [`garden-plan`](../guides/garden-plan.md) | nein | Vorschläge für Pflanzdurchläufe zu gewählten Kulturen, zur Prüfung; wendet nichts an |
 | [`garden-plan` `view=months`](../guides/season-plan.md) | nein | Der Plan auf zwölf Monate gelegt, mit seinen Folgesaaten |
+| [`garden-plan-apply`](../guides/garden-plan.md#einen-genehmigten-plan-anwenden) | **ja** | Hält die Durchläufe eines genehmigten Gartenplans, die eine Person nennt, als geplante Pflanzdurchläufe fest |
 | [`crop-rotation-plan`](../guides/crop-rotation-plan.md) | nein | Eine Pflanzenfamilie je Beet und Saison, mit Urteilen und Konflikten; hält nichts fest |
+| [`crop-rotation-plan-apply`](../guides/crop-rotation-plan.md#einen-freigegebenen-plan-festhalten) | **ja** | Hält die Platzierungen eines freigegebenen Fruchtfolgeplans, die eine Person nennt, als geplante Pflanzdurchläufe an ihren Beeten fest; legt ein Beet nur auf Verlangen an |
 | [`succession-plan`](../guides/succession-plan.md) | nein | Aufeinanderfolgende und gestaffelte Folgesaaten je Beet für eine Saison; hält nichts fest |
 | [`bed-layout-plan`](../guides/bed-layout-plan.md) | nein | Durchläufe je Beet mit Kapazität je Monat, Konflikten und nicht platzierten Durchläufen; hält nichts fest |
+| [`bed-layout-plan-apply`](../guides/bed-layout-plan.md#eine-freigegebene-beetaufteilung-festhalten) | **ja** | Hält die Platzierungen einer freigegebenen Beetaufteilung, die eine Person nennt, als geplante Pflanzdurchläufe oder als Folgesaatplan fest; legt ein Beet nur auf Verlangen an |
 | [`plant-master-data-check`](../guides/plant-master-data-check.md) | nein | Welchen Pflanzen die Stammdaten fehlen, die eine spätere Analyse braucht |
 | [`domain-review`](../guides/domain-review.md) | nur nach `.audits/` | Prüft ein Rezept oder eine Spezifikation aus Sicht einer Anbau-Persona |
 | [`diary-photo-analysis-apply`](../guides/diary-analysis-queue.md) | **ja** | Analysiert einen wartenden Tagebucheintrag und übermittelt das Ergebnis |

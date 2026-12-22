@@ -3,14 +3,14 @@ title: Season plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-06
+last_updated: 2026-12-22
 ---
 
 # Season plan
 
 The same plan, laid on a year. [`garden-plan`](garden-plan.md) with `view=months` makes its plan for the crops you name and shows the runs month by month, with the successions the plan names. It is built from the plan only: it adds no date.
 
-It applies nothing, and the Kamerplanter tools this repository has measured include none that could ([#59](https://github.com/nolte/kamerplanter-goose/issues/59)).
+It applies nothing. The view carries the plan's apply contract, so a plan you approved in this view is applied the same way as one in the runs view: see [Apply an approved plan](garden-plan.md#apply-an-approved-plan).
 
 This run **only reads**. It changes no record.
 
@@ -56,6 +56,7 @@ The successions listed are the ones the plan names (`precedes` and `follows`, wi
 |--------------|-------|
 | `SEASON: <r> runs, <s> successions — <slug>` | how many runs the view shows and how many successions the plan names |
 | `NOT PLACED: <windows>` | each window that could not be put on the calendar, with its reason |
+| `APPLY: garden-plan-apply, after review` | the plan is applied by a separate recipe, once you have reviewed it |
 
 ## Sources
 

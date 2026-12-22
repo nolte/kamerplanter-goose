@@ -3,14 +3,17 @@ title: Gartenplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-06
+last_updated: 2026-12-22
 ---
 
 # Gartenplan
 
 Ein Plan sagt, wann jede gewählte Kultur gesät wird, wann sie umgepflanzt wird, wann die Ernte erwartet wird und wohin sie kommt. `garden-plan` macht aus den genannten Kulturen Vorschläge für Pflanzdurchläufe für einen Kamerplanter-Garten: Jeder Durchlauf hat eine stabile Kennung, eine Anbauweise, Fenster mit der Regel dahinter und eine Konfidenz. Was es nicht planen kann, führt es mit dem Grund auf.
 
-Der Plan ist ein **Dokument zur Prüfung**. Er wendet nichts an, und unter den Kamerplanter-Werkzeugen, die dieses Repository gemessen hat, ist keines, das einen Pflanzdurchlauf, eine Aussaat- oder Pflanzaufgabe oder einen Plan anlegt. Die Rezepte, die einen Plan anwenden würden, werden in [#59](https://github.com/nolte/kamerplanter-goose/issues/59) geführt und existieren noch nicht.
+Der Plan ist ein **Dokument zur Prüfung**. Zwei Rezepte gehören zusammen und bleiben getrennt:
+
+- **`garden-plan`** liest nur. Es wendet nichts an und ändert keinen Datensatz.
+- **`garden-plan-apply`** **schreibt**: Es hält die Durchläufe eines Plans, den Sie genehmigt haben, als geplante Pflanzdurchläufe fest. Siehe [Einen genehmigten Plan anwenden](#einen-genehmigten-plan-anwenden).
 
 Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 
@@ -60,17 +63,60 @@ Die Plan-Fakten sind eine Funktion dessen, was Sie liefern: die Durchlaufkennung
 
 ## Das Ergebnis lesen
 
-Der Bericht ist eine Tabelle der Durchläufe, dann die Kulturen, die nicht geplant wurden, dann der Plankopf, die Begründung und die Belege hinter jedem Datum und der Anwendungsvertrag: was ein späterer Anwendungsschritt anlegen würde und dass dafür kein Werkzeug gemessen ist.
+Der Bericht ist eine Tabelle der Durchläufe, dann die Kulturen, die nicht geplant wurden, dann der Plankopf, die Begründung und die Belege hinter jedem Datum und der Anwendungsvertrag: eine `RUN`-Zeile je Durchlauf, das, was `garden-plan-apply` liest.
 
 | Schlusszeile | Bedeutet |
 |--------------|----------|
 | `PLAN: <r> runs, <n> not planned — <slug>` | wie viele Durchläufe vorgeschlagen und wie viele Kulturen ausgelassen wurden |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#59)` | der Plan lässt sich von hier aus nicht anwenden |
+| `APPLY: garden-plan-apply, after review` | der Plan wird von einem eigenen Rezept angewendet, sobald Sie ihn geprüft haben |
 
 Ein Plan mit wenigen Durchläufen und einer langen Liste *nicht geplant* ist das ehrliche Ergebnis, wenn die Eingaben des Gartens nicht geliefert wurden.
 
+## Einen genehmigten Plan anwenden
+
+`garden-plan-apply` **schreibt**: Es legt in Kamerplanter für jeden Durchlauf, den Sie nennen, einen geplanten Pflanzdurchlauf an. Es macht keinen Plan und ändert keinen; es sät und pflanzt nichts.
+
+!!! warning "Nie an einem echten Garten gelaufen"
+    Die Schreibwerkzeuge hinter diesem Rezept wurden am 2026-12-22 nur anhand ihrer deklarierten Schemata gemessen; keines wurde aufgerufen, auch nicht als Probelauf. Was ein Ergebnis zurückgibt und welche Eingaben der Server ablehnt, hält die [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) als nicht gemessen fest. Lesen Sie den Probelauf-Schritt Ihres ersten Laufs, bevor Sie dem Rest vertrauen.
+
+Speichern Sie den Bericht, den `garden-plan` ausgegeben hat, in einer der beiden Ansichten als Textdatei. Lesen Sie ihn, entscheiden Sie, welche Durchläufe Sie wollen, und nennen Sie sie genau so, wie der Block `APPLY CONTRACT` sie führt:
+
+```sh
+goose run --recipe garden-plan-apply \
+  --params plan_file=plans/2027-garden-plan.txt \
+  --params approved_runs="allium-porrum/none/direct_sow/3-10" \
+  --params season=2027 \
+  --params quantities="allium-porrum=40" \
+  --params id_prefixes="allium-porrum=LEEK" \
+  --params run_id=2026-12-22-a
+```
+
+| Parameter | Pflicht | Bedeutung |
+|-----------|:-------:|-----------|
+| `plan_file` | ja | der gespeicherte Plan; der Lauf liest diese eine Datei |
+| `approved_runs` | ja | die Durchlaufkennungen, die Sie genehmigen, durch Semikolons getrennt; ein „alle“ gibt es nicht |
+| `season` | ja | das Jahr, vierstellig: Ein Plan nennt Monate und kein Jahr |
+| `quantities` | ja | Pflanzen je Kultur, `species_key=<Pflanzen>`; ein Durchlauf ohne Angabe wird nicht festgehalten |
+| `id_prefixes` | ja | das ID-Präfix des Eintrags jeder Kultur, `species_key=<Präfix>`; das Werkzeug verlangt es, und kein Plan trägt es |
+| `run_id` | ja | ein Unterscheidungsmerkmal für diesen Lauf; verwenden Sie es erneut, um ohne doppeltes Schreiben zu wiederholen |
+| `tenant` | nein | der Garten; es muss der sein, für den der Plan gemacht wurde |
+
+- **Festgehalten wird nur, was Sie genannt haben und der Plan führt.** Eine Kennung, die der Anwendungsvertrag nicht führt, beendet den Lauf, bevor etwas geschrieben wird, ebenso eine Datei ohne Anwendungsvertrag oder ein Plan für einen anderen Garten.
+- **Zwei Alternativen werden nicht beide festgehalten.** Nennen Sie dieselbe Kultur und Periode unter beiden Anbauweisen, hält der Lauf an und bittet Sie zu wählen.
+- **Ein Durchlauf wird ohne Beet festgehalten**, wie der Plan ihn lässt. Sein Reservierungsfenster reicht vom ersten Tag seines ersten Belegungsmonats bis zum letzten Tag seines letzten; ein Durchlauf mit unbekannten Monaten wird nicht festgehalten.
+- **Jeder Schreibvorgang wird zuerst zur Probe ausgeführt.** Lehnt der Server einen Probelauf ab, wird gar nichts geschrieben.
+- **Ein Durchlauf, der schon da ist, wird nicht noch einmal geschrieben.** Der Lauf sucht zuerst nach einem Pflanzdurchlauf gleichen Namens.
+- **Der Schlüssel braucht `mcp.write`.** Ohne es hält der Lauf vor jedem Schreibvorgang an.
+
+| Schlusszeile | Bedeutet |
+|--------------|----------|
+| `APPLIED: <a> runs recorded, <s> not applied — <slug>` | jeder Durchlauf, der sich festhalten ließ, wurde festgehalten |
+| `PARTIAL: <a> of <n> runs recorded — <reason>` | ein Schreibvorgang ist gescheitert, nachdem andere gelungen waren |
+| `NOT APPLIED: <reason>` | nichts wurde geschrieben |
+
 ## Quellen
 
+- [`recipes/garden-plan-apply.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/garden-plan-apply.yaml) — die Parameter, Schritte und das Berichtsformat des Anwendens
 - [`recipes/garden-plan.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/garden-plan.yaml) — die Parameter und das Berichtsformat
 - [`.claude/skills/plant-planning/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/plant-planning/SKILL.md) — die Durchläufe, ihre Kennungen und der Anwendungsvertrag
 - [`.claude/skills/planting-calendar/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/planting-calendar/SKILL.md) — die Fenster hinter jedem Durchlauf

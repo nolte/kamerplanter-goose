@@ -1,7 +1,7 @@
 version: "1.0.0"
 title: "Bed Layout Plan"
 description: >-
-  Read-only: a bed layout for one Kamerplanter garden and one season — which planting run stands in which bed or container, the area or volume it needs, the capacity per bed and month (within, over by, or not validated with the missing input), every conflict, and every run left out with its reason. A crop is placed only where the crop rotation plan admits it; the catalog's companion list ranks and is never a guarantee; spacing, quantities, capacity, bed attributes and incompatible pairs count only when you supply them. The layout is a document for review; it records nothing, and the measured catalog has no tool that could: bed-layout-plan-apply is tracked in nolte/kamerplanter-goose#74. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
+  Read-only: a bed layout for one Kamerplanter garden and one season — which planting run stands in which bed or container, the area or volume it needs, the capacity per bed and month (within, over by, or not validated with the missing input), every conflict, and every run left out with its reason. A crop is placed only where the crop rotation plan admits it; the catalog's companion list ranks and is never a guarantee; spacing, quantities, capacity, bed attributes and incompatible pairs count only when you supply them. The layout is a document for review; it records nothing. Recording the placements you approve is a separate recipe, bed-layout-plan-apply, which takes this report as a saved file. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
 
 parameters:
   - key: tenant
@@ -230,7 +230,12 @@ prompt: |
     `mcp__kamerplanter__create_substrate_mix`,
     `mcp__kamerplanter__set_plant_substrate`,
     `mcp__kamerplanter__assign_nutrient_plan`,
-    `mcp__kamerplanter__assign_species_phase_sequence`.
+    `mcp__kamerplanter__assign_species_phase_sequence`,
+    `mcp__kamerplanter__create_location`,
+    `mcp__kamerplanter__create_plant`,
+    `mcp__kamerplanter__create_planting_run`,
+    `mcp__kamerplanter__create_succession_plan`,
+    `mcp__kamerplanter__generate_succession_runs`.
   - Call NO Home Assistant tool. Forbidden on Home Assistant: turning anything
     on or off, setting a value, and running a script, scene, or automation.
   - Two Home Assistant intents have no classified effect, so a read-only run
@@ -331,13 +336,12 @@ prompt: |
   companion pairing is a planning input from the catalog and not a guarantee,
   the sentence that a higher companion score is assumed more favourable
   because the record does not state its direction, the bed attributes as context, and the not-evaluated entries. Then the
-  apply contract exactly as the skill returned it, including that the
-  measured catalog has no tool that records a layout, and any tool error
-  reported verbatim.
+  apply contract exactly as the skill returned it, block name included, and
+  any tool error reported verbatim.
 
   Close with one line,
   `LAYOUT: <p> placements, <o> over capacity, <n> not validated — <slug>`,
   where <p> counts the placed runs, <o> counts the bed-and-month entries over
   capacity, and <n> counts the bed-and-month entries not validated, and a
   second line,
-  `APPLY: no write tool measured (nolte/kamerplanter-goose#74)`.
+  `APPLY: bed-layout-plan-apply, after review`.

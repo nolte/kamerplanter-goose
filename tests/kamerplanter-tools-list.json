@@ -1,10 +1,10 @@
 {
-  "instance": "http://localhost:3000",
+  "instance": "https://kamerplanter.just-a-lab.duckdns.org",
   "server": {
     "name": "kamerplanter-mcp",
     "version": "1.0"
   },
-  "measured": "2026-11-06",
+  "measured": "2026-12-22",
   "tools": {
     "add_plant_diary_entry": [
       "dry_run",
@@ -92,6 +92,66 @@
       "symptoms_observed",
       "tenant"
     ],
+    "create_location": [
+      "area_m2",
+      "description",
+      "dry_run",
+      "frost_exposed",
+      "geometry",
+      "height_m",
+      "idempotency_key",
+      "irrigation_system",
+      "light_type",
+      "lights_off",
+      "lights_on",
+      "location_type_key",
+      "name",
+      "orientation",
+      "parent_location_key",
+      "site_key",
+      "sun_exposure",
+      "tank_key",
+      "tenant",
+      "use_dynamic_sunrise"
+    ],
+    "create_plant": [
+      "container_volume_liters",
+      "cultivar_key",
+      "cultivation_cycle_type",
+      "current_phase_key",
+      "dry_run",
+      "idempotency_key",
+      "instance_id",
+      "location_key",
+      "plant_name",
+      "planted_on",
+      "site_key",
+      "slot_key",
+      "species_key",
+      "substrate_batch_key",
+      "substrate_key",
+      "substrate_type_override",
+      "tenant"
+    ],
+    "create_planting_run": [
+      "dry_run",
+      "entries",
+      "idempotency_key",
+      "location_key",
+      "name",
+      "notes",
+      "plan_role",
+      "planned_from",
+      "planned_start_date",
+      "planned_until",
+      "reserved_area_m2",
+      "rotation_override_reason",
+      "run_type",
+      "source",
+      "source_plant_key",
+      "substrate_batch_key",
+      "tenant"
+    ],
     "create_site": [
       "climate_zone",
       "dry_run",
@@ -106,6 +166,29 @@
       "idempotency_key",
       "name_de",
       "name_en",
+      "tenant"
+    ],
+    "create_succession_plan": [
+      "batch_duration_days",
+      "cultivar_key",
+      "dry_run",
+      "end_date",
+      "idempotency_key",
+      "interval_days",
+      "location_key",
+      "name",
+      "notes",
+      "plants_per_batch",
+      "reminder_days_before",
+      "species_key",
+      "start_date",
+      "tenant"
+    ],
+    "generate_succession_runs": [
+      "dry_run",
+      "idempotency_key",
+      "mode",
+      "succession_plan_key",
       "tenant"
     ],
     "get_cultivar": [
@@ -205,6 +288,10 @@
     ],
     "get_substrate_batch": [
       "batch_key",
+      "tenant"
+    ],
+    "get_succession_plan": [
+      "succession_plan_key",
       "tenant"
     ],
     "get_treatment": [
@@ -311,6 +398,11 @@
     "list_substrates": [
       "limit",
       "query",
+      "tenant"
+    ],
+    "list_succession_plans": [
+      "limit",
+      "offset",
       "tenant"
     ],
     "list_tasks": [

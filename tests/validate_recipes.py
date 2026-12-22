@@ -626,7 +626,17 @@ SETEXT_UNDERLINE_PATTERN = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
 # a call appended to them included. The entry holds only when that line occurs
 # exactly once, and is stale otherwise. Per line, never per skill: the rest of
 # the skill stays guarded.
-SKILL_LINE_ALLOWANCES = {
+#
+# Empty since 2026-12-22. The one entry there was held the `APPLY CONTRACT`
+# line in `plant-planning` that enumerated the write tools; §F of
+# spec/process/plant-planning-and-planting-calendar/en.md stopped requiring
+# that line when the apply recipes arrived, and a plan now names the recipe
+# and no tool. The mechanism stays for the next line a process spec mandates.
+SKILL_LINE_ALLOWANCES: dict[tuple[str, str], str] = {}
+
+# The self-test's own allowance: the line the register held until 2026-12-22,
+# kept as a fixture so the cases below still exercise an exact-line entry.
+SELFTEST_LINE_ALLOWANCES = {
     (
         "plant-planning",
         "The measured catalog has no tool that creates a planting run, a sowing "
@@ -638,10 +648,7 @@ SKILL_LINE_ALLOWANCES = {
         "clone_nutrient_plan, set_nutrient_plan_phase_targets, "
         "create_substrate_mix and set_plant_substrate, and the setup tool "
         "create_site; none does.",
-    ): (
-        "spec/process/plant-planning-and-planting-calendar/en.md §F requires "
-        "every plan's APPLY CONTRACT to enumerate the sixteen write tools"
-    ),
+    ): "self-test fixture: the allowance the register carried until 2026-12-22",
 }
 
 
@@ -738,9 +745,9 @@ def skill_unpermitted_calls(
     `mcp__kamerplanter__`. A bare name is a call too, and the prefix selector of
     `skill_missing_tools` cannot see it.
 
-    Allowance: one line in `plant-planning`, as the exact stripped line, because a
-    process spec mandates that line verbatim (`SKILL_LINE_ALLOWANCES` carries
-    the reason). An allowance whose line is absent or duplicated holds nothing and fails the gate — see
+    Allowance: a line a process spec mandates verbatim, as the exact stripped
+    line (`SKILL_LINE_ALLOWANCES` carries the reason; the register is empty
+    today). An allowance whose line is absent or duplicated holds nothing and fails the gate — see
     `stale_skill_allowances`.
 
     Limit: a call written under `## Gotchas` or `## Source` is explanation by
@@ -1884,7 +1891,7 @@ SKILL_COMPLETENESS_CASES = [
 
 
 ALLOWED_PLANT_PLANNING_LINE = next(
-    line for skill, line in SKILL_LINE_ALLOWANCES if skill == "plant-planning"
+    line for skill, line in SELFTEST_LINE_ALLOWANCES if skill == "plant-planning"
 )
 
 SKILL_FORBID_ALL = "- Call no tool that changes state. Forbidden by name: " + ALL_SIXTEEN + "."
@@ -2893,8 +2900,15 @@ def run_self_test() -> int:
     print(f"OK — {len(SKILL_COMPLETENESS_CASES)} skill completeness cases hold.")
 
     for name, skill, body, expected, expected_stale in SKILL_OBEDIENCE_CASES:
-        actual = sorted({tool for _, tool in skill_unpermitted_calls(body, skill)})
-        stale = stale_skill_allowances(body, skill)
+        actual = sorted(
+            {
+                tool
+                for _, tool in skill_unpermitted_calls(
+                    body, skill, allowances=SELFTEST_LINE_ALLOWANCES
+                )
+            }
+        )
+        stale = stale_skill_allowances(body, skill, allowances=SELFTEST_LINE_ALLOWANCES)
         if actual != sorted(expected) or stale != sorted(expected_stale):
             failures += 1
             print(

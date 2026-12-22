@@ -3,14 +3,14 @@ title: Succession plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2026-12-22
 ---
 
 # Succession plan
 
 A succession uses a bed twice in one season: one crop comes out, the next goes in, or one crop is sown in staggered sets so the harvest does not all arrive at once. `succession-plan` takes the crops you want to grow and one season, computes their planting runs and a crop rotation for that season, and proposes which runs can follow each other in the same bed and which can be sown in staggered sets. Every succession names both planting runs and the planting-calendar windows it rests on; every run without a succession is listed with the reason.
 
-The plan is a **document for review**. It records nothing, and the Kamerplanter tools this repository has measured include none that records a succession, a bed assignment or a planting run. The recipe that would record a layout, `bed-layout-plan-apply`, is tracked, blocked, in [#74](https://github.com/nolte/kamerplanter-goose/issues/74) and does not exist yet.
+The plan is a **document for review**. It records nothing, and it is not what gets recorded: a succession is recorded through a bed layout, because only a layout says which bed a run stands in. [`bed-layout-plan-apply`](bed-layout-plan.md#record-an-approved-layout) takes an approved layout, which carries the staggered sowings of the runs it places.
 
 This run **only reads**. It changes no record.
 
@@ -76,7 +76,7 @@ Every succession is level `caller`, because the season you gave is one of the th
 
 ## What the plan does not do
 
-- **It records nothing.** There is no tool to record it with.
+- **It records nothing.** Successions are recorded through the [bed layout plan](bed-layout-plan.md#record-an-approved-layout).
 - **It does not place runs in beds.** It says which runs could follow each other in a bed. The [bed layout plan](bed-layout-plan.md) places them and checks that they fit.
 - **It does not recall.** No stagger interval, sowing date or duration comes from general knowledge, and no succession crosses a rotation.
 - **It does not plan across seasons.** One run plans one season.
@@ -88,7 +88,7 @@ The report shows which skills loaded, then a table of successions, then the runs
 | Closing line | Means |
 |--------------|-------|
 | `SUCCESSION: <s> successions, <u> unknown — <slug>` | how many sequential successions and dated staggered successions the plan contains, and how many staggered entries lack an interval or runs have an unknown occupancy |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#74)` | the plan cannot be recorded from here |
+| `APPLY: through bed-layout-plan and bed-layout-plan-apply, after review` | a succession is recorded through an approved bed layout, not from this plan |
 
 ## How far "deterministic" goes
 

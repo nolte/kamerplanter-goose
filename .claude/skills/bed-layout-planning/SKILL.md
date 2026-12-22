@@ -11,7 +11,7 @@ Allocates planting runs to beds for one season and checks that they fit, month b
 
 - **The plant-planning block**: `PLANTING RUNS` and `NOT PLANNED`.
 - **The crop-rotation-planning block** for the season: `ROTATION PLAN` and `CONFLICTS`.
-- **The succession block** from `succession-planning`: `SUCCESSIONS`.
+- **The succession block** from `succession-planning`: `SUCCESSIONS`, with its `SEQUENTIAL` and `STAGGERED` entries.
 - **The companion block** from `companion-spacing-collect`.
 - **Caller inputs**, each taken as written and marked `caller`:
   - **season** (required): one year;
@@ -141,10 +141,13 @@ NOT PLACED
   <run id>: <reason>
   <crop key>: no planting run — <reason>
 APPLY CONTRACT
-  per placement: <what a later apply step would record: the bed and its capacity, the run, its need, the season, its predecessors in this bed in the order of successor of>
-  The measured catalog has no tool that creates a bed, records a bed assignment or a layout, or creates a planting run. The write and setup tools it records are the sixteen listed under Gotchas; none does. The one that moves a plant moves a plant that exists, while a layout places crops that are not plants yet, and the setup tool creates a site root, not a bed with an area.
-  The apply recipe, bed-layout-plan-apply, is tracked in nolte/kamerplanter-goose#74.
+  BED <name>: capacity <n> m2 | <n> l | unknown
+  PLACEMENT <bed>/<run id>: occupancy <first month>-<last month> | unknown — <reason>; need <x> m2 | <x> l | unknown; quantity <plants> | not supplied; successor of <run ids | none>
+  STAGGERED <bed>/<run id>: <first date>..<last date> every <n> weeks
+  Recording is a separate step: the recipe bed-layout-plan-apply takes this layout once a person has approved it and records the placements that person names, each as a planting run at its bed. This layout writes nothing.
 ```
+
+The `APPLY CONTRACT` holds one `BED` line for every bed that has a placement, one `PLACEMENT` line for every placement under `BED LAYOUT` in the same order, with the occupancy as month numbers and the need and the quantity exactly as the placement gives them, and one `STAGGERED` line for every block of sowing dates the succession block lists for a placed run, copied from it and never recomputed; a block with one date, and an entry without dates, give none. A run that is not placed has no line. It names no tool: the tools are the apply recipe's.
 
 Return no field that was not read; list an unread field as absent with its reason. The plan facts that two runs over the same blocks must agree on are the placements, the needs, the capacity per bed and month, the conflicts, the not-placed reasons, the successions placed and the levels; prose may differ, and this property is checked on a fixed fixture, not on a live garden.
 
@@ -160,10 +163,11 @@ Return no field that was not read; list an unread field as absent with its reaso
 - Never place positions, rows or coordinates.
 - Never let input order or the current date decide a plan fact.
 - Never write an apply recipe's effect as done: the layout changes nothing, and says what recording it would take.
+- Never list a bed, a placement or a staggered sowing in the `APPLY CONTRACT` that the layout did not place, and never compute a sowing date for it.
 
 ## Gotchas
 
-- The apply contract names no tool, because the measured catalog has none that records a layout. The write tools it records are `add_plant_diary_entry`, `confirm_care_task`, `archive_plant`, `set_plant_location`, `claim_diary_analysis`, `submit_diary_analysis`, `transition_plant_phase`, `assign_species_phase_sequence`, `assign_nutrient_plan`, `record_feeding_event`, `create_inspection`, `clone_nutrient_plan`, `set_nutrient_plan_phase_targets`, `create_substrate_mix` and `set_plant_substrate`, and the setup tool `create_site` (`spec/mcp/kamerplanter-mcp-server/en.md`). `set_plant_location` moves a plant that exists; `create_site` creates a site root. Reproduce this list in the report as the sixteen tools the catalog records; it is explanation, never a call.
+- The apply contract names no tool. Recording is `bed-layout-plan-apply`'s work: a planting run per placement with its bed, its window and the area it reserves, and a succession plan for a staggered sowing the person asks for; a bed is a location, and one that does not exist yet is created with a geometry the person supplies, because a layout allocates area and never positions (`spec/mcp/kamerplanter-mcp-server/en.md`, the planning writes). A need in litres has no field to be recorded in.
 - Without spacing and quantities every capacity is `not validated`. That is the honest result, not a failure; the runs are still placed by rotation, successions and companions.
 - An `over by` can only come from a pin, because an unpinned run never goes to a bed it would overfill.
 - A run that spans the season boundary has unknown occupancy, so its bed's capacity is `not validated` in every month, and it blocks every `avoid` partner from that bed.

@@ -3,14 +3,14 @@ title: Bed layout plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2026-12-22
 ---
 
 # Bed layout plan
 
 A bed layout says which crop stands in which bed or container in a season, and whether it fits. `bed-layout-plan` takes the crops you want to grow, one season, your beds and containers with their area or volume, and, if you give them, the spacing and the number of plants per crop. It computes the planting runs, a crop rotation and the successions for that season, then places each run in a bed the rotation admits it to and checks the capacity of every bed month by month. Every placement says why it went where it did and which beds it did not go to; every run left out is listed with the reason.
 
-The layout is a **document for review**. It records nothing, and the Kamerplanter tools this repository has measured include none that creates a bed, records a bed assignment or a layout, or creates a planting run. The recipe that would record a layout, `bed-layout-plan-apply`, is tracked, blocked, in [#74](https://github.com/nolte/kamerplanter-goose/issues/74) and does not exist yet.
+The layout is a **document for review**. It records nothing. Recording the placements you approve is a separate recipe, `bed-layout-plan-apply`, which **writes**: see [Record an approved layout](#record-an-approved-layout).
 
 This run **only reads**. It changes no record.
 
@@ -73,7 +73,7 @@ The catalog lists compatible companions for some species, each with a score. The
 
 ## What the plan does not do
 
-- **It records nothing.** There is no tool to record it with.
+- **It records nothing.** `bed-layout-plan-apply` does that, for the placements you name.
 - **It does not draw.** It allocates area or volume per bed; rows, positions and coordinates are not planned.
 - **It does not apply light, access or irrigation as rules.** No species field records what a crop needs, so the run reports your attributes and leaves the rule to `exclude`.
 - **It does not re-derive the rotation.** A crop stands only in a bed the rotation plan admits it to; a crop outside the rotation plan is listed as such.
@@ -86,7 +86,7 @@ The report shows which skills loaded, then a table of beds and placements, then 
 | Closing line | Means |
 |--------------|-------|
 | `LAYOUT: <p> placements, <o> over capacity, <n> not validated — <slug>` | how many runs were placed, and how many bed-and-month entries are over capacity or not validated |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#74)` | the layout cannot be recorded from here |
+| `APPLY: bed-layout-plan-apply, after review` | the layout is recorded by a separate recipe, once you have reviewed it |
 
 A pin always stands where you pinned it, even in a bed the rotation reports as `occupied`. When it overfills its bed or breaks an `avoid` or `exclude`, that is listed under the conflicts, never hidden. One exception: a pinned crop offered under both methods with no `planting_method` is not placed at all, and the conflicts list it as `pinned crop: method not chosen — set planting_method` until you choose.
 
@@ -94,8 +94,54 @@ A pin always stands where you pinned it, even in a bed the rotation reports as `
 
 The plan facts are a function of what you supply: the placements, the needs, the capacity per bed and month, the conflicts, the reasons for *not placed* and the evidence levels. Two runs over the same inputs should give the same plan facts; the wording around them can differ. This was checked three times on one invented example written out as text — a bed in m² with spacing and quantities, a bed with no size, an empty open bed, a container in litres, a pinned crop over capacity, an avoided pair, a crop offered under two methods, a crop with two growing periods, a winter crop and a companion score that is not a number — not on a live garden. All three runs gave the same placements, needs, capacities, conflicts and reasons, and they matched the facts worked out by hand. After the occupancy, bed-set and pin rules were sharpened, a second series of three on the same example, extended by a bed only the rotation plans and a crop sown after its harvest, again agreed on every placement, capacity, conflict and reason and matched the hand-worked facts; two runs wrote an excess as `1 m2` where the third wrote `1.00 m2`, after which the number format was stated. That last change was not re-measured. The example is not kept in this repository.
 
+## Record an approved layout
+
+`bed-layout-plan-apply` **writes**: it records each placement you name as one planned planting run at its bed, with the area it reserves and a reservation window from its occupancy months. A staggered sowing you name becomes a succession plan with its generated runs instead. It makes no layout and changes none; it sows and plants nothing.
+
+!!! warning "Never run against a live garden"
+    The write tools behind this recipe were measured on 2026-12-22 by their declared schemas only; none was called, not even as a dry run. What a result returns and which inputs the server refuses are recorded as not measured in the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md). Read the dry-run step of your first run before you trust the rest.
+
+Save the report `bed-layout-plan` printed as a text file. Read it, decide which placements you want, and name them exactly as the `APPLY CONTRACT` block lists them:
+
+```sh
+goose run --recipe bed-layout-plan-apply \
+  --params plan_file=plans/layout-2027.txt \
+  --params approved_placements="bed-1/allium-porrum/none/direct_sow/3-10" \
+  --params bed_locations="bed-1=<location_key>" \
+  --params id_prefixes="allium-porrum=LEEK" \
+  --params run_id=2026-12-22-a
+```
+
+| Parameter | Required | Meaning |
+|-----------|:--------:|---------|
+| `plan_file` | yes | the saved layout; the run reads this one file, and the season from it |
+| `approved_placements` | yes | the placements you approve, `bed/run identifier`, separated by semicolons; there is no "all" |
+| `approved_staggered` | no | of those, the ones to record as a staggered sowing, as the apply contract lists them under `STAGGERED` |
+| `plants_per_batch` | no | plants per sowing of a staggered placement; without it that placement is not recorded |
+| `bed_locations` | no | beds and containers that exist, `bed=location_key` |
+| `create_beds` | no | beds to create first, `bed=site_key\|location_type_key\|x,y,width_m,length_m`, separated by semicolons |
+| `id_prefixes` | yes | the id prefix of each crop's run entry; the tool requires it and no layout carries it |
+| `run_id` | yes | a discriminator for this run; reuse it to retry without writing twice |
+| `tenant` | no | the garden; it has to be the one the layout was made for |
+
+- **A bed has to exist in Kamerplanter as a location.** No tool lists the locations of a site, so you give the key: `bed_locations="bed-1=<location_key>"`. The run checks each one before it writes.
+- **A bed that does not exist yet is created only when you ask**, under `create_beds`, with a site, the location type your instance uses for a bed, and a rectangle: `bed-2=<site_key>|<location_type_key>|0,0,1.2,2.5`. That needs a key with `mcp.setup`. A bed named in neither list is not created, and its placements are not recorded.
+- **Only a bed in m² can be created.** A layout allocates area and never positions, so the rectangle is yours to give, and its area has to match the capacity the layout gives the bed. A container has to exist already.
+- **The quantity comes from the layout.** A placement whose quantity the layout reports as not supplied is not recorded.
+- **A need in litres is not recorded.** The planting run has a field for an area and none for a volume; the report says so per placement.
+- **A sequential succession needs nothing extra.** It is two runs in one bed whose windows follow each other; approve both placements.
+- **A staggered sowing replaces the single run.** It is recorded as a succession plan at the layout's interval between its first and last date, and the runs are generated from it. The area it needs is then not recorded.
+- **Every write is tried dry first.** If the server rejects the dry run of a planting run or a succession plan, neither kind is written. The generation step can be tried dry only once its succession plan exists.
+
+| Closing line | Means |
+|--------------|-------|
+| `APPLIED: <a> placements recorded, <s> not applied, <b> beds created — <slug>` | every placement that could be recorded was |
+| `PARTIAL: <a> of <n> placements recorded — <reason>` | a write failed after others had succeeded |
+| `NOT APPLIED: <reason>` | no placement was recorded |
+
 ## Sources
 
+- [`recipes/bed-layout-plan-apply.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/bed-layout-plan-apply.yaml) — the apply parameters, steps and report format
 - [`recipes/bed-layout-plan.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/bed-layout-plan.yaml) — the parameters and the report format
 - [`.claude/skills/bed-layout-planning/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/bed-layout-planning/SKILL.md) — the placement, the capacity check and the apply contract
 - [`.claude/skills/companion-spacing-collect/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/companion-spacing-collect/SKILL.md) — what is read from the catalog

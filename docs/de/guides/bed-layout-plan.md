@@ -3,14 +3,14 @@ title: Beetplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2026-12-22
 ---
 
 # Beetplan
 
 Eine Beetaufteilung sagt, welche Kultur in einer Saison in welchem Beet oder Gefäß steht und ob sie hineinpasst. `bed-layout-plan` nimmt die Kulturen, die Sie anbauen wollen, eine Saison, Ihre Beete und Gefäße mit ihrer Fläche oder ihrem Volumen und, wenn Sie sie angeben, den Abstand und die Zahl der Pflanzen je Kultur. Es berechnet die Pflanzdurchläufe, eine Fruchtfolge und die Folgesaaten für diese Saison, setzt dann jeden Durchlauf in ein Beet, in dem die Fruchtfolge ihn zulässt, und prüft die Kapazität jedes Beets Monat für Monat. Jede Platzierung sagt, warum sie dorthin ging und in welche Beete nicht; jeder ausgelassene Durchlauf wird mit dem Grund aufgeführt.
 
-Die Beetaufteilung ist ein **Dokument zur Prüfung**. Sie hält nichts fest, und unter den Kamerplanter-Werkzeugen, die dieses Repository gemessen hat, ist keines, das ein Beet anlegt, eine Beetzuordnung oder eine Beetaufteilung festhält oder einen Pflanzdurchlauf anlegt. Das Rezept, das eine Beetaufteilung festhalten würde, `bed-layout-plan-apply`, wird blockiert in [#74](https://github.com/nolte/kamerplanter-goose/issues/74) geführt und existiert noch nicht.
+Die Beetaufteilung ist ein **Dokument zur Prüfung**. Sie hält nichts fest. Die Platzierungen festzuhalten, die Sie freigeben, ist ein eigenes Rezept, `bed-layout-plan-apply`, das **schreibt**: siehe [Eine freigegebene Beetaufteilung festhalten](#eine-freigegebene-beetaufteilung-festhalten).
 
 Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 
@@ -73,7 +73,7 @@ Der Katalog führt für manche Arten verträgliche Nachbarn auf, jeden mit einem
 
 ## Was der Plan nicht tut
 
-- **Er hält nichts fest.** Es gibt kein Werkzeug, um ihn festzuhalten.
+- **Er hält nichts fest.** Das tut `bed-layout-plan-apply`, für die Platzierungen, die Sie nennen.
 - **Er zeichnet nicht.** Er verteilt Fläche oder Volumen je Beet; Reihen, Positionen und Koordinaten werden nicht geplant.
 - **Er wendet Licht, Zugang und Bewässerung nicht als Regeln an.** Kein Artfeld hält fest, was eine Kultur braucht, daher meldet der Lauf Ihre Merkmale und überlässt die Regel `exclude`.
 - **Er leitet die Fruchtfolge nicht neu ab.** Eine Kultur steht nur in einem Beet, in dem der Fruchtfolgeplan sie zulässt; eine Kultur außerhalb des Fruchtfolgeplans wird als solche aufgeführt.
@@ -86,7 +86,7 @@ Der Bericht zeigt, welche Skills geladen wurden, dann eine Tabelle der Beete und
 | Schlusszeile | Bedeutet |
 |--------------|----------|
 | `LAYOUT: <p> placements, <o> over capacity, <n> not validated — <slug>` | wie viele Durchläufe platziert wurden und wie viele Einträge je Beet und Monat über der Kapazität liegen oder ungeprüft sind |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#74)` | die Beetaufteilung lässt sich von hier aus nicht festhalten |
+| `APPLY: bed-layout-plan-apply, after review` | die Beetaufteilung wird von einem eigenen Rezept festgehalten, sobald Sie sie geprüft haben |
 
 Eine Festlegung steht immer dort, wo Sie sie festgelegt haben, auch in einem Beet, das die Fruchtfolge als `occupied` meldet. Wenn sie ihr Beet überfüllt oder ein `avoid` oder `exclude` bricht, steht das unter den Konflikten und wird nie verborgen. Eine Ausnahme: Eine festgelegte Kultur, die unter beiden Methoden angeboten wird, ohne dass `planting_method` gesetzt ist, wird gar nicht platziert, und die Konflikte führen sie als `pinned crop: method not chosen — set planting_method`, bis Sie wählen.
 
@@ -94,8 +94,54 @@ Eine Festlegung steht immer dort, wo Sie sie festgelegt haben, auch in einem Bee
 
 Die Plan-Fakten sind eine Funktion dessen, was Sie liefern: die Platzierungen, die Bedarfe, die Kapazität je Beet und Monat, die Konflikte, die Gründe für *nicht platziert* und die Belegstufen. Zwei Läufe über dieselben Eingaben sollten dieselben Plan-Fakten ergeben; der Text drumherum kann abweichen. Geprüft wurde das dreimal an einem erfundenen, als Text ausgeschriebenen Beispiel — ein Beet in m² mit Abständen und Mengen, ein Beet ohne Größe, ein leeres offenes Beet, ein Gefäß in Litern, eine festgelegte Kultur über der Kapazität, ein gemiedenes Paar, eine Kultur unter zwei Methoden, eine Kultur mit zwei Wachstumsperioden, eine Winterkultur und ein Nachbarwert, der keine Zahl ist —, nicht an einem laufenden Garten. Alle drei Läufe ergaben dieselben Platzierungen, Bedarfe, Kapazitäten, Konflikte und Gründe, und sie stimmten mit den von Hand ermittelten Fakten überein. Nachdem die Regeln zu Belegung, Beetmenge und Festlegungen geschärft waren, stimmte eine zweite Reihe aus drei Läufen am selben Beispiel, erweitert um ein Beet, das nur die Fruchtfolge plant, und eine Kultur, die nach ihrer Ernte gesät wird, wieder bei jeder Platzierung, Kapazität, jedem Konflikt und Grund überein und entsprach den von Hand ermittelten Fakten; zwei Läufe schrieben eine Überschreitung als `1 m2`, wo der dritte `1.00 m2` schrieb, worauf das Zahlenformat festgelegt wurde. Diese letzte Änderung wurde nicht erneut gemessen. Das Beispiel liegt nicht in diesem Repository.
 
+## Eine freigegebene Beetaufteilung festhalten
+
+`bed-layout-plan-apply` **schreibt**: Es hält jede Platzierung, die Sie nennen, als einen geplanten Pflanzdurchlauf an ihrem Beet fest, mit der Fläche, die sie reserviert, und einem Reservierungsfenster aus ihren Belegungsmonaten. Eine gestaffelte Aussaat, die Sie nennen, wird stattdessen zu einem Folgesaatplan mit seinen erzeugten Durchläufen. Es macht keine Beetaufteilung und ändert keine; es sät und pflanzt nichts.
+
+!!! warning "Nie an einem echten Garten gelaufen"
+    Die Schreibwerkzeuge hinter diesem Rezept wurden am 2026-12-22 nur anhand ihrer deklarierten Schemata gemessen; keines wurde aufgerufen, auch nicht als Probelauf. Was ein Ergebnis zurückgibt und welche Eingaben der Server ablehnt, hält die [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) als nicht gemessen fest. Lesen Sie den Probelauf-Schritt Ihres ersten Laufs, bevor Sie dem Rest vertrauen.
+
+Speichern Sie den Bericht, den `bed-layout-plan` ausgegeben hat, als Textdatei. Lesen Sie ihn, entscheiden Sie, welche Platzierungen Sie wollen, und nennen Sie sie genau so, wie der Block `APPLY CONTRACT` sie führt:
+
+```sh
+goose run --recipe bed-layout-plan-apply \
+  --params plan_file=plans/layout-2027.txt \
+  --params approved_placements="bed-1/allium-porrum/none/direct_sow/3-10" \
+  --params bed_locations="bed-1=<location_key>" \
+  --params id_prefixes="allium-porrum=LEEK" \
+  --params run_id=2026-12-22-a
+```
+
+| Parameter | Pflicht | Bedeutung |
+|-----------|:-------:|-----------|
+| `plan_file` | ja | die gespeicherte Beetaufteilung; der Lauf liest diese eine Datei und die Saison daraus |
+| `approved_placements` | ja | die Platzierungen, die Sie freigeben, `Beet/Durchlaufkennung`, durch Semikolons getrennt; ein „alle“ gibt es nicht |
+| `approved_staggered` | nein | davon diejenigen, die als gestaffelte Aussaat festzuhalten sind, wie der Anwendungsvertrag sie unter `STAGGERED` führt |
+| `plants_per_batch` | nein | Pflanzen je Aussaat einer gestaffelten Platzierung; ohne Angabe wird diese Platzierung nicht festgehalten |
+| `bed_locations` | nein | Beete und Gefäße, die es gibt, `Beet=location_key` |
+| `create_beds` | nein | Beete, die zuerst anzulegen sind, `Beet=site_key\|location_type_key\|x,y,width_m,length_m`, durch Semikolons getrennt |
+| `id_prefixes` | ja | das ID-Präfix des Eintrags jeder Kultur; das Werkzeug verlangt es, und keine Beetaufteilung trägt es |
+| `run_id` | ja | ein Unterscheidungsmerkmal für diesen Lauf; verwenden Sie es erneut, um ohne doppeltes Schreiben zu wiederholen |
+| `tenant` | nein | der Garten; es muss der sein, für den die Beetaufteilung gemacht wurde |
+
+- **Ein Beet muss in Kamerplanter als Ort existieren.** Kein Werkzeug listet die Orte eines Standorts, also geben Sie den Schlüssel an: `bed_locations="bed-1=<location_key>"`. Der Lauf prüft jeden, bevor er schreibt.
+- **Ein Beet, das es noch nicht gibt, wird nur angelegt, wenn Sie es verlangen**, unter `create_beds`, mit einem Standort, dem Ortstyp, den Ihre Instanz für ein Beet verwendet, und einem Rechteck: `bed-2=<site_key>|<location_type_key>|0,0,1.2,2.5`. Das braucht einen Schlüssel mit `mcp.setup`. Ein Beet, das in keiner der beiden Listen steht, wird nicht angelegt, und seine Platzierungen werden nicht festgehalten.
+- **Nur ein Beet in m² lässt sich anlegen.** Eine Beetaufteilung teilt Fläche zu und nie Positionen, das Rechteck geben also Sie an, und seine Fläche muss zur Kapazität passen, die die Beetaufteilung dem Beet gibt. Ein Gefäß muss schon existieren.
+- **Die Stückzahl kommt aus der Beetaufteilung.** Eine Platzierung, deren Stückzahl die Beetaufteilung als nicht geliefert meldet, wird nicht festgehalten.
+- **Ein Bedarf in Litern wird nicht festgehalten.** Der Pflanzdurchlauf hat ein Feld für eine Fläche und keines für ein Volumen; der Bericht sagt das je Platzierung.
+- **Eine aufeinanderfolgende Folgesaat braucht nichts Zusätzliches.** Sie besteht aus zwei Durchläufen in einem Beet, deren Fenster aufeinander folgen; geben Sie beide Platzierungen frei.
+- **Eine gestaffelte Aussaat ersetzt den einen Durchlauf.** Sie wird als Folgesaatplan im Abstand der Beetaufteilung zwischen ihrem ersten und letzten Datum festgehalten, und die Durchläufe werden daraus erzeugt. Die benötigte Fläche ist dann nicht festgehalten.
+- **Jeder Schreibvorgang wird zuerst zur Probe ausgeführt.** Lehnt der Server den Probelauf eines Pflanzdurchlaufs oder eines Folgesaatplans ab, wird keines von beiden geschrieben. Der Erzeugungsschritt lässt sich erst zur Probe ausführen, wenn sein Folgesaatplan existiert.
+
+| Schlusszeile | Bedeutet |
+|--------------|----------|
+| `APPLIED: <a> placements recorded, <s> not applied, <b> beds created — <slug>` | jede Platzierung, die sich festhalten ließ, wurde festgehalten |
+| `PARTIAL: <a> of <n> placements recorded — <reason>` | ein Schreibvorgang ist gescheitert, nachdem andere gelungen waren |
+| `NOT APPLIED: <reason>` | keine Platzierung wurde festgehalten |
+
 ## Quellen
 
+- [`recipes/bed-layout-plan-apply.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/bed-layout-plan-apply.yaml) — die Parameter, Schritte und das Berichtsformat des Festhaltens
 - [`recipes/bed-layout-plan.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/bed-layout-plan.yaml) — die Parameter und das Berichtsformat
 - [`.claude/skills/bed-layout-planning/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/bed-layout-planning/SKILL.md) — die Platzierung, die Kapazitätsprüfung und der Anwendungsvertrag
 - [`.claude/skills/companion-spacing-collect/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/companion-spacing-collect/SKILL.md) — was aus dem Katalog gelesen wird
