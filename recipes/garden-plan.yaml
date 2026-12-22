@@ -1,7 +1,7 @@
 version: "1.0.0"
 title: "Garden Plan"
 description: >-
-  Read-only: from chosen crops to planting-run proposals for one Kamerplanter garden, each with a stable identifier, method, windows, rationale and confidence, and a list of what was not planned and why; with view=months the same plan is shown as a twelve-month season view with the succession opportunities it names, and adds no date. The plan is a document for review; it applies nothing, and the measured catalog has no tool that could. Light, area, volume, water, beds, the hardiness zone and a method preference count only when you supply them. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
+  Read-only: from chosen crops to planting-run proposals for one Kamerplanter garden, each with a stable identifier, method, windows, rationale and confidence, and a list of what was not planned and why; with view=months the same plan is shown as a twelve-month season view with the succession opportunities it names, and adds no date. The plan is a document for review; it applies nothing. Recording the runs you approve is a separate recipe, garden-plan-apply, which takes this report as a saved file. Light, area, volume, water, beds, the hardiness zone and a method preference count only when you supply them. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
 
 parameters:
   - key: tenant
@@ -214,11 +214,13 @@ prompt: |
   Then the succession opportunities the plan names and no others (precedes /
   follows, with both run identifiers), the windows that were not placed with the
   reason, and the candidates that were not planned. If any window is unknown,
-  say that the season view is incomplete and name them. Any tool error is
-  reported verbatim.
+  say that the season view is incomplete and name them. Then the apply
+  contract exactly as the skill returned it, block name included. Any tool
+  error is reported verbatim.
 
-  Close with one line, `SEASON: <r> runs, <s> successions — <slug>`, and a second
-  line, `NOT PLACED: <run / window with its reason, comma-separated>`.
+  Close with one line, `SEASON: <r> runs, <s> successions — <slug>`, a second
+  line, `NOT PLACED: <run / window with its reason, comma-separated>`, and a
+  third line, `APPLY: garden-plan-apply, after review`.
   {% else %}
   Build the report only from what the skills returned. Print this and nothing
   after it:
@@ -236,10 +238,9 @@ prompt: |
   window unknown and the missing input). Then the plan header the skill
   returned (beds supplied, existing runs) and, per run, the rationale, the
   rule, source, retrieval time and evidence level of each date. Then the apply
-  contract exactly as the skill returned it, including that the measured
-  catalog has no tool that creates a planting run, and any tool error reported
-  verbatim.
+  contract exactly as the skill returned it, block name included, and any
+  tool error reported verbatim.
 
   Close with one line, `PLAN: <r> runs, <n> not planned — <slug>`, and a second
-  line, `APPLY: no write tool measured (nolte/kamerplanter-goose#59)`.
+  line, `APPLY: garden-plan-apply, after review`.
   {% endif %}

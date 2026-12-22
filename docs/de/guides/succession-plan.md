@@ -3,14 +3,14 @@ title: Folgesaatplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2026-12-22
 ---
 
 # Folgesaatplan
 
 Eine Folgesaat nutzt ein Beet in einer Saison zweimal: Eine Kultur kommt heraus, die nächste hinein, oder eine Kultur wird gestaffelt gesät, damit die Ernte nicht auf einmal kommt. `succession-plan` nimmt die Kulturen, die Sie anbauen wollen, und eine Saison, berechnet ihre Pflanzdurchläufe und eine Fruchtfolge für diese Saison und schlägt vor, welche Durchläufe im selben Beet aufeinander folgen können und welche gestaffelt gesät werden können. Jede Folgesaat nennt beide Pflanzdurchläufe und die Fenster des Pflanzkalenders, auf denen sie ruht; jeder Durchlauf ohne Folgesaat wird mit dem Grund aufgeführt.
 
-Der Plan ist ein **Dokument zur Prüfung**. Er hält nichts fest, und unter den Kamerplanter-Werkzeugen, die dieses Repository gemessen hat, ist keines, das eine Folgesaat, eine Beetzuordnung oder einen Pflanzdurchlauf festhält. Das Rezept, das eine Beetaufteilung festhalten würde, `bed-layout-plan-apply`, wird blockiert in [#74](https://github.com/nolte/kamerplanter-goose/issues/74) geführt und existiert noch nicht.
+Der Plan ist ein **Dokument zur Prüfung**. Er hält nichts fest, und er ist nicht das, was festgehalten wird: Eine Folgesaat wird über eine Beetaufteilung festgehalten, weil nur eine Beetaufteilung sagt, in welchem Beet ein Durchlauf steht. [`bed-layout-plan-apply`](bed-layout-plan.md#eine-freigegebene-beetaufteilung-festhalten) nimmt eine freigegebene Beetaufteilung, die die gestaffelten Aussaaten der platzierten Durchläufe führt.
 
 Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 
@@ -76,7 +76,7 @@ Jede Folgesaat hat die Stufe `caller`, weil die Saison, die Sie angegeben haben,
 
 ## Was der Plan nicht tut
 
-- **Er hält nichts fest.** Es gibt kein Werkzeug, um ihn festzuhalten.
+- **Er hält nichts fest.** Folgesaaten werden über die [Beetaufteilung](bed-layout-plan.md#eine-freigegebene-beetaufteilung-festhalten) festgehalten.
 - **Er setzt keine Durchläufe in Beete.** Er sagt, welche Durchläufe in einem Beet aufeinander folgen könnten. Der [Beetplan](bed-layout-plan.md) platziert sie und prüft, ob sie passen.
 - **Er erinnert sich nicht.** Kein Staffelabstand, kein Saattermin und keine Dauer stammt aus Allgemeinwissen, und keine Folgesaat überschreitet eine Fruchtfolge.
 - **Er plant nicht über mehrere Saisons.** Ein Lauf plant eine Saison.
@@ -88,7 +88,7 @@ Der Bericht zeigt, welche Skills geladen wurden, dann eine Tabelle der Folgesaat
 | Schlusszeile | Bedeutet |
 |--------------|----------|
 | `SUCCESSION: <s> successions, <u> unknown — <slug>` | wie viele aufeinanderfolgende und datierte gestaffelte Folgesaaten der Plan enthält und wie vielen gestaffelten Einträgen ein Abstand fehlt oder wie viele Durchläufe eine unbekannte Belegung haben |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#74)` | der Plan lässt sich von hier aus nicht festhalten |
+| `APPLY: through bed-layout-plan and bed-layout-plan-apply, after review` | eine Folgesaat wird über eine freigegebene Beetaufteilung festgehalten, nicht aus diesem Plan |
 
 ## Wie weit „deterministisch“ reicht
 

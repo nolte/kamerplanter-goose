@@ -44,9 +44,12 @@ Each recipe has a guide of its own, linked from its name.
 | [`planting-calendar`](../guides/planting-calendar.md) | no | When each chosen crop can be sown, transplanted and harvested at a garden |
 | [`garden-plan`](../guides/garden-plan.md) | no | Planting-run proposals for chosen crops, for review; applies nothing |
 | [`garden-plan` `view=months`](../guides/season-plan.md) | no | The plan laid on twelve months, with its successions |
+| [`garden-plan-apply`](../guides/garden-plan.md#apply-an-approved-plan) | **yes** | Records the runs of an approved garden plan that a person names, as planned planting runs |
 | [`crop-rotation-plan`](../guides/crop-rotation-plan.md) | no | One plant family per bed and season, with verdicts and conflicts; records nothing |
+| [`crop-rotation-plan-apply`](../guides/crop-rotation-plan.md#record-an-approved-plan) | **yes** | Records the placements of an approved rotation plan that a person names, as planned planting runs at their beds; creates a bed only on request |
 | [`succession-plan`](../guides/succession-plan.md) | no | Sequential and staggered successions per bed for one season; records nothing |
 | [`bed-layout-plan`](../guides/bed-layout-plan.md) | no | Runs per bed with capacity per month, conflicts and runs not placed; records nothing |
+| [`bed-layout-plan-apply`](../guides/bed-layout-plan.md#record-an-approved-layout) | **yes** | Records the placements of an approved bed layout that a person names, as planned planting runs or a succession plan; creates a bed only on request |
 | [`plant-master-data-check`](../guides/plant-master-data-check.md) | no | Which plants lack the master data a later analysis would need |
 | [`domain-review`](../guides/domain-review.md) | to `.audits/` only | Reviews a recipe or spec as one grower persona |
 | [`diary-photo-analysis-apply`](../guides/diary-analysis-queue.md) | **yes** | Analyses one queued diary entry and submits the result |

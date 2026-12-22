@@ -3,14 +3,14 @@ title: Crop rotation plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2026-12-22
 ---
 
 # Crop rotation plan
 
 A rotation keeps one plant family out of a bed for a few seasons after it stood there. `crop-rotation-plan` takes the crops you want to grow, your beds and what stood in them before, and proposes one family per bed and season for the seasons you name. Every crop it considered for a bed gets a verdict with the rule behind it; every conflict is listed, including one your own pin causes; every crop it left out is listed with the reason.
 
-The plan is a **document for review**. It records nothing, and the Kamerplanter tools this repository has measured include none that records a bed assignment, a rotation or a planting run. The recipe that would record a plan is tracked, blocked, in [#68](https://github.com/nolte/kamerplanter-goose/issues/68) and does not exist yet.
+The plan is a **document for review**. It records nothing. Recording the placements you approve is a separate recipe, `crop-rotation-plan-apply`, which **writes**: see [Record an approved plan](#record-an-approved-plan).
 
 This run **only reads**. It changes no record.
 
@@ -71,7 +71,7 @@ Per bed and season the run selects one family, preferring `clear`, then `caution
 
 ## What the plan does not do
 
-- **It records nothing.** There is no tool to record it with.
+- **It records nothing.** `crop-rotation-plan-apply` does that, for the placements you name.
 - **It does not lay out a bed.** It names a family and its crops per bed and season. Area, spacing, neighbours and succession are the work of the [bed layout plan](bed-layout-plan.md) and the [succession plan](succession-plan.md), which read this plan.
 - **It does not give dates.** Sowing and harvest windows come from the [garden plan](garden-plan.md). Each crop is keyed as `species_key/cultivar_key`, the same prefix as a garden-plan run, so the two can be read side by side.
 - **It does not recall.** No family, interval or demand order comes from general knowledge, and companions are not read as a rotation rule.
@@ -83,7 +83,7 @@ The report shows which skills loaded, then a table of beds and seasons, then the
 | Closing line | Means |
 |--------------|-------|
 | `ROTATION: <p> placements, <c> conflicts, <u> unknown — <slug>` | how many (bed, season) slots hold a selected or pinned family, how many conflicts the plan contains, and how many crop verdicts were unknown |
-| `APPLY: no write tool measured (nolte/kamerplanter-goose#68)` | the plan cannot be recorded from here |
+| `APPLY: crop-rotation-plan-apply, after review` | the plan is recorded by a separate recipe, once you have reviewed it |
 
 A plan full of `unknown` is the honest result while the catalog's families are not populated or your bed history is missing. Supplying `bed_history` and `rotation_years` is what turns it into verdicts.
 
@@ -91,8 +91,52 @@ A plan full of `unknown` is the honest result while the catalog's families are n
 
 The plan facts are a function of what you supply: the placements, the verdicts with their rules, the conflicts, the reasons for *not placed* and the evidence levels. Two runs over the same inputs should give the same plan facts; the wording around them can differ. The order in which you list crops or beds does not change them. This was checked three times on one invented example written out as text — four beds, three seasons, one crop without a family, a conflicting pin, a same-family repeat and one inspection, once with and once without an interval — not on a live garden. In a first series the placements, verdicts and crops not placed agreed, while the listed conflicts and the verdict levels did not. After the skill was made explicit on both, a second series of three agreed on the conflicts and on every level; two of its runs were identical in every plan fact, and one ranked one bed differently in the variant without an interval, after which the order of the ranking keys was stated more strictly. That last change was not re-measured. The example is not kept in this repository.
 
+## Record an approved plan
+
+`crop-rotation-plan-apply` **writes**: it records each placement you name as one planned planting run at its bed, with a reservation window covering that season. Kamerplanter derives a bed's rotation from the planting runs at that bed, so this is what makes the rotation show the crop. It makes no plan and changes none; it sows and plants nothing.
+
+!!! warning "Never run against a live garden"
+    The write tools behind this recipe were measured on 2026-12-22 by their declared schemas only; none was called, not even as a dry run. What a result returns and which inputs the server refuses are recorded as not measured in the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md). Read the dry-run step of your first run before you trust the rest.
+
+Save the report `crop-rotation-plan` printed as a text file. Read it, decide which placements you want, and name them exactly as the `APPLY CONTRACT` block lists them:
+
+```sh
+goose run --recipe crop-rotation-plan-apply \
+  --params plan_file=plans/rotation-2027.txt \
+  --params approved_placements="bed-1/2027/allium-porrum/none" \
+  --params bed_locations="bed-1=<location_key>" \
+  --params quantities="allium-porrum=40" \
+  --params id_prefixes="allium-porrum=LEEK" \
+  --params run_id=2026-12-22-a
+```
+
+| Parameter | Required | Meaning |
+|-----------|:--------:|---------|
+| `plan_file` | yes | the saved plan; the run reads this one file |
+| `approved_placements` | yes | the placements you approve, `bed/season/species_key/cultivar_key`, separated by semicolons; there is no "all" |
+| `bed_locations` | no | beds that exist, `bed=location_key` |
+| `create_beds` | no | beds to create first, `bed=site_key\|location_type_key\|x,y,width_m,length_m`, separated by semicolons |
+| `quantities` | yes | plants per crop; a placement without one is not recorded |
+| `id_prefixes` | yes | the id prefix of each crop's run entry; the tool requires it and no plan carries it |
+| `run_id` | yes | a discriminator for this run; reuse it to retry without writing twice |
+| `tenant` | no | the garden; it has to be the one the plan was made for |
+
+- **A bed has to exist in Kamerplanter as a location.** No tool lists the locations of a site, so you give the key: `bed_locations="bed-1=<location_key>"`. The run checks each one before it writes.
+- **A bed that does not exist yet is created only when you ask**, under `create_beds`, with a site, the location type your instance uses for a bed, and a rectangle: `bed-2=<site_key>|<location_type_key>|0,0,1.2,2.5`. That needs a key with `mcp.setup`. A bed named in neither list is not created, and its placements are not recorded.
+- **Only what you named and the plan lists is recorded.** An identifier the apply contract does not list stops the run before anything is written.
+- **A conflict is yours to decide.** A placement the plan lists under its conflicts is recorded only because you named it, and the report says so. The run passes no override reason; if the server refuses the placement, that is reported and nothing is forced.
+- **Every write is tried dry first.** If the server rejects the dry run of a planting run, no planting run is written.
+- **The rotation is not read back.** No MCP tool reads the rotation Kamerplanter derives, so check it in the app.
+
+| Closing line | Means |
+|--------------|-------|
+| `APPLIED: <a> placements recorded, <s> not applied, <b> beds created — <slug>` | every placement that could be recorded was |
+| `PARTIAL: <a> of <n> placements recorded — <reason>` | a write failed after others had succeeded |
+| `NOT APPLIED: <reason>` | no placement was recorded |
+
 ## Sources
 
+- [`recipes/crop-rotation-plan-apply.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/crop-rotation-plan-apply.yaml) — the apply parameters, steps and report format
 - [`recipes/crop-rotation-plan.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/recipes/crop-rotation-plan.yaml) — the parameters and the report format
 - [`.claude/skills/crop-rotation-planning/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/crop-rotation-planning/SKILL.md) — the verdicts, the selection and the apply contract
 - [`.claude/skills/rotation-history-collect/SKILL.md`](https://github.com/nolte/kamerplanter-goose/blob/develop/.claude/skills/rotation-history-collect/SKILL.md) — what is read from the catalog

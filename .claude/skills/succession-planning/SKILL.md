@@ -98,10 +98,12 @@ NOT SUCCEEDED
   <run id>: <reason>
   not planned (carried over): <entries verbatim | none>
 APPLY CONTRACT
-  per succession: <what a later apply step would record: the slot, the runs in order, the sowing dates>
-  The measured catalog has no tool that records a succession, a bed assignment, a layout or a planting run. The write and setup tools it records are the sixteen listed under Gotchas; none does.
-  The apply recipe is tracked in nolte/kamerplanter-goose#74.
+  SEQUENTIAL <bed>/<season> <run X> -> <run Y>: recorded by the two runs standing in that bed one after the other
+  STAGGERED <run id>: <first date>..<last date> every <n> weeks
+  Recording is a separate step, and this plan is not its input: the recipe bed-layout-plan-apply takes an approved bed layout, which carries the staggered sowings of the runs it places. This plan writes nothing.
 ```
+
+The `APPLY CONTRACT` holds one `SEQUENTIAL` line per sequential succession and one `STAGGERED` line per block of sowing dates that lists more than one date; a block with one date, and a run without `stagger_weeks`, give none. It names no tool: the tools are the apply recipe's.
 
 Return no field that was not read; list an unread field as absent with its reason. The plan facts that two runs over the same blocks must agree on are the successions (slot and both run identifiers, or run and dates), the not-succeeded reasons and the levels; prose may differ, and this property is checked on a fixed fixture, not on a live garden.
 
@@ -116,7 +118,7 @@ Return no field that was not read; list an unread field as absent with its reaso
 
 ## Gotchas
 
-- The apply contract names no tool, because the measured catalog has none that records a succession. The write tools it records are `add_plant_diary_entry`, `confirm_care_task`, `archive_plant`, `set_plant_location`, `claim_diary_analysis`, `submit_diary_analysis`, `transition_plant_phase`, `assign_species_phase_sequence`, `assign_nutrient_plan`, `record_feeding_event`, `create_inspection`, `clone_nutrient_plan`, `set_nutrient_plan_phase_targets`, `create_substrate_mix` and `set_plant_substrate`, and the setup tool `create_site` (`spec/mcp/kamerplanter-mcp-server/en.md`). Reproduce this list in the report as the sixteen tools the catalog records; it is explanation, never a call.
+- The apply contract names no tool. A sequential succession needs no write of its own: it is two planting runs in one bed with windows that follow each other. A staggered one maps to a succession plan that re-sows one species at a fixed interval between two dates, which is why its line carries a first date, a last date and the interval (`spec/mcp/kamerplanter-mcp-server/en.md`, the planning writes). Both are recorded through `bed-layout-plan-apply`, because only a layout says which bed a run stands in.
 - Every succession is level `caller`, because the season is the caller's. That is honest, not a defect.
 - A rotation plan with `open` slots admits nothing there, so a plan with few families selected has few successions. Supplying `rotation_years` to the rotation step is what opens slots.
 - Two runs of one crop in one slot are the common case of a succession; plant-planning already names them, and this skill only adds the slot.

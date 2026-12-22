@@ -1,7 +1,7 @@
 version: "1.0.0"
 title: "Crop Rotation Plan"
 description: >-
-  Read-only: a multi-season crop rotation plan for one Kamerplanter garden — one plant family per bed and season, a verdict for every crop considered (clear, conflict, repeat — interval unknown, caution, unknown) with the rule and evidence behind it, every conflict named, and every crop left out with its reason. Families come from the catalog's family_key only; the rotation interval, the bed history, the demand order and the constraints count only when you supply them. The plan is a document for review; it records nothing, and the measured catalog has no tool that could. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
+  Read-only: a multi-season crop rotation plan for one Kamerplanter garden — one plant family per bed and season, a verdict for every crop considered (clear, conflict, repeat — interval unknown, caution, unknown) with the rule and evidence behind it, every conflict named, and every crop left out with its reason. Families come from the catalog's family_key only; the rotation interval, the bed history, the demand order and the constraints count only when you supply them. The plan is a document for review; it records nothing. Recording the placements you approve is a separate recipe, crop-rotation-plan-apply, which takes this report as a saved file. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
 
 parameters:
   - key: tenant
@@ -183,13 +183,12 @@ prompt: |
   season. Then the rotation header and the bed history exactly as the skill
   returned them, including the not-evaluated entries, the unmapped location
   history and the assumption that an established history is complete. Then
-  the apply contract exactly as the skill returned it, including that the
-  measured catalog has no tool that records a rotation, and any tool error
-  reported verbatim.
+  the apply contract exactly as the skill returned it, block name included,
+  and any tool error reported verbatim.
 
   Close with one line,
   `ROTATION: <p> placements, <c> conflicts, <u> unknown — <slug>`, where
   <p> counts the (bed, season) slots that hold a selected or pinned group,
   <c> counts the entries under conflicts, and <u> counts the crop verdicts
   that are unknown, and a second line,
-  `APPLY: no write tool measured (nolte/kamerplanter-goose#68)`.
+  `APPLY: crop-rotation-plan-apply, after review`.

@@ -1,7 +1,7 @@
 version: "1.0.0"
 title: "Succession Plan"
 description: >-
-  Read-only: succession proposals for one Kamerplanter garden and one season — which planting runs can follow each other in the same bed, and which can be sown in staggered sets — each naming its run identifiers and the planting-calendar windows it rests on, every run without a succession listed with its reason. A succession is proposed only between crops the crop rotation plan admits to the same bed; a stagger interval counts only when you supply it. The plan is a document for review; it records nothing, and the measured catalog has no tool that could. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
+  Read-only: succession proposals for one Kamerplanter garden and one season — which planting runs can follow each other in the same bed, and which can be sown in staggered sets — each naming its run identifiers and the planting-calendar windows it rests on, every run without a succession listed with its reason. A succession is proposed only between crops the crop rotation plan admits to the same bed; a stagger interval counts only when you supply it. The plan is a document for review; it records nothing. Successions are recorded through a bed layout: bed-layout-plan-apply takes an approved bed-layout-plan report, not this one. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
 
 parameters:
   - key: tenant
@@ -280,9 +280,8 @@ prompt: |
   the succession header exactly as the skill returned it, including the
   not-evaluated entries, the not-planned candidates carried over, and the
   rotation slots of the season as the rotation step returned them. Then the
-  apply contract exactly as the skill returned it, including that the
-  measured catalog has no tool that records a succession, and any tool error
-  reported verbatim.
+  apply contract exactly as the skill returned it, block name included, and
+  any tool error reported verbatim.
 
   Close with one line,
   `SUCCESSION: <s> successions, <u> unknown — <slug>`, where <s> counts the
@@ -290,4 +289,4 @@ prompt: |
   counts the staggered entries whose interval was not supplied plus the runs
   not succeeded because their occupancy is unknown or spans the season
   boundary, and a second line,
-  `APPLY: no write tool measured (nolte/kamerplanter-goose#74)`.
+  `APPLY: through bed-layout-plan and bed-layout-plan-apply, after review`.

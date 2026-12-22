@@ -1,6 +1,6 @@
 ---
 name: plant-planning
-description: "Turns crop candidates and their planting calendar into a reviewable plan of planting runs: a stable identifier, method, windows, rationale and confidence for each run, a list of what was not planned and why, and an apply contract stating what a later apply step would have to create. Use when a person must review a planting plan before anything is applied, or when care planning or bed layout need runs to read. Plans only eligible candidates with a known sowing window, assigns no bed, reports rotation as unknown, and invents no succession. Read-only and tool-free: the plan is a function of the blocks it is given."
+description: "Turns crop candidates and their planting calendar into a reviewable plan of planting runs: a stable identifier, method, windows, rationale and confidence for each run, a list of what was not planned and why, and an apply contract listing, run by run, what the separate apply recipe would create. Use when a person must review a planting plan before anything is applied, or when care planning or bed layout need runs to read. Plans only eligible candidates with a known sowing window, assigns no bed, reports rotation as unknown, and invents no succession. Read-only and tool-free: the plan is a function of the blocks it is given."
 ---
 
 # Plan the plantings
@@ -68,10 +68,11 @@ PLANTING RUNS
 NOT PLANNED
   <species_key / cultivar_key>: <rejected | undetermined | window unknown> — <failed constraint or missing input>
 APPLY CONTRACT
-  per run: <what a later apply step would create: a planting run with species, cultivar, method, windows, location>
-  The measured catalog has no tool that creates a planting run, a sowing or planting task, or a plan. The write tools it records are add_plant_diary_entry, confirm_care_task, archive_plant, set_plant_location, claim_diary_analysis, submit_diary_analysis, transition_plant_phase, assign_species_phase_sequence, assign_nutrient_plan, record_feeding_event, create_inspection, clone_nutrient_plan, set_nutrient_plan_phase_targets, create_substrate_mix and set_plant_substrate, and the setup tool create_site; none does.
-  The apply recipes are tracked in nolte/kamerplanter-goose#59.
+  RUN <run_id>: species <species_key>, cultivar <cultivar_key | none>, method <method>, sowing <sowing_window | unknown>, indoor sowing <indoor_sowing | unknown>, transplant <transplant_window | unknown>, harvest <harvest_window | unknown>, location unassigned
+  Applying is a separate step: the recipe garden-plan-apply takes this plan once a person has approved it and records the runs that person names. This plan writes nothing.
 ```
+
+The `APPLY CONTRACT` holds one `RUN` line for every run under `PLANTING RUNS`, in the same order, each window copied from that run and never recomputed, with a month window written as month numbers. It names no tool: the tools are the apply recipe's.
 
 Return no field that was not read; list an unread field as absent with its reason. Facts that two runs over the same blocks must agree on are the run identifiers, methods, windows, locations, the not-planned reasons and the confidence levels; retrieval times and prose may differ.
 
@@ -84,6 +85,7 @@ Return no field that was not read; list an unread field as absent with its reaso
 - Never use a typical date, duration or offset; every date is copied from the calendar block.
 - Never read the current date into the plan facts.
 - Never write an apply recipe's effect as done: the plan changes nothing, and says what applying would take.
+- Never list a run in the `APPLY CONTRACT` that is not under `PLANTING RUNS`, and never leave one out.
 
 ## Gotchas
 
