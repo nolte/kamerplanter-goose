@@ -61,7 +61,7 @@ Measured on two species chosen to differ — a field crop and a houseplant:
 
 Measured absent on both species probed, despite being dimensions of the source procedure: `photosynthesis_type`, `light_compensation_point_ppfd_min`/`max`, `shade_tolerance`, `salt_tolerance_class` and its Maas-Hoffman threshold and slope, `waterlogging_tolerance`, `soil_ph_preference`, `effective_root_depth_cm`, `climacteric`, `harvested_part`, `harvest_pattern`, `propagation_configs`, `allergen_info`, and any explicit `cycle_type`.
 
-**`toxicity` is the one to watch.** The tool description names it; neither probe returned it, including on a species with known calcium-oxalate toxicity. Whether the field is unpopulated or unexposed is unresolved, and until it is, no run may report a plant as non-toxic on the strength of its absence.
+**`toxicity` is the one to watch.** The tool description names it; neither probe on 2026-08-07 returned it, including on a species with known calcium-oxalate toxicity. The field is exposed and was unpopulated: since `nolte/kamerplanter` commit `3652cee4b` of 2026-08-08 the server returns `toxicity`, `toxicity_severity`, `allergen_info`, and `allows_harvest` as an explicit `null` when they hold nothing. That was read in the server's source on 2026-12-30; the live instance was not measured again. A `null` and an absent field both mean "no data", and no run may report a plant as non-toxic on the strength of either. Whether a plant is toxic is judged by [plant toxicity assessment](../plant-toxicity-assessment/en.md).
 
 The absence of `cycle_type` means the annual/biennial/perennial question is not answered by the species record directly. It is inferred — from `growing_periods[]`, `bloom_months` against `harvest_months`, `hardiness_zones`, and the phase definitions the plant is actually assigned — and every such inference is a claim, not a lookup.
 
@@ -162,7 +162,8 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - **MUST NOT** assert a botanical value from recall; every claim is either read from the record and labelled, or researched and cited
 - **MUST** require three independent, non-quoting sources before proposing a correction, and **MUST** leave the recorded value in place at any lower confidence
 - **MUST** attach the confidence level and the sources to every finding
-- **MUST** report a field absent from `get_species_info` as unpopulated, and **MUST NOT** treat absence as a negative fact — in particular **MUST NOT** report a plant as non-toxic because `toxicity` is missing
+- **MUST** report a field absent from `get_species_info` as unpopulated, and **MUST NOT** treat absence as a negative fact — in particular **MUST NOT** report a plant as non-toxic because `toxicity` is missing or `null`
+- **MUST** refer a question of whether a plant is toxic, and any doubt about a stored `toxicity` or `allergen_info`, to [plant toxicity assessment](../plant-toxicity-assessment/en.md)
 - **MUST** select the applicable entry from `growing_periods[]` before judging any observation against `direct_sow_months` or `harvest_months`, when more than one period exists
 - **MUST** check `sowing_depth_cm` against `light_germination` and report the light-germinator-buried contradiction as a high-severity finding
 - **MUST** read frost dates from `get_sowing_calendar` for the instance rather than assuming a regional rule, and **MUST** state when `first_frost_date` is `null` rather than substituting one
@@ -182,7 +183,7 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - [ ] Every finding carries a confidence level and its sources
 - [ ] No correction is proposed below the *established* level
 - [ ] Absent fields are reported as unpopulated and listed separately from passed checks
-- [ ] No run reports a plant as non-toxic on the basis of a missing `toxicity` field
+- [ ] No run reports a plant as non-toxic on the basis of a missing or `null` `toxicity` field
 - [ ] A species with multiple `growing_periods[]` is judged against the applicable period, not the union
 - [ ] Every `get_sowing_calendar` call passes `query`
 - [ ] Frost-relative timing claims cite the instance's own `last_frost_date` or `eisheilige_date`
@@ -193,7 +194,6 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 
 ## Open Questions
 
-- Whether `toxicity` is unpopulated for the probed species or not exposed by the tool at all. Until this is settled, an entire class of safety question is unanswerable from the record, and that is a worse state than a documented gap.
 - Whether the environmental-physiology fields — photosynthesis type, light compensation point, salt tolerance, soil pH preference — exist upstream. The source procedure checks all of them; none was observable here, so those dimensions are currently unreachable rather than passing.
 - Whether `cycle_type` exists under another name, or whether the inference chain in this spec is the only route. If it exists, most of the lifecycle resolution collapses into a lookup.
 - Why `first_frost_date` is `null` while `last_frost_date` and `eisheilige_date` are populated, and whether it becomes available later in the year. Autumn timing depends entirely on it.
@@ -204,6 +204,7 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 
 - Measured against the reference Kamerplanter instance on 2026-08-07 through `POST /api/v1/mcp`, read-only: `list_species` (210), `get_species_info` (`Allium porrum` 23 fields with full `seed_profile` and two `growing_periods`; `Spathiphyllum wallisii` 18 fields, no `seed_profile`, neither with `toxicity`), `get_sowing_calendar` (refused unnarrowed; with `query` returned frost dates and per-species bars), `list_overwintering_profiles` (5), `list_phase_definitions` (29), `list_plants`. No write tool was called.
 - Domain procedure inherited from `nolte/kamerplanter`: `.claude/skills/check-seed-data/SKILL.md` for the seed, germination and cross-field dimensions, and `.claude/skills/plant-lifecycle/SKILL.md` for the three-source rule, the source hierarchy, the confidence levels, and the botanical-versus-cultivated cycle distinction. Those artefacts judge that repository's own YAML seed data; this spec governs the same judgement applied to what the MCP server returns.
-- Companion processes: [pest pressure assessment](../pest-pressure-assessment/en.md), [nutrient imbalance detection](../nutrient-imbalance-detection/en.md), [plant health image analysis](../plant-health-image-analysis/en.md)
+- `nolte/kamerplanter` at `cbb627772`, `src/backend/app/mcp_server/tools/species.py` (`SAFETY_CRITICAL_FIELDS`), read on 2026-12-30
+- Companion processes: [plant toxicity assessment](../plant-toxicity-assessment/en.md), [pest pressure assessment](../pest-pressure-assessment/en.md), [nutrient imbalance detection](../nutrient-imbalance-detection/en.md), [plant health image analysis](../plant-health-image-analysis/en.md)
 - Recipe mechanics: [the Goose recipe project pattern](../../goose/recipe-project-pattern/en.md)
 - Server contract: [the Kamerplanter MCP server spec](../../mcp/kamerplanter-mcp-server/en.md)

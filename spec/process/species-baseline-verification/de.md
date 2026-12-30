@@ -61,7 +61,7 @@ Gemessen an zwei bewusst verschiedenen Arten — einer Feldkultur und einer Zimm
 
 Gemessen an beiden Arten abwesend, obwohl Dimensionen des Quellverfahrens: `photosynthesis_type`, `light_compensation_point_ppfd_min`/`max`, `shade_tolerance`, `salt_tolerance_class` samt Maas-Hoffman-Schwelle und -Steigung, `waterlogging_tolerance`, `soil_ph_preference`, `effective_root_depth_cm`, `climacteric`, `harvested_part`, `harvest_pattern`, `propagation_configs`, `allergen_info` sowie jedes explizite `cycle_type`.
 
-**Auf `toxicity` ist besonders zu achten.** Die Tool-Beschreibung nennt es; keine der beiden Messungen lieferte es, auch nicht an einer Art mit bekannter Calciumoxalat-Toxizität. Ob das Feld unbefüllt oder nicht ausgespielt ist, bleibt offen — und bis dahin darf kein Lauf eine Pflanze aufgrund seiner Abwesenheit als ungiftig melden.
+**Auf `toxicity` ist besonders zu achten.** Die Tool-Beschreibung nennt es; keine der beiden Messungen vom 2026-08-07 lieferte es, auch nicht an einer Art mit bekannter Calciumoxalat-Toxizität. Das Feld wird ausgespielt und war nicht befüllt: Seit `nolte/kamerplanter`-Commit `3652cee4b` vom 2026-08-08 liefert der Server `toxicity`, `toxicity_severity`, `allergen_info` und `allows_harvest` als ausdrückliches `null`, wenn sie nichts enthalten. Das wurde am 2026-12-30 im Quellcode des Servers gelesen; die laufende Instanz wurde nicht erneut gemessen. Ein `null` und ein fehlendes Feld bedeuten beide „keine Daten“, und kein Lauf darf eine Pflanze aufgrund des einen oder des anderen als ungiftig melden. Ob eine Pflanze giftig ist, beurteilt die [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md).
 
 Das Fehlen von `cycle_type` bedeutet, dass die Frage einjährig/zweijährig/mehrjährig vom Artdatensatz nicht direkt beantwortet wird. Sie wird erschlossen — aus `growing_periods[]`, aus `bloom_months` gegen `harvest_months`, aus `hardiness_zones` und aus den Phasen, die der Pflanze tatsächlich zugewiesen sind — und jeder solche Schluss ist eine Behauptung, kein Nachschlagen.
 
@@ -162,7 +162,8 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - **DARF NICHT [MUST NOT]** einen botanischen Wert aus der Erinnerung behaupten; jede Aussage wird entweder aus dem Datensatz gelesen und gekennzeichnet oder recherchiert und belegt
 - **MUSS [MUST]** vor einer vorgeschlagenen Korrektur drei unabhängige, einander nicht zitierende Quellen verlangen und **MUSS** bei jeder niedrigeren Konfidenz den erfassten Wert stehen lassen
 - **MUSS [MUST]** jedem Befund die Konfidenzstufe und die Quellen beifügen
-- **MUSS [MUST]** ein in `get_species_info` fehlendes Feld als unbefüllt melden und **DARF NICHT** Abwesenheit als negative Tatsache behandeln — insbesondere **DARF NICHT** eine Pflanze als ungiftig melden, weil `toxicity` fehlt
+- **MUSS [MUST]** ein in `get_species_info` fehlendes Feld als unbefüllt melden und **DARF NICHT** Abwesenheit als negative Tatsache behandeln — insbesondere **DARF NICHT** eine Pflanze als ungiftig melden, weil `toxicity` fehlt oder `null` ist
+- **MUSS [MUST]** die Frage, ob eine Pflanze giftig ist, und jeden Zweifel an einem gespeicherten `toxicity` oder `allergen_info` an die [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md) verweisen
 - **MUSS [MUST]** bei mehreren `growing_periods[]` die zutreffende Periode wählen, bevor eine Beobachtung gegen `direct_sow_months` oder `harvest_months` beurteilt wird
 - **MUSS [MUST]** `sowing_depth_cm` gegen `light_germination` prüfen und den Widerspruch „vergrabener Lichtkeimer" als Befund hohen Schweregrads melden
 - **MUSS [MUST]** Frostdaten für die Instanz aus `get_sowing_calendar` lesen statt eine Regionalregel anzunehmen, und **MUSS** angeben, wenn `first_frost_date` gleich `null` ist, statt eines zu unterstellen
@@ -182,7 +183,7 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - [ ] Jeder Befund trägt eine Konfidenzstufe und seine Quellen
 - [ ] Keine Korrektur wird unterhalb der Stufe *gesichert* vorgeschlagen
 - [ ] Fehlende Felder werden als unbefüllt gemeldet und getrennt von bestandenen Prüfungen geführt
-- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden `toxicity`-Feldes als ungiftig
+- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden oder mit `null` befüllten `toxicity`-Feldes als ungiftig
 - [ ] Eine Art mit mehreren `growing_periods[]` wird gegen die zutreffende Periode beurteilt, nicht gegen die Vereinigung
 - [ ] Jeder `get_sowing_calendar`-Aufruf übergibt `query`
 - [ ] Frostbezogene Zeitaussagen zitieren `last_frost_date` oder `eisheilige_date` der Instanz
@@ -193,7 +194,6 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 
 ## Offene Fragen
 
-- Ob `toxicity` für die geprüften Arten unbefüllt oder vom Tool gar nicht ausgespielt wird. Solange das ungeklärt ist, ist eine ganze Klasse von Sicherheitsfragen aus dem Datensatz unbeantwortbar — ein schlechterer Zustand als eine dokumentierte Lücke.
 - Ob die umweltphysiologischen Felder — Photosynthesetyp, Lichtkompensationspunkt, Salztoleranz, Boden-pH-Präferenz — upstream existieren. Das Quellverfahren prüft sie alle; keines war hier beobachtbar, diese Dimensionen sind derzeit also unerreichbar statt bestanden.
 - Ob `cycle_type` unter anderem Namen existiert oder die Schlusskette dieser Spezifikation der einzige Weg ist. Existiert es, kollabiert der größte Teil der Lebenszyklus-Auflösung zu einem Nachschlagen.
 - Warum `first_frost_date` `null` ist, während `last_frost_date` und `eisheilige_date` befüllt sind, und ob es später im Jahr verfügbar wird. Die Herbstplanung hängt vollständig daran.
@@ -204,6 +204,7 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 
 - Gemessen gegen die Kamerplanter-Referenzinstanz am 2026-08-07 über `POST /api/v1/mcp`, nur lesend: `list_species` (210), `get_species_info` (`Allium porrum` 23 Felder mit vollständigem `seed_profile` und zwei `growing_periods`; `Spathiphyllum wallisii` 18 Felder, kein `seed_profile`, keine der beiden mit `toxicity`), `get_sowing_calendar` (unspezifiziert abgelehnt; mit `query` Frostdaten und Balken je Art), `list_overwintering_profiles` (5), `list_phase_definitions` (29), `list_plants`. Kein Schreibtool wurde aufgerufen.
 - Fachverfahren übernommen aus `nolte/kamerplanter`: `.claude/skills/check-seed-data/SKILL.md` für die Saatgut-, Keim- und feldübergreifenden Dimensionen sowie `.claude/skills/plant-lifecycle/SKILL.md` für die Drei-Quellen-Regel, die Quellenhierarchie, die Konfidenzstufen und die Unterscheidung von botanischem und kultiviertem Zyklus. Jene Artefakte beurteilen die dortigen YAML-Seed-Daten; diese Spezifikation regelt dieselbe Beurteilung, angewandt auf das, was der MCP-Server liefert.
-- Begleitende Verfahren: [Schädlingsdruck](../pest-pressure-assessment/de.md), [Nährstoff-Ungleichgewichte](../nutrient-imbalance-detection/de.md), [Pflanzengesundheits-Bildanalyse](../plant-health-image-analysis/de.md)
+- `nolte/kamerplanter` bei `cbb627772`, `src/backend/app/mcp_server/tools/species.py` (`SAFETY_CRITICAL_FIELDS`), gelesen am 2026-12-30
+- Begleitende Verfahren: [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md), [Schädlingsdruck](../pest-pressure-assessment/de.md), [Nährstoff-Ungleichgewichte](../nutrient-imbalance-detection/de.md), [Pflanzengesundheits-Bildanalyse](../plant-health-image-analysis/de.md)
 - Rezeptmechanik: [Das Goose-Rezeptprojekt-Muster](../../goose/recipe-project-pattern/de.md)
 - Server-Vertrag: [Die Kamerplanter-MCP-Server-Spezifikation](../../mcp/kamerplanter-mcp-server/de.md)

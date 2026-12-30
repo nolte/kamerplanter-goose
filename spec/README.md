@@ -8,7 +8,7 @@ Specifications for this repository. The canonical language is `en`; `de.md` is a
 |-------|------|------------|------------|--------|-------|--------------|
 | goose | [recipe-project-pattern](goose/recipe-project-pattern/en.md) | Goose Recipe Project Pattern | [Goose-Rezept-Projektmuster](goose/recipe-project-pattern/de.md) | draft | local | 2026-11-06 |
 | mcp | [home-assistant-mcp-server](mcp/home-assistant-mcp-server/en.md) | Home Assistant MCP Server | [Home Assistant MCP Server](mcp/home-assistant-mcp-server/de.md) | draft | local | 2026-11-05 |
-| mcp | [kamerplanter-mcp-server](mcp/kamerplanter-mcp-server/en.md) | Kamerplanter MCP Server | [Kamerplanter MCP Server](mcp/kamerplanter-mcp-server/de.md) | draft | local | 2026-12-23 |
+| mcp | [kamerplanter-mcp-server](mcp/kamerplanter-mcp-server/en.md) | Kamerplanter MCP Server | [Kamerplanter MCP Server](mcp/kamerplanter-mcp-server/de.md) | draft | local | 2026-12-30 |
 | process | [bed-layout-and-succession-planning](process/bed-layout-and-succession-planning/en.md) | Bed Layout and Succession Planning | [Beetaufteilung und Folgesaatplanung](process/bed-layout-and-succession-planning/de.md) | draft | local | 2026-12-23 |
 | process | [care-planning-and-daily-check](process/care-planning-and-daily-check/en.md) | Care Planning and the Daily Garden Check | [Pflegeplanung und die tägliche Gartenprüfung](process/care-planning-and-daily-check/de.md) | draft | local | 2026-11-06 |
 | process | [crop-rotation-planning](process/crop-rotation-planning/en.md) | Crop Rotation Planning | [Fruchtfolgeplanung](process/crop-rotation-planning/de.md) | draft | local | 2026-12-23 |
@@ -24,7 +24,7 @@ Specifications for this repository. The canonical language is `en`; `de.md` is a
 | process | [plant-planning-and-planting-calendar](process/plant-planning-and-planting-calendar/en.md) | Plant Planning and Planting Calendar | [Pflanzplanung und Pflanzkalender](process/plant-planning-and-planting-calendar/de.md) | draft | local | 2026-12-23 |
 | process | [plant-toxicity-assessment](process/plant-toxicity-assessment/en.md) | Plant Toxicity Assessment | [Beurteilung der Pflanzengiftigkeit](process/plant-toxicity-assessment/de.md) | draft | local | 2026-12-30 |
 | process | [site-analysis-and-crop-selection](process/site-analysis-and-crop-selection/en.md) | Site Analysis and Crop Selection | [Standortanalyse und Kulturwahl](process/site-analysis-and-crop-selection/de.md) | draft | local | 2026-11-06 |
-| process | [species-baseline-verification](process/species-baseline-verification/en.md) | Species Baseline Verification | [Überprüfung der Speziesbaseline](process/species-baseline-verification/de.md) | draft | local | 2026-08-09 |
+| process | [species-baseline-verification](process/species-baseline-verification/en.md) | Species Baseline Verification | [Überprüfung der Speziesbaseline](process/species-baseline-verification/de.md) | draft | local | 2026-12-30 |
 | process | [watering-and-fertilization-decisions](process/watering-and-fertilization-decisions/en.md) | Watering and Fertilisation Decisions | [Entscheidungen zu Bewässerung und Düngung](process/watering-and-fertilization-decisions/de.md) | draft | local | 2026-11-06 |
 
 <!-- Regenerate with the `spec` skill (operation 4). Do not edit by hand. -->
