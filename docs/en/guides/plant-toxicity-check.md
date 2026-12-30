@@ -43,12 +43,12 @@ Write a genus entry with `spp.`, for example `Rhododendron spp.`.
 | Status | Means |
 |--------|-------|
 | `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources do, `precautionary` means fewer. Both are warnings |
-| `not toxic` | Three independent sources name this plant and this group and report no hazard, and no reliable source reports one |
+| `not toxic` | Three independent sources name this plant and this group and call it harmless, and no reliable source reports a hazard |
 | `unknown` | Everything else. **Treat it as "nobody has shown that it is safe"** |
 
-Expect many `unknown` results. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
+Expect many `unknown` results. In the first measured run, the text of the BfR list and the CliniTox page with the effects per animal could not be read from inside a run; the report lists such sources. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
 
-The severity is `mild`, `moderate`, or `severe`. `graded` means a source graded it. `derived` means the run placed the reported effects in a fixed table, which is its own reading.
+The severity is `mild`, `moderate`, or `severe`. Where sources differ, the report takes the most cautious value, so `severe` often describes the worst reported case and not the usual one. `graded` means a source graded it. `derived` means the run placed the reported effects in a fixed table, which is its own reading.
 
 Grazing animals get one result with the most cautious value. The line below the table names the animals it is supported for and those without evidence.
 

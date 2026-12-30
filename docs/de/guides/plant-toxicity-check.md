@@ -44,12 +44,12 @@ Schreibe einen Gattungseintrag mit `spp.`, zum Beispiel `Rhododendron spp.`.
 | Status | Bedeutung |
 |--------|-----------|
 | `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen das tun, `precautionary` heißt weniger. Beides sind Warnungen |
-| `not toxic` | Drei unabhängige Quellen nennen diese Pflanze und diese Gruppe und berichten keine Gefahr, und keine verlässliche Quelle berichtet eine |
+| `not toxic` | Drei unabhängige Quellen nennen diese Pflanze und diese Gruppe und nennen sie harmlos, und keine verlässliche Quelle berichtet eine Gefahr |
 | `unknown` | Alles andere. **Lies es als „niemand hat gezeigt, dass sie unbedenklich ist“** |
 
-Rechne mit vielen Ergebnissen `unknown`. Eine Pflanze, die in einer Liste giftiger Pflanzen fehlt, ist deshalb nicht harmlos; der Lauf zählt das nicht als Beleg.
+Rechne mit vielen Ergebnissen `unknown`. Im ersten gemessenen Lauf ließen sich der Text der BfR-Liste und die CliniTox-Seite mit den Folgen je Tierart aus einem Lauf heraus nicht lesen; der Bericht führt solche Quellen auf. Eine Pflanze, die in einer Liste giftiger Pflanzen fehlt, ist deshalb nicht harmlos; der Lauf zählt das nicht als Beleg.
 
-Der Schweregrad ist `mild`, `moderate` oder `severe`. `graded` heißt, dass eine Quelle ihn eingestuft hat. `derived` heißt, dass der Lauf die berichteten Folgen in eine feste Tabelle eingeordnet hat; das ist seine eigene Lesart.
+Der Schweregrad ist `mild`, `moderate` oder `severe`. Weichen Quellen ab, nimmt der Bericht den vorsichtigsten Wert; `severe` beschreibt deshalb oft den schlimmsten berichteten Fall und nicht den üblichen. `graded` heißt, dass eine Quelle ihn eingestuft hat. `derived` heißt, dass der Lauf die berichteten Folgen in eine feste Tabelle eingeordnet hat; das ist seine eigene Lesart.
 
 Weidetiere bekommen ein Ergebnis mit dem vorsichtigsten Wert. Die Zeile unter der Tabelle nennt die Tiere, für die er belegt ist, und die ohne Beleg.
 

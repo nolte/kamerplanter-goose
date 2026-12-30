@@ -19,7 +19,7 @@ Run steps 1 to 5 for each species before starting the next.
 
 ### 1. Match the name
 
-Look up the accepted name and its synonyms in POWO/WCVP or an equivalent taxonomic source. Note every synonym; a poison source often files the plant under an older name.
+Look up the accepted name and its synonyms in WCVP or an equivalent taxonomic source. POWO refuses automated requests; GBIF serves the same checklist (`https://api.gbif.org/v1/species/match?name=<name>`). Note every synonym; a poison source often files the plant under an older name.
 
 ### 2. Open the sources
 
@@ -29,40 +29,40 @@ Search with the scientific name and with common names in German and English. Try
 |--------|--------|-------|
 | BfR list of particularly toxic plants | Children | `https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf` |
 | Poison information centre Bonn | People, graded per plant | `https://gizbonn.de/giftzentrale-bonn/pflanzen` |
-| CliniTox, University of Zurich | Animals, graded per species | index of scientific names: `https://www.vetpharm.uzh.ch/GIFTDB/indexL.htm` |
+| CliniTox, University of Zurich | Animals, graded per species; some pages also cover people | index of scientific names: `https://www.vetpharm.uzh.ch/GIFTDB/indexL.htm` |
 | ASPCA Animal Poison Control | Dogs, cats, horses | `https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants` |
 
 Then, where a group is still open: other poison information centres, veterinary faculties, the MSD/Merck manuals, peer-reviewed toxicology.
 
-**A page counts only when you opened it.** A search snippet shows that a page exists and supports nothing. A page you could not open goes on the "not reachable" list.
+**A page counts only when you opened it.** A search snippet shows that a page exists and supports nothing. A page you could not open goes on the "not reachable" list. An abstract counts, marked `abstract only`; a title alone does not. A page that broke off counts only for what it shows, and goes on the same list as incomplete.
 
 Classify each opened source:
 
-- **Reliable**: poison information centres, BfR, CliniTox, ASPCA, veterinary faculties, MSD/Merck manuals, peer-reviewed toxicology, or a body whose task is poisoning (say why it counts).
+- **Reliable**: poison information centres for people or animals (such as Pet Poison Helpline), BfR, CliniTox, ASPCA, veterinary faculties, MSD/Merck manuals, peer-reviewed toxicology, or a body whose task is poisoning (say why it counts).
 - **Supporting**: university extension services, botanical gardens, RHS. Counts toward an all-clear, never carries a warning alone.
-- **Never sufficient**: Wikipedia, AI-generated text, shops, gardening portals, forums.
+- **Never sufficient**: Wikipedia, AI-generated text, shops, gardening portals, forums, and any page that does not say who wrote or published it.
 
-Two sources that quote the same list are one source.
+Two sources that quote the same list or study, or that come from the same institution or author, are one source. If an institution contradicts itself, the hazard counts and both statements are shown.
 
 ### 3. Assign what each source says
 
 Record per source: the plant name it uses, the group it names, hazard or no hazard, its own grade, the effects it describes, the plant parts, the compounds, and any condition ("only the seeds", "in exceptional cases").
 
-**Which plant.** A statement about the genus counts in full for an `spp.` entry. For a single species it supports a hazard only, marked `genus level only`, and never an all-clear. A statement about one species supports a precautionary warning for an `spp.` entry, naming the species. A statement about a sister species does not count for a single species.
+**Which plant.** A statement about the genus counts in full for an `spp.` entry. For a single species it supports a hazard only, marked `genus level only`, and never an all-clear. A statement about one species supports a precautionary warning for an `spp.` entry, naming the species. A statement about a sister species does not count for a single species. A common name without a species ("maple") does not count either; report it as a remark. A fungus growing on the plant counts as a hazard with that condition named; an applied chemical does not. A page that covers several plants counts for the plants it names. A trade hybrid without sources of its own is judged at genus level.
 
-**Which group.** Nothing carries over from one group to another. "Humans" supports a hazard for children, "pets" a hazard for dogs and cats; neither supports an all-clear for them. For grazing animals, note which animal the source means: horse, cattle, sheep, goat, or another.
+**Which group.** Nothing carries over from one group to another. General statements support a hazard for the groups they cover, always `precautionary` and marked `group not named`: "people" for children, "pets" or "small animals" for dogs and cats, "animals" for dogs, cats and grazing animals. They never support an all-clear. One exception: a poison centre's list for people names children, for a hazard only. For grazing animals, note which animal the source means: horse, cattle, sheep, goat, or another.
 
 ### 4. Set status and severity per group
 
 | Status | Condition |
 |--------|-----------|
-| `toxic` | One reliable source reports a hazard. Basis `corroborated` with three independent sources, otherwise `precautionary` |
-| `not toxic` | Three independent sources name this plant and this group and report no hazard, and no reliable source reports one. For grazing animals the evidence covers horses and ruminants |
+| `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each name this plant (not only its genus) and this group; otherwise `precautionary` |
+| `not toxic` | Three independent sources name this plant and this group and state that it is harmless, and no reliable source reports a hazard. For grazing animals the evidence covers horses and ruminants |
 | `unknown` | Everything else |
 
-If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything.
+If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless.
 
-Severity, only for `toxic` (`not toxic` takes `none`):
+Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `none`, `unknown` takes a dash):
 
 | Severity | Effects reported in this group | BfR | Bonn | CliniTox |
 |----------|--------------------------------|-----|------|----------|
@@ -73,13 +73,15 @@ Severity, only for `toxic` (`not toxic` takes `none`):
 
 - Mark the origin: `graded` for a BfR or Bonn grade, or another source's own outcome grade. `derived` when you placed effects in the table, and always for CliniTox, whose grade says how little of the plant causes symptoms and not how bad they are.
 - Where a CliniTox page describes effects, the effects decide; report its grade beside them.
+- A source that grades the outcome for this group is taken at its grade; do not place its described effects a second time.
+- Effects that fit no row take the lowest row that covers their worst part. Say so.
 - A grade that spans two rows takes the higher one.
-- Where sources differ, take the more cautious severity and list the others with their sources.
-- Edible parts change nothing. Name the toxic part, and beside it the edible one that could be confused with it.
+- Where sources differ, take the more cautious severity, graded or derived, and list the others with their sources. Add how often the severe outcome was seen, and under which condition ("after very large amounts"), where the source says it.
+- Edible parts change nothing. Name the toxic part, and beside it the edible one that could be confused with it. Where the toxic part is itself food for people, say so.
 
 ### 5. Read allergens apart
 
-Contact allergen and pollen allergen: `yes`, `no` or `unknown`, each with sources. `no` needs three sources, like `not toxic`. Irritation by a toxic sap belongs to step 4, not here.
+Contact allergen and pollen allergen: `yes`, `no` or `unknown`, each with sources. `yes` needs one reliable source, `no` needs three, like `not toxic`. Mark evidence that is genus level only. A food allergy goes into a remark. Irritation by a toxic sap belongs to step 4, not here.
 
 ### 6. Compare with the record
 
@@ -95,7 +97,7 @@ Proposal, directed at `nolte/kamerplanter`:
 - Clear a stored hazard: only with the full condition for `not toxic`.
 - Name every group that stays `unknown`. The model there stores `is_toxic_children`, `is_toxic_dogs` and `is_toxic_cats` as booleans that default to `false`, so an unnamed unknown turns into an all-clear.
 - Grazing animals have no field there. Say so.
-- One `severity` covers all groups there: propose the highest, and name the group it comes from.
+- One `severity` covers all groups there: propose the highest among children, dogs and cats, and name the group it comes from. Name a higher value for grazing animals beside it, never as the stored value.
 
 ### 7. Report
 
@@ -119,9 +121,10 @@ Then per species:
 - Toxic parts and compounds: <...>
 - Edible parts that could be confused: <... or none found>
 - Contact allergen: <yes | no | unknown> · Pollen allergen: <yes | no | unknown>, with sources
-- Genus level only: <groups, or none>
+- Genus level only: <groups, or none> · Group not named: <groups, or none>
 - Disagreements: <value and source each, or none>
-- Not reachable: <sources, or none>
+- Remarks: <evidence that does not count and why, or none>
+- Not reachable or incomplete: <sources, or none>
 - Kamerplanter record: <stored value, "no data", "not in the catalog", or "server not reachable">
 - Proposal: <...>
 ```
@@ -146,7 +149,10 @@ Governed by `spec/process/plant-toxicity-assessment/en.md`.
 
 - The BfR list names only plants that can cause moderate or severe poisoning in small children. A plant missing from it may still be harmful.
 - The Bonn list files many plants under the genus, and some under outdated names (`Azalea floribunda`).
-- CliniTox entries carry animal-specific notes under the grade. *Vitis vinifera* reads "stark giftig" for dogs and says cats do not seem very susceptible, so reading only the headline grade gives the wrong answer for cats.
-- CliniTox page addresses are case-sensitive in places, and some species pages forward to another page. Follow the link from the index instead of building an address.
-- The ASPCA list moved: `/pet-care/aspca-poison-control/…` answered `404` on 2026-12-30.
+- CliniTox entries carry animal-specific notes under the grade. For *Fagus sylvatica* the plant is graded weakly toxic and the horse strongly toxic, so reading only the headline grade misses the horse.
+- CliniTox has several pages per plant: `NNNN_bot.htm` (description, toxic parts, grade) and `NNNN_tox.htm` (effects per animal). The `_tox` page pauses for about a minute after "Hauptwirkstoffe" and then sends the effects. A short timeout cuts it off there without an error. If the effects per animal are missing, the page is incomplete; use the grade from `_bot` and say so.
+- CliniTox pages cover several plants, and a finding can belong to another one: the cattle finding on the *Hemerocallis* page is about *Narthecium*. Its grades "speziesspezifisch" and "in Ausnahmefällen" set no severity; read the effects.
+- A plant that CliniTox calls non-toxic has only the `_bot` page, and the verdict names no animal. It counts for no group.
+- In a headless run on 2026-12-30 the BfR document opened but its text could not be read, and the CliniTox `_tox` page timed out. Report both as not reachable. Never fill the gap from memory.
+- The ASPCA site uses two paths, `/animal-poison-control/` and `/aspca-poison-control/`, and forwards between them. A plant without its own page can show the general list with no error: check that the page names the plant.
 - `get_species_info` returns `toxicity` as an explicit `null` since `nolte/kamerplanter` commit `3652cee4b` (2026-08-08), read in the server's source. An older server leaves the field out.

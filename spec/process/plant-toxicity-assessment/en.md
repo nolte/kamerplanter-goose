@@ -28,7 +28,7 @@ The two possible errors are not equal. A wrong warning costs someone a plant. A 
 
 The input is one or more scientific names. A genus entry is written with `spp.` (`Rhododendron spp.`). A common name is not accepted as the subject of a judgement, because one common name covers plants of different toxicity.
 
-Before any source counts, the name is matched: the accepted name and its synonyms are looked up in a taxonomic source (POWO/WCVP or an equivalent), and a source that uses a synonym counts for the species with the synonym noted. A source that gives only a common name counts only when it also shows which species it means.
+Before any source counts, the name is matched: the accepted name and its synonyms are looked up in a taxonomic source (WCVP, which GBIF also serves, or an equivalent), and a source that uses a synonym counts for the species with the synonym noted. A source that gives only a common name counts only when it also shows which species it means. "Maple" on a list says nothing about *Acer campestre*; it is reported as a remark.
 
 | The source names | The subject is a genus entry (`spp.`) | The subject is one species |
 |------------------|----------------------------------------|----------------------------|
@@ -36,59 +36,65 @@ Before any source counts, the name is matched: the accepted name and its synonym
 | The genus | Counts in full | Hazard: precautionary warning marked `genus level only`. No hazard: does not count |
 | Another species of the genus | As in the first row | Does not count |
 
+A hazard that comes from a fungus growing on the plant counts, with that condition named, because whoever eats the plant is exposed to it. A pesticide or another substance applied to the plant does not count.
+
+A page that covers several plants counts for the plants it names, and each finding on it is checked for the plant it belongs to. A trade hybrid without sources of its own is judged at genus level.
+
 ## Groups
 
-The four groups are assessed separately, and nothing is carried from one to another. A plant can be harmless to a dog and fatal to a cat.
+The four groups are assessed separately, and nothing is carried from one to another. A plant can be harmless to a dog and fatal to a cat. A general statement supports a hazard for the groups it covers, always `precautionary`, and the report says that the source does not name the group. It never supports "not toxic".
 
-- **Children.** A statement about people in general supports a hazard for children. It does not support "not toxic" for children unless the source addresses them.
-- **Dogs** and **cats.** A statement about "pets" supports a hazard for both. It does not support "not toxic" for either.
-- **Grazing animals.** One result that carries the most cautious value found. It names the animals the value is supported for and those without evidence. "Not toxic" requires evidence for horses **and** ruminants.
+- **Children.** "People" is a general statement here. A poison centre's list for people names children for the purpose of a hazard, because children are the main case it is written for.
+- **Dogs** and **cats.** "Pets", "small animals", and "animals" are general statements here.
+- **Grazing animals.** One result that carries the most cautious value found. "Animals" and "livestock" are general statements here. It names the animals the value is supported for and those without evidence. "Not toxic" requires evidence for horses **and** ruminants.
 
 ## Sources
 
 | Class | Sources | What it supports |
 |-------|---------|------------------|
-| Reliable | Poison information centres; BfR; the CliniTox database of the University of Zurich; the ASPCA Animal Poison Control plant list; veterinary faculties; the MSD/Merck manuals; peer-reviewed toxicology | One is enough for a warning; counts toward the three for "not toxic" |
+| Reliable | Poison information centres, for people or animals; BfR; the CliniTox database of the University of Zurich; the ASPCA Animal Poison Control plant list; veterinary faculties; the MSD/Merck manuals; peer-reviewed toxicology | One is enough for a warning; counts toward the three for "not toxic" |
 | Supporting | University extension services, botanical gardens, RHS | Counts toward the three for "not toxic"; alone, a hint reported as a remark |
 | Never sufficient | Wikipedia, AI-generated text, shops, gardening portals, forums, and search-result snippets | Nothing |
 
-A source of the same standing as the reliable class is a body whose task is poisoning in people or animals, or a publication that went through peer review. The report says why such a source was counted.
+A source of the same standing as the reliable class is a body whose task is poisoning in people or animals, or a publication that went through peer review. The report says why such a source was counted. A page that does not say who wrote or published it belongs to no class and supports nothing.
 
-**A page counts only when the run opened it.** A search result shows that a page exists. A page that could not be opened is listed as not reachable and supports nothing.
+**A page counts only when the run opened it.** A search result shows that a page exists. A page that could not be opened is listed as not reachable and supports nothing. An abstract counts and is marked as read as an abstract only; a title alone supports nothing. A page that breaks off counts only for what it shows, and is listed as incomplete.
 
-**Independent** means not quoting one another. Two pages that cite the same list are one source.
+**Independent** means not quoting one another. Two pages that cite the same list or the same study are one source, and so are two pages from the same institution or author. Where an institution contradicts itself, the hazard counts and both statements are shown.
 
 ### What the main sources cover
 
-Read on 2026-12-30, by plain HTTP request:
+Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the same day could read neither the text of the BfR document nor the CliniTox toxicology page, which pauses for about a minute before it sends the effects. Such a run reports both as not reachable, and more of its results stay `unknown`.
 
 - **BfR list of particularly toxic garden plants** (Bundesanzeiger, BAnz AT 02.07.2021 B4). For small children. It lists only plants that can cause moderate or severe poisoning, so a plant that is absent from it is not thereby harmless.
 - **Poison information centre Bonn**, plant list. For people, with a grade per plant, many entries at genus level.
-- **CliniTox**, one page per plant or genus. For animals, with a grade per species and notes for single animal species.
-- **ASPCA plant list**. For dogs, cats, and horses. It says about itself that it is not all-inclusive. The addresses moved to `/pet-care/animal-poison-control/`; an older path answered `404`.
+- **CliniTox**, several pages per plant or genus. For animals, with a grade per species, effects per animal, and on some pages a section on people. A plant it calls non-toxic has only a description page (`_bot`), and the verdict names no animal.
+- **ASPCA plant list**. For dogs, cats, and horses. It says about itself that it is not all-inclusive. The site uses two address paths and forwards between them, and a plant without its own page can lead to the general list.
 
 ## Status
 
 | Status | Condition |
 |--------|-----------|
 | `toxic` | At least one reliable source reports a hazard for this subject and group |
-| `not toxic` | Three independent sources name the subject and the group and report no hazard, and no reliable source reports one |
+| `not toxic` | Three independent sources name the subject and the group and state that the plant is harmless to it, and no reliable source reports a hazard |
 | `unknown` | Everything else, including a missing value, an unreachable source, and one or two sources that report no hazard |
 
-A `toxic` status carries its basis: `corroborated` when three independent sources report the hazard, otherwise `precautionary`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
+A test for one toxin, and a conclusion drawn from missing literature, do not state that a plant is harmless. Neither counts toward `not toxic`.
+
+A `toxic` status carries its basis: `corroborated` when three independent sources, at least one of them reliable, each name this subject and this group; otherwise `precautionary`. A genus statement for a single species never counts toward `corroborated`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
 
 Where a reliable source reports a hazard and others report none, the status is `toxic` and the disagreement is shown.
 
-Edible parts do not change the status. Rhubarb is `toxic` with the leaf blade as the toxic part, and the edible stalk is named beside it.
+Edible parts do not change the status. Rhubarb is `toxic` with the leaf blade as the toxic part, and the edible stalk is named beside it. Where the toxic part is itself food for people, as with grapes and dogs, the report says so.
 
 ## Severity
 
-The scale is Kamerplanter's: `none`, `mild`, `moderate`, `severe`. `none` is used only with `not toxic`. Severity applies to one group; it is never stated for the plant as a whole.
+The scale is Kamerplanter's: `none`, `mild`, `moderate`, `severe`. `none` is used only with `not toxic`. Severity applies to one group; it is never stated for the plant as a whole, and an `unknown` status has none. Only a reliable source sets a severity.
 
 Every severity carries its origin:
 
 - **`graded`** — a source graded the outcome for this group, and the table below translates its scale.
-- **`derived`** — no such grade exists, and this process placed the reported effects or the reported potency in the table. This is the run's own reading, and the report says so.
+- **`derived`** — the source gives no such grade, and this process placed the reported effects or the reported potency in the table. This is the run's own reading, and the report says so.
 
 | Severity | Reported effects in the group | BfR category | Bonn grade | CliniTox grade, always `derived` |
 |----------|-------------------------------|--------------|------------|----------------------------------|
@@ -97,15 +103,15 @@ Every severity carries its origin:
 | `mild` | Short-lived irritation of mouth, skin, or gut | — | gering giftig | schwach giftig |
 | `unknown` | The source says only "toxic" | — | — | — |
 
-A grade that spans two rows takes the higher one. CliniTox grades **how little of the plant causes symptoms**, not how bad they are, which is why its grade is always `derived`. Where the same page also describes effects, the effects decide and the grade is reported beside them.
+Origin is decided per source: a source that grades the outcome for the group is taken at its grade, and its described effects are not placed a second time. Effects that fit no row take the lowest row that covers their worst part, and the report says so. A grade that spans two rows takes the higher one. CliniTox grades **how little of the plant causes symptoms**, not how bad they are, which is why its grade is always `derived`. Where the same page also describes effects, the effects decide and the grade is reported beside them.
 
-Where sources lead to different severities, the more cautious one is proposed and every differing value is shown with its source.
+Where sources lead to different severities, the more cautious one is proposed, whether it is `graded` or `derived`, and every differing value is shown with its source. The report also names how often the source saw the severe outcome, where the source says so, because the worst case is rarely the usual one.
 
-A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report.
+A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report, and so does an effect.
 
 ## Allergens
 
-Contact and pollen allergens are reported in their own lines, each `yes`, `no`, or `unknown`, with sources. They do not change the status or the severity of any group. Skin irritation from a toxic sap is a poisoning effect and belongs to the status; an allergy is a sensitisation of some people and belongs here. The rule that missing data is `unknown` applies unchanged, and `no` needs the same three sources as `not toxic`.
+Contact and pollen allergens are reported in their own lines, each `yes`, `no`, or `unknown`, with sources. They do not change the status or the severity of any group. Skin irritation from a toxic sap is a poisoning effect and belongs to the status; an allergy is a sensitisation of some people and belongs here. The rule that missing data is `unknown` applies unchanged, `yes` needs one reliable source, and `no` needs the same three sources as `not toxic`. A genus statement is marked as such. A food allergy is reported as a remark.
 
 ## Comparison with the Kamerplanter record
 
@@ -123,7 +129,7 @@ The data model there cannot hold everything this process reports (read in its so
 |---------------|---------------------|
 | Status `unknown` for one group | No representation. `is_toxic_children`, `is_toxic_dogs`, and `is_toxic_cats` are booleans that default to `false` |
 | Grazing animals | No field |
-| Severity per group | One `severity` for all groups; the proposal gives the highest |
+| Severity per group | One `severity` for all groups; the proposal gives the highest among children, dogs, and cats, and names a higher one for grazing animals beside it |
 | Basis and origin | No field |
 
 So a proposal that fills one group and leaves another `unknown` names the unknown group explicitly, because the stored `false` would read as an all-clear. The flat `toxicity_severity` field uses another scale (low, moderate, high) and is never mapped to or from this one.
@@ -141,7 +147,9 @@ The report states that the judgement was compiled by an AI from the cited source
 - **MUST** report children, dogs, cats, and grazing animals separately, and **MUST NOT** carry a finding from one group to another
 - **MUST** report a missing, `null`, or unsupported value as `unknown`, and **MUST NOT** report it as not toxic
 - **MUST** require three independent sources that name the subject and the group, and no reliable source reporting a hazard, before reporting `not toxic`
-- **MUST** report `toxic` when one reliable source reports a hazard for the group, and **MUST** mark it `precautionary` below three independent sources
+- **MUST** report `toxic` when one reliable source reports a hazard for the group, and **MUST** mark it `precautionary` unless three independent sources, at least one of them reliable, each name the subject and the group
+- **MUST NOT** count a test for a single toxin, or a conclusion drawn from missing literature, toward `not toxic`
+- **MUST** say so when a hazard rests on a general statement that does not name the group
 - **MUST** mark a hazard for a single species that rests on a genus statement as `genus level only`, and **MUST NOT** derive `not toxic` from a genus statement for a single species
 - **MUST** match the name against accepted names and synonyms before counting a source, and **MUST NOT** count a source that gives only an ambiguous common name
 - **MUST** name, for grazing animals, the animals with and without evidence, and **MUST NOT** report `not toxic` for them without evidence for both horses and ruminants
@@ -149,7 +157,7 @@ The report states that the judgement was compiled by an AI from the cited source
 - **MUST** propose the more cautious severity where sources differ, and **MUST** show the differing values with their sources
 - **MUST** name toxic parts, and **MUST** name an edible part that could be confused with them, without changing the status
 - **MUST** report contact and pollen allergens apart from poisoning
-- **MUST** cite only pages the run opened, and **MUST** list a source it could not open as not reachable
+- **MUST** cite only pages the run opened and whose author or publisher is stated, and **MUST** list a source it could not open, or that broke off, as not reachable or incomplete
 - **MUST** point to the poison information centre or a vet before anything else, and **MUST NOT** give treatment, first-aid, or dose advice
 - **MUST** state that the judgement is AI-compiled and not reviewed by a toxicologist or vet
 - **MUST NOT** assert a toxicity fact from recall
@@ -166,7 +174,7 @@ The report states that the judgement was compiled by an AI from the cited source
 - [ ] A species for which nothing was found is `unknown` in all four groups
 - [ ] Every `toxic` result cites at least one reliable source and carries its basis
 - [ ] Every severity carries its origin, and a differing severity is shown with its source
-- [ ] A species result that rests on a genus statement says so
+- [ ] A species result that rests on a genus statement, or on a source that does not name the group, says so
 - [ ] The grazing-animal result names the animals with and without evidence
 - [ ] Allergens appear apart from the poisoning result
 - [ ] The report opens with the poison information centre and the vet, and contains no treatment advice
@@ -179,6 +187,7 @@ The report states that the judgement was compiled by an AI from the cited source
 
 - Whether the placement of CliniTox's potency grades in the severity table is right. It is an engineering decision that leans to caution, and no toxicologist has reviewed it.
 - Whether the effects column separates `moderate` and `severe` where a professional would. The same limit applies.
+- Whether taking the worst reported effect says too little about the usual course. In the first 21 species most `toxic` results came out `severe`, including some whose sources call the severe outcome rare. The rule was confirmed for #123, and the frequency is reported beside it.
 - How `nolte/kamerplanter` will represent `unknown` per group and grazing animals. Until it does, a proposal loses both when it is stored.
 - What the live reference instance returns for `toxicity` today. The `null` behaviour was read in the server's source, and the instance was not queried.
 
