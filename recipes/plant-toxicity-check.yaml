@@ -87,8 +87,8 @@ prompt: |
 
   Step 2 — Judge each species.
   Follow the skill for every name in the list, in the order given, and finish
-  one species before starting the next. A name you cannot match to an accepted
-  plant name is reported as `not matched` and gets no judgement. A common name
+  one species before starting the next. A name that the skill's name step
+  does not match is reported as `not matched` and gets no judgement. A common name
   is `not matched` too; list the scientific names it could mean. If the name
   service itself does not answer, the result is `name lookup not reachable`.
 

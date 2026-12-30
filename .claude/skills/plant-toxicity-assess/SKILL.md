@@ -19,7 +19,7 @@ Run steps 1 to 5 for each species before starting the next.
 
 ### 1. Match the name
 
-Look up the accepted name and its synonyms in WCVP or an equivalent taxonomic source. POWO refuses automated requests; GBIF hosts WCVP as a dataset (`https://api.gbif.org/v1/species?datasetKey=f382f0ce-323a-4091-bb9f-add557f3a9a2&name=<name>`). GBIF's `species/match` searches its own backbone instead: accept its answer only with `matchType` `EXACT` at the rank asked for. For an `spp.` entry, search both for the genus name without `spp.`; there, an answer at rank `GENUS` with exactly that genus name is a match, also when `matchType` is `HIGHERRANK`. Every other `FUZZY` or `HIGHERRANK` answer is no match: report the suggested name and judge nothing. If several entries carry the name, take the one with status `ACCEPTED`. If none has it and they point to different plants, the name is not matched: list each accepted name it can mean, with its author, and ask for one. A cultivar or trade hybrid (`Lilium 'Stargazer'`) is matched when its genus is; judge it by the hybrid rule in step 3. For any other name of which only the genus is found, propose the `spp.` entry. The query by name returns no synonyms: read them from `https://api.gbif.org/v1/species/<key>/synonyms?limit=100` with the `key` of the accepted record, page by page until `endOfRecords`. Note every synonym; a poison source often files the plant under an older name. While the synonyms could not be read, no list counts as having no entry for the plant.
+Look up the accepted name and its synonyms in WCVP or an equivalent taxonomic source. POWO refuses automated requests; GBIF hosts WCVP as a dataset (`https://api.gbif.org/v1/species?datasetKey=f382f0ce-323a-4091-bb9f-add557f3a9a2&name=<name>`). GBIF's `species/match` searches its own backbone instead: accept its answer only with `matchType` `EXACT` at the rank asked for. For an `spp.` entry, search both for the genus name without `spp.`; there, an answer at rank `GENUS` with exactly that genus name is a match, also when `matchType` is `HIGHERRANK`. Every other `FUZZY` or `HIGHERRANK` answer is no match: report the suggested name and judge nothing. If several entries carry the name, take the one with status `ACCEPTED`. If none has it and they point to different plants, the name is not matched: list each accepted name it can mean, with its author, and ask for one. A cultivar with a species name (`Nerium oleander 'Album'`) is matched when its species is; judge it as that species. A cultivar or trade hybrid without one (`Lilium 'Stargazer'`) is matched when its genus is; judge it by the hybrid rule in step 3. For any other name of which only the genus is found, propose the `spp.` entry. The query by name returns no synonyms: read them from `https://api.gbif.org/v1/species/<key>/synonyms?limit=100` with the `key` of the accepted record, page by page until `endOfRecords`. Note every synonym; a poison source often files the plant under an older name. While the synonyms could not be read, no list counts as having no entry for the plant.
 
 If the lookup service does not answer, the result is `name lookup not reachable`, which is not the same as no match. Judge nothing, and say that this is not an all-clear.
 
@@ -58,21 +58,21 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 
 | Status | Condition |
 |--------|-----------|
-| `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each report a hazard for this subject (for a single species, not only its genus, family, or parent species) and this group; otherwise `precautionary` |
+| `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each report a hazard for this subject (for a single species, not only its genus, family, or parent species; for an `spp.` entry, not only its family) and this group. For grazing animals: three for horses, or three for ruminants, and the report says for which. Otherwise `precautionary` |
 | `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
 If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so a group that would otherwise be `not toxic` stays `unknown`. A warning from another reliable source stands: the group is `toxic`. A step 2 source counts as read when its list or index was read and has no entry for the plant, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
 
-A list has an entry for the plant when it names one of these: the accepted name, a synonym, the genus, the genus of a synonym, the family, the species of a variety or subspecies, any species of the genus for an `spp.` entry, or a German or English common name of the plant. A near spelling of one of them counts too; lists contain misspelled names. If you are not sure, it is an entry. An entry that reports a hazard and that you cannot tie to the plant for certain blocks `not toxic`, supports no warning, and goes into a remark.
+A list has an entry for the plant when it names one of these: the accepted name, a synonym, the genus, the genus of a synonym, the family as a whole (not the family field of another plant's entry), the species of a variety or subspecies, any species of the genus for an `spp.` entry, or a German or English common name of the plant. A near spelling of one of them counts too; lists contain misspelled names. If you are not sure, it is an entry. An entry that reports a hazard and that you cannot tie to the plant for certain blocks `not toxic`, supports no warning, and goes into a remark.
 
-Where a list entry has its own page, open it too; the source is read only then, and effects described there are a hazard even where the list says "ungiftig". A list counts as read only when you saw all of it; one page of a paged list is not the list. For the ASPCA lists the whole part "Plants Toxic to …", up to the heading "Plants Non-Toxic to …", is enough to look for a hazard. They are sorted by common name, so check the scientific name of every entry. If the fetch tool cuts a page off, read on from where it stopped.
+Where a list entry has its own page, open it too; the source is read only then, and effects described there are a hazard even where the list says "ungiftig". A list counts as read only when you saw all of it; one page of a paged list is not the list. For the ASPCA lists the whole part "Plants Toxic to …", up to the heading "Plants Non-Toxic to …", is enough to look for a hazard. They are sorted by common name, so check the scientific name of every entry. The fetch tool shows only the first part of a long page, summarises the next and drops the rest. A summary, or an answer about the page, is not reading it. Call the tool again with the same address and an `offset` where the shown text ended, step by step, until you saw the end marker yourself: for ASPCA the heading "Plants Non-Toxic to …", for the other lists the last entry. Without it the list was not read in full.
 
 Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `none`, `unknown` takes a dash):
 
 | Severity | Effects reported in this group | BfR | Bonn | CliniTox |
 |----------|--------------------------------|-----|------|----------|
-| `severe` | Death, organ failure, cardiac arrhythmia, respiratory failure, seizures, coma | 3 | sehr giftig | stark giftig, sehr stark giftig |
+| `severe` | Death, organ failure, cardiac arrhythmia, respiratory failure, seizures, coma, paralysis, permanent damage, abortion | 3 | sehr giftig | stark giftig, sehr stark giftig |
 | `moderate` | Persistent vomiting or diarrhoea, marked weakness, tremor, ataxia, or other effects that needed professional care | 2 | giftig | giftig |
 | `mild` | Short-lived irritation of mouth, skin or gut | — | gering giftig | schwach giftig |
 | `unknown` | The source says only "toxic" | — | — | — |
@@ -82,7 +82,7 @@ Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `
 - Where a CliniTox page describes no effects for this group, or none could be read, "schwach giftig" and "giftig" set no severity: they do not say how bad the outcome is, and a missing page may describe deaths. Without another source the severity is `unknown`, and the report shows the grade. "stark giftig" and "sehr stark giftig" still give `severe`. Effects you did see set a severity, at least as high as the grade. In every such case say that the CliniTox effects are missing or incomplete and that the true value may be higher.
 - A CliniTox grade marked "speziesspezifisch" or "in Ausnahmefällen" sets no severity. Effects you did see then set it on their own, without the grade as a lower bound; if none could be read, the severity is `unknown`.
 - Where a source other than CliniTox grades this group and also describes effects, place both and take the more cautious one: `graded` if the grade decided, `derived` if the effects did. Report the other beside it. Loss of consciousness counts as coma. Where only the grade could be read and not the entry's own page, the grade is a lower bound: say that the described effects are missing and that the true value may be higher.
-- Effects that fit no row take the lowest row that covers their worst part. Say so.
+- Effects that fit no row take the row whose effects are as grave as their worst part, and in doubt the higher one. Say so.
 - A grade that spans two rows takes the higher one.
 - Where sources differ, take the more cautious severity, graded or derived, and list the others with their sources. Add how often the severe outcome was seen, and under which condition ("after very large amounts"), where the source says it.
 - Edible parts change nothing. Name the toxic part, and beside it the edible one that could be confused with it. Where the toxic part is itself food for people, say so.
@@ -105,7 +105,7 @@ Proposal, directed at `nolte/kamerplanter`:
 
 - Add a hazard: one reliable source is enough, marked `precautionary`.
 - Clear a stored hazard: only with the full condition for `not toxic`, and a stored allergen only with the full condition for `no`.
-- Lower a stored severity: only when three independent sources, at least one of them reliable, support the lower value, every step 2 source was read in full, no source gives the stored value or a higher one, and none of children, dogs and cats is `unknown` or has the severity `unknown`. A list without an entry supports no value. Otherwise keep the stored value and name the one found beside it.
+- Lower a stored severity: only when three independent sources, at least one of them reliable, support the lower value, every step 2 source was read in full, no source gives the stored value or a higher one, and none of children, dogs and cats is `unknown` or has the severity `unknown`. The one stored value covers all three, so each of them that is `toxic` needs its own three sources. A list without an entry supports no value. Otherwise keep the stored value and name the one found beside it.
 - Name every group and every allergen that stays `unknown`. The model there stores `is_toxic_children`, `is_toxic_dogs`, `is_toxic_cats`, `contact_allergen` and `pollen_allergen` as booleans that default to `false`, so an unnamed unknown turns into an all-clear.
 - Grazing animals have no field there. Say so.
 - One `severity` covers all groups there: propose the highest among children, dogs and cats, and name the group it comes from. Name a higher value for grazing animals beside it, never as the stored value. Name every `toxic` group whose severity is `unknown`; the stored value does not cover it.
@@ -128,11 +128,11 @@ Then per species:
 | Cats | | | | | |
 | Grazing animals | | | | | |
 
-- Grazing animals, evidence for: <animals> · no evidence for: <animals>
+- Grazing animals, evidence for: <animals> · no evidence for: <animals> · corroborated for: <horses, ruminants, both, or none>
 - Toxic parts and compounds: <...>
 - Edible parts that could be confused: <... or none found>
 - Contact allergen: <yes | no | unknown> · Pollen allergen: <yes | no | unknown>, with sources
-- Genus level only: <groups, or none> · Group not named: <groups, or none>
+- Genus, family or species level only: <groups, or none> · Group not named: <groups, or none>
 - Disagreements: <value and source each, or none>
 - Remarks: <evidence that does not count and why, or none>
 - Not reachable or incomplete: <sources, or none>
@@ -167,6 +167,7 @@ Governed by `spec/process/plant-toxicity-assessment/en.md`.
 - The BfR document is a PDF. The web fetch tool may save it to a file instead of showing its text; read that saved file. If its text still cannot be read, report it as not reachable.
 - In headless runs on 2026-12-30 the CliniTox `_tox` page timed out. Report it as not reachable. Never fill the gap from memory.
 - The Bonn grade does not cover the worst case: azaleas are "gering giftig" there, and the same page names seizures.
+- The ASPCA lists are far longer than one fetch shows: on 2026-12-30 the cat list stopped at "Hellebore", and the end of the page was not read at all.
 - GBIF's synonyms of a genus can be incomplete: those of *Rhododendron* do not include *Azalea*. Search the common names too.
 - The ASPCA overview `toxic-and-non-toxic-plants` and its pages per letter are paged (`?page=1` and on), and the first page holds only a few plants. The three lists per animal are not paged and hold a toxic and a non-toxic part.
 - The ASPCA site uses two paths, `/animal-poison-control/` and `/aspca-poison-control/`, and forwards between them. A plant without its own page can show the general list with no error: check that the page names the plant.
