@@ -40,6 +40,7 @@ Task-oriented how-tos: one page per shipped recipe, naming the command it takes,
 - [Season review](season-review.md) — a finished season looked back on, archived plants included, handed to the next season's plan
 - [Species baseline check](species-baseline-check.md) — whether the species record a plant depends on is plausible, and what its lifecycle is
 - [Plant toxicity check](plant-toxicity-check.md) — how toxic a species is to children, dogs, cats, and grazing animals, with sources, and where nobody knows
+- [Woody plant care check](woody-plant-care-check.md) — when and how hard to cut a shrub, hedge, or tree, and where the sources disagree
 - [Diary analysis queue](diary-analysis-queue.md) — analyse one waiting diary entry, work through the queue, or run it on a schedule
 
 ## Work on this repository

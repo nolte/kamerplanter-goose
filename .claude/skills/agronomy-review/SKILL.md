@@ -110,5 +110,6 @@ REVIEW: fail — <the single most severe blocker>
 - **Never** treat an ID from `AUDIENCES.md` as a persona; those describe who consumes this repository, not the growing situation advice lands in.
 - Route a data-quality finding about the pest or species catalogs to `pest-pressure-assess` or `species-baseline-verify` rather than resolving it here.
 - Refer a question of whether a plant is toxic to people or animals to `plant-toxicity-assess`. Report a missing or unsupported toxicity claim as a finding; do not supply the answer in the review.
+- Refer a question about the care of a woody garden plant — pruning, rejuvenation, hedge cutting, crown care, winter hardiness — to `woody-plant-care-assess`. This review judges recipes, specs and reports; that skill answers the plant question itself. Report a missing or unsupported pruning claim as a finding.
 
 Governed by `spec/process/grower-persona-review/en.md`.

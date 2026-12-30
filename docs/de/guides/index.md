@@ -40,6 +40,7 @@ Aufgabenorientierte Anleitungen: eine Seite je mitgeliefertem Rezept, mit dem Be
 - [Saisonrückschau](season-review.md) — eine abgeschlossene Saison im Rückblick, archivierte Pflanzen eingeschlossen, übergeben an den Plan der nächsten Saison
 - [Artdaten-Prüfung](species-baseline-check.md) — ob der Artdatensatz, auf dem eine Pflanze steht, plausibel ist, und wie sein Lebenszyklus aussieht
 - [Giftigkeitsprüfung](plant-toxicity-check.md) — wie giftig eine Art für Kinder, Hunde, Katzen und Weidetiere ist, mit Quellen, und wo es niemand weiß
+- [Gehölzpflegeprüfung](woody-plant-care-check.md) — wann und wie stark du Strauch, Hecke oder Baum schneidest und wo sich die Quellen widersprechen
 - [Tagebuch-Analyse-Queue](diary-analysis-queue.md) — einen wartenden Tagebucheintrag analysieren, die Warteschlange abarbeiten oder beides nach Zeitplan laufen lassen
 
 ## Arbeit an diesem Repository

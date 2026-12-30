@@ -40,6 +40,7 @@ Each recipe has a guide of its own, linked from its name.
 | [`garden-review` `season=…`](../guides/season-review.md) | no | A season's history, archived plants included, handed to the next plan; writes nothing |
 | [`species-baseline-check`](../guides/species-baseline-check.md) | no | Whether a species record is plausible, and what its lifecycle is |
 | [`plant-toxicity-check`](../guides/plant-toxicity-check.md) | no | How toxic a species is to children, dogs, cats, and grazing animals |
+| [`woody-plant-care-check`](../guides/woody-plant-care-check.md) | no | One care question about a shrub, hedge, or tree: decided or open, with sources |
 | [`garden-context-check`](../guides/garden-context-check.md) | no | Which parts of a garden's context are known and which are absent |
 | [`crop-selection`](../guides/crop-selection.md) | no | Which candidate crops a site supports, and which constraints it fails |
 | [`planting-calendar`](../guides/planting-calendar.md) | no | When each chosen crop can be sown, transplanted and harvested at a garden |
@@ -70,6 +71,7 @@ Loaded by name from `.claude/skills/`. Discovery is relative to the Goose proces
 | `pest-pressure-assess` | Whether a pest suspicion survives its falsification tests |
 | `species-baseline-verify` | Whether the species record can be trusted |
 | `plant-toxicity-assess` | Whether a species is toxic to children, dogs, cats, or grazing animals |
+| `woody-plant-care-assess` | When and how hard to cut a woody plant, and whether it is winter-hardy |
 | `plant-lifecycle-resolve` | Annual, biennial or perennial, and the windows that follow |
 | `diary-analysis-claim` | The claim-and-submit handshake for the analysis queue |
 | `garden-context` | What is known about a garden, and what is absent |
