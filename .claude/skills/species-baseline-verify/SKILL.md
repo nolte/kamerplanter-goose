@@ -19,6 +19,8 @@ Measured 2026-08-07: `mcp__kamerplanter__get_species_info` returns **only the po
 
 **Whether a plant is toxic is not judged here.** Refer the question, and any doubt about a stored `toxicity` or `allergen_info` value, to `plant-toxicity-assess`. Report a stored `false` in either field as `false (may be the default, not an all-clear)`: the model defaults to it, so it does not show that anyone checked.
 
+**When or how hard to cut a woody plant is not judged here either**, nor whether a cultivar needs frost protection. Refer a doubtful `pruning_months` value to `woody-plant-care-assess`.
+
 Measured absent on both species, so their checks cannot run at all: `photosynthesis_type`, `light_compensation_point_ppfd_*`, `shade_tolerance`, `salt_tolerance_*`, `waterlogging_tolerance`, `soil_ph_preference`, `effective_root_depth_cm`, `climacteric`, `harvested_part`, `harvest_pattern`, `propagation_configs`, `allergen_info`, `cycle_type`. Report these as *not run*, never as *passed*.
 
 ## The evidence rule

@@ -20,16 +20,16 @@ Ein falscher Monat kostet meist die Blüte eines Jahres. Ein falscher starker R�
 
 - Rechtliche Erlaubnis, gesetzliche Schnittzeiten und Regeln zum Nestschutz. Sie gehören zu den Hinweisdaten in `nolte/kamerplanter`.
 - Giftigkeit; sie regelt die [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md).
-- Nährstoffe, Bewässerung und Schädlinge als solche. Eine Krankheit zählt hier nur als Grund für oder gegen einen Schnitt.
+- Nährstoffe, Bewässerung und Schädlinge als solche. Eine Krankheit zählt hier nur, wo ein Schnitt ihr den Weg öffnet oder sie ein Grund für oder gegen den Schnitt ist.
 - Prüfung eines Rezepts oder Berichts; sie regelt das [Persona-Review aus Anbausicht](../grower-persona-review/de.md).
 - Die Sicherheit eines bestimmten Baums. Kein Lauf kann ihn sehen.
 - Schreiben in einen Garten oder nach `nolte/kamerplanter`.
 
 ## Die Frage
 
-Eine Frage hat eine Pflanze, eine Maßnahme und eine Region. Die Pflanze ist ein wissenschaftlicher Name, ein Gattungseintrag mit `spp.` oder eine benannte Gehölzgruppe wie "Laubbäume im Garten" oder "Steinobst". Eine angegebene Sorte oder Sortengruppe gehört zur Pflanze. Ohne Region gilt die Frage für Mitteleuropa, also Deutschland, Österreich und die Schweiz.
+Eine Frage hat eine Pflanze, eine Maßnahme und eine Region. Die Pflanze ist ein wissenschaftlicher Name, eine Gattung oder eine benannte Gehölzgruppe wie "Laubbäume im Garten" oder "Steinobst". Eine angegebene Sorte oder Sortengruppe gehört zur Pflanze. Ohne Region gilt die Frage für Mitteleuropa, also Deutschland, Österreich und die Schweiz.
 
-Die Maßnahme ist eine von diesen: Schnittzeit oder Schnittstärke, Verjüngung oder auf den Stock setzen, Erziehungsschnitt, Heckenschnitt, Kronenpflege und Totholz oder Winterhärte und Frostschutz.
+Die Maßnahme ist eine von diesen: Schnittzeit oder Schnittstärke, Verjüngung oder auf den Stock setzen, Erziehungsschnitt, Heckenschnitt, Kronenpflege und Totholz, Saftfluss, Wundverschluss und Krankheitseintritt durch Schnitte oder Winterhärte und Frostschutz.
 
 ## Quellen
 
@@ -41,7 +41,7 @@ Die Maßnahme ist eine von diesen: Schnittzeit oder Schnittstärke, Verjüngung 
 
 Die ZTV-Baumpflege (FLL) ist das deutsche Regelwerk für Baumpflege und wird verkauft, nicht frei veröffentlicht. Eine Seite, die sie zitiert, ist eine Quelle eigener Art und nicht das Regelwerk.
 
-Zwei Quellen sind unabhängig, wenn keine die andere zitiert, sie keinen gemeinsamen Text wiederholen und sie von verschiedenen Einrichtungen, Autoren und Seitenbetreibern stammen.
+Zwei Quellen sind unabhängig, wenn keine die andere zitiert, sie keinen gemeinsamen Text wiederholen und sie von verschiedenen Einrichtungen, Autoren und Seitenbetreibern stammen. Ein gemeinsamer Versuch ist eine Quelle, gleich wer über ihn berichtet. Ein eigener, getrennter Versuch eines Teilnehmers zählt nur dann daneben, wenn der gemeinsame Versuch aus einer anderen Veröffentlichungsstelle zitiert wird.
 
 ## Urteilen
 
@@ -66,7 +66,7 @@ Eine Frage ist `decided`, wenn alle ihre Teile es sind, `partly decided`, wenn e
 
 ### Art und Gruppe
 
-Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe. Dasselbe gilt innerhalb einer Art für junge Bäume, Sortengruppen und veredelte Pflanzen.
+Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe. Eine Gruppenaussage, die weder die Art noch ihre Gattung nennt, widerspricht Quellen nicht, die es tun. Dasselbe gilt innerhalb einer Art für junge Bäume, Sortengruppen und veredelte Pflanzen.
 
 ### Möglich und besser
 
@@ -74,11 +74,11 @@ Ob ein Termin möglich ist und welcher Termin besser ist, sind zwei Teile. Eine 
 
 ### Zeitpunkt und Monate
 
-Ein Punkt im Pflanzenjahr wie "direkt nach der Blüte" oder "vor dem Austrieb" gilt über Regionen hinweg. Ein Monat nicht, und die Winterhärte auch nicht: Für beide zählen nur Quellen für die Region der Frage. Zeitpunkt und Monate werden deshalb getrennt beurteilt: Der Zeitpunkt kann entschieden sein, während die Monate offen bleiben.
+Ein Punkt im Pflanzenjahr wie "direkt nach der Blüte" oder "vor dem Austrieb" gilt über Regionen hinweg. Ein Monat nicht, und die Winterhärte auch nicht: Für beide zählen nur Quellen für die Region der Frage. Eine fremde Angabe zur Winterhärte zählt, wenn ihre Quelle sagt, dass sie für diese Region gilt. Zeitpunkt und Monate werden deshalb getrennt beurteilt: Der Zeitpunkt kann entschieden sein, während die Monate offen bleiben.
 
 Jeder Monat trägt eine Herkunft:
 
-- `stated`: Eine Quelle für die Region der Frage nennt ihn. Nur diese zählen für eine Vertrauensstufe der Monate.
+- `stated`: Eine Quelle für die Region der Frage nennt ihn. Nur diese zählen für eine Vertrauensstufe der Monate. Lässt eine davon den gemeinsamen Monat aus, widerspricht sie ihm, außer sie nennt eine Bedingung.
 - `UK`, `US` oder eine andere fremde Region: wird gezeigt und nie übertragen.
 - `derived`: aus einem entschiedenen Zeitpunkt und einer belegten Blüte- oder Erntezeit berechnet. Er ist kein Beleg und hat keine eigene Vertrauensstufe.
 
@@ -88,7 +88,7 @@ Arbeiten in der Höhe, an starken Ästen, an Totholz über einem Weg oder Sitzpl
 
 ## Vergleich mit dem Kamerplanter-Datensatz
 
-Ist der Server erreichbar, zeigt der Bericht die gespeicherten Felder, die die Frage betreffen, neben dem Urteil. Ein gespeicherter Wert ist das, was geprüft wird, und nie eine Quelle. Eine Korrektur wird nur für einen entschiedenen Teil vorgeschlagen. Ein Monat mit der Herkunft `derived` kann Teil eines Vorschlags sein, wenn er als abgeleitet benannt ist.
+Ist der Server erreichbar, zeigt der Bericht die gespeicherten Felder, die die Frage betreffen, neben dem Urteil. Ein gespeicherter Wert ist das, was geprüft wird, und nie eine Quelle. Eine Korrektur wird nur für einen entschiedenen Teil vorgeschlagen. Ein Monat mit der Herkunft `derived` kann Teil eines Vorschlags sein, wenn er als abgeleitet benannt ist und keine Quelle für die Region einen Monat nennt, der ihn auslässt.
 
 ## Ausgabe und Grenzen
 
@@ -101,7 +101,7 @@ Der Bericht beginnt mit dem Hinweis, dass eine KI ihn zusammengestellt und keine
 - Eine Frage **MUSS [MUST]** nur an einer Bedingung geteilt werden, die eine zitierte Quelle nennt.
 - Ein Widerspruch unter derselben Bedingung **MUSS [MUST]** zu `open` führen, mit jeder Position und ihren Quellen, und **DARF NICHT [MUST NOT]** gemittelt werden.
 - Jede zitierte Seite **MUSS [MUST]** während des Laufs geöffnet worden sein. Ein Suchauszug belegt nichts.
-- Jeder Monat **MUSS [MUST]** seine Herkunft tragen, und ein Monat oder eine Aussage zur Winterhärte aus einer anderen Region **DARF NICHT [MUST NOT]** eine für die Region der Frage stützen.
+- Jeder Monat **MUSS [MUST]** seine Herkunft tragen, und ein Monat aus einer anderen Region **DARF NICHT [MUST NOT]** einen für die Region der Frage stützen. Dasselbe gilt für eine Aussage zur Winterhärte, außer ihre Quelle sagt, dass sie für diese Region gilt.
 - Eine Annahme der Frage, die die Quellen nicht tragen, **MUSS [MUST]** genannt werden.
 - Ein offener Teil **MUSS [MUST]** nennen, was fehlt und wo danach zu suchen ist.
 - Der Bericht **MUSS [MUST]** sagen, dass eine KI ihn zusammengestellt hat, und **DARF NICHT [MUST NOT]** das Urteil als von einer Fachperson geprüft oder bestätigt darstellen.
@@ -132,6 +132,7 @@ Der Bericht beginnt mit dem Hinweis, dass eine KI ihn zusammengestellt und keine
 - Ob eine abweichende unterstützende Quelle eine Entscheidung genauso verhindern soll wie eine Hauptquelle. Die Regel hier neigt zur Vorsicht.
 - Was die ZTV-Baumpflege selbst zur Jahreszeit der Kronenpflege sagt. Sie wurde nicht gelesen.
 - Was die laufende Referenzinstanz für `pruning_months` liefert. Das Feld wurde im Quelltext des Servers gelesen, die Instanz wurde nicht abgefragt.
+- Wann die Hinweisdaten zu rechtlichen Einschränkungen in `nolte/kamerplanter` ankommen. Am 2026-12-31 gab es sie nur im Entwurfs-PR [nolte/kamerplanter#3458](https://github.com/nolte/kamerplanter/pull/3458).
 
 ## Quelle
 

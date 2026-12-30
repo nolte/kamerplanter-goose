@@ -12,8 +12,9 @@ Read-only throughout. The judgement comes from web research; the `kamerplanter` 
 ## Boundary
 
 - `agronomy-review` reviews a recipe, a spec or a report, and is weighted toward indoor growing. This skill answers a question about a plant. It reviews no document.
-- Toxicity belongs to `plant-toxicity-assess`; nutrition, watering and pests to their own skills. A disease counts here only as a reason for or against a cut.
+- Toxicity belongs to `plant-toxicity-assess`; nutrition, watering and pests to their own skills. A disease counts here only where a cut lets it in or is a reason for or against the cut.
 - Law is out of scope. Legal cutting periods and nest protection live in the hint data of `nolte/kamerplanter`.
+- Whether a particular tree is safe is out of scope: it needs an arborist on site.
 
 If the question is one of these, answer `out of scope`, name the place that covers it, and judge nothing.
 
@@ -21,15 +22,19 @@ If the question is one of these, answer `out of scope`, name the place that cove
 
 One plant, one measure, one region.
 
-- **Plant**: a scientific name with or without a cultivar, a genus entry with `spp.`, or a named group of woody plants ("stone fruit", "deciduous garden trees"). For a common name of a single species, do not judge: report the scientific names it can mean and ask for one.
-- **Measure**: pruning time or strength, rejuvenation or coppicing, formative pruning, hedge cutting, crown care and deadwood, or winter hardiness and frost protection.
+- **Plant**: a scientific name with or without a cultivar, a genus, or a named group of woody plants ("stone fruit", "deciduous garden trees"). For a common name of a single species, do not judge: report the scientific names it can mean, ask for one, and give the result `not matched`.
+- **Measure**: pruning time or strength, rejuvenation or coppicing, formative pruning, hedge cutting, crown care and deadwood, sap flow, wound closure and disease entry through cuts, or winter hardiness and frost protection.
 - **Region**: Central Europe (Germany, Austria, Switzerland) when none is given.
 
 ## Procedure
 
 ### 1. Match the plant
 
-Look the scientific name up in GBIF (`https://api.gbif.org/v1/species/match?kingdom=Plantae&name=<name>`, without the cultivar name and without `×`). Accept only `matchType` `EXACT` at rank `SPECIES` or below, or at `GENUS` for an `spp.` entry; for that entry an answer at rank `GENUS` with exactly that genus also counts when `matchType` is `HIGHERRANK`. Note the accepted name and the names sources may still use (*Hydrangea paniculata* cultivars are often filed under "Hydrangea" alone). A name that does not match gets the result `not matched`, with the suggested name and no judgement. If the service does not answer, continue under the name as given and say so.
+Look the scientific name up in GBIF (`https://api.gbif.org/v1/species/match?kingdom=Plantae&name=<name>`, without the cultivar name and without `×`). Accept only `matchType` `EXACT` at rank `SPECIES` or below. For a genus, given bare, with `spp.` or with only a cultivar name (*Rosa* 'New Dawn'), look up the genus name alone and accept an answer at rank `GENUS` with exactly that genus, also when `matchType` is `HIGHERRANK`.
+
+When the answer has the status `SYNONYM`, do not take over its accepted name yet: GBIF files *Abelia × grandiflora* under *Abelia chinensis*, another plant. Look the name up in WCVP (`https://api.gbif.org/v1/species?datasetKey=f382f0ce-323a-4091-bb9f-add557f3a9a2&name=<name>`, same spelling rules). If WCVP has it as `ACCEPTED`, the name as given stays. If WCVP has it as a synonym too, use the accepted name WCVP gives, and keep the given name in the heading. For a genus that is a synonym (*Hebe*, now in *Veronica*), judge the plants of the given genus only, and say so. If WCVP does not have the name, keep it as given and say so.
+
+Note the accepted name and the names sources may still use (*Hydrangea paniculata* cultivars are often filed under "Hydrangea" alone). A name that does not match gets the result `not matched`, with the suggested name and no judgement. If the service does not answer, continue under the name as given and say so.
 
 A group is not looked up; for a group inside one genus ("large-flowered Rhododendron hybrids"), look the genus up. State which plants you take it to cover. A herbaceous plant is `out of scope`.
 
@@ -58,7 +63,7 @@ Search in German and in English, with the scientific and the common name. Search
 - **A page counts only when you opened it and read the passage.** A search snippet supports nothing. A page you could not open goes on the "not reachable" list.
 - A PDF counts when its text was read. The web fetch tool may save it to a file; read that file. In tables and columns, check that the passage belongs to your plant: extracted text mixes neighbouring columns. An archived copy counts; say that it is one. A page or article you read only in part, or only as an abstract, counts for the passages you saw; mark it.
 - ZTV-Baumpflege (FLL) is sold, not published freely. A page that quotes it is a source of its own kind. Never write "according to ZTV-Baumpflege" unless you read the standard.
-- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution, author or site operator. Compare the wording of the sources that agree before you count them. A source that only reports what others say counts once, together with them. A joint trial and a report on it by one of its sites are one source; that site's own separate trial is another. If an institution contradicts itself on a part, report both statements and count it for neither side of that part.
+- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution, author or site operator. Compare the wording of the sources that agree before you count them. A source that only reports what others say counts once, together with them. A joint trial is one source, whoever reports it. An institute that took part in it and also ran a trial of its own counts for its own trial, and the joint trial counts beside it only when you cite it from another publisher; two publications of one institution are never two sources. If an institution contradicts itself on a part, report both statements and count it for neither side of that part.
 
 ### 4. Record what each source says
 
@@ -66,9 +71,9 @@ Per source: the plant it names (species, genus, group, cultivar), the region it 
 
 A source that does not mention a point says nothing about it. Silence is neither agreement nor contradiction.
 
-**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. A species result does contradict a group statement that claims to hold for every member. The same holds inside a species: a general statement supports a question about young trees, a cultivar group or grafted plants, marked `general statement`, unless a source names an exception, and at least one of the three sources must speak about exactly those plants.
+**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. A species result does contradict a group statement that claims to hold for every member. The other way round, a group statement that names neither the species nor its genus does not contradict sources that do: put it in the remarks. The same holds inside a species: a general statement supports a question about young trees, a cultivar group or grafted plants, marked `general statement`, unless a source names an exception, and at least one of the three sources must speak about exactly those plants.
 
-**Region.** For timing in the plant's year, strength and resprouting, sources from any temperate region count; name their region. For months and for winter hardiness, only sources for the region of the question, or for a climate the source itself equates with it, count.
+**Region.** For timing in the plant's year, strength and resprouting, sources from any temperate region count; name their region. For months only sources for the region of the question count. For winter hardiness a source for another region counts too when it states itself that its rating or zone applies to the region of the question, for example with a zone map that covers it.
 
 **Timing and months.** A point in the plant's year ("right after flowering", "before bud break", "after harvest") holds across regions. A month does not. Give every month one origin:
 
@@ -92,7 +97,7 @@ A source that does not mention a point says nothing about it. Silence is neither
 - Three supporting sources without a main source are `probable`.
 - "Minor divergence" means the same recommendation with a different degree or detail. Sources that lead to different actions conflict.
 - A conflict on the months does not lower the timing part.
-- For months, "agree" means that the sources share the months you report. Report only the months all three share as decided, and name the others beside them. "From the end of March" names only the end of March. Expect this part to stay open often: a decided timing with a derived month is a normal result.
+- For months, "agree" means that the sources share the months you report. Report only the months that at least three independent sources share as decided, one of them a main source, and name the others beside them. A regional source whose months leave out the shared month contradicts it, unless it names a condition. If the question is only whether a month is suitable, a source that merely prefers another month does not contradict. "From the end of March" names only the end of March. Expect this part to stay open often: a decided timing with a derived month is a normal result.
 - Four sources against one is still a conflict. Name the position of the one and its reason.
 - Never average two positions, and never pick a middle month.
 - If you hesitate between two levels, take the lower one.
@@ -112,7 +117,7 @@ Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_s
 
 If the server does not answer or the plant is not in the catalog, name that as the result of this step and keep the judgement. For a group, skip this step and say so.
 
-A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived. For an open part write "no proposal; the stored value stands". If nothing could be compared, write what the record should hold for each decided part, and that the stored value is unknown.
+A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived and no main or supporting source for the region names a month that leaves it out; otherwise propose the timing without a month. For an open part write "no proposal; the stored value stands". If nothing could be compared, write what the record should hold for each decided part, and that the stored value is unknown.
 
 ### 8. Report
 
@@ -123,7 +128,7 @@ Open with this notice, in the language of the report:
 Then:
 
 ```text
-### <accepted name or group>: <measure>, <region>
+### <name as given, with the accepted name if it differs, or group>: <measure>, <region>
 
 Result: <decided | partly decided | open>
 

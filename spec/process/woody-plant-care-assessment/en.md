@@ -20,16 +20,16 @@ A wrong month usually costs a year of flowers. A wrong hard cut can cost the pla
 
 - Legal permission, legal cutting periods, and nest protection rules. They belong to the hint data in `nolte/kamerplanter`.
 - Toxicity, which [plant toxicity assessment](../plant-toxicity-assessment/en.md) governs.
-- Nutrition, watering, and pests as such. A disease matters here only as a reason for or against a cut.
+- Nutrition, watering, and pests as such. A disease matters here only where a cut lets it in or is a reason for or against the cut.
 - Review of a recipe or a report, which [grower persona review](../grower-persona-review/en.md) governs.
 - The safety of a particular tree. No run can see it.
 - Writing to a garden or to `nolte/kamerplanter`.
 
 ## The question
 
-A question has a plant, a measure, and a region. The plant is a scientific name, a genus entry with `spp.`, or a named group of woody plants such as "deciduous garden trees" or "stone fruit". A cultivar or cultivar group belongs to the plant when it is given. Without a region, the question is asked for Central Europe, meaning Germany, Austria, and Switzerland.
+A question has a plant, a measure, and a region. The plant is a scientific name, a genus, or a named group of woody plants such as "deciduous garden trees" or "stone fruit". A cultivar or cultivar group belongs to the plant when it is given. Without a region, the question is asked for Central Europe, meaning Germany, Austria, and Switzerland.
 
-The measure is one of these: pruning time or strength, rejuvenation or coppicing, formative pruning, hedge cutting, crown care and deadwood, or winter hardiness and frost protection.
+The measure is one of these: pruning time or strength, rejuvenation or coppicing, formative pruning, hedge cutting, crown care and deadwood, sap flow, wound closure and disease entry through cuts, or winter hardiness and frost protection.
 
 ## Sources
 
@@ -41,7 +41,7 @@ The measure is one of these: pruning time or strength, rejuvenation or coppicing
 
 ZTV-Baumpflege (FLL) is the German standard for tree care and is sold, not published freely. A page that quotes it is a source of its own kind, not the standard.
 
-Two sources are independent when neither quotes the other, they do not repeat a common text, and they come from different institutions, authors, and site operators.
+Two sources are independent when neither quotes the other, they do not repeat a common text, and they come from different institutions, authors, and site operators. A joint trial is one source, whoever reports it. A participant's own separate trial counts beside it only when the joint trial is cited from another publisher.
 
 ## Judging
 
@@ -66,7 +66,7 @@ A question is `decided` when all its parts are, `partly decided` when some are, 
 
 ### Species and group
 
-A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group. The same holds inside a species for young trees, cultivar groups, and grafted plants.
+A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group. A group statement that names neither the species nor its genus does not contradict sources that do. The same holds inside a species for young trees, cultivar groups, and grafted plants.
 
 ### Acceptable and better
 
@@ -74,11 +74,11 @@ Whether a date is acceptable and which date is better are two parts. A source th
 
 ### Timing and months
 
-A point in the plant's year, such as "right after flowering" or "before bud break", holds across regions. A month does not, and neither does winter hardiness: for both, only sources for the region of the question count. Timing and months are therefore judged apart: the timing can be decided while the months stay open.
+A point in the plant's year, such as "right after flowering" or "before bud break", holds across regions. A month does not, and neither does winter hardiness: for both, only sources for the region of the question count. A foreign hardiness rating counts when its source states that it applies to that region. Timing and months are therefore judged apart: the timing can be decided while the months stay open.
 
 Every month carries one origin:
 
-- `stated`: a source for the region of the question names it. Only these count toward a confidence level for months.
+- `stated`: a source for the region of the question names it. Only these count toward a confidence level for months. One whose months leave out the shared month contradicts it, unless it names a condition.
 - `UK`, `US`, or another foreign region: shown, and never carried over.
 - `derived`: calculated from a decided timing and a sourced flowering or harvest period. It is not evidence and has no confidence level of its own.
 
@@ -88,7 +88,7 @@ Work off the ground, on large limbs, on deadwood over a path or a seat, or on a 
 
 ## Comparison with the Kamerplanter record
 
-Where the server is reachable, the report shows the stored fields that bear on the question beside the judgement. A stored value is what is being checked and never a source. A correction is proposed only for a decided part. A month with the origin `derived` can be part of a proposal when it is named as derived.
+Where the server is reachable, the report shows the stored fields that bear on the question beside the judgement. A stored value is what is being checked and never a source. A correction is proposed only for a decided part. A month with the origin `derived` can be part of a proposal when it is named as derived and no source for the region names a month that leaves it out.
 
 ## Output and boundaries
 
@@ -101,7 +101,7 @@ The report opens with the notice that an AI compiled it and no expert reviewed i
 - A question **MUST** be split only along a condition that a cited source names.
 - A conflict under the same condition **MUST** lead to `open` with each position and its sources named, and **MUST NOT** be averaged.
 - Every cited page **MUST** have been opened during the run. A search snippet supports nothing.
-- Every month **MUST** carry its origin, and a month or a hardiness statement from another region **MUST NOT** support one for the region of the question.
+- Every month **MUST** carry its origin, and a month from another region **MUST NOT** support one for the region of the question. The same holds for a hardiness statement, unless its source states that it applies to that region.
 - A premise of the question that the sources do not carry **MUST** be named.
 - An open part **MUST** name what is missing and where to look for it.
 - The report **MUST** state that it is AI-compiled, and **MUST NOT** present the judgement as reviewed or validated by a human expert.
@@ -132,6 +132,7 @@ The report opens with the notice that an AI compiled it and no expert reviewed i
 - Whether a dissenting supporting source should block a decision as a main source does. The rule here leans to caution.
 - What ZTV-Baumpflege itself says on the season of crown care. It was not read.
 - What the live reference instance returns for `pruning_months`. The field was read in the server's source, and the instance was not queried.
+- When the hint data on legal restrictions reaches `nolte/kamerplanter`. On 2026-12-31 it existed only in the draft pull request [nolte/kamerplanter#3458](https://github.com/nolte/kamerplanter/pull/3458).
 
 ## Source
 
