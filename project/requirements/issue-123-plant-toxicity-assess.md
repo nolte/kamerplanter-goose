@@ -45,7 +45,7 @@
   - _dimension_: `edge_cases` · _status_: `confirmed` · _source_: "Warnung ja, Entwarnung nie"
 - **R7** — The skill SHALL report grazing animals as one result carrying the most cautious value, naming the animals it is supported for and those without evidence. It SHALL report "not toxic" only with three independent sources each for horses and for ruminants. (Tightened after the diff review; confirmed by the operator on 2026-12-30.)
   - _dimension_: `domain_objects` · _status_: `confirmed` · _source_: "Ein Urteil, Tierart genannt"
-- **R8** — The severity SHALL use Kamerplanter's scale (none, mild, moderate, severe). WHEN a source describes effects, the skill SHALL map them through a fixed table in the spec and mark the grade as derived; WHEN it also grades the plant, the more cautious value counts; WHEN it describes no effects either, the severity SHALL be unknown.
+- **R8** — The severity SHALL use Kamerplanter's scale (none, mild, moderate, severe). WHEN a source describes effects, the skill SHALL map them through a fixed table in the spec and mark the grade as derived; WHEN it also grades the outcome, the more cautious value counts; a CliniTox grade measures potency, so there the effects decide where they could be read in full; WHEN it describes no effects either, the severity SHALL be unknown. (Tightened after the diff review; confirmed by the operator on 2026-12-30.)
   - _dimension_: `domain_objects` · _status_: `confirmed` · _source_: "Aus Symptomen ableiten, markiert"
 - **R9** — WHEN sources disagree on severity, the skill SHALL propose the more cautious value and show the disagreement.
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back

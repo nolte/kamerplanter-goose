@@ -61,7 +61,7 @@ TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status
 
 In dieser Zeile steht `not-toxic` für `not toxic`, und `<name>` ist der Name, wie du ihn eingegeben hast.
 
-Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil.
+Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil. Antwortet der Namensdienst nicht, endet die Zeile mit `name lookup not reachable`; starte das Rezept dann später noch einmal. Beides ist keine Entwarnung.
 
 ## Quellen
 

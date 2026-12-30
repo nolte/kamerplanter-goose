@@ -60,7 +60,7 @@ TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status
 
 In this line, `not toxic` is written `not-toxic`, and `<name>` is the name as you typed it.
 
-A name that matches no accepted plant name ends in `not matched` and gets no judgement.
+A name that matches no accepted plant name ends in `not matched` and gets no judgement. If the name service does not answer, the line ends in `name lookup not reachable`; run the recipe again later. Neither is an all-clear.
 
 ## Sources
 

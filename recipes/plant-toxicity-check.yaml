@@ -89,7 +89,8 @@ prompt: |
   Follow the skill for every name in the list, in the order given, and finish
   one species before starting the next. A name you cannot match to an accepted
   plant name is reported as `not matched` and gets no judgement. A common name
-  is `not matched` too; list the scientific names it could mean.
+  is `not matched` too; list the scientific names it could mean. If the name
+  service itself does not answer, the result is `name lookup not reachable`.
 
   Step 3 — Compare with the record.
   Follow the skill's comparison step. If the Kamerplanter server or one of its
@@ -109,4 +110,5 @@ prompt: |
   `TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>`,
   where `<name>` is the name as given in the input and a status is `toxic`,
   `not-toxic`, or `unknown`, or
-  `TOXICITY: <name> | not matched`.
+  `TOXICITY: <name> | not matched`, or
+  `TOXICITY: <name> | name lookup not reachable`.
