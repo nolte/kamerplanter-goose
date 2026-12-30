@@ -17,7 +17,7 @@ Dieser Lauf **liest nur**. Er ändert keinen Datensatz — eine vorgeschlagene K
 ## Bevor du startest
 
 - **Starte den Lauf aus diesem Repository-Checkout.** Das Rezept lädt die Projekt-Skills `species-baseline-verify` und `plant-lifecycle-resolve` aus `.claude/skills/`, und die Skill-Auffindung erfolgt relativ zum Arbeitsverzeichnis des Goose-Prozesses. Ein anderswo gestarteter Lauf verliert den Skill stillschweigend und liefert trotzdem eine plausible Antwort.
-- **Der Lauf recherchiert im Web.** Er ist das einzige Rezept hier, das Quellen außerhalb deiner beiden Server liest, weil ein Wert gegen irgendetwas geprüft werden muss. Nichts, was er behauptet, darf aus dem Gedächtnis des Modells stammen.
+- **Der Lauf recherchiert im Web.** Wie [`plant-toxicity-check`](plant-toxicity-check.md) liest er Quellen außerhalb deiner beiden Server, weil ein Wert gegen irgendetwas geprüft werden muss. Nichts, was er behauptet, darf aus dem Gedächtnis des Modells stammen.
 
 ## Ausführen
 

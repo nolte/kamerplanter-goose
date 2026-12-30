@@ -39,6 +39,7 @@ Zu jedem Rezept gibt es eine eigene Anleitung, verlinkt über seinen Namen.
 | [`garden-review`](../guides/garden-review.md) | nein | Die bisherige Geschichte eines Gartens, Pflanze für Pflanze, mit Lehren und einem Block für den nächsten Zyklus; schreibt nichts |
 | [`garden-review` `season=…`](../guides/season-review.md) | nein | Die Geschichte einer Saison, archivierte Pflanzen eingeschlossen, übergeben an den nächsten Plan; schreibt nichts |
 | [`species-baseline-check`](../guides/species-baseline-check.md) | nein | Ob ein Artdatensatz plausibel ist und wie sein Lebenszyklus aussieht |
+| [`plant-toxicity-check`](../guides/plant-toxicity-check.md) | nein | Wie giftig eine Art für Kinder, Hunde, Katzen und Weidetiere ist |
 | [`garden-context-check`](../guides/garden-context-check.md) | nein | Welche Teile des Kontexts eines Gartens bekannt sind und welche fehlen |
 | [`crop-selection`](../guides/crop-selection.md) | nein | Welche Kandidaten ein Standort trägt und welche Bedingungen er verfehlt |
 | [`planting-calendar`](../guides/planting-calendar.md) | nein | Wann jede gewählte Kultur an einem Garten gesät, umgepflanzt und geerntet werden kann |
@@ -68,6 +69,7 @@ Werden namentlich aus `.claude/skills/` geladen. Die Auffindung ist relativ zum 
 | `nutrient-imbalance-assess` | In welche Richtung ein Nährstoffproblem läuft |
 | `pest-pressure-assess` | Ob ein Schädlingsverdacht seine Falsifikationstests übersteht |
 | `species-baseline-verify` | Ob dem Artdatensatz zu trauen ist |
+| `plant-toxicity-assess` | Ob eine Art für Kinder, Hunde, Katzen oder Weidetiere giftig ist |
 | `plant-lifecycle-resolve` | Einjährig, zweijährig oder mehrjährig — und die daraus folgenden Fenster |
 | `diary-analysis-claim` | Das Claim-and-Submit-Protokoll der Analyse-Warteschlange |
 | `garden-context` | Was über einen Garten bekannt ist und was fehlt |

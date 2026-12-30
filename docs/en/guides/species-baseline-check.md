@@ -17,7 +17,7 @@ This run **only reads**. It changes no record — a correction it proposes is di
 ## Before you start
 
 - **Start the run from this repository checkout.** The recipe loads the project skills `species-baseline-verify` and `plant-lifecycle-resolve` from `.claude/skills/`, and skill discovery is relative to the Goose process's working directory. A run started elsewhere loses the skill silently and still produces a plausible answer.
-- **The run researches on the web.** It is the one recipe here that reads sources outside your two servers, because a value has to be checked against something. Nothing it asserts may come from the model's memory.
+- **The run researches on the web.** Like [`plant-toxicity-check`](plant-toxicity-check.md), it reads sources outside your two servers, because a value has to be checked against something. Nothing it asserts may come from the model's memory.
 
 ## Run it
 
