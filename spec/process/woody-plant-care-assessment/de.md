@@ -35,13 +35,13 @@ Die Maßnahme ist eine von diesen: Schnittzeit oder Schnittstärke, Verjüngung 
 
 | Art | Beispiele | Zählt |
 |-----|-----------|-------|
-| Haupt | Landesanstalten für Gartenbau und Gartenakademien, Pflanzenschutzdienste, Universitäten und Beratungsdienste, botanische Gärten, RHS, baumpflegerische Literatur und Regelwerke, begutachtete Arbeiten | ja |
-| Unterstützend | Baumschulen und Züchter für ihre Sorten, Fachgesellschaften, Naturschutzverbände, städtische Gartenämter, redaktionell betreute Gartenzeitschriften | ja, aber nie alle drei |
-| Nie | Wikipedia, KI-Texte, Shops ohne Autor, Foren, Seiten ohne genannten Autor oder Herausgeber | nein |
+| Haupt | Landesanstalten für Gartenbau und Gartenakademien, Pflanzenschutzdienste, Landesbehörden für Forst und Naturschutz, Universitäten und Beratungsdienste, botanische Gärten, RHS, baumpflegerische Literatur und Regelwerke, begutachtete Arbeiten | ja |
+| Unterstützend | Baumschulen und Züchter für die Pflanzen, die sie anbauen, Fachgesellschaften, Naturschutzverbände, Gartenberatung von Städten und Kreisen, Gartenzeitschriften und Portale mit genanntem gärtnerischem Autor oder Redaktion | ja, aber nie alle drei |
+| Nicht gezählt | Wikipedia, KI-Texte, Foren, allgemeine Medien, Gartencenter und andere Verkäufer, Seiten ohne genannten Autor oder Herausgeber | weder dafür noch dagegen |
 
 Die ZTV-Baumpflege (FLL) ist das deutsche Regelwerk für Baumpflege und wird verkauft, nicht frei veröffentlicht. Eine Seite, die sie zitiert, ist eine Quelle eigener Art und nicht das Regelwerk.
 
-Zwei Quellen sind unabhängig, wenn keine die andere zitiert, sie keinen gemeinsamen Text wiederholen und sie von verschiedenen Einrichtungen und Autoren stammen.
+Zwei Quellen sind unabhängig, wenn keine die andere zitiert, sie keinen gemeinsamen Text wiederholen und sie von verschiedenen Einrichtungen, Autoren und Seitenbetreibern stammen.
 
 ## Urteilen
 
@@ -49,7 +49,7 @@ Zwei Quellen sind unabhängig, wenn keine die andere zitiert, sie keinen gemeins
 
 Quellen, die sich zu widersprechen scheinen, beantworten oft verschiedene Fragen. Nennen die Quellen selbst die Bedingung, die den Unterschied erklärt, wird die Frage daran geteilt und jeder Teil für sich beurteilt. Typische Bedingungen sind die Region oder das Klima, die Sortengruppe, die Baumart, das Alter der Pflanze, die Stärke des Schnitts und das Ziel: Blüte, Frucht, Wundverschluss, Form oder Vogelschutz.
 
-Eine Bedingung, die keine Quelle nennt, ist geraten, und die Teile, die daraus entstünden, bleiben eine Frage. Der Mittelwert zweier Positionen ist eine dritte, die keine Quelle vertritt.
+Eine Bedingung, die keine Quelle nennt, ist geraten, und die Teile, die daraus entstünden, bleiben eine Frage. Auch eine Begründung kann eine solche Bedingung sein: Eine Warnung vor dem Verlust der Blüte spricht über die Blüte, nicht über die Gesundheit der Pflanze. Der Mittelwert zweier Positionen ist eine dritte, die keine Quelle vertritt.
 
 ### Vertrauen und Ergebnis
 
@@ -66,11 +66,15 @@ Eine Frage ist `decided`, wenn alle ihre Teile es sind, `partly decided`, wenn e
 
 ### Art und Gruppe
 
-Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe.
+Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe. Dasselbe gilt innerhalb einer Art für junge Bäume, Sortengruppen und veredelte Pflanzen.
+
+### Möglich und besser
+
+Ob ein Termin möglich ist und welcher Termin besser ist, sind zwei Teile. Eine Quelle, die einen Termin empfiehlt, sagt nicht, dass ein anderer der Pflanze schadet. Eine Frage kann auch auf einer Annahme beruhen, die die Quellen nicht tragen; der Bericht nennt sie.
 
 ### Zeitpunkt und Monate
 
-Ein Punkt im Pflanzenjahr wie "direkt nach der Blüte" oder "vor dem Austrieb" gilt über Regionen hinweg. Ein Monat nicht. Beide werden deshalb getrennt beurteilt: Der Zeitpunkt kann entschieden sein, während die Monate offen bleiben.
+Ein Punkt im Pflanzenjahr wie "direkt nach der Blüte" oder "vor dem Austrieb" gilt über Regionen hinweg. Ein Monat nicht, und die Winterhärte auch nicht: Für beide zählen nur Quellen für die Region der Frage. Zeitpunkt und Monate werden deshalb getrennt beurteilt: Der Zeitpunkt kann entschieden sein, während die Monate offen bleiben.
 
 Jeder Monat trägt eine Herkunft:
 
@@ -88,7 +92,7 @@ Ist der Server erreichbar, zeigt der Bericht die gespeicherten Felder, die die F
 
 ## Ausgabe und Grenzen
 
-Der Bericht beginnt mit dem Hinweis, dass eine KI ihn zusammengestellt und keine Fachperson ihn geprüft hat. Er nennt keine rechtliche Erlaubnis. Fällt ein empfohlener Schnitt in die Brutzeit der Vögel, März bis September, oder entfernt er eine Pflanze oder einen großen Teil davon, sagt der Bericht, dass rechtliche Einschränkungen gelten können, und verweist auf die Hinweisdaten in `nolte/kamerplanter`.
+Der Bericht beginnt mit dem Hinweis, dass eine KI ihn zusammengestellt und keine Fachperson ihn geprüft hat. Er nennt keine rechtliche Erlaubnis. Fällt der erfragte Schnitt oder ein Termin, den der Bericht dafür nennt, in die Brutzeit der Vögel, März bis September, oder entfernt der Schnitt eine Pflanze oder einen großen Teil davon, sagt der Bericht, dass rechtliche Einschränkungen gelten können, und verweist auf die Hinweisdaten in `nolte/kamerplanter`.
 
 ## Anforderungen
 
@@ -97,7 +101,8 @@ Der Bericht beginnt mit dem Hinweis, dass eine KI ihn zusammengestellt und keine
 - Eine Frage **MUSS [MUST]** nur an einer Bedingung geteilt werden, die eine zitierte Quelle nennt.
 - Ein Widerspruch unter derselben Bedingung **MUSS [MUST]** zu `open` führen, mit jeder Position und ihren Quellen, und **DARF NICHT [MUST NOT]** gemittelt werden.
 - Jede zitierte Seite **MUSS [MUST]** während des Laufs geöffnet worden sein. Ein Suchauszug belegt nichts.
-- Jeder Monat **MUSS [MUST]** seine Herkunft tragen, und ein Monat aus einer anderen Region **DARF NICHT [MUST NOT]** einen Monat für die Region der Frage stützen.
+- Jeder Monat **MUSS [MUST]** seine Herkunft tragen, und ein Monat oder eine Aussage zur Winterhärte aus einer anderen Region **DARF NICHT [MUST NOT]** eine für die Region der Frage stützen.
+- Eine Annahme der Frage, die die Quellen nicht tragen, **MUSS [MUST]** genannt werden.
 - Ein offener Teil **MUSS [MUST]** nennen, was fehlt und wo danach zu suchen ist.
 - Der Bericht **MUSS [MUST]** sagen, dass eine KI ihn zusammengestellt hat, und **DARF NICHT [MUST NOT]** das Urteil als von einer Fachperson geprüft oder bestätigt darstellen.
 - Der Bericht **DARF NICHT [MUST NOT]** sagen, dass ein Schnitt rechtlich erlaubt oder verboten ist, und **MUSS [MUST]** auf die Hinweisdaten verweisen, wo eine Einschränkung gelten kann.

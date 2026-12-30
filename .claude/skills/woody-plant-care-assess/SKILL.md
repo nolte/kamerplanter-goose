@@ -29,13 +29,17 @@ One plant, one measure, one region.
 
 ### 1. Match the plant
 
-Look the scientific name up in GBIF (`https://api.gbif.org/v1/species/match?name=<name>`, without the cultivar name and without `×`). Accept only `matchType` `EXACT` at rank `SPECIES` or below, or at `GENUS` for an `spp.` entry; for that entry an answer at rank `GENUS` with exactly that genus also counts when `matchType` is `HIGHERRANK`. Note the accepted name and the names sources may still use (*Hydrangea paniculata* cultivars are often filed under "Hydrangea" alone). A name that does not match gets the result `not matched`, with the suggested name and no judgement. If the service does not answer, continue under the name as given and say so.
+Look the scientific name up in GBIF (`https://api.gbif.org/v1/species/match?kingdom=Plantae&name=<name>`, without the cultivar name and without `×`). Accept only `matchType` `EXACT` at rank `SPECIES` or below, or at `GENUS` for an `spp.` entry; for that entry an answer at rank `GENUS` with exactly that genus also counts when `matchType` is `HIGHERRANK`. Note the accepted name and the names sources may still use (*Hydrangea paniculata* cultivars are often filed under "Hydrangea" alone). A name that does not match gets the result `not matched`, with the suggested name and no judgement. If the service does not answer, continue under the name as given and say so.
 
-A group is not looked up. State which plants you take it to cover. A herbaceous plant is `out of scope`.
+A group is not looked up; for a group inside one genus ("large-flowered Rhododendron hybrids"), look the genus up. State which plants you take it to cover. A herbaceous plant is `out of scope`.
 
 ### 2. State the question
 
-Write down, before searching, what exactly has to be decided. "When to prune" contains up to three parts: the timing in the plant's year, the months, and the strength. Judge each part the question asks for on its own. Do not add parts it does not ask for.
+Write down, before searching, what exactly has to be decided. "When to prune" contains up to three parts: the timing in the plant's year, the months, and the strength. Judge each part the question asks for on its own. Do not add topics it does not ask for; a split along a condition (step 5) is not a new topic.
+
+"Is it acceptable" and "which date is better" are two parts. A source that recommends one date does not say that the other harms the plant.
+
+Check the premises of the question too ("given that winter must be avoided"). If the sources do not carry one, say so in the report and do not build on it.
 
 Then list the conditions that could split the answer: region or climate, cultivar group, flowering wood (old, new, both), species within a group, age of the plant, strength of the cut, and the goal (flowers, fruit, wound closure, shape, bird protection). This list tells you what to search for. It is not evidence.
 
@@ -45,22 +49,26 @@ Search in German and in English, with the scientific and the common name. Search
 
 | Kind | What belongs to it |
 |------|--------------------|
-| **Main** | State horticulture institutes and garden academies (LWG Bayern, Gartenakademie Sachsen, Rheinland-Pfalz, Baden-Württemberg), chambers of agriculture, plant protection services, universities and university extension, botanical gardens and arboreta, RHS, arboricultural literature and standards (FLL, ISA, European Arboricultural Council), peer-reviewed work |
-| **Supporting** | Nurseries and breeders for their own cultivars, specialist societies, nature conservation bodies, city garden departments, garden magazines with an editorial desk |
-| **Never** | Wikipedia, AI-generated text, shops without an author, forums, pages that name no author or publisher |
+| **Main** | State horticulture institutes and garden academies (LWG Bayern, Gartenakademie Sachsen, Rheinland-Pfalz, Baden-Württemberg), chambers of agriculture, plant protection services, state forestry and nature agencies, agricultural advisory centres, universities and university extension, botanical gardens and arboreta, RHS, arboricultural literature and standards (FLL, ISA, European Arboricultural Council), peer-reviewed work |
+| **Supporting** | Nurseries and breeders for the plants they grow, specialist societies, nature conservation bodies, city and district garden advisers, show gardens, garden magazines and specialist portals with a named horticultural author or editorial desk |
+| **Not counted** | Wikipedia, AI-generated text, forums, general news and lifestyle media, garden centres, tool, seed and fertiliser sellers, tree-care firms advertising a service, pages that name no author or publisher |
 
+- A source that is not counted neither supports nor blocks a decision. Name it in the remarks at most.
+- The publisher decides the kind. Where the page names an author from a main institution, writing in that role, the author's institution decides. In doubt take the lower kind.
 - **A page counts only when you opened it and read the passage.** A search snippet supports nothing. A page you could not open goes on the "not reachable" list.
-- A PDF counts when its text was read. The web fetch tool may save it to a file; read that file.
+- A PDF counts when its text was read. The web fetch tool may save it to a file; read that file. In tables and columns, check that the passage belongs to your plant: extracted text mixes neighbouring columns. An archived copy counts; say that it is one.
 - ZTV-Baumpflege (FLL) is sold, not published freely. A page that quotes it is a source of its own kind. Never write "according to ZTV-Baumpflege" unless you read the standard.
-- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution or author. If an institution contradicts itself, report both statements and count it for neither.
+- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution, author or site operator. Compare the wording of the sources that agree before you count them. A source that only reports what others say counts once, together with them. If an institution contradicts itself on a part, report both statements and count it for neither side of that part.
 
 ### 4. Record what each source says
 
-Per source: the plant it names (species, genus, group, cultivar), the region it writes for, the measure and strength it means, the timing and the months in its own words, the reason it gives, and any condition it states. Do not translate "light thinning" into "pruning", or "possible" into "recommended": a source that calls a date possible does not contradict one that calls another date better, and it does not support that date as the best one.
+Per source: the plant it names (species, genus, group, cultivar), the region it writes for, the measure and strength it means, the timing and the months in its own words, the reason it gives, and any condition it states. Do not translate "light thinning" into "pruning", or "possible" into "recommended": a source that calls a date possible does not contradict one that calls another date better, and it does not support that date as the best one. A source that calls two dates equally good supports both as acceptable and contradicts a claim that one of them is better. Advice to be careful ("not too deep into old wood") limits a recommendation and does not contradict it.
 
 A source that does not mention a point says nothing about it. Silence is neither agreement nor contradiction.
 
-**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. Grafted and own-root plants of a species can differ; say which one the source means.
+**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. The same holds inside a species: a general statement supports a question about young trees, a cultivar group or grafted plants, marked `general statement`, unless a source names an exception, and at least one of the three sources must speak about exactly those plants.
+
+**Region.** For timing in the plant's year, strength and resprouting, sources from any temperate region count; name their region. For months and for winter hardiness, only sources for the region of the question, or for a climate the source itself equates with it, count.
 
 **Timing and months.** A point in the plant's year ("right after flowering", "before bud break", "after harvest") holds across regions. A month does not. Give every month one origin:
 
@@ -70,7 +78,7 @@ A source that does not mention a point says nothing about it. Silence is neither
 
 ### 5. Split, then judge
 
-**Split first.** Where a cited source names the condition that explains a difference, make one part per value of that condition and judge each on its own. Cite the source of the condition. A condition that no source names is your guess: keep one part.
+**Split first.** Where a cited source names the condition that explains a difference, make one part per value of that condition and judge each on its own. Cite the source of the condition. A condition that no source names is your guess: keep one part. A reason can be such a condition: "do not prune in winter, or you lose the flowers" speaks about the goal flowers, and not about the health of the plant. A ban without a reason holds for every goal.
 
 **Then give each part a level**, as `species-baseline-verify` defines them:
 
@@ -82,7 +90,9 @@ A source that does not mention a point says nothing about it. Silence is neither
 | `unverifiable` | No usable source | `open`, as a research point |
 
 - Three supporting sources without a main source are `probable`.
-- For months, "agree" means that the sources share the months you report. Report only the months all three share as decided, and name the others beside them.
+- "Minor divergence" means the same recommendation with a different degree or detail. Sources that lead to different actions conflict.
+- A conflict on the months does not lower the timing part.
+- For months, "agree" means that the sources share the months you report. Report only the months all three share as decided, and name the others beside them. "From the end of March" names only the end of March. Expect this part to stay open often: a decided timing with a derived month is a normal result.
 - Four sources against one is still a conflict. Name the position of the one and its reason.
 - Never average two positions, and never pick a middle month.
 - If you hesitate between two levels, take the lower one.
@@ -94,7 +104,7 @@ For every open part name what is missing and where to look: the standard, the in
 ### 6. Add the two notices that do not depend on the result
 
 - **Arborist.** For work off the ground, on large limbs, on deadwood over a path or a seat, or on a tree with signs of decay, say that it belongs to an arborist.
-- **Possible legal restriction.** When a cut you report as recommended falls into March to September, the bird breeding season, or when it removes a plant, sets it back to the ground, or takes a large part of a hedge or crown at any time of the year, say: "Legal restrictions may apply here. This report does not check them; see the hint data in `nolte/kamerplanter`." Never write that a cut is allowed, permitted, forbidden, or covered by an exception, also when a source does.
+- **Possible legal restriction.** When a cut that the question asks about, or a date that the report names for the region, also in an open part, falls into March to September, the bird breeding season, or when the cut removes a plant, sets it back to the ground, or takes a large part of a hedge or crown at any time of the year, say: "Legal restrictions may apply here. This report does not check them; see the hint data in `nolte/kamerplanter`." Never write that a cut is allowed, permitted, forbidden, or covered by an exception, also when a source does.
 
 ### 7. Compare with the record
 
@@ -102,7 +112,7 @@ Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_s
 
 If the server does not answer or the plant is not in the catalog, name that as the result of this step and keep the judgement. For a group, skip this step and say so.
 
-A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived. For an open part write "no proposal; the stored value stands".
+A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived. For an open part write "no proposal; the stored value stands". If nothing could be compared, write what the record should hold for each decided part, and that the stored value is unknown.
 
 ### 8. Report
 
@@ -122,8 +132,9 @@ Result: <decided | partly decided | open>
 
 - Months: <month, origin and source each, or "not asked">
 - Conditions, and who names them: <...or none>
+- Premises checked: <each premise of the question and whether the sources carry it, or none>
 - Conflicts: <each position with its sources, or none>
-- Group level only: <sources, or none>
+- Group level or general statement only: <sources, or none>
 - Open research points: <what is missing and where to look, or none>
 - Arborist: <the sentence, or "not needed">
 - Possible legal restriction: <the sentence, or "none found by this rule">
@@ -132,7 +143,7 @@ Result: <decided | partly decided | open>
 - Proposal: <...>
 ```
 
-In the Judgement column of an open part, write the positions or the tendency and never a recommendation. Number the sources and list each once with its address, its kind (main or supporting) and its region.
+Report every part in the table, and keep the rest short: one line per entry. In the Judgement column of an open part, write the positions or the tendency and never a recommendation. Number the sources and list each once with its address, its kind (main or supporting) and its region.
 
 ## Hard rules
 

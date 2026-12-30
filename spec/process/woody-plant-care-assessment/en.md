@@ -35,13 +35,13 @@ The measure is one of these: pruning time or strength, rejuvenation or coppicing
 
 | Kind | Examples | Counts |
 |------|----------|--------|
-| Main | State horticulture institutes and garden academies, plant protection services, universities and extension services, botanical gardens, RHS, arboricultural literature and standards, peer-reviewed work | yes |
-| Supporting | Nurseries and breeders for their cultivars, specialist societies, nature conservation bodies, city garden departments, edited gardening magazines | yes, but never all three |
-| Never | Wikipedia, AI-generated text, shops without an author, forums, pages that name no author or publisher | no |
+| Main | State horticulture institutes and garden academies, plant protection services, state forestry and nature agencies, universities and extension services, botanical gardens, RHS, arboricultural literature and standards, peer-reviewed work | yes |
+| Supporting | Nurseries and breeders for the plants they grow, specialist societies, nature conservation bodies, city and district garden advisers, gardening magazines and portals with a named horticultural author or editorial desk | yes, but never all three |
+| Not counted | Wikipedia, AI-generated text, forums, general media, garden centres and other sellers, pages that name no author or publisher | neither for nor against |
 
 ZTV-Baumpflege (FLL) is the German standard for tree care and is sold, not published freely. A page that quotes it is a source of its own kind, not the standard.
 
-Two sources are independent when neither quotes the other, they do not repeat a common text, and they come from different institutions and authors.
+Two sources are independent when neither quotes the other, they do not repeat a common text, and they come from different institutions, authors, and site operators.
 
 ## Judging
 
@@ -49,7 +49,7 @@ Two sources are independent when neither quotes the other, they do not repeat a 
 
 Sources that seem to conflict often answer different questions. Where the sources themselves name the condition that explains the difference, the question is split along it, and each part is judged on its own. Typical conditions are the region or climate, the cultivar group, the tree species, the age of the plant, the strength of the cut, and the goal: flowers, fruit, wound closure, shape, or bird protection.
 
-A condition that no source names is a guess, and the parts it would create stay one question. Averaging two positions produces a third one that no source holds.
+A condition that no source names is a guess, and the parts it would create stay one question. A reason that a source gives can be such a condition: a warning against losing the flowers speaks about flowers, not about the health of the plant. Averaging two positions produces a third one that no source holds.
 
 ### Confidence and result
 
@@ -66,11 +66,15 @@ A question is `decided` when all its parts are, `partly decided` when some are, 
 
 ### Species and group
 
-A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group.
+A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group. The same holds inside a species for young trees, cultivar groups, and grafted plants.
+
+### Acceptable and better
+
+Whether a date is acceptable and which date is better are two parts. A source that recommends one date does not say that another harms the plant. A question can also rest on a premise the sources do not carry; the report names it.
 
 ### Timing and months
 
-A point in the plant's year, such as "right after flowering" or "before bud break", holds across regions. A month does not. The two are therefore judged apart: the timing can be decided while the months stay open.
+A point in the plant's year, such as "right after flowering" or "before bud break", holds across regions. A month does not, and neither does winter hardiness: for both, only sources for the region of the question count. Timing and months are therefore judged apart: the timing can be decided while the months stay open.
 
 Every month carries one origin:
 
@@ -88,7 +92,7 @@ Where the server is reachable, the report shows the stored fields that bear on t
 
 ## Output and boundaries
 
-The report opens with the notice that an AI compiled it and no expert reviewed it. It names no legal permission. Where a recommended cut falls into the bird breeding season, March to September, or removes a plant or a large part of it, the report says that legal restrictions may apply and points to the hint data in `nolte/kamerplanter`.
+The report opens with the notice that an AI compiled it and no expert reviewed it. It names no legal permission. Where the cut in question, or a date the report names for it, falls into the bird breeding season, March to September, or where the cut removes a plant or a large part of it, the report says that legal restrictions may apply and points to the hint data in `nolte/kamerplanter`.
 
 ## Requirements
 
@@ -97,7 +101,8 @@ The report opens with the notice that an AI compiled it and no expert reviewed i
 - A question **MUST** be split only along a condition that a cited source names.
 - A conflict under the same condition **MUST** lead to `open` with each position and its sources named, and **MUST NOT** be averaged.
 - Every cited page **MUST** have been opened during the run. A search snippet supports nothing.
-- Every month **MUST** carry its origin, and a month from another region **MUST NOT** support a month for the region of the question.
+- Every month **MUST** carry its origin, and a month or a hardiness statement from another region **MUST NOT** support one for the region of the question.
+- A premise of the question that the sources do not carry **MUST** be named.
 - An open part **MUST** name what is missing and where to look for it.
 - The report **MUST** state that it is AI-compiled, and **MUST NOT** present the judgement as reviewed or validated by a human expert.
 - The report **MUST NOT** state that a cut is legally permitted or prohibited, and **MUST** carry the pointer to the hint data where a restriction may apply.
