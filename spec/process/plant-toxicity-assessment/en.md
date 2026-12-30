@@ -81,7 +81,7 @@ Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the s
 
 A test for one toxin, and a conclusion drawn from missing literature, do not state that a plant is harmless. Neither counts toward `not toxic`.
 
-Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`. A main source whose list was read and has no entry for the plant counts as read, and so does CliniTox where it calls the plant non-toxic and the description page was read. Neither counts toward `not toxic`.
+Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`. A main source whose list was read and has no entry for the plant under its accepted name, any synonym, or its genus counts as read, and so does CliniTox where it calls the plant non-toxic and the description page was read. Neither counts toward `not toxic`.
 
 A `toxic` status carries its basis: `corroborated` when three independent sources, at least one of them reliable, each name this subject and this group; otherwise `precautionary`. A genus statement for a single species never counts toward `corroborated`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
 

@@ -60,7 +60,7 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 | `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
-If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`. It counts as read when its list or index was read and has no entry for the plant, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
+If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`. It counts as read when its list or index was read and has no entry for the plant under its accepted name, any synonym, or its genus, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
 
 Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `none`, `unknown` takes a dash):
 
