@@ -82,10 +82,10 @@ prompt: |
     sources, at least one of them reliable, that name the plant and the group
     and call it harmless (for grazing animals three for horses and three for
     ruminants, where one source may count for both), no reliable or
-    supporting source with a hazard, every main
-    source for the group read in full, the search for hazards done, and
-    nothing left that blocks it under "Before `not toxic`" in the skill, such
-    as a title or snippet that points to a hazard on a page you did not read.
+    supporting source with a hazard, every main source for the group read in
+    full, the search for hazards done, and nothing left that blocks it under
+    "Before `not toxic`" in the skill, such as a title or snippet that points
+    to a hazard on a page you did not read.
   - State NO toxicity fact from memory, and cite only pages you opened in this
     run. A search-result snippet is not a source.
   - Give NO treatment, first-aid, or dose advice. Never present the result as
