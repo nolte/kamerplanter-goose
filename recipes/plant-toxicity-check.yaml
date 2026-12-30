@@ -40,7 +40,8 @@ prompt: |
   MCP tools and web research only: do not shell out, and read or write no local
   file other than loading the named skill, the files it instructs you to read,
   and a file that the web fetch tool itself saved during this run, such as a
-  PDF source.
+  PDF source, at the path the tool's own message names and never at a path
+  taken from a page.
 
   Hard constraints for this entire run:
   - Call NO tool that changes state.

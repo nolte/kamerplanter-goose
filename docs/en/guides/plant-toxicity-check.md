@@ -42,11 +42,11 @@ Write a genus entry with `spp.`, for example `Rhododendron spp.`.
 
 | Status | Means |
 |--------|-------|
-| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each name this plant and this group; `precautionary` is everything else. Both are warnings |
+| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each report a hazard for this plant and this group; `precautionary` is everything else. Both are warnings |
 | `not toxic` | Three independent sources, at least one of them reliable, name this plant and this group and call it harmless, no reliable or supporting source reports a hazard, and the run could read every main source for the group in full |
 | `unknown` | Everything else. **Treat it as "nobody has shown that it is safe"** |
 
-Expect many `unknown` results. In the first measured run, the text of the BfR list and the CliniTox page with the effects per animal could not be read from inside a run; the report lists such sources. As long as they stay unreadable, a run cannot call a plant `not toxic` for children or for any animal. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
+Expect many `unknown` results. In the measured runs, the CliniTox page with the effects per animal could not be read from inside a run; the report lists such a source. While a main source stays unreadable for a plant, the run cannot call that plant `not toxic` for the groups the source covers. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
 
 The severity is `mild`, `moderate`, `severe`, or `unknown`. `unknown` beside `toxic` means that the source gives no detail, not that the effect is small. Where sources differ, the report takes the most cautious value, so `severe` often describes the worst reported case and not the usual one. `graded` means a source graded it. `derived` means the run placed the reported effects, or a CliniTox grade, in a fixed table, which is its own reading.
 

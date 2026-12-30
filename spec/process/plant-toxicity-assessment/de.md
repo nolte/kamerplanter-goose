@@ -64,12 +64,12 @@ Eine Quelle vom gleichen Rang wie die verlässliche Klasse ist eine Stelle, dere
 
 ### Was die Hauptquellen abdecken
 
-Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Oberfläche konnte am selben Tag weder den Text des BfR-Dokuments noch die Toxikologieseite von CliniTox lesen, die etwa eine Minute pausiert, bevor sie die Folgen sendet. Ein solcher Lauf berichtet beide als nicht erreichbar, und mehr seiner Ergebnisse bleiben `unknown`.
+Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Oberfläche konnte am selben Tag weder den Text des BfR-Dokuments noch die Toxikologieseite von CliniTox lesen, die etwa eine Minute pausiert, bevor sie die Folgen sendet. Seitdem darf das Rezept eine PDF-Datei öffnen, die das Abrufwerkzeug gespeichert hat, und ein späterer Lauf am selben Tag las die BfR-Liste; die CliniTox-Seite brach weiterhin ab. Ein Lauf berichtet eine solche Quelle als nicht erreichbar, und mehr seiner Ergebnisse bleiben `unknown`.
 
 - **BfR-Liste besonders giftiger Gartenpflanzen** (Bundesanzeiger, BAnz AT 02.07.2021 B4). Für Kleinkinder. Sie führt nur Pflanzen auf, die mittelschwere oder schwere Vergiftungen auslösen können; eine Pflanze, die dort fehlt, ist damit nicht automatisch harmlos.
 - **Informationszentrale gegen Vergiftungen Bonn**, Pflanzenliste. Für Menschen, mit einem Grad je Pflanze, viele Einträge auf Gattungsebene.
 - **CliniTox**, mehrere Seiten je Pflanze oder Gattung. Für Tiere, mit einem Grad je Art, Folgen je Tierart und auf manchen Seiten einem Abschnitt zu Menschen. Eine Pflanze, die es ungiftig nennt, hat nur eine Beschreibungsseite (`_bot`), und das Urteil nennt kein Tier.
-- **ASPCA-Pflanzenliste**. Für Hunde, Katzen und Pferde. Sie sagt über sich selbst, dass sie nicht vollständig ist. Je Tierart gibt es eine vollständige Liste; die allgemeine Übersicht ist auf mehrere Seiten verteilt, und ihre erste Seite enthält nur wenige Pflanzen. Die Website verwendet zwei Adresspfade und leitet zwischen ihnen weiter, und eine Pflanze ohne eigene Seite kann zur allgemeinen Liste führen.
+- **ASPCA-Pflanzenliste**. Für Hunde, Katzen und Pferde. Sie sagt über sich selbst, dass sie nicht vollständig ist. Je Tierart gibt es eine Liste auf einer einzigen Seite; die allgemeine Übersicht ist auf mehrere Seiten verteilt, und ihre erste Seite enthält nur wenige Pflanzen. Die Website verwendet zwei Adresspfade und leitet zwischen ihnen weiter, und eine Pflanze ohne eigene Seite kann zur allgemeinen Liste führen.
 
 ## Status
 
@@ -81,9 +81,9 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 
 Eine Untersuchung auf ein einzelnes Gift und ein Schluss aus fehlender Literatur sagen nicht, dass eine Pflanze harmlos ist. Beide zählen nicht für `not toxic`.
 
-Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`. Eine Hauptquelle, deren Liste gelesen wurde und die Pflanze weder unter dem akzeptierten Namen noch unter einem Synonym oder der Gattung enthält, gilt als gelesen, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`. Eine einzelne Seite einer mehrseitigen Liste ist nicht die Liste.
+Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`. Eine Hauptquelle, deren Liste gelesen wurde und die Pflanze weder unter dem akzeptierten Namen noch unter einem Synonym oder der Gattung enthält, gilt als gelesen, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`. Eine Liste gilt erst als gelesen, wenn sie ganz zu sehen war, bei ASPCA der ganze Teil mit den giftigen Pflanzen; eine einzelne Seite einer mehrseitigen Liste ist nicht die Liste. Hat die Liste einen Eintrag mit eigener Seite, gilt die Quelle erst als gelesen, wenn auch diese Seite gelesen wurde; dort beschriebene Folgen sind eine Gefahr, gleich wie die Liste die Pflanze nennt.
 
-Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diesen Gegenstand und diese Gruppe nennen; sonst `precautionary`. Eine Gattungsaussage zählt für eine einzelne Art nie zu `corroborated`. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
+Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für diesen Gegenstand und diese Gruppe berichten; sonst `precautionary`. Eine Gattungsaussage zählt für eine einzelne Art nie zu `corroborated`. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
 
 Berichtet eine verlässliche Quelle eine Gefahr und andere berichten keine, ist der Status `toxic`, und der Widerspruch wird gezeigt.
 
@@ -96,7 +96,7 @@ Die Skala ist die von Kamerplanter: `none`, `mild`, `moderate`, `severe`. `none`
 Jeder Schweregrad trägt seine Herkunft:
 
 - **`graded`** — eine Quelle hat die Folgen für diese Gruppe eingestuft, und die Tabelle unten übersetzt ihre Skala.
-- **`derived`** — die Quelle gibt keine solche Einstufung, und dieser Prozess hat die berichteten Folgen oder die berichtete Wirksamkeit in die Tabelle eingeordnet. Das ist die eigene Lesart des Laufs, und der Bericht sagt das.
+- **`derived`** — dieser Prozess hat die berichteten Folgen oder die berichtete Wirksamkeit in die Tabelle eingeordnet. Das ist die eigene Lesart des Laufs, und der Bericht sagt das.
 
 | Schweregrad | Berichtete Folgen in der Gruppe | BfR-Kategorie | Bonner Grad | CliniTox-Grad, immer `derived` |
 |-------------|---------------------------------|---------------|-------------|--------------------------------|
@@ -105,11 +105,11 @@ Jeder Schweregrad trägt seine Herkunft:
 | `mild` | Kurz anhaltende Reizung von Mund, Haut oder Darm | — | gering giftig | schwach giftig |
 | `unknown` | Die Quelle sagt nur „giftig“ | — | — | — |
 
-Die Herkunft wird je Quelle entschieden: Eine Quelle, die die Folgen für die Gruppe einstuft, gilt mit ihrem Grad, und die Folgen, die sie beschreibt, werden nicht ein zweites Mal eingeordnet. Folgen, die in keine Zeile passen, nehmen die niedrigste Zeile, die ihren schwersten Teil abdeckt, und der Bericht sagt das. Ein Grad, der zwei Zeilen umfasst, nimmt die höhere. CliniTox stuft ein, **wie wenig von der Pflanze Symptome auslöst**, nicht wie schwer sie sind; deshalb ist sein Grad immer `derived`. Beschreibt dieselbe Seite auch Folgen, entscheiden die Folgen, und der Grad wird daneben berichtet.
+Die Herkunft wird je Quelle entschieden. Stuft eine Quelle die Gruppe ein und beschreibt auch Folgen, wird beides in die Tabelle eingeordnet und das Vorsichtigere genommen: `graded`, wenn der Grad den Ausschlag gab, `derived`, wenn es die Folgen waren; das andere wird daneben berichtet. Bewusstlosigkeit zählt als Koma. Folgen, die in keine Zeile passen, nehmen die niedrigste Zeile, die ihren schwersten Teil abdeckt, und der Bericht sagt das. Ein Grad, der zwei Zeilen umfasst, nimmt die höhere. CliniTox stuft ein, **wie wenig von der Pflanze Symptome auslöst**, nicht wie schwer sie sind; deshalb ist sein Grad immer `derived`. Beschreibt dieselbe CliniTox-Seite auch Folgen und ließ sie sich vollständig lesen, entscheiden die Folgen, und der Grad wird daneben berichtet; nur teilweise gelesene Folgen senken den Schweregrad nie unter den Grad.
 
 Führen Quellen zu unterschiedlichen Schweregraden, wird der vorsichtigere vorgeschlagen, gleich ob `graded` oder `derived`, und jeder abweichende Wert mit seiner Quelle gezeigt. Der Bericht nennt außerdem, wie oft die Quelle den schweren Verlauf gesehen hat, sofern sie das sagt, denn der schlimmste Fall ist selten der übliche.
 
-Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge. Ein CliniTox-Grad mit dem Zusatz „speziesspezifisch“ oder „in Ausnahmefällen“ setzt keinen Schweregrad; das tun die Folgen, und wo sie sich nicht lesen lassen, ist der Schweregrad `unknown`. Dasselbe gilt für „schwach giftig“ und „giftig“, wenn sich die Folgen nicht lesen ließen, denn die fehlende Seite kann Todesfälle beschreiben.
+Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge. Ein CliniTox-Grad mit dem Zusatz „speziesspezifisch“ oder „in Ausnahmefällen“ setzt keinen Schweregrad; das tun die Folgen, und wo sie sich nicht lesen lassen, ist der Schweregrad `unknown`. Dasselbe gilt für „schwach giftig“ und „giftig“, wenn sich die Folgen nicht vollständig lesen ließen, denn die fehlende Seite kann Todesfälle beschreiben.
 
 ## Allergene
 
@@ -117,13 +117,13 @@ Kontakt- und Pollenallergene stehen in eigenen Zeilen, jeweils `yes`, `no` oder 
 
 ## Vergleich mit dem Kamerplanter-Datensatz
 
-Der Vergleich ist optional. Ist der Server erreichbar und die Art im Katalog, zeigt der Bericht die gespeicherten Werte `toxicity` und `allergen_info` neben dem Urteil. Andernfalls ist das Urteil ohne sie vollständig, und der Bericht nennt den Grund: Server nicht erreichbar oder Art nicht im Katalog.
+Der Vergleich ist optional. Ist der Server erreichbar und die Art unter ihrem akzeptierten Namen oder einem Synonym im Katalog, zeigt der Bericht die gespeicherten Werte `toxicity` und `allergen_info` neben dem Urteil. Andernfalls ist das Urteil ohne sie vollständig, und der Bericht nennt den Grund: Server nicht erreichbar oder Art nicht im Katalog.
 
 Ein gespeicherter Wert ist keine Quelle. Er ist das, was geprüft wird, und zählt nie für einen Status.
 
 Ein `toxicity` mit dem Wert `null` und ein fehlendes bedeuten beide „keine Daten“. Der Server liefert es seit `nolte/kamerplanter`-Commit `3652cee4b` vom 2026-08-08 als ausdrückliches `null`; ein älterer Server lässt es weg.
 
-Ein Vorschlag richtet sich an `nolte/kamerplanter` und folgt der Ungleichheit: Eine Gefahr darf aus einer verlässlichen Quelle vorgeschlagen werden und wird als `precautionary` gekennzeichnet; eine gespeicherte Gefahr zu entfernen verlangt die volle Bedingung für `not toxic`. Das ist die Ausnahme von der Regel des Baseline-Prozesses, dass nur drei Quellen eine Korrektur erlauben, und sie gilt nur für das Hinzufügen einer Warnung.
+Ein Vorschlag richtet sich an `nolte/kamerplanter` und folgt der Ungleichheit: Eine Gefahr darf aus einer verlässlichen Quelle vorgeschlagen werden und wird als `precautionary` gekennzeichnet; eine gespeicherte Gefahr zu entfernen verlangt die volle Bedingung für `not toxic`. Ein gespeicherter Schweregrad wird nur gesenkt, wenn jede Hauptquelle vollständig gelesen wurde und keine Quelle den gespeicherten Wert nennt; sonst bleibt er stehen, und der gefundene Wert wird daneben genannt. Das ist die Ausnahme von der Regel des Baseline-Prozesses, dass nur drei Quellen eine Korrektur erlauben, und sie gilt nur für das Hinzufügen einer Warnung.
 
 Das dortige Datenmodell nimmt nicht alles auf, was dieser Prozess berichtet (im Quellcode gelesen am 2026-12-30):
 
@@ -157,8 +157,9 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Gattungsaussage beruht, als `genus level only` kennzeichnen und **DARF NICHT [MUST NOT]** `not toxic` für eine einzelne Art aus einer Gattungsaussage ableiten
 - **MUSS [MUST]** den Namen gegen akzeptierte Namen und Synonyme abgleichen, bevor eine Quelle zählt, und **DARF NICHT [MUST NOT]** eine Quelle zählen, die nur einen mehrdeutigen Trivialnamen nennt
 - **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, solange nicht für Pferde und für Wiederkäuer jeweils drei unabhängige Quellen vorliegen
-- **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen Grad noch Folgen beschreibt
+- **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen verwertbaren Grad noch Folgen beschreibt
 - **MUSS [MUST]** den vorsichtigeren Schweregrad vorschlagen, wo Quellen abweichen, und **MUSS [MUST]** die abweichenden Werte mit ihren Quellen zeigen
+- **DARF NICHT [MUST NOT]** einen niedrigeren Schweregrad als den gespeicherten vorschlagen, solange nicht jede Hauptquelle vollständig gelesen wurde und keine Quelle den gespeicherten Wert nennt
 - **MUSS [MUST]** giftige Teile nennen und **MUSS [MUST]** einen essbaren Teil nennen, der mit ihnen verwechselt werden könnte, ohne den Status zu ändern
 - **MUSS [MUST]** Kontakt- und Pollenallergene getrennt von Vergiftung berichten
 - **MUSS [MUST]** nur Seiten zitieren, die der Lauf geöffnet hat und die ihre Verfasser oder Herausgeber nennen, und **MUSS [MUST]** eine Quelle, die sich nicht öffnen ließ oder die abbrach, als nicht erreichbar oder unvollständig aufführen
@@ -201,7 +202,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - BfR, *Bekanntmachung einer Liste besonders giftiger Gartenpflanzen und einheimischer Pflanzen in der freien Natur*, 19. Mai 2021, [BAnz AT 02.07.2021 B4](https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf): Kategorien 2 und 3 und ihre Definitionen
 - CliniTox, Universität Zürich, [Erläuterungen zu den Graden](https://www.vetpharm.uzh.ch/GIFTDB/PFLANZEN/pfl_erl.htm)
 - Informationszentrale gegen Vergiftungen Bonn, [Pflanzenliste](https://gizbonn.de/giftzentrale-bonn/pflanzen)
-- ASPCA Animal Poison Control, [giftige und ungiftige Pflanzen](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants), mit vollständigen Listen für [Hunde](https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list), [Katzen](https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list) und [Pferde](https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list)
+- ASPCA Animal Poison Control, [giftige und ungiftige Pflanzen](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants), mit je einer Liste auf einer Seite für [Hunde](https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list), [Katzen](https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list) und [Pferde](https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list)
 - `nolte/kamerplanter` bei `cbb627772`: `src/backend/app/domain/models/species.py` (`Toxicity`, `AllergenInfo`), `src/backend/app/common/enums.py` (`ToxicitySeverity`), `src/backend/app/mcp_server/tools/species.py` (`SAFETY_CRITICAL_FIELDS`)
 - Begleitprozess: [Überprüfung der Speziesbaseline](../species-baseline-verification/de.md)
 - Rezeptmechanik: [das Goose-Rezept-Projektmuster](../../goose/recipe-project-pattern/de.md)
