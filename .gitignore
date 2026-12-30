@@ -9,8 +9,11 @@
 # Resume scratch — in-flight skill/agent state per spec/claude/resumable-work/
 /.resume/
 
-# Audit artifacts — findings convert to issues/PRs, the reports stay local
-/.audits/
+# Audit artifacts — findings convert to issues/PRs, the reports stay local.
+# The issue-orchestrate analysis is the exception: it is committed on the feature
+# branch as the reviewable plan and removed again before the PR merges.
+/.audits/*
+!/.audits/issue-orchestrate/
 
 # Goose — session state and local recipe overrides
 .goose/
