@@ -38,6 +38,8 @@ Then, where a group is still open: other poison information centres, veterinary 
 
 **A page counts only when you opened it.** A search snippet shows that a page exists and supports nothing. A page you could not open goes on the "not reachable" list. An abstract counts, marked `abstract only`; a title alone does not. A page that broke off counts only for what it shows, and goes on the same list as incomplete. An abstract or an incomplete page supports a hazard only, never an all-clear.
 
+**What you could not read can still block an all-clear.** A title or snippet that points to a hazard for the plant and the group, or a page of a reliable source about the plant that you could not read in full, supports no warning, but the group cannot be `not toxic`. It is `unknown` unless an opened source makes it `toxic`. Name the page and the hint in the remarks. This does not apply once you opened the page and it shows no hazard.
+
 Classify each opened source:
 
 - **Reliable**: poison information centres for people or animals (such as Pet Poison Helpline), BfR, CliniTox, ASPCA, veterinary faculties, MSD/Merck manuals, peer-reviewed toxicology, or a body whose task is poisoning (say why it counts).
@@ -59,7 +61,7 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 | Status | Condition |
 |--------|-----------|
 | `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each report a hazard for this subject (for a single species, not only its genus, family, parent species, or a variety or cultivar of it; for an `spp.` entry, not only its family or single species of the genus) and this group. For grazing animals: three for horses, or three for ruminants, and the report says for which. Otherwise `precautionary` |
-| `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
+| `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; no unread page or hint blocks it (step 2); every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
 If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so a group that would otherwise be `not toxic` stays `unknown`. A warning from another reliable source stands: the group is `toxic`. A step 2 source counts as read when its list or index was read and has no entry for the plant, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
@@ -94,7 +96,7 @@ Contact allergen and pollen allergen: `yes`, `no` or `unknown`, each with source
 
 ### 6. Compare with the record
 
-Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the accepted name and every synonym from step 1, then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. If you were given a tenant, pass it as `tenant` to both tools: only then do they include the garden's own species. Without one, say that only the shared catalog was compared. If the server rejects the tenant, say so and compare with the shared catalog only. A `null` and an absent field both mean "no data".
+Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the name as given, the accepted name and every synonym from step 1. Leave out `x`, `×`, `subsp.`, `var.`, `spp.` and the author on both sides before you compare: the catalog may hold `Fragaria x ananassa` or `Rhododendron spp.`. A genus entry matches a genus entry only, never a species of the genus. Then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. If you were given a tenant, pass it as `tenant` to both tools: only then do they include the garden's own species. Without one, say that only the shared catalog was compared. If the server rejects the tenant, say so and compare with the shared catalog only. A `null` and an absent field both mean "no data".
 
 Say which name matched, and report every record if several names match. Report a stored `false` as `false (may be the default, not an all-clear)`: the model there defaults to it.
 
