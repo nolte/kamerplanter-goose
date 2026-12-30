@@ -30,7 +30,7 @@ Search with the scientific name and with common names in German and English. Try
 | BfR list of particularly toxic plants | Children | `https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf` |
 | Poison information centre Bonn | People, graded per plant | `https://gizbonn.de/giftzentrale-bonn/pflanzen` |
 | CliniTox, University of Zurich | Animals, graded per species; some pages also cover people | index of scientific names: `https://www.vetpharm.uzh.ch/GIFTDB/indexL.htm` |
-| ASPCA Animal Poison Control | Dogs, cats, horses | `https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants` |
+| ASPCA Animal Poison Control | Dogs, cats, horses | one complete list per animal: `https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list`, `https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list`, `https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list` |
 
 Then, where a group is still open: other poison information centres, veterinary faculties, the MSD/Merck manuals, peer-reviewed toxicology.
 
@@ -60,7 +60,7 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 | `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
-If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`. It counts as read when its list or index was read and has no entry for the plant under its accepted name, any synonym, or its genus, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
+If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`. It counts as read when its list or index was read and has no entry for the plant under its accepted name, any synonym, or its genus, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear. A list counts as read only when you saw all of it, or all of the part where the plant's names would stand; one page of a paged list is not the list.
 
 Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `none`, `unknown` takes a dash):
 
@@ -73,6 +73,7 @@ Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `
 
 - Mark the origin: `graded` for a BfR or Bonn grade, or another source's own outcome grade. `derived` when you placed effects in the table, and always for CliniTox, whose grade says how little of the plant causes symptoms and not how bad they are.
 - Where a CliniTox page describes effects, the effects decide; report its grade beside them.
+- Where the effects on a CliniTox page could not be read, "schwach giftig" and "giftig" set no severity: the missing page may describe deaths. Without another source the severity is `unknown`, and the report shows the grade. "stark giftig" and "sehr stark giftig" still give `severe`.
 - A CliniTox grade marked "speziesspezifisch" or "in Ausnahmefällen" sets no severity. If the effects cannot be read either, the severity is `unknown`.
 - A source that grades the outcome for this group is taken at its grade; do not place its described effects a second time.
 - Effects that fit no row take the lowest row that covers their worst part. Say so.
@@ -156,6 +157,8 @@ Governed by `spec/process/plant-toxicity-assessment/en.md`.
 - CliniTox has several pages per plant: `NNNN_bot.htm` (description, toxic parts, grade) and `NNNN_tox.htm` (effects per animal). The `_tox` page pauses for about a minute after "Hauptwirkstoffe" and then sends the effects. A short timeout cuts it off there without an error. If the effects per animal are missing, the page is incomplete; the `_bot` page still carries the grade. Say so.
 - CliniTox pages cover several plants, and a finding can belong to another one: the cattle finding on the *Hemerocallis* page is about *Narthecium*.
 - A plant that CliniTox calls non-toxic has only the `_bot` page, and the verdict names no animal. It counts for no group.
-- In a headless run on 2026-12-30 the BfR document opened but its text could not be read, and the CliniTox `_tox` page timed out. Report both as not reachable. Never fill the gap from memory.
+- The BfR document is a PDF. The web fetch tool may save it to a file instead of showing its text; read that saved file. If its text still cannot be read, report it as not reachable.
+- In a headless run on 2026-12-30 the CliniTox `_tox` page timed out. Report it as not reachable. Never fill the gap from memory.
+- The ASPCA overview `toxic-and-non-toxic-plants` and its pages per letter are paged (`?page=1` and on), and the first page holds only a few plants. The three lists per animal are not paged and hold a toxic and a non-toxic part.
 - The ASPCA site uses two paths, `/animal-poison-control/` and `/aspca-poison-control/`, and forwards between them. A plant without its own page can show the general list with no error: check that the page names the plant.
 - `get_species_info` returns `toxicity` as an explicit `null` since `nolte/kamerplanter` commit `3652cee4b` (2026-08-08), read in the server's source. An older server leaves the field out.

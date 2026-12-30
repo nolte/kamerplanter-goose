@@ -69,7 +69,7 @@ Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the s
 - **BfR list of particularly toxic garden plants** (Bundesanzeiger, BAnz AT 02.07.2021 B4). For small children. It lists only plants that can cause moderate or severe poisoning, so a plant that is absent from it is not thereby harmless.
 - **Poison information centre Bonn**, plant list. For people, with a grade per plant, many entries at genus level.
 - **CliniTox**, several pages per plant or genus. For animals, with a grade per species, effects per animal, and on some pages a section on people. A plant it calls non-toxic has only a description page (`_bot`), and the verdict names no animal.
-- **ASPCA plant list**. For dogs, cats, and horses. It says about itself that it is not all-inclusive. The site uses two address paths and forwards between them, and a plant without its own page can lead to the general list.
+- **ASPCA plant list**. For dogs, cats, and horses. It says about itself that it is not all-inclusive. It has one complete list per animal; the general overview is paged, and its first page holds only a few plants. The site uses two address paths and forwards between them, and a plant without its own page can lead to the general list.
 
 ## Status
 
@@ -81,7 +81,7 @@ Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the s
 
 A test for one toxin, and a conclusion drawn from missing literature, do not state that a plant is harmless. Neither counts toward `not toxic`.
 
-Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`. A main source whose list was read and has no entry for the plant under its accepted name, any synonym, or its genus counts as read, and so does CliniTox where it calls the plant non-toxic and the description page was read. Neither counts toward `not toxic`.
+Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`. A main source whose list was read and has no entry for the plant under its accepted name, any synonym, or its genus counts as read, and so does CliniTox where it calls the plant non-toxic and the description page was read. Neither counts toward `not toxic`. One page of a paged list is not the list.
 
 A `toxic` status carries its basis: `corroborated` when three independent sources, at least one of them reliable, each name this subject and this group; otherwise `precautionary`. A genus statement for a single species never counts toward `corroborated`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
 
@@ -109,7 +109,7 @@ Origin is decided per source: a source that grades the outcome for the group is 
 
 Where sources lead to different severities, the more cautious one is proposed, whether it is `graded` or `derived`, and every differing value is shown with its source. The report also names how often the source saw the severe outcome, where the source says so, because the worst case is rarely the usual one.
 
-A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report, and so does an effect. A CliniTox grade marked "speziesspezifisch" (depends on the animal species) or "in Ausnahmefällen" (in exceptional cases) sets no severity; the effects do, and where they cannot be read the severity is `unknown`.
+A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report, and so does an effect. A CliniTox grade marked "speziesspezifisch" (depends on the animal species) or "in Ausnahmefällen" (in exceptional cases) sets no severity; the effects do, and where they cannot be read the severity is `unknown`. The same holds for "schwach giftig" and "giftig" where the effects could not be read, because the missing page may describe deaths.
 
 ## Allergens
 
@@ -201,7 +201,7 @@ The report states that the judgement was compiled by an AI from the cited source
 - BfR, *Bekanntmachung einer Liste besonders giftiger Gartenpflanzen und einheimischer Pflanzen in der freien Natur*, 19 May 2021, [BAnz AT 02.07.2021 B4](https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf): categories 2 and 3 and their definitions
 - CliniTox, University of Zurich, [explanation of the grades](https://www.vetpharm.uzh.ch/GIFTDB/PFLANZEN/pfl_erl.htm)
 - Poison information centre Bonn, [plant list](https://gizbonn.de/giftzentrale-bonn/pflanzen)
-- ASPCA Animal Poison Control, [toxic and non-toxic plants](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants)
+- ASPCA Animal Poison Control, [toxic and non-toxic plants](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants), with complete lists for [dogs](https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list), [cats](https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list), and [horses](https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list)
 - `nolte/kamerplanter` at `cbb627772`: `src/backend/app/domain/models/species.py` (`Toxicity`, `AllergenInfo`), `src/backend/app/common/enums.py` (`ToxicitySeverity`), `src/backend/app/mcp_server/tools/species.py` (`SAFETY_CRITICAL_FIELDS`)
 - Companion process: [species baseline verification](../species-baseline-verification/en.md)
 - Recipe mechanics: [the Goose recipe project pattern](../../goose/recipe-project-pattern/en.md)

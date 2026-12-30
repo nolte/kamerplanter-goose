@@ -69,7 +69,7 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 - **BfR-Liste besonders giftiger Gartenpflanzen** (Bundesanzeiger, BAnz AT 02.07.2021 B4). Für Kleinkinder. Sie führt nur Pflanzen auf, die mittelschwere oder schwere Vergiftungen auslösen können; eine Pflanze, die dort fehlt, ist damit nicht automatisch harmlos.
 - **Informationszentrale gegen Vergiftungen Bonn**, Pflanzenliste. Für Menschen, mit einem Grad je Pflanze, viele Einträge auf Gattungsebene.
 - **CliniTox**, mehrere Seiten je Pflanze oder Gattung. Für Tiere, mit einem Grad je Art, Folgen je Tierart und auf manchen Seiten einem Abschnitt zu Menschen. Eine Pflanze, die es ungiftig nennt, hat nur eine Beschreibungsseite (`_bot`), und das Urteil nennt kein Tier.
-- **ASPCA-Pflanzenliste**. Für Hunde, Katzen und Pferde. Sie sagt über sich selbst, dass sie nicht vollständig ist. Die Website verwendet zwei Adresspfade und leitet zwischen ihnen weiter, und eine Pflanze ohne eigene Seite kann zur allgemeinen Liste führen.
+- **ASPCA-Pflanzenliste**. Für Hunde, Katzen und Pferde. Sie sagt über sich selbst, dass sie nicht vollständig ist. Je Tierart gibt es eine vollständige Liste; die allgemeine Übersicht ist auf mehrere Seiten verteilt, und ihre erste Seite enthält nur wenige Pflanzen. Die Website verwendet zwei Adresspfade und leitet zwischen ihnen weiter, und eine Pflanze ohne eigene Seite kann zur allgemeinen Liste führen.
 
 ## Status
 
@@ -81,7 +81,7 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 
 Eine Untersuchung auf ein einzelnes Gift und ein Schluss aus fehlender Literatur sagen nicht, dass eine Pflanze harmlos ist. Beide zählen nicht für `not toxic`.
 
-Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`. Eine Hauptquelle, deren Liste gelesen wurde und die Pflanze weder unter dem akzeptierten Namen noch unter einem Synonym oder der Gattung enthält, gilt als gelesen, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`.
+Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`. Eine Hauptquelle, deren Liste gelesen wurde und die Pflanze weder unter dem akzeptierten Namen noch unter einem Synonym oder der Gattung enthält, gilt als gelesen, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`. Eine einzelne Seite einer mehrseitigen Liste ist nicht die Liste.
 
 Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diesen Gegenstand und diese Gruppe nennen; sonst `precautionary`. Eine Gattungsaussage zählt für eine einzelne Art nie zu `corroborated`. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
 
@@ -109,7 +109,7 @@ Die Herkunft wird je Quelle entschieden: Eine Quelle, die die Folgen für die Gr
 
 Führen Quellen zu unterschiedlichen Schweregraden, wird der vorsichtigere vorgeschlagen, gleich ob `graded` oder `derived`, und jeder abweichende Wert mit seiner Quelle gezeigt. Der Bericht nennt außerdem, wie oft die Quelle den schweren Verlauf gesehen hat, sofern sie das sagt, denn der schlimmste Fall ist selten der übliche.
 
-Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge. Ein CliniTox-Grad mit dem Zusatz „speziesspezifisch“ oder „in Ausnahmefällen“ setzt keinen Schweregrad; das tun die Folgen, und wo sie sich nicht lesen lassen, ist der Schweregrad `unknown`.
+Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge. Ein CliniTox-Grad mit dem Zusatz „speziesspezifisch“ oder „in Ausnahmefällen“ setzt keinen Schweregrad; das tun die Folgen, und wo sie sich nicht lesen lassen, ist der Schweregrad `unknown`. Dasselbe gilt für „schwach giftig“ und „giftig“, wenn sich die Folgen nicht lesen ließen, denn die fehlende Seite kann Todesfälle beschreiben.
 
 ## Allergene
 
@@ -201,7 +201,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - BfR, *Bekanntmachung einer Liste besonders giftiger Gartenpflanzen und einheimischer Pflanzen in der freien Natur*, 19. Mai 2021, [BAnz AT 02.07.2021 B4](https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf): Kategorien 2 und 3 und ihre Definitionen
 - CliniTox, Universität Zürich, [Erläuterungen zu den Graden](https://www.vetpharm.uzh.ch/GIFTDB/PFLANZEN/pfl_erl.htm)
 - Informationszentrale gegen Vergiftungen Bonn, [Pflanzenliste](https://gizbonn.de/giftzentrale-bonn/pflanzen)
-- ASPCA Animal Poison Control, [giftige und ungiftige Pflanzen](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants)
+- ASPCA Animal Poison Control, [giftige und ungiftige Pflanzen](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants), mit vollständigen Listen für [Hunde](https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list), [Katzen](https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list) und [Pferde](https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list)
 - `nolte/kamerplanter` bei `cbb627772`: `src/backend/app/domain/models/species.py` (`Toxicity`, `AllergenInfo`), `src/backend/app/common/enums.py` (`ToxicitySeverity`), `src/backend/app/mcp_server/tools/species.py` (`SAFETY_CRITICAL_FIELDS`)
 - Begleitprozess: [Überprüfung der Speziesbaseline](../species-baseline-verification/de.md)
 - Rezeptmechanik: [das Goose-Rezept-Projektmuster](../../goose/recipe-project-pattern/de.md)

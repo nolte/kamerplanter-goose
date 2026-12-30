@@ -38,8 +38,9 @@ prompt: |
   "{{ species }}". Write the report in {{ report_language }}, and keep the
   status, basis, severity, and origin values in English. Read-only run. Use
   MCP tools and web research only: do not shell out, and read or write no local
-  file other than loading the named skill and the files it instructs you to
-  read.
+  file other than loading the named skill, the files it instructs you to read,
+  and a file that the web fetch tool itself saved during this run, such as a
+  PDF source.
 
   Hard constraints for this entire run:
   - Call NO tool that changes state.
