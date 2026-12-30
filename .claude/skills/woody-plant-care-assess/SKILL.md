@@ -56,9 +56,9 @@ Search in German and in English, with the scientific and the common name. Search
 - A source that is not counted neither supports nor blocks a decision. Name it in the remarks at most.
 - The publisher decides the kind. Where the page names an author from a main institution, writing in that role, the author's institution decides. In doubt take the lower kind.
 - **A page counts only when you opened it and read the passage.** A search snippet supports nothing. A page you could not open goes on the "not reachable" list.
-- A PDF counts when its text was read. The web fetch tool may save it to a file; read that file. In tables and columns, check that the passage belongs to your plant: extracted text mixes neighbouring columns. An archived copy counts; say that it is one.
+- A PDF counts when its text was read. The web fetch tool may save it to a file; read that file. In tables and columns, check that the passage belongs to your plant: extracted text mixes neighbouring columns. An archived copy counts; say that it is one. A page or article you read only in part, or only as an abstract, counts for the passages you saw; mark it.
 - ZTV-Baumpflege (FLL) is sold, not published freely. A page that quotes it is a source of its own kind. Never write "according to ZTV-Baumpflege" unless you read the standard.
-- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution, author or site operator. Compare the wording of the sources that agree before you count them. A source that only reports what others say counts once, together with them. If an institution contradicts itself on a part, report both statements and count it for neither side of that part.
+- Two sources are one when one quotes the other, both repeat a common text, or both come from the same institution, author or site operator. Compare the wording of the sources that agree before you count them. A source that only reports what others say counts once, together with them. A joint trial and a report on it by one of its sites are one source; that site's own separate trial is another. If an institution contradicts itself on a part, report both statements and count it for neither side of that part.
 
 ### 4. Record what each source says
 
@@ -66,7 +66,7 @@ Per source: the plant it names (species, genus, group, cultivar), the region it 
 
 A source that does not mention a point says nothing about it. Silence is neither agreement nor contradiction.
 
-**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. The same holds inside a species: a general statement supports a question about young trees, a cultivar group or grafted plants, marked `general statement`, unless a source names an exception, and at least one of the three sources must speak about exactly those plants.
+**Species and group.** A statement about a group supports a judgement on a species that belongs to it, marked `group level`; at least one of the three sources must name the species or its genus. A statement about one species never supports a judgement on its whole group: judge the species named and leave the group open. A species result does contradict a group statement that claims to hold for every member. The same holds inside a species: a general statement supports a question about young trees, a cultivar group or grafted plants, marked `general statement`, unless a source names an exception, and at least one of the three sources must speak about exactly those plants.
 
 **Region.** For timing in the plant's year, strength and resprouting, sources from any temperate region count; name their region. For months and for winter hardiness, only sources for the region of the question, or for a climate the source itself equates with it, count.
 
@@ -78,7 +78,7 @@ A source that does not mention a point says nothing about it. Silence is neither
 
 ### 5. Split, then judge
 
-**Split first.** Where a cited source names the condition that explains a difference, make one part per value of that condition and judge each on its own. Cite the source of the condition. A condition that no source names is your guess: keep one part. A reason can be such a condition: "do not prune in winter, or you lose the flowers" speaks about the goal flowers, and not about the health of the plant. A ban without a reason holds for every goal.
+**Split first.** Where a cited source names the condition that explains a difference, make one part per value of that condition and judge each on its own. Cite the source of the condition. For a long list of cultivars, judge whether the answer depends on the cultivar, then only the cultivars the question names. A condition that no source names is your guess: keep one part. A reason can be such a condition: "do not prune in winter, or you lose the flowers" speaks about the goal flowers, and not about the health of the plant. A ban without a reason holds for every goal.
 
 **Then give each part a level**, as `species-baseline-verify` defines them:
 
