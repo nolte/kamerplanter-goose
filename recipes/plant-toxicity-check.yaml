@@ -17,6 +17,14 @@ parameters:
       Vitis vinifera". Write a genus entry with "spp.", for example
       "Rhododendron spp.". A common name is not accepted.
 
+  - key: tenant
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      Garden whose own catalog entries are compared too, as its tenant name.
+      Leave empty to compare with the shared catalog only.
+
   - key: report_language
     input_type: string
     requirement: optional
@@ -72,7 +80,8 @@ prompt: |
   - Report a missing or unsupported value as `unknown`, never as not toxic.
     Report `not toxic` only under the skill's full condition: three independent
     sources, at least one of them reliable, that name the plant and the group
-    and call it harmless, no reliable or supporting source with a hazard, and
+    and call it harmless (for grazing animals three for horses and three for
+    ruminants, where one source may count for both), no reliable or supporting source with a hazard, and
     every main source for the group read in full.
   - State NO toxicity fact from memory, and cite only pages you opened in this
     run. A search-result snippet is not a source.
@@ -93,7 +102,8 @@ prompt: |
   service itself does not answer, the result is `name lookup not reachable`.
 
   Step 3 — Compare with the record.
-  Follow the skill's comparison step. If the Kamerplanter server or one of its
+  Follow the skill's comparison step for the tenant "{{ tenant }}"; if that is
+  empty, compare with the shared catalog only and say so. If the Kamerplanter server or one of its
   tools is not available, name the tool, write "server not reachable" in the
   report, and continue. The judgement does not depend on it.
 

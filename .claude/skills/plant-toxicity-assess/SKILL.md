@@ -58,13 +58,13 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 
 | Status | Condition |
 |--------|-----------|
-| `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each report a hazard for this subject (for a single species, not only its genus, family, or parent species; for an `spp.` entry, not only its family or single species of it) and this group. For grazing animals: three for horses, or three for ruminants, and the report says for which. Otherwise `precautionary` |
+| `toxic` | One reliable source reports a hazard. Basis `corroborated` when three independent sources, at least one of them reliable, each report a hazard for this subject (for a single species, not only its genus, family, parent species, or a variety or cultivar of it; for an `spp.` entry, not only its family or single species of the genus) and this group. For grazing animals: three for horses, or three for ruminants, and the report says for which. Otherwise `precautionary` |
 | `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
 If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so a group that would otherwise be `not toxic` stays `unknown`. A warning from another reliable source stands: the group is `toxic`. A step 2 source counts as read when its list or index was read and has no entry for the plant, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
 
-A list has an entry for the plant when it names one of these: the accepted name, a synonym, the genus, the genus of a synonym, the family as a whole (not the family field of another plant's entry), the species of a variety or subspecies, any species of the genus for an `spp.` entry, or a German or English common name of the plant. A near spelling of one of them counts too; lists contain misspelled names. If you are not sure, it is an entry. An entry that reports a hazard and that you cannot tie to the plant for certain blocks `not toxic`, supports no warning, and goes into a remark.
+A list has an entry for the plant when it names one of these: the accepted name, a synonym, the genus, the genus of a synonym, the family as a whole (not the family field of another plant's entry), the species of a variety or subspecies, a variety, subspecies or cultivar of the species, any species of the genus for an `spp.` entry, or a German or English common name of the plant. A near spelling of one of them counts too; lists contain misspelled names. If you are not sure, it is an entry. An entry that reports a hazard and that you cannot tie to the plant for certain blocks `not toxic`, supports no warning, and goes into a remark.
 
 Where a list entry has its own page, open it too; the source is read only then, and effects described there are a hazard even where the list says "ungiftig". A list counts as read only when you saw all of it; one page of a paged list is not the list. For the ASPCA lists the whole part "Plants Toxic to …", up to the heading "Plants Non-Toxic to …", is enough to look for a hazard. They are sorted by common name, so check the scientific name of every entry. The fetch tool shows only the first part of a long page, summarises the next and drops the rest. A summary, or an answer about the page, is not reading it. Call the tool again with the same address and an `offset` where the shown text ended, step by step, until you saw the end marker yourself: for ASPCA the heading "Plants Non-Toxic to …", for the other lists the last entry. Start each time a little before the last entry you saw, so that this entry appears again, and ignore a larger `offset` that the tool suggests. With a gap between two parts, or without the end marker, the list was not read in full.
 
@@ -85,7 +85,7 @@ Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `
 - Effects that fit no row take the row whose effects are as grave as their worst part, and in doubt the higher one. Say so.
 - A grade that spans two rows takes the higher one.
 - Where sources differ, take the more cautious severity, graded or derived, and list the others with their sources. Add how often the severe outcome was seen, and under which condition ("after very large amounts"), where the source says it.
-- Where a step 2 source that covers the group, or the page that set the severity, could not be read in full, say that the true value may be higher. Where a supporting source reports a graver effect, name it in the remarks.
+- Where a step 2 source that covers the group, or the page that set the severity, could not be read in full, say that the true value may be higher, unless it is already `severe`. Where a supporting source reports a graver effect, name it in the remarks.
 - Edible parts change nothing. Name the toxic part, and beside it the edible one that could be confused with it. Where the toxic part is itself food for people, say so.
 
 ### 5. Read allergens apart
@@ -94,11 +94,11 @@ Contact allergen and pollen allergen: `yes`, `no` or `unknown`, each with source
 
 ### 6. Compare with the record
 
-Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the accepted name and every synonym from step 1, then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. A `null` and an absent field both mean "no data".
+Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the accepted name and every synonym from step 1, then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. If you were given a tenant, pass it as `tenant` to both tools: only then do they include the garden's own species. Without one, say that only the shared catalog was compared. A `null` and an absent field both mean "no data".
 
 Say which name matched, and report every record if several names match. Report a stored `false` as `false (may be the default, not an all-clear)`: the model there defaults to it.
 
-If the server does not answer or the species is not in the shared catalog that `list_species` returns, name that as the result of this step and keep the judgement.
+If the server does not answer or the species is not in the catalog that `list_species` returns, name that as the result of this step and keep the judgement.
 
 A stored value is what is being checked. **It is never a source.**
 
@@ -137,7 +137,7 @@ Then per species:
 - Disagreements: <value and source each, or none>
 - Remarks: <evidence that does not count and why, or none>
 - Not reachable or incomplete: <sources, or none>
-- Kamerplanter record: <stored value, "no data", "not in the shared catalog", or "server not reachable">
+- Kamerplanter record: <stored value, "no data", "not in the shared catalog", "not in the catalog of tenant <name>", or "server not reachable">
 - Proposal: <...>
 ```
 
@@ -146,7 +146,7 @@ Number the sources and list each once with its address, below the last species.
 ## Hard rules
 
 - **Never** report a missing, `null` or unsupported value as not toxic. It is `unknown`.
-- **Never** report `not toxic` with fewer than three independent sources that name the plant and the group.
+- **Never** report `not toxic` with fewer than three independent sources that name the plant and the group; for grazing animals, three for horses and three for ruminants.
 - **Never** state a toxicity fact from recall, and never cite a page you did not open.
 - **Never** give treatment, first-aid or dose advice, and never say how long someone may wait.
 - **Never** describe the result as verified, confirmed safe or cleared, or as the opinion of a professional.

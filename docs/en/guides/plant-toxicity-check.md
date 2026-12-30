@@ -34,6 +34,7 @@ goose run --recipe plant-toxicity-check \
 | Parameter | Required | Effect when omitted |
 |-----------|:--------:|---------------------|
 | `species` | yes | — |
+| `tenant` | no | only the shared catalog is compared, not species your garden added itself |
 | `report_language` | no | the report is written in English |
 
 Write a genus entry with `spp.`, for example `Rhododendron spp.`.
