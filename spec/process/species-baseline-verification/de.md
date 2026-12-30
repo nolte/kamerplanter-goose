@@ -162,7 +162,7 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - **DARF NICHT [MUST NOT]** einen botanischen Wert aus der Erinnerung behaupten; jede Aussage wird entweder aus dem Datensatz gelesen und gekennzeichnet oder recherchiert und belegt
 - **MUSS [MUST]** vor einer vorgeschlagenen Korrektur drei unabhängige, einander nicht zitierende Quellen verlangen und **MUSS** bei jeder niedrigeren Konfidenz den erfassten Wert stehen lassen
 - **MUSS [MUST]** jedem Befund die Konfidenzstufe und die Quellen beifügen
-- **MUSS [MUST]** ein in `get_species_info` fehlendes Feld als unbefüllt melden und **DARF NICHT** Abwesenheit als negative Tatsache behandeln — insbesondere **DARF NICHT** eine Pflanze als ungiftig melden, weil `toxicity` fehlt oder `null` ist
+- **MUSS [MUST]** ein in `get_species_info` fehlendes Feld als unbefüllt melden und **DARF NICHT** Abwesenheit als negative Tatsache behandeln — insbesondere **DARF NICHT** eine Pflanze als ungiftig melden, weil `toxicity` fehlt oder `null` ist, und **MUSS** ein gespeichertes `false` in `toxicity` oder `allergen_info` als möglichen Standardwert und nicht als Entwarnung berichten
 - **MUSS [MUST]** die Frage, ob eine Pflanze giftig ist, und jeden Zweifel an einem gespeicherten `toxicity` oder `allergen_info` an die [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md) verweisen
 - **MUSS [MUST]** bei mehreren `growing_periods[]` die zutreffende Periode wählen, bevor eine Beobachtung gegen `direct_sow_months` oder `harvest_months` beurteilt wird
 - **MUSS [MUST]** `sowing_depth_cm` gegen `light_germination` prüfen und den Widerspruch „vergrabener Lichtkeimer" als Befund hohen Schweregrads melden
@@ -183,7 +183,7 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - [ ] Jeder Befund trägt eine Konfidenzstufe und seine Quellen
 - [ ] Keine Korrektur wird unterhalb der Stufe *gesichert* vorgeschlagen
 - [ ] Fehlende Felder werden als unbefüllt gemeldet und getrennt von bestandenen Prüfungen geführt
-- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden oder als `null` gelieferten `toxicity`-Feldes als ungiftig
+- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden, als `null` gelieferten oder standardmäßig auf `false` stehenden `toxicity`-Werts als ungiftig
 - [ ] Eine Art mit mehreren `growing_periods[]` wird gegen die zutreffende Periode beurteilt, nicht gegen die Vereinigung
 - [ ] Jeder `get_sowing_calendar`-Aufruf übergibt `query`
 - [ ] Frostbezogene Zeitaussagen zitieren `last_frost_date` oder `eisheilige_date` der Instanz

@@ -162,7 +162,7 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - **MUST NOT** assert a botanical value from recall; every claim is either read from the record and labelled, or researched and cited
 - **MUST** require three independent, non-quoting sources before proposing a correction, and **MUST** leave the recorded value in place at any lower confidence
 - **MUST** attach the confidence level and the sources to every finding
-- **MUST** report a field absent from `get_species_info` as unpopulated, and **MUST NOT** treat absence as a negative fact — in particular **MUST NOT** report a plant as non-toxic because `toxicity` is missing or `null`
+- **MUST** report a field absent from `get_species_info` as unpopulated, and **MUST NOT** treat absence as a negative fact — in particular **MUST NOT** report a plant as non-toxic because `toxicity` is missing or `null`, and **MUST** report a stored `false` in `toxicity` or `allergen_info` as possibly the default and not an all-clear
 - **MUST** refer a question of whether a plant is toxic, and any doubt about a stored `toxicity` or `allergen_info`, to [plant toxicity assessment](../plant-toxicity-assessment/en.md)
 - **MUST** select the applicable entry from `growing_periods[]` before judging any observation against `direct_sow_months` or `harvest_months`, when more than one period exists
 - **MUST** check `sowing_depth_cm` against `light_germination` and report the light-germinator-buried contradiction as a high-severity finding
@@ -183,7 +183,7 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - [ ] Every finding carries a confidence level and its sources
 - [ ] No correction is proposed below the *established* level
 - [ ] Absent fields are reported as unpopulated and listed separately from passed checks
-- [ ] No run reports a plant as non-toxic on the basis of a missing or `null` `toxicity` field
+- [ ] No run reports a plant as non-toxic on the basis of a missing, `null`, or default `false` `toxicity` value
 - [ ] A species with multiple `growing_periods[]` is judged against the applicable period, not the union
 - [ ] Every `get_sowing_calendar` call passes `query`
 - [ ] Frost-relative timing claims cite the instance's own `last_frost_date` or `eisheilige_date`
