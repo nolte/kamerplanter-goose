@@ -95,5 +95,14 @@ none
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| Fourteen rule gaps (source classes, acceptable versus better, conditional bans, partial reads, joint trials and others) | P4 research agents | fixed directly | 16d047e^ and its parent; applied to the eight questions | none |
+| Foreign hardiness ratings, joint trials, group against species, conflicting months, derived months in proposals, GBIF synonyms, and five minor ones | diff review @ a7bdbb6 | fixed directly | `species/match?name=Abelia grandiflora` answers SYNONYM of *Abelia chinensis*, WCVP answers ACCEPTED; the others by reading the two rules against each other | none |
+| Group statements that no longer block, cultivar of a genus, record wider than the plant, suitable month, open-ended start | diff review @ 16d047e | fixed directly | rule text against the named case | none |
+| Proposal wording for a cultivar when nothing was compared | diff review @ 5137c5f | fixed directly | SKILL.md step 7 | none |
 
 ## Dispatch log
+
+- P1: `nolte-shared:spec`.
+- P2, P3: no matching specialised agent — generalist remediation; recipe checked by `nolte-goose:recipe-audit`, no findings.
+- P4: four `general-purpose` research agents; load-bearing quotes checked again against the live pages.
+- Diff review: one independent read-only agent, three passes.

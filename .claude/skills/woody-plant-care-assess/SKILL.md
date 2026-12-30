@@ -119,7 +119,7 @@ If the server does not answer or the plant is not in the catalog, name that as t
 
 Where the record covers more plants than you judged (you judged a cultivar, or a genus that is now part of a larger one), show the stored value, say that the judgement holds for the judged plant only, and propose no change to the record's own value.
 
-A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived and no main or supporting source for the region names a month that leaves it out; otherwise propose the timing without a month. For an open part write "no proposal; the stored value stands". If nothing could be compared, write what the record should hold for each decided part, and that the stored value is unknown.
+A stored value is what is being checked. **It is never a source.** Propose a correction, directed at `nolte/kamerplanter`, only for a `decided` part. A derived month may stand in it when the proposal calls it derived and no main or supporting source for the region names a month that leaves it out; otherwise propose the timing without a month. For an open part write "no proposal; the stored value stands". If nothing could be compared, write what the record should hold for each decided part, and that the stored value is unknown; for a cultivar, or a genus that is now part of a larger one, say instead that the value holds for the judged plant only.
 
 ### 8. Report
 
