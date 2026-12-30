@@ -15,7 +15,9 @@ For the cycle type and the sowing, bloom, harvest and dormancy windows, use `pla
 
 Measured 2026-08-07: `mcp__kamerplanter__get_species_info` returns **only the populated fields**, and the set differs per species. `Allium porrum` came back with 23 fields including a full `seed_profile`; `Spathiphyllum wallisii` with 18 and no `seed_profile` at all.
 
-**Neither carried `toxicity`, although the tool's own description advertises it.** Whether the field is unpopulated or unexposed is unresolved. Until it is, never report a plant as non-toxic because the field is missing — that is how someone is told a peace lily is safe around cats.
+**Neither carried `toxicity`: it was unpopulated for both.** Since `nolte/kamerplanter` commit `3652cee4b` (2026-08-08) the server returns four fields as an explicit `null` instead of leaving them out: `toxicity`, `toxicity_severity`, `allergen_info` and `allows_harvest`. This was read in the server's source; the live instance was not measured again. A `null` and an absent field mean the same: no data. Never report a plant as non-toxic because of either — that is how someone is told a peace lily is safe around cats.
+
+**Whether a plant is toxic is not judged here.** Refer the question, and any doubt about a stored `toxicity` or `allergen_info` value, to `plant-toxicity-assess`. Report a stored `false` in either field as `false (may be the default, not an all-clear)`: the model defaults to it, so it does not show that anyone checked.
 
 Measured absent on both species, so their checks cannot run at all: `photosynthesis_type`, `light_compensation_point_ppfd_*`, `shade_tolerance`, `salt_tolerance_*`, `waterlogging_tolerance`, `soil_ph_preference`, `effective_root_depth_cm`, `climacteric`, `harvested_part`, `harvest_pattern`, `propagation_configs`, `allergen_info`, `cycle_type`. Report these as *not run*, never as *passed*.
 
@@ -96,7 +98,7 @@ Rank by consequence: a value that would cause a failed sowing, a dead plant, or 
 
 - **Never** assert a botanical value from recall. Read it and label it, or research it and cite it.
 - **Never** propose a correction below *established*. Report the doubt and leave the value.
-- **Never** read a missing field as a negative fact. In particular, **never** report a plant as non-toxic because `toxicity` is absent.
+- **Never** read a missing field as a negative fact. In particular, **never** report a plant as non-toxic because `toxicity` is absent or `null`; refer the question to `plant-toxicity-assess`.
 - **Never** judge an observation against the union of `growing_periods[]` when more than one exists.
 - **Never** call `mcp__kamerplanter__get_sowing_calendar` without `query`.
 - **Never** substitute a frost date for a `null` one.

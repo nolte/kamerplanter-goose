@@ -95,6 +95,7 @@ prompt: |
   | Fields absent | the ones whose checks could not run, by name |
   | Cycle | botanical, and cultivated where it differs |
   | Frost anchors | last_frost_date, eisheilige_date, first_frost_date or "unanchored" |
+  | Toxicity | stored `toxicity` and `allergen_info`, or "no data"; mark a stored false as "false (may be the default, not an all-clear)"; always add "not judged here, run plant-toxicity-check with <scientific name>" |
   | Findings | count by severity |
 
   Then, in order: each finding with its confidence and sources; the checks that

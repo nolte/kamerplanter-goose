@@ -109,5 +109,6 @@ REVIEW: fail — <the single most severe blocker>
 - **Never** restate a recipe-mechanics rule — extension blocks, `env_keys`, `-apply` suffixes, working-directory declarations belong to `tests/validate_recipes.py` and `spec/goose/recipe-project-pattern/`. Route a mechanics defect there as a proposed check.
 - **Never** treat an ID from `AUDIENCES.md` as a persona; those describe who consumes this repository, not the growing situation advice lands in.
 - Route a data-quality finding about the pest or species catalogs to `pest-pressure-assess` or `species-baseline-verify` rather than resolving it here.
+- Refer a question of whether a plant is toxic to people or animals to `plant-toxicity-assess`. Report a missing or unsupported toxicity claim as a finding; do not supply the answer in the review.
 
 Governed by `spec/process/grower-persona-review/en.md`.

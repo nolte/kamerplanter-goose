@@ -99,6 +99,7 @@ plugins:
             Garden review: Gartenrückschau
             Season review: Saisonrückschau
             Species baseline check: Artdaten-Prüfung
+            Plant toxicity check: Giftigkeitsprüfung
             Diary analysis queue: Tagebuch-Analyse-Queue
             Domain review: Persona-Review
             Provider surface check: Provider-Werkzeuge prüfen
@@ -184,6 +185,7 @@ nav:
       - Garden review: en/guides/garden-review.md
       - Season review: en/guides/season-review.md
       - Species baseline check: en/guides/species-baseline-check.md
+      - Plant toxicity check: en/guides/plant-toxicity-check.md
       - Diary analysis queue: en/guides/diary-analysis-queue.md
       - Domain review: en/guides/domain-review.md
       - Provider surface check: en/guides/provider-surface-check.md

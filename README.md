@@ -86,6 +86,7 @@ goose run --recipe <name> --explain        # what this one needs, before it cost
 | `nutrient-imbalance-check` | no | Is this plant underfed, overfed, or unable to take up what it already has? |
 | `pest-pressure-check` | no | Does this pest or disease suspicion actually hold up? |
 | `species-baseline-check` | no | Is what we know about this species plausible in the first place? |
+| `plant-toxicity-check` | no | Is this plant a danger to children, dogs, cats, or grazing animals? |
 | `plant-master-data-check` | no | Which plants are missing the records an answer would need? |
 | `domain-review` | writes a report file | How does a recipe read to an experienced grower? |
 | `diary-photo-analysis-apply` | **yes** | Looks at the photos in one diary entry and writes back what it found |
