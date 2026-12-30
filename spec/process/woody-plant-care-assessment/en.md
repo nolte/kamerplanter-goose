@@ -66,7 +66,7 @@ A question is `decided` when all its parts are, `partly decided` when some are, 
 
 ### Species and group
 
-A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group. A group statement that names neither the species nor its genus does not contradict sources that do. The same holds inside a species for young trees, cultivar groups, and grafted plants.
+A statement about a group supports a judgement on a species that belongs to it, marked `group level`, and at least one of the three sources has to name the species or its genus. A statement about one species does not support a judgement on its group. A group statement that names neither the species nor its genus does not contradict a judgement that three independent sources naming them carry. Where the judgement needs a group-level source to reach three, a contrary group statement contradicts it. The same holds inside a species for young trees, cultivar groups, and grafted plants. For a genus with a cultivar name, at least one source has to name the cultivar, its species, or its cultivar group.
 
 ### Acceptable and better
 
@@ -78,7 +78,7 @@ A point in the plant's year, such as "right after flowering" or "before bud brea
 
 Every month carries one origin:
 
-- `stated`: a source for the region of the question names it. Only these count toward a confidence level for months. One whose months leave out the shared month contradicts it, unless it names a condition.
+- `stated`: a source for the region of the question names it. Only these count toward a confidence level for months. One whose months leave out the shared month contradicts it, unless it names a condition, or merely prefers another month when the question is only whether this one is suitable.
 - `UK`, `US`, or another foreign region: shown, and never carried over.
 - `derived`: calculated from a decided timing and a sourced flowering or harvest period. It is not evidence and has no confidence level of its own.
 
@@ -88,7 +88,7 @@ Work off the ground, on large limbs, on deadwood over a path or a seat, or on a 
 
 ## Comparison with the Kamerplanter record
 
-Where the server is reachable, the report shows the stored fields that bear on the question beside the judgement. A stored value is what is being checked and never a source. A correction is proposed only for a decided part. A month with the origin `derived` can be part of a proposal when it is named as derived and no source for the region names a month that leaves it out.
+Where the server is reachable, the report shows the stored fields that bear on the question beside the judgement. A stored value is what is being checked and never a source. A correction is proposed only for a decided part, and never for a record that covers more plants than the judged one. A month with the origin `derived` can be part of a proposal when it is named as derived and no source for the region names a month that leaves it out.
 
 ## Output and boundaries
 

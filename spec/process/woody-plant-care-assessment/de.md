@@ -66,7 +66,7 @@ Eine Frage ist `decided`, wenn alle ihre Teile es sind, `partly decided`, wenn e
 
 ### Art und Gruppe
 
-Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe. Eine Gruppenaussage, die weder die Art noch ihre Gattung nennt, widerspricht Quellen nicht, die es tun. Dasselbe gilt innerhalb einer Art für junge Bäume, Sortengruppen und veredelte Pflanzen.
+Eine Aussage über eine Gruppe stützt ein Urteil über eine Art, die zu ihr gehört, mit dem Vermerk `group level`, und mindestens eine der drei Quellen muss die Art oder ihre Gattung nennen. Eine Aussage über eine Art stützt kein Urteil über ihre Gruppe. Eine Gruppenaussage, die weder die Art noch ihre Gattung nennt, widerspricht einem Urteil nicht, das drei unabhängige Quellen tragen, die sie nennen. Braucht das Urteil eine Quelle auf Gruppenebene, um auf drei zu kommen, widerspricht ihm eine gegenteilige Gruppenaussage. Dasselbe gilt innerhalb einer Art für junge Bäume, Sortengruppen und veredelte Pflanzen. Bei einer Gattung mit Sortennamen muss mindestens eine Quelle die Sorte, ihre Art oder ihre Sortengruppe nennen.
 
 ### Möglich und besser
 
@@ -78,7 +78,7 @@ Ein Punkt im Pflanzenjahr wie "direkt nach der Blüte" oder "vor dem Austrieb" g
 
 Jeder Monat trägt eine Herkunft:
 
-- `stated`: Eine Quelle für die Region der Frage nennt ihn. Nur diese zählen für eine Vertrauensstufe der Monate. Lässt eine davon den gemeinsamen Monat aus, widerspricht sie ihm, außer sie nennt eine Bedingung.
+- `stated`: Eine Quelle für die Region der Frage nennt ihn. Nur diese zählen für eine Vertrauensstufe der Monate. Lässt eine davon den gemeinsamen Monat aus, widerspricht sie ihm, außer sie nennt eine Bedingung oder zieht nur einen anderen Monat vor, während die Frage nur lautet, ob dieser geeignet ist.
 - `UK`, `US` oder eine andere fremde Region: wird gezeigt und nie übertragen.
 - `derived`: aus einem entschiedenen Zeitpunkt und einer belegten Blüte- oder Erntezeit berechnet. Er ist kein Beleg und hat keine eigene Vertrauensstufe.
 
@@ -88,7 +88,7 @@ Arbeiten in der Höhe, an starken Ästen, an Totholz über einem Weg oder Sitzpl
 
 ## Vergleich mit dem Kamerplanter-Datensatz
 
-Ist der Server erreichbar, zeigt der Bericht die gespeicherten Felder, die die Frage betreffen, neben dem Urteil. Ein gespeicherter Wert ist das, was geprüft wird, und nie eine Quelle. Eine Korrektur wird nur für einen entschiedenen Teil vorgeschlagen. Ein Monat mit der Herkunft `derived` kann Teil eines Vorschlags sein, wenn er als abgeleitet benannt ist und keine Quelle für die Region einen Monat nennt, der ihn auslässt.
+Ist der Server erreichbar, zeigt der Bericht die gespeicherten Felder, die die Frage betreffen, neben dem Urteil. Ein gespeicherter Wert ist das, was geprüft wird, und nie eine Quelle. Eine Korrektur wird nur für einen entschiedenen Teil vorgeschlagen und nie für einen Datensatz, der mehr Pflanzen umfasst als die beurteilte. Ein Monat mit der Herkunft `derived` kann Teil eines Vorschlags sein, wenn er als abgeleitet benannt ist und keine Quelle für die Region einen Monat nennt, der ihn auslässt.
 
 ## Ausgabe und Grenzen
 
