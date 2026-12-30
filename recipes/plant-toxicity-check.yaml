@@ -70,8 +70,8 @@ prompt: |
   - Report a missing or unsupported value as `unknown`, never as not toxic.
     Report `not toxic` only under the skill's full condition: three independent
     sources, at least one of them reliable, that name the plant and the group
-    and call it harmless, no source with a hazard, and no main source for the
-    group left unread.
+    and call it harmless, no reliable or supporting source with a hazard, and
+    every main source for the group read in full.
   - State NO toxicity fact from memory, and cite only pages you opened in this
     run. A search-result snippet is not a source.
   - Give NO treatment, first-aid, or dose advice. Never present the result as

@@ -44,7 +44,7 @@ Schreibe einen Gattungseintrag mit `spp.`, zum Beispiel `Rhododendron spp.`.
 | Status | Bedeutung |
 |--------|-----------|
 | `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diese Pflanze und diese Gruppe nennen; alles andere ist `precautionary`. Beides sind Warnungen |
-| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen diese Pflanze und diese Gruppe und bezeichnen sie als harmlos, keine berichtet eine Gefahr, und der Lauf konnte jede wichtige Quelle für die Gruppe lesen |
+| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen diese Pflanze und diese Gruppe und bezeichnen sie als harmlos, keine verlässliche oder stützende Quelle berichtet eine Gefahr, und der Lauf konnte jede Hauptquelle für die Gruppe vollständig lesen |
 | `unknown` | Alles andere. **Lies es als „niemand hat gezeigt, dass sie unbedenklich ist“** |
 
 Rechne mit vielen Ergebnissen `unknown`. Im ersten gemessenen Lauf ließen sich der Text der BfR-Liste und die CliniTox-Seite mit den Folgen je Tierart aus einem Lauf heraus nicht lesen; der Bericht führt solche Quellen auf. Solange sie nicht lesbar sind, kann ein Lauf keine Pflanze für Kinder oder für Tiere als `not toxic` einstufen. Eine Pflanze, die in einer Liste giftiger Pflanzen fehlt, ist damit nicht automatisch harmlos; der Lauf zählt das nicht als Beleg.

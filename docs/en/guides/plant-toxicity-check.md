@@ -43,7 +43,7 @@ Write a genus entry with `spp.`, for example `Rhododendron spp.`.
 | Status | Means |
 |--------|-------|
 | `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each name this plant and this group; `precautionary` is everything else. Both are warnings |
-| `not toxic` | Three independent sources, at least one of them reliable, name this plant and this group and call it harmless, none reports a hazard, and the run could read every main source for the group |
+| `not toxic` | Three independent sources, at least one of them reliable, name this plant and this group and call it harmless, no reliable or supporting source reports a hazard, and the run could read every main source for the group in full |
 | `unknown` | Everything else. **Treat it as "nobody has shown that it is safe"** |
 
 Expect many `unknown` results. In the first measured run, the text of the BfR list and the CliniTox page with the effects per animal could not be read from inside a run; the report lists such sources. As long as they stay unreadable, a run cannot call a plant `not toxic` for children or for any animal. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.

@@ -53,7 +53,7 @@ Die vier Gruppen werden getrennt beurteilt, und nichts wird von einer auf eine a
 | Klasse | Quellen | Was sie trägt |
 |--------|---------|---------------|
 | Verlässlich | Giftinformationszentren, für Menschen oder Tiere; BfR; die Datenbank CliniTox der Universität Zürich; die Pflanzenliste des ASPCA Animal Poison Control; tiermedizinische Fakultäten; die MSD/Merck-Handbücher; begutachtete toxikologische Literatur | Eine genügt für eine Warnung; zählt zu den dreien für „nicht giftig“ |
-| Stützend | Beratungsdienste von Universitäten, botanische Gärten, RHS | Zählt zu den dreien für „nicht giftig“; allein ein Hinweis, der als Bemerkung berichtet wird |
+| Stützend | Beratungsdienste von Universitäten, botanische Gärten, RHS | Zählt zu den dreien für „nicht giftig“; eine Gefahr, die sie berichtet, verhindert „nicht giftig“, und allein ist sie ein Hinweis, der als Bemerkung berichtet wird |
 | Nie ausreichend | Wikipedia, KI-erzeugter Text, Shops, Gartenportale, Foren und Textauszüge aus Suchergebnissen | Nichts |
 
 Eine Quelle vom gleichen Rang wie die verlässliche Klasse ist eine Stelle, deren Aufgabe Vergiftungen bei Menschen oder Tieren sind, oder eine Veröffentlichung, die begutachtet wurde. Der Bericht sagt, warum eine solche Quelle gezählt wurde. Eine Seite, die nicht sagt, wer sie verfasst oder veröffentlicht hat, gehört zu keiner Klasse und trägt nichts.
@@ -62,7 +62,7 @@ Eine Quelle vom gleichen Rang wie die verlässliche Klasse ist eine Stelle, dere
 
 **Unabhängig** heißt, dass die Quellen einander nicht zitieren. Zwei Seiten, die dieselbe Liste oder dieselbe Studie anführen, sind eine Quelle, ebenso zwei Seiten derselben Einrichtung oder derselben Verfasser. Widerspricht sich eine Einrichtung selbst, zählt die Gefahr, und beide Aussagen werden gezeigt.
 
-### Was die wichtigsten Quellen abdecken
+### Was die Hauptquellen abdecken
 
 Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Oberfläche konnte am selben Tag weder den Text des BfR-Dokuments noch die Toxikologieseite von CliniTox lesen, die etwa eine Minute pausiert, bevor sie die Folgen sendet. Ein solcher Lauf berichtet beide als nicht erreichbar, und mehr seiner Ergebnisse bleiben `unknown`.
 
@@ -76,12 +76,12 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 | Status | Bedingung |
 |--------|-----------|
 | `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diesen Gegenstand und diese Gruppe |
-| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen den Gegenstand und die Gruppe und sagen, dass die Pflanze für sie harmlos ist; keine verlässliche oder stützende Quelle berichtet eine Gefahr; und jede der oben genannten wichtigsten Quellen, die die Gruppe abdeckt, wurde vollständig gelesen |
+| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen den Gegenstand und die Gruppe und sagen, dass die Pflanze für sie harmlos ist; keine verlässliche oder stützende Quelle berichtet eine Gefahr; und jede der oben genannten Hauptquellen, die die Gruppe abdeckt, wurde vollständig gelesen |
 | `unknown` | Alles andere, auch ein fehlender Wert, eine nicht erreichbare Quelle und eine oder zwei Quellen, die keine Gefahr berichten |
 
 Eine Untersuchung auf ein einzelnes Gift und ein Schluss aus fehlender Literatur sagen nicht, dass eine Pflanze harmlos ist. Beide zählen nicht für `not toxic`.
 
-Ließ sich eine der oben genannten wichtigsten Quellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`.
+Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`. Eine Hauptquelle, deren Liste gelesen wurde und die Pflanze nicht enthält, gilt als gelesen, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`.
 
 Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diesen Gegenstand und diese Gruppe nennen; sonst `precautionary`. Eine Gattungsaussage zählt für eine einzelne Art nie zu `corroborated`. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
 
@@ -150,13 +150,13 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - **MUSS [MUST]** Kinder, Hunde, Katzen und Weidetiere getrennt berichten und **DARF NICHT [MUST NOT]** einen Befund von einer Gruppe auf eine andere übertragen
 - **MUSS [MUST]** einen fehlenden, mit `null` befüllten oder nicht belegten Wert als `unknown` berichten und **DARF NICHT [MUST NOT]** ihn als nicht giftig berichten
 - **MUSS [MUST]** drei unabhängige Quellen verlangen, davon mindestens eine verlässliche, die den Gegenstand und die Gruppe nennen und die Pflanze harmlos nennen, und keine verlässliche oder stützende Quelle, die eine Gefahr berichtet, bevor `not toxic` berichtet wird
-- **DARF NICHT [MUST NOT]** `not toxic` berichten, wenn sich eine wichtigste Quelle, die die Gruppe abdeckt, nicht vollständig lesen ließ, und **DARF NICHT [MUST NOT]** eine Zusammenfassung oder eine unvollständige Seite dafür zählen
+- **DARF NICHT [MUST NOT]** `not toxic` berichten, wenn sich eine Hauptquelle, die die Gruppe abdeckt, nicht vollständig lesen ließ, und **DARF NICHT [MUST NOT]** eine Zusammenfassung oder eine unvollständige Seite dafür zählen
 - **MUSS [MUST]** `toxic` berichten, wenn eine verlässliche Quelle eine Gefahr für die Gruppe berichtet, und **MUSS [MUST]** es als `precautionary` kennzeichnen, sofern nicht drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils den Gegenstand und die Gruppe nennen
 - **DARF NICHT [MUST NOT]** eine Untersuchung auf ein einzelnes Gift oder einen Schluss aus fehlender Literatur für `not toxic` zählen
 - **MUSS [MUST]** es sagen, wenn eine Gefahr auf einer allgemeinen Aussage beruht, die die Gruppe nicht nennt
 - **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Gattungsaussage beruht, als `genus level only` kennzeichnen und **DARF NICHT [MUST NOT]** `not toxic` für eine einzelne Art aus einer Gattungsaussage ableiten
 - **MUSS [MUST]** den Namen gegen akzeptierte Namen und Synonyme abgleichen, bevor eine Quelle zählt, und **DARF NICHT [MUST NOT]** eine Quelle zählen, die nur einen mehrdeutigen Trivialnamen nennt
-- **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, ohne je drei unabhängige Quellen für Pferde und für Wiederkäuer zu haben
+- **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, solange nicht für Pferde und für Wiederkäuer jeweils drei unabhängige Quellen vorliegen
 - **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen Grad noch Folgen beschreibt
 - **MUSS [MUST]** den vorsichtigeren Schweregrad vorschlagen, wo Quellen abweichen, und **MUSS [MUST]** die abweichenden Werte mit ihren Quellen zeigen
 - **MUSS [MUST]** giftige Teile nennen und **MUSS [MUST]** einen essbaren Teil nennen, der mit ihnen verwechselt werden könnte, ohne den Status zu ändern
@@ -174,7 +174,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 ## Akzeptanzkriterien
 
 - [ ] Jede Art hat ein Ergebnis für alle vier Gruppen
-- [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen, ohne eine verlässliche darunter oder mit einer ungelesenen wichtigsten Quelle für die Gruppe
+- [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen, ohne eine verlässliche darunter oder mit einer Hauptquelle für die Gruppe, die nicht vollständig gelesen wurde
 - [ ] Eine Art, zu der nichts gefunden wurde, ist in allen vier Gruppen `unknown`
 - [ ] Jedes Ergebnis `toxic` zitiert mindestens eine verlässliche Quelle und trägt seine Grundlage
 - [ ] Jeder Schweregrad trägt seine Herkunft, und ein abweichender Schweregrad wird mit seiner Quelle gezeigt

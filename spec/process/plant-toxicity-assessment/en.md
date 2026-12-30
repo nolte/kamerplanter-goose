@@ -53,7 +53,7 @@ The four groups are assessed separately, and nothing is carried from one to anot
 | Class | Sources | What it supports |
 |-------|---------|------------------|
 | Reliable | Poison information centres, for people or animals; BfR; the CliniTox database of the University of Zurich; the ASPCA Animal Poison Control plant list; veterinary faculties; the MSD/Merck manuals; peer-reviewed toxicology | One is enough for a warning; counts toward the three for "not toxic" |
-| Supporting | University extension services, botanical gardens, RHS | Counts toward the three for "not toxic"; alone, a hint reported as a remark |
+| Supporting | University extension services, botanical gardens, RHS | Counts toward the three for "not toxic"; a hazard it reports prevents "not toxic", and alone it is a hint reported as a remark |
 | Never sufficient | Wikipedia, AI-generated text, shops, gardening portals, forums, and search-result snippets | Nothing |
 
 A source of the same standing as the reliable class is a body whose task is poisoning in people or animals, or a publication that went through peer review. The report says why such a source was counted. A page that does not say who wrote or published it belongs to no class and supports nothing.
@@ -81,7 +81,7 @@ Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the s
 
 A test for one toxin, and a conclusion drawn from missing literature, do not state that a plant is harmless. Neither counts toward `not toxic`.
 
-Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`.
+Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`. A main source whose list was read and has no entry for the plant counts as read, and so does CliniTox where it calls the plant non-toxic and the description page was read. Neither counts toward `not toxic`.
 
 A `toxic` status carries its basis: `corroborated` when three independent sources, at least one of them reliable, each name this subject and this group; otherwise `precautionary`. A genus statement for a single species never counts toward `corroborated`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
 
@@ -174,7 +174,7 @@ The report states that the judgement was compiled by an AI from the cited source
 ## Acceptance Criteria
 
 - [ ] Every species has a result for all four groups
-- [ ] No result is `not toxic` with fewer than three independent sources naming the subject and the group, at least one of them reliable, or with a main source for the group left unread
+- [ ] No result is `not toxic` with fewer than three independent sources naming the subject and the group, at least one of them reliable, or with a main source for the group not read in full
 - [ ] A species for which nothing was found is `unknown` in all four groups
 - [ ] Every `toxic` result cites at least one reliable source and carries its basis
 - [ ] Every severity carries its origin, and a differing severity is shown with its source

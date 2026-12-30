@@ -19,7 +19,7 @@ Run steps 1 to 5 for each species before starting the next.
 
 ### 1. Match the name
 
-Look up the accepted name and its synonyms in WCVP or an equivalent taxonomic source. POWO refuses automated requests; GBIF hosts WCVP as a dataset (`https://api.gbif.org/v1/species?datasetKey=f382f0ce-323a-4091-bb9f-add557f3a9a2&name=<name>`). GBIF's `species/match` searches its own backbone instead: accept its answer only with `matchType` `EXACT` at the rank asked for (`GENUS` for an `spp.` entry). `FUZZY` and `HIGHERRANK` are no match: report the suggested name and judge nothing. Note every synonym; a poison source often files the plant under an older name.
+Look up the accepted name and its synonyms in WCVP or an equivalent taxonomic source. POWO refuses automated requests; GBIF hosts WCVP as a dataset (`https://api.gbif.org/v1/species?datasetKey=f382f0ce-323a-4091-bb9f-add557f3a9a2&name=<name>`). GBIF's `species/match` searches its own backbone instead: accept its answer only with `matchType` `EXACT` at the rank asked for. For an `spp.` entry, search both for the genus name without `spp.`; there, an answer at rank `GENUS` with exactly that genus name is a match, also when `matchType` is `HIGHERRANK`. Every other `FUZZY` or `HIGHERRANK` answer is no match: report the suggested name and judge nothing. If several entries carry the name, take the one with status `ACCEPTED`. If none has it and they point to different plants, the name is not matched. Note every synonym; a poison source often files the plant under an older name.
 
 ### 2. Open the sources
 
@@ -60,7 +60,7 @@ Record per source: the plant name it uses, the group it names, hazard or no haza
 | `not toxic` | All of these: three independent sources, at least one of them reliable, name this subject and this group and state that it is harmless; no reliable or supporting source reports a hazard; every source in the step 2 table that covers the group was read in full. For grazing animals: three sources for horses and three for ruminants, where one source may count for both |
 | `unknown` | Everything else |
 
-If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`.
+If you hesitate between `not toxic` and `unknown`, it is `unknown`. Absence from a list of toxic plants is not evidence of anything. A test for one toxin, or "no reports found in the literature", is not a statement that the plant is harmless. A step 2 source you could not read in full may hold the hazard, so the group stays `unknown`. It counts as read when its list or index was read and has no entry for the plant, or when CliniTox calls the plant non-toxic and its `_bot` page was read. Neither is evidence for an all-clear.
 
 Severity, only for `toxic`, and only from a reliable source (`not toxic` takes `none`, `unknown` takes a dash):
 
