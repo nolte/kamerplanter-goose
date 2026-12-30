@@ -43,7 +43,7 @@ Schreibe einen Gattungseintrag mit `spp.`, zum Beispiel `Rhododendron spp.`.
 
 | Status | Bedeutung |
 |--------|-----------|
-| `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für diese Pflanze und diese Gruppe berichten; alles andere ist `precautionary`. Beides sind Warnungen |
+| `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für diese Pflanze und diese Gruppe berichten; bei Weidetieren braucht es drei für Pferde oder drei für Wiederkäuer, und der Bericht sagt, für welche. Alles andere ist `precautionary`. Beides sind Warnungen |
 | `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen diese Pflanze und diese Gruppe und bezeichnen sie als harmlos, keine verlässliche oder stützende Quelle berichtet eine Gefahr, und der Lauf konnte jede Hauptquelle für die Gruppe vollständig lesen |
 | `unknown` | Alles andere. **Lies es als „niemand hat gezeigt, dass sie unbedenklich ist“** |
 

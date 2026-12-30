@@ -183,7 +183,7 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - [ ] Jeder Befund trägt eine Konfidenzstufe und seine Quellen
 - [ ] Keine Korrektur wird unterhalb der Stufe *gesichert* vorgeschlagen
 - [ ] Fehlende Felder werden als unbefüllt gemeldet und getrennt von bestandenen Prüfungen geführt
-- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden oder mit `null` befüllten `toxicity`-Feldes als ungiftig
+- [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden oder als `null` gelieferten `toxicity`-Feldes als ungiftig
 - [ ] Eine Art mit mehreren `growing_periods[]` wird gegen die zutreffende Periode beurteilt, nicht gegen die Vereinigung
 - [ ] Jeder `get_sowing_calendar`-Aufruf übergibt `query`
 - [ ] Frostbezogene Zeitaussagen zitieren `last_frost_date` oder `eisheilige_date` der Instanz

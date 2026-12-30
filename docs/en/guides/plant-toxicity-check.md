@@ -42,7 +42,7 @@ Write a genus entry with `spp.`, for example `Rhododendron spp.`.
 
 | Status | Means |
 |--------|-------|
-| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each report a hazard for this plant and this group; `precautionary` is everything else. Both are warnings |
+| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each report a hazard for this plant and this group; grazing animals need three for horses or three for ruminants, and the report says for which. `precautionary` is everything else. Both are warnings |
 | `not toxic` | Three independent sources, at least one of them reliable, name this plant and this group and call it harmless, no reliable or supporting source reports a hazard, and the run could read every main source for the group in full |
 | `unknown` | Everything else. **Treat it as "nobody has shown that it is safe"** |
 
