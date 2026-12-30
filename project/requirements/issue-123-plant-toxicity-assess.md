@@ -37,7 +37,7 @@
   - _dimension_: `functional` · _status_: `confirmed` · _source_: "Namen, Abgleich wenn möglich"
 - **R3** — The status SHALL be one of toxic, not toxic, or unknown. WHEN a value is missing or unsupported, the skill SHALL report unknown, never not toxic.
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
-- **R4** — The skill SHALL report "not toxic" only when three independent sources, at least one of them reliable, name both the species and the group, no reliable or supporting source reports a hazard, and every main source for the group could be read in full. (Tightened after the diff review; confirmed by the operator on 2026-12-30.)
+- **R4** — The skill SHALL report "not toxic" only when three independent sources, at least one of them reliable, name both the species and the group, no reliable or supporting source reports a hazard, and every main source for the group could be read in full. (Tightened after the diff review; confirmed by the operator on 2026-12-30.) It SHALL search for hazards first, and an unread hint of a hazard SHALL block it. (Added after a later diff review.)
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
 - **R5** — WHEN one reliable source reports a hazard, the skill SHALL issue a precautionary warning marked as such.
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
