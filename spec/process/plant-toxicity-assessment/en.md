@@ -28,7 +28,7 @@ The two possible errors are not equal. A wrong warning costs someone a plant. A 
 
 The input is one or more scientific names. A genus entry is written with `spp.` (`Rhododendron spp.`). A common name is not accepted as the subject of a judgement, because one common name covers plants of different toxicity.
 
-Before any source counts, the name is matched: the accepted name and its synonyms are looked up in a taxonomic source (WCVP, which GBIF also serves, or an equivalent), and a source that uses a synonym counts for the species with the synonym noted. A source that gives only a common name counts only when it also shows which species it means. "Maple" on a list says nothing about *Acer campestre*; it is reported as a remark.
+Before any source counts, the name is matched: the accepted name and its synonyms are looked up in a taxonomic source (WCVP, which GBIF also serves, or an equivalent), and a source that uses a synonym counts for the species with the synonym noted. A source that gives only a common name counts only when it also shows which species it means. "Maple" on a list says nothing about *Acer campestre*; it is reported as a remark. A fuzzy match, or a match at a higher rank than asked for, is not a match.
 
 | The source names | The subject is a genus entry (`spp.`) | The subject is one species |
 |------------------|----------------------------------------|----------------------------|
@@ -38,7 +38,7 @@ Before any source counts, the name is matched: the accepted name and its synonym
 
 A hazard that comes from a fungus growing on the plant counts, with that condition named, because whoever eats the plant is exposed to it. A pesticide or another substance applied to the plant does not count.
 
-A page that covers several plants counts for the plants it names, and each finding on it is checked for the plant it belongs to. A trade hybrid without sources of its own is judged at genus level.
+A page that covers several plants counts for the plants it names, and each finding on it is checked for the plant it belongs to. A trade hybrid without sources of its own is treated as a single species: a genus statement supports a hazard only, marked `genus level only`, and never "not toxic".
 
 ## Groups
 
@@ -46,7 +46,7 @@ The four groups are assessed separately, and nothing is carried from one to anot
 
 - **Children.** "People" is a general statement here. A poison centre's list for people names children for the purpose of a hazard, because children are the main case it is written for.
 - **Dogs** and **cats.** "Pets", "small animals", and "animals" are general statements here.
-- **Grazing animals.** One result that carries the most cautious value found. "Animals" and "livestock" are general statements here. It names the animals the value is supported for and those without evidence. "Not toxic" requires evidence for horses **and** ruminants.
+- **Grazing animals.** One result that carries the most cautious value found. "Animals" and "livestock" are general statements here. It names the animals the value is supported for and those without evidence. "Not toxic" requires three independent sources for horses **and** three for ruminants; one source may count for both.
 
 ## Sources
 
@@ -58,7 +58,7 @@ The four groups are assessed separately, and nothing is carried from one to anot
 
 A source of the same standing as the reliable class is a body whose task is poisoning in people or animals, or a publication that went through peer review. The report says why such a source was counted. A page that does not say who wrote or published it belongs to no class and supports nothing.
 
-**A page counts only when the run opened it.** A search result shows that a page exists. A page that could not be opened is listed as not reachable and supports nothing. An abstract counts and is marked as read as an abstract only; a title alone supports nothing. A page that breaks off counts only for what it shows, and is listed as incomplete.
+**A page counts only when the run opened it.** A search result shows that a page exists. A page that could not be opened is listed as not reachable and supports nothing. An abstract counts and is marked as read as an abstract only; a title alone supports nothing. A page that breaks off counts only for what it shows, and is listed as incomplete. An abstract or an incomplete page supports a hazard only, never "not toxic".
 
 **Independent** means not quoting one another. Two pages that cite the same list or the same study are one source, and so are two pages from the same institution or author. Where an institution contradicts itself, the hazard counts and both statements are shown.
 
@@ -76,10 +76,12 @@ Read on 2026-12-30, by plain HTTP request. A headless run of the recipe on the s
 | Status | Condition |
 |--------|-----------|
 | `toxic` | At least one reliable source reports a hazard for this subject and group |
-| `not toxic` | Three independent sources name the subject and the group and state that the plant is harmless to it, and no reliable source reports a hazard |
+| `not toxic` | Three independent sources, at least one of them reliable, name the subject and the group and state that the plant is harmless to it; no reliable or supporting source reports a hazard; and every main source above that covers the group was read in full |
 | `unknown` | Everything else, including a missing value, an unreachable source, and one or two sources that report no hazard |
 
 A test for one toxin, and a conclusion drawn from missing literature, do not state that a plant is harmless. Neither counts toward `not toxic`.
+
+Where one of the main sources above that covers the group could not be read in full, the hazard may stand on that page, and the result is `unknown`.
 
 A `toxic` status carries its basis: `corroborated` when three independent sources, at least one of them reliable, each name this subject and this group; otherwise `precautionary`. A genus statement for a single species never counts toward `corroborated`. **A precautionary warning is a warning**, not a weaker status, and the report never words it as a suspicion the reader may ignore.
 
@@ -107,11 +109,11 @@ Origin is decided per source: a source that grades the outcome for the group is 
 
 Where sources lead to different severities, the more cautious one is proposed, whether it is `graded` or `derived`, and every differing value is shown with its source. The report also names how often the source saw the severe outcome, where the source says so, because the worst case is rarely the usual one.
 
-A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report, and so does an effect.
+A grade with a condition ("in exceptional cases", "only in certain animals", "only the seeds in large amounts") keeps its condition in the report, and so does an effect. A CliniTox grade marked "speziesspezifisch" (depends on the animal species) or "in Ausnahmefällen" (in exceptional cases) sets no severity; the effects do, and where they cannot be read the severity is `unknown`.
 
 ## Allergens
 
-Contact and pollen allergens are reported in their own lines, each `yes`, `no`, or `unknown`, with sources. They do not change the status or the severity of any group. Skin irritation from a toxic sap is a poisoning effect and belongs to the status; an allergy is a sensitisation of some people and belongs here. The rule that missing data is `unknown` applies unchanged, `yes` needs one reliable source, and `no` needs the same three sources as `not toxic`. A genus statement is marked as such. A food allergy is reported as a remark.
+Contact and pollen allergens are reported in their own lines, each `yes`, `no`, or `unknown`, with sources. They do not change the status or the severity of any group. Skin irritation from a toxic sap is a poisoning effect and belongs to the status; an allergy is a sensitisation of some people and belongs here. The rule that missing data is `unknown` applies unchanged, `yes` needs one reliable source, and `no` needs the same three sources as `not toxic`. A genus statement is marked as such and never supports `no` for a single species. A food allergy is reported as a remark.
 
 ## Comparison with the Kamerplanter record
 
@@ -125,11 +127,12 @@ A proposal is directed at `nolte/kamerplanter` and follows the asymmetry: a haza
 
 The data model there cannot hold everything this process reports (read in its source on 2026-12-30):
 
-| Reported here | In `Toxicity` there |
+| Reported here | In `Toxicity` and `AllergenInfo` there |
 |---------------|---------------------|
 | Status `unknown` for one group | No representation. `is_toxic_children`, `is_toxic_dogs`, and `is_toxic_cats` are booleans that default to `false` |
+| Allergen `unknown` | No representation. `contact_allergen` and `pollen_allergen` default to `false` |
 | Grazing animals | No field |
-| Severity per group | One `severity` for all groups; the proposal gives the highest among children, dogs, and cats, and names a higher one for grazing animals beside it |
+| Severity per group | One `severity` for all groups; the proposal gives the highest among children, dogs, and cats, and names a higher one for grazing animals, and every `toxic` group whose severity is `unknown`, beside it |
 | Basis and origin | No field |
 
 So a proposal that fills one group and leaves another `unknown` names the unknown group explicitly, because the stored `false` would read as an all-clear. The flat `toxicity_severity` field uses another scale (low, moderate, high) and is never mapped to or from this one.
@@ -146,13 +149,14 @@ The report states that the judgement was compiled by an AI from the cited source
 
 - **MUST** report children, dogs, cats, and grazing animals separately, and **MUST NOT** carry a finding from one group to another
 - **MUST** report a missing, `null`, or unsupported value as `unknown`, and **MUST NOT** report it as not toxic
-- **MUST** require three independent sources that name the subject and the group, and no reliable source reporting a hazard, before reporting `not toxic`
+- **MUST** require, before reporting `not toxic`, three independent sources, at least one of them reliable, that name the subject and the group and call the plant harmless, and no reliable or supporting source reporting a hazard
+- **MUST NOT** report `not toxic` when a main source that covers the group could not be read in full, and **MUST NOT** count an abstract or an incomplete page toward it
 - **MUST** report `toxic` when one reliable source reports a hazard for the group, and **MUST** mark it `precautionary` unless three independent sources, at least one of them reliable, each name the subject and the group
 - **MUST NOT** count a test for a single toxin, or a conclusion drawn from missing literature, toward `not toxic`
 - **MUST** say so when a hazard rests on a general statement that does not name the group
 - **MUST** mark a hazard for a single species that rests on a genus statement as `genus level only`, and **MUST NOT** derive `not toxic` from a genus statement for a single species
 - **MUST** match the name against accepted names and synonyms before counting a source, and **MUST NOT** count a source that gives only an ambiguous common name
-- **MUST** name, for grazing animals, the animals with and without evidence, and **MUST NOT** report `not toxic` for them without evidence for both horses and ruminants
+- **MUST** name, for grazing animals, the animals with and without evidence, and **MUST NOT** report `not toxic` for them without three independent sources each for horses and for ruminants
 - **MUST** state the origin of every severity as `graded` or `derived`, and **MUST** report the severity as `unknown` when the source describes neither a grade nor effects
 - **MUST** propose the more cautious severity where sources differ, and **MUST** show the differing values with their sources
 - **MUST** name toxic parts, and **MUST** name an edible part that could be confused with them, without changing the status
@@ -162,7 +166,7 @@ The report states that the judgement was compiled by an AI from the cited source
 - **MUST** state that the judgement is AI-compiled and not reviewed by a toxicologist or vet
 - **MUST NOT** assert a toxicity fact from recall
 - **MUST NOT** call any state-changing tool; corrections are proposals directed at `nolte/kamerplanter`
-- **MUST** name every group that stays `unknown` in a proposal, because the target model stores it as `false`
+- **MUST** name every group and every allergen that stays `unknown` in a proposal, because the target model stores it as `false`, and **MUST** say of a stored `false` that it may be the default
 - **SHOULD** search with the scientific name and with common names in German and English
 - **SHOULD** compare with the Kamerplanter record when it is reachable, and **MUST** complete the judgement when it is not
 - **MAY** use a source outside the reliable class's named list when it has the same standing, saying why it was counted
@@ -170,7 +174,7 @@ The report states that the judgement was compiled by an AI from the cited source
 ## Acceptance Criteria
 
 - [ ] Every species has a result for all four groups
-- [ ] No result is `not toxic` with fewer than three independent sources naming the subject and the group
+- [ ] No result is `not toxic` with fewer than three independent sources naming the subject and the group, at least one of them reliable, or with a main source for the group left unread
 - [ ] A species for which nothing was found is `unknown` in all four groups
 - [ ] Every `toxic` result cites at least one reliable source and carries its basis
 - [ ] Every severity carries its origin, and a differing severity is shown with its source

@@ -28,7 +28,7 @@ Die beiden möglichen Fehler wiegen nicht gleich. Eine falsche Warnung kostet je
 
 Die Eingabe besteht aus einem oder mehreren wissenschaftlichen Namen. Ein Gattungseintrag wird mit `spp.` geschrieben (`Rhododendron spp.`). Ein Trivialname wird nicht als Gegenstand eines Urteils angenommen, weil ein Trivialname Pflanzen unterschiedlicher Giftigkeit umfasst.
 
-Bevor eine Quelle zählt, wird der Name abgeglichen: Der akzeptierte Name und seine Synonyme werden in einer taxonomischen Quelle nachgeschlagen (WCVP, auch über GBIF abrufbar, oder gleichwertig), und eine Quelle, die ein Synonym verwendet, zählt für die Art, wobei das Synonym vermerkt wird. Eine Quelle, die nur einen Trivialnamen nennt, zählt nur, wenn sie auch zeigt, welche Art sie meint. „Ahorn“ in einer Liste sagt nichts über *Acer campestre*; das wird als Bemerkung berichtet.
+Bevor eine Quelle zählt, wird der Name abgeglichen: Der akzeptierte Name und seine Synonyme werden in einer taxonomischen Quelle nachgeschlagen (WCVP, auch über GBIF abrufbar, oder gleichwertig), und eine Quelle, die ein Synonym verwendet, zählt für die Art, wobei das Synonym vermerkt wird. Eine Quelle, die nur einen Trivialnamen nennt, zählt nur, wenn sie auch zeigt, welche Art sie meint. „Ahorn“ in einer Liste sagt nichts über *Acer campestre*; das wird als Bemerkung berichtet. Eine unscharfe Übereinstimmung oder eine auf höherer Rangstufe als gefragt ist keine Übereinstimmung.
 
 | Die Quelle nennt | Gegenstand ist ein Gattungseintrag (`spp.`) | Gegenstand ist eine einzelne Art |
 |------------------|---------------------------------------------|----------------------------------|
@@ -38,7 +38,7 @@ Bevor eine Quelle zählt, wird der Name abgeglichen: Der akzeptierte Name und se
 
 Eine Gefahr, die von einem Pilz auf der Pflanze ausgeht, zählt, wobei diese Bedingung genannt wird, denn wer die Pflanze frisst, ist ihr ausgesetzt. Ein Pflanzenschutzmittel oder ein anderer aufgebrachter Stoff zählt nicht.
 
-Eine Seite, die mehrere Pflanzen behandelt, zählt für die Pflanzen, die sie nennt, und bei jedem Befund wird geprüft, zu welcher Pflanze er gehört. Eine Handelshybride ohne eigene Quellen wird auf Gattungsebene beurteilt.
+Eine Seite, die mehrere Pflanzen behandelt, zählt für die Pflanzen, die sie nennt, und bei jedem Befund wird geprüft, zu welcher Pflanze er gehört. Eine Handelshybride ohne eigene Quellen wird wie eine einzelne Art behandelt: Eine Gattungsaussage trägt nur eine Gefahr, gekennzeichnet als `genus level only`, und nie „nicht giftig“.
 
 ## Gruppen
 
@@ -46,7 +46,7 @@ Die vier Gruppen werden getrennt beurteilt, und nichts wird von einer auf eine a
 
 - **Kinder.** „Menschen“ ist hier eine allgemeine Aussage. Die Liste eines Giftinformationszentrums für Menschen nennt Kinder, soweit es um eine Gefahr geht, weil sie vor allem für Kinder geschrieben ist.
 - **Hunde** und **Katzen.** „Haustiere“, „Kleintiere“ und „Tiere“ sind hier allgemeine Aussagen.
-- **Weidetiere.** Ein Ergebnis mit dem vorsichtigsten gefundenen Wert. „Tiere“ und „Nutztiere“ sind hier allgemeine Aussagen. Es nennt die Tiere, für die der Wert belegt ist, und die ohne Beleg. „Nicht giftig“ verlangt Belege für Pferde **und** Wiederkäuer.
+- **Weidetiere.** Ein Ergebnis mit dem vorsichtigsten gefundenen Wert. „Tiere“ und „Nutztiere“ sind hier allgemeine Aussagen. Es nennt die Tiere, für die der Wert belegt ist, und die ohne Beleg. „Nicht giftig“ verlangt drei unabhängige Quellen für Pferde **und** drei für Wiederkäuer; eine Quelle kann für beide zählen.
 
 ## Quellen
 
@@ -58,7 +58,7 @@ Die vier Gruppen werden getrennt beurteilt, und nichts wird von einer auf eine a
 
 Eine Quelle vom gleichen Rang wie die verlässliche Klasse ist eine Stelle, deren Aufgabe Vergiftungen bei Menschen oder Tieren sind, oder eine Veröffentlichung, die begutachtet wurde. Der Bericht sagt, warum eine solche Quelle gezählt wurde. Eine Seite, die nicht sagt, wer sie verfasst oder veröffentlicht hat, gehört zu keiner Klasse und trägt nichts.
 
-**Eine Seite zählt nur, wenn der Lauf sie geöffnet hat.** Ein Suchergebnis zeigt, dass eine Seite existiert. Eine Seite, die sich nicht öffnen ließ, wird als nicht erreichbar aufgeführt und trägt nichts. Eine Zusammenfassung (Abstract) zählt und wird als nur in dieser Form gelesen gekennzeichnet; ein Titel allein trägt nichts. Eine Seite, die abbricht, zählt nur für das, was sie zeigt, und wird als unvollständig aufgeführt.
+**Eine Seite zählt nur, wenn der Lauf sie geöffnet hat.** Ein Suchergebnis zeigt, dass eine Seite existiert. Eine Seite, die sich nicht öffnen ließ, wird als nicht erreichbar aufgeführt und trägt nichts. Eine Zusammenfassung (Abstract) zählt und wird als nur in dieser Form gelesen gekennzeichnet; ein Titel allein trägt nichts. Eine Seite, die abbricht, zählt nur für das, was sie zeigt, und wird als unvollständig aufgeführt. Eine Zusammenfassung oder eine unvollständige Seite trägt nur eine Gefahr, nie „nicht giftig“.
 
 **Unabhängig** heißt, dass die Quellen einander nicht zitieren. Zwei Seiten, die dieselbe Liste oder dieselbe Studie anführen, sind eine Quelle, ebenso zwei Seiten derselben Einrichtung oder derselben Verfasser. Widerspricht sich eine Einrichtung selbst, zählt die Gefahr, und beide Aussagen werden gezeigt.
 
@@ -66,7 +66,7 @@ Eine Quelle vom gleichen Rang wie die verlässliche Klasse ist eine Stelle, dere
 
 Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Oberfläche konnte am selben Tag weder den Text des BfR-Dokuments noch die Toxikologieseite von CliniTox lesen, die etwa eine Minute pausiert, bevor sie die Folgen sendet. Ein solcher Lauf berichtet beide als nicht erreichbar, und mehr seiner Ergebnisse bleiben `unknown`.
 
-- **BfR-Liste besonders giftiger Gartenpflanzen** (Bundesanzeiger, BAnz AT 02.07.2021 B4). Für Kleinkinder. Sie führt nur Pflanzen auf, die mittelschwere oder schwere Vergiftungen auslösen können; eine Pflanze, die dort fehlt, ist deshalb nicht harmlos.
+- **BfR-Liste besonders giftiger Gartenpflanzen** (Bundesanzeiger, BAnz AT 02.07.2021 B4). Für Kleinkinder. Sie führt nur Pflanzen auf, die mittelschwere oder schwere Vergiftungen auslösen können; eine Pflanze, die dort fehlt, ist damit nicht automatisch harmlos.
 - **Informationszentrale gegen Vergiftungen Bonn**, Pflanzenliste. Für Menschen, mit einem Grad je Pflanze, viele Einträge auf Gattungsebene.
 - **CliniTox**, mehrere Seiten je Pflanze oder Gattung. Für Tiere, mit einem Grad je Art, Folgen je Tierart und auf manchen Seiten einem Abschnitt zu Menschen. Eine Pflanze, die es ungiftig nennt, hat nur eine Beschreibungsseite (`_bot`), und das Urteil nennt kein Tier.
 - **ASPCA-Pflanzenliste**. Für Hunde, Katzen und Pferde. Sie sagt über sich selbst, dass sie nicht vollständig ist. Die Website verwendet zwei Adresspfade und leitet zwischen ihnen weiter, und eine Pflanze ohne eigene Seite kann zur allgemeinen Liste führen.
@@ -76,10 +76,12 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 | Status | Bedingung |
 |--------|-----------|
 | `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diesen Gegenstand und diese Gruppe |
-| `not toxic` | Drei unabhängige Quellen nennen den Gegenstand und die Gruppe und sagen, dass die Pflanze für sie harmlos ist, und keine verlässliche Quelle berichtet eine Gefahr |
+| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen den Gegenstand und die Gruppe und sagen, dass die Pflanze für sie harmlos ist; keine verlässliche oder stützende Quelle berichtet eine Gefahr; und jede der oben genannten wichtigsten Quellen, die die Gruppe abdeckt, wurde vollständig gelesen |
 | `unknown` | Alles andere, auch ein fehlender Wert, eine nicht erreichbare Quelle und eine oder zwei Quellen, die keine Gefahr berichten |
 
 Eine Untersuchung auf ein einzelnes Gift und ein Schluss aus fehlender Literatur sagen nicht, dass eine Pflanze harmlos ist. Beide zählen nicht für `not toxic`.
+
+Ließ sich eine der oben genannten wichtigsten Quellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und das Ergebnis ist `unknown`.
 
 Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diesen Gegenstand und diese Gruppe nennen; sonst `precautionary`. Eine Gattungsaussage zählt für eine einzelne Art nie zu `corroborated`. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
 
@@ -107,11 +109,11 @@ Die Herkunft wird je Quelle entschieden: Eine Quelle, die die Folgen für die Gr
 
 Führen Quellen zu unterschiedlichen Schweregraden, wird der vorsichtigere vorgeschlagen, gleich ob `graded` oder `derived`, und jeder abweichende Wert mit seiner Quelle gezeigt. Der Bericht nennt außerdem, wie oft die Quelle den schweren Verlauf gesehen hat, sofern sie das sagt, denn der schlimmste Fall ist selten der übliche.
 
-Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge.
+Ein Grad mit einer Bedingung („in Ausnahmefällen“, „nur bei gewissen Tieren“, „nur die Samen in großen Mengen“) behält seine Bedingung im Bericht, ebenso eine Folge. Ein CliniTox-Grad mit dem Zusatz „speziesspezifisch“ oder „in Ausnahmefällen“ setzt keinen Schweregrad; das tun die Folgen, und wo sie sich nicht lesen lassen, ist der Schweregrad `unknown`.
 
 ## Allergene
 
-Kontakt- und Pollenallergene stehen in eigenen Zeilen, jeweils `yes`, `no` oder `unknown`, mit Quellen. Sie ändern weder Status noch Schweregrad einer Gruppe. Hautreizung durch einen giftigen Saft ist eine Vergiftungsfolge und gehört zum Status; eine Allergie ist eine Sensibilisierung einzelner Menschen und gehört hierher. Die Regel, dass fehlende Daten `unknown` sind, gilt unverändert, `yes` braucht eine verlässliche Quelle, und `no` braucht dieselben drei Quellen wie `not toxic`. Eine Gattungsaussage wird als solche gekennzeichnet. Eine Lebensmittelallergie wird als Bemerkung berichtet.
+Kontakt- und Pollenallergene stehen in eigenen Zeilen, jeweils `yes`, `no` oder `unknown`, mit Quellen. Sie ändern weder Status noch Schweregrad einer Gruppe. Hautreizung durch einen giftigen Saft ist eine Vergiftungsfolge und gehört zum Status; eine Allergie ist eine Sensibilisierung einzelner Menschen und gehört hierher. Die Regel, dass fehlende Daten `unknown` sind, gilt unverändert, `yes` braucht eine verlässliche Quelle, und `no` braucht dieselben drei Quellen wie `not toxic`. Eine Gattungsaussage wird als solche gekennzeichnet und trägt für eine einzelne Art nie ein `no`. Eine Lebensmittelallergie wird als Bemerkung berichtet.
 
 ## Vergleich mit dem Kamerplanter-Datensatz
 
@@ -125,11 +127,12 @@ Ein Vorschlag richtet sich an `nolte/kamerplanter` und folgt der Ungleichheit: E
 
 Das dortige Datenmodell nimmt nicht alles auf, was dieser Prozess berichtet (im Quellcode gelesen am 2026-12-30):
 
-| Hier berichtet | In `Toxicity` dort |
+| Hier berichtet | In `Toxicity` und `AllergenInfo` dort |
 |----------------|--------------------|
 | Status `unknown` für eine Gruppe | Keine Darstellung. `is_toxic_children`, `is_toxic_dogs` und `is_toxic_cats` sind Wahrheitswerte mit dem Standard `false` |
+| Allergen `unknown` | Keine Darstellung. `contact_allergen` und `pollen_allergen` haben den Standard `false` |
 | Weidetiere | Kein Feld |
-| Schweregrad je Gruppe | Ein `severity` für alle Gruppen; der Vorschlag nennt den höchsten unter Kindern, Hunden und Katzen und einen höheren für Weidetiere daneben |
+| Schweregrad je Gruppe | Ein `severity` für alle Gruppen; der Vorschlag nennt den höchsten unter Kindern, Hunden und Katzen und daneben einen höheren für Weidetiere sowie jede Gruppe mit `toxic`, deren Schweregrad `unknown` ist |
 | Grundlage und Herkunft | Kein Feld |
 
 Ein Vorschlag, der eine Gruppe befüllt und eine andere `unknown` lässt, nennt deshalb die unbekannte Gruppe ausdrücklich, weil das gespeicherte `false` als Entwarnung gelesen würde. Das flache Feld `toxicity_severity` verwendet eine andere Skala (low, moderate, high) und wird nie auf diese oder von dieser abgebildet.
@@ -146,13 +149,14 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 
 - **MUSS [MUST]** Kinder, Hunde, Katzen und Weidetiere getrennt berichten und **DARF NICHT [MUST NOT]** einen Befund von einer Gruppe auf eine andere übertragen
 - **MUSS [MUST]** einen fehlenden, mit `null` befüllten oder nicht belegten Wert als `unknown` berichten und **DARF NICHT [MUST NOT]** ihn als nicht giftig berichten
-- **MUSS [MUST]** drei unabhängige Quellen verlangen, die den Gegenstand und die Gruppe nennen, und keine verlässliche Quelle, die eine Gefahr berichtet, bevor `not toxic` berichtet wird
+- **MUSS [MUST]** drei unabhängige Quellen verlangen, davon mindestens eine verlässliche, die den Gegenstand und die Gruppe nennen und die Pflanze harmlos nennen, und keine verlässliche oder stützende Quelle, die eine Gefahr berichtet, bevor `not toxic` berichtet wird
+- **DARF NICHT [MUST NOT]** `not toxic` berichten, wenn sich eine wichtigste Quelle, die die Gruppe abdeckt, nicht vollständig lesen ließ, und **DARF NICHT [MUST NOT]** eine Zusammenfassung oder eine unvollständige Seite dafür zählen
 - **MUSS [MUST]** `toxic` berichten, wenn eine verlässliche Quelle eine Gefahr für die Gruppe berichtet, und **MUSS [MUST]** es als `precautionary` kennzeichnen, sofern nicht drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils den Gegenstand und die Gruppe nennen
 - **DARF NICHT [MUST NOT]** eine Untersuchung auf ein einzelnes Gift oder einen Schluss aus fehlender Literatur für `not toxic` zählen
 - **MUSS [MUST]** es sagen, wenn eine Gefahr auf einer allgemeinen Aussage beruht, die die Gruppe nicht nennt
 - **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Gattungsaussage beruht, als `genus level only` kennzeichnen und **DARF NICHT [MUST NOT]** `not toxic` für eine einzelne Art aus einer Gattungsaussage ableiten
 - **MUSS [MUST]** den Namen gegen akzeptierte Namen und Synonyme abgleichen, bevor eine Quelle zählt, und **DARF NICHT [MUST NOT]** eine Quelle zählen, die nur einen mehrdeutigen Trivialnamen nennt
-- **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, ohne Belege für Pferde und Wiederkäuer zu haben
+- **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, ohne je drei unabhängige Quellen für Pferde und für Wiederkäuer zu haben
 - **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen Grad noch Folgen beschreibt
 - **MUSS [MUST]** den vorsichtigeren Schweregrad vorschlagen, wo Quellen abweichen, und **MUSS [MUST]** die abweichenden Werte mit ihren Quellen zeigen
 - **MUSS [MUST]** giftige Teile nennen und **MUSS [MUST]** einen essbaren Teil nennen, der mit ihnen verwechselt werden könnte, ohne den Status zu ändern
@@ -162,7 +166,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - **MUSS [MUST]** sagen, dass das Urteil von einer KI zusammengestellt und weder toxikologisch noch tierärztlich geprüft ist
 - **DARF NICHT [MUST NOT]** eine Aussage zur Giftigkeit aus dem Gedächtnis treffen
 - **DARF NICHT [MUST NOT]** ein zustandsänderndes Tool aufrufen; Korrekturen sind Vorschläge an `nolte/kamerplanter`
-- **MUSS [MUST]** in einem Vorschlag jede Gruppe nennen, die `unknown` bleibt, weil das Zielmodell sie als `false` speichert
+- **MUSS [MUST]** in einem Vorschlag jede Gruppe und jedes Allergen nennen, die `unknown` bleiben, weil das Zielmodell sie als `false` speichert, und **MUSS [MUST]** bei einem gespeicherten `false` sagen, dass es der Standardwert sein kann
 - **SOLLTE [SHOULD]** mit dem wissenschaftlichen Namen und mit Trivialnamen auf Deutsch und Englisch suchen
 - **SOLLTE [SHOULD]** mit dem Kamerplanter-Datensatz vergleichen, wenn er erreichbar ist, und **MUSS [MUST]** das Urteil fertigstellen, wenn er es nicht ist
 - **KANN [MAY]** eine Quelle außerhalb der namentlichen Liste der verlässlichen Klasse verwenden, wenn sie vom gleichen Rang ist, und sagt dabei, warum sie gezählt wurde
@@ -170,7 +174,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 ## Akzeptanzkriterien
 
 - [ ] Jede Art hat ein Ergebnis für alle vier Gruppen
-- [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen
+- [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen, ohne eine verlässliche darunter oder mit einer ungelesenen wichtigsten Quelle für die Gruppe
 - [ ] Eine Art, zu der nichts gefunden wurde, ist in allen vier Gruppen `unknown`
 - [ ] Jedes Ergebnis `toxic` zitiert mindestens eine verlässliche Quelle und trägt seine Grundlage
 - [ ] Jeder Schweregrad trägt seine Herkunft, und ein abweichender Schweregrad wird mit seiner Quelle gezeigt
@@ -187,7 +191,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 
 - Ob die Einordnung der Wirksamkeitsgrade von CliniTox in die Schweregradtabelle richtig ist. Sie ist eine technische Entscheidung, die zur Vorsicht neigt, und niemand aus der Toxikologie hat sie geprüft.
 - Ob die Spalte der Folgen `moderate` und `severe` dort trennt, wo eine Fachperson es täte. Es gilt dieselbe Einschränkung.
-- Ob die schwerste berichtete Folge zu wenig über den üblichen Verlauf sagt. Bei den ersten 21 Arten fielen die meisten Ergebnisse `toxic` auf `severe`, auch solche, deren Quellen den schweren Verlauf selten nennen. Die Regel wurde für #123 bestätigt, und die Häufigkeit wird daneben berichtet.
+- Ob die schwerste berichtete Folge zu wenig über den üblichen Verlauf sagt. Bei den ersten 21 Arten fielen die meisten Ergebnisse `toxic` auf `severe`, darunter auch solche, deren Quellen den schweren Verlauf als selten bezeichnen. Die Regel wurde für #123 bestätigt, und die Häufigkeit wird daneben berichtet.
 - Wie `nolte/kamerplanter` künftig `unknown` je Gruppe und Weidetiere abbildet. Bis dahin gehen beide beim Speichern eines Vorschlags verloren.
 - Was die laufende Referenzinstanz heute für `toxicity` liefert. Das Verhalten mit `null` wurde im Quellcode des Servers gelesen, die Instanz wurde nicht abgefragt.
 

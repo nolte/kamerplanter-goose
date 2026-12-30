@@ -115,5 +115,14 @@ P1 → P2 → (P3, P4, P6 independent) ; P3 → P5.
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| Judging 21 species showed ambiguous rules (general statements, genus evidence, title-only and unattributed sources) | P6 research | fixed in 85cdec8 | result files of the four batches | - |
+| CliniTox `_tox` pages pause for a minute and break off with status 200 | P6 research | fixed: named as a limit | `curl -m 20` on `0142_tox.htm` | - |
+| Seven blocking paths to a wrong all-clear (B1-B7), sixteen non-blocking | diff review at 85cdec8 | fixed after operator approval | review report | - |
+| Citation check: 10 wrong and 35 imprecise statements in the judgements | two read-only checks | fixed before posting | check-1, check-2 | - |
+| `pest-ipm-planning` has no rule for a `null` or absent `allows_harvest` | P4 corpus grep | out of scope, reported to the operator | `.claude/skills/pest-ipm-planning/SKILL.md:72-74` | none yet |
 
 ## Dispatch log
+
+- P1, P4 (spec part): `nolte-shared:spec`
+- P2, P3, P4 (skill part), P5, P6: no matching specialised agent - generalist remediation
+- P3 check: `nolte-goose:recipe-audit`, five runs, no findings

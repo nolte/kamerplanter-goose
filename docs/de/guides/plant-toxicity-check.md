@@ -43,21 +43,23 @@ Schreibe einen Gattungseintrag mit `spp.`, zum Beispiel `Rhododendron spp.`.
 
 | Status | Bedeutung |
 |--------|-----------|
-| `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen das tun, `precautionary` heißt weniger. Beides sind Warnungen |
-| `not toxic` | Drei unabhängige Quellen nennen diese Pflanze und diese Gruppe und nennen sie harmlos, und keine verlässliche Quelle berichtet eine Gefahr |
+| `toxic` | Mindestens eine verlässliche Quelle berichtet eine Gefahr für diese Gruppe. `corroborated` heißt, dass drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils diese Pflanze und diese Gruppe nennen; alles andere ist `precautionary`. Beides sind Warnungen |
+| `not toxic` | Drei unabhängige Quellen, davon mindestens eine verlässliche, nennen diese Pflanze und diese Gruppe und bezeichnen sie als harmlos, keine berichtet eine Gefahr, und der Lauf konnte jede wichtige Quelle für die Gruppe lesen |
 | `unknown` | Alles andere. **Lies es als „niemand hat gezeigt, dass sie unbedenklich ist“** |
 
-Rechne mit vielen Ergebnissen `unknown`. Im ersten gemessenen Lauf ließen sich der Text der BfR-Liste und die CliniTox-Seite mit den Folgen je Tierart aus einem Lauf heraus nicht lesen; der Bericht führt solche Quellen auf. Eine Pflanze, die in einer Liste giftiger Pflanzen fehlt, ist deshalb nicht harmlos; der Lauf zählt das nicht als Beleg.
+Rechne mit vielen Ergebnissen `unknown`. Im ersten gemessenen Lauf ließen sich der Text der BfR-Liste und die CliniTox-Seite mit den Folgen je Tierart aus einem Lauf heraus nicht lesen; der Bericht führt solche Quellen auf. Solange sie nicht lesbar sind, kann ein Lauf keine Pflanze für Kinder oder für Tiere als `not toxic` einstufen. Eine Pflanze, die in einer Liste giftiger Pflanzen fehlt, ist damit nicht automatisch harmlos; der Lauf zählt das nicht als Beleg.
 
-Der Schweregrad ist `mild`, `moderate` oder `severe`. Weichen Quellen ab, nimmt der Bericht den vorsichtigsten Wert; `severe` beschreibt deshalb oft den schlimmsten berichteten Fall und nicht den üblichen. `graded` heißt, dass eine Quelle ihn eingestuft hat. `derived` heißt, dass der Lauf die berichteten Folgen in eine feste Tabelle eingeordnet hat; das ist seine eigene Lesart.
+Der Schweregrad ist `mild`, `moderate`, `severe` oder `unknown`. `unknown` neben `toxic` heißt, dass die Quelle nichts Näheres sagt, nicht, dass die Folge gering ist. Weichen Quellen ab, nimmt der Bericht den vorsichtigsten Wert; `severe` beschreibt deshalb oft den schlimmsten berichteten Fall und nicht den üblichen. `graded` heißt, dass eine Quelle ihn eingestuft hat. `derived` heißt, dass der Lauf die berichteten Folgen oder einen CliniTox-Grad in eine feste Tabelle eingeordnet hat; das ist seine eigene Lesart.
 
-Weidetiere bekommen ein Ergebnis mit dem vorsichtigsten Wert. Die Zeile unter der Tabelle nennt die Tiere, für die er belegt ist, und die ohne Beleg.
+Weidetiere bekommen ein Ergebnis mit dem vorsichtigsten Wert. Die Zeile unter der Tabelle nennt die Tiere, für die er belegt ist, und die ohne Beleg. `not toxic` braucht drei Quellen für Pferde und drei für Wiederkäuer.
 
 Die letzten Zeilen sind für ein Skript gedacht, eine je Art:
 
 ```text
 TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>
 ```
+
+In dieser Zeile steht `not-toxic` für `not toxic`, und `<name>` ist der Name, wie du ihn eingegeben hast.
 
 Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil.
 

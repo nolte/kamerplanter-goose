@@ -37,13 +37,13 @@
   - _dimension_: `functional` · _status_: `confirmed` · _source_: "Namen, Abgleich wenn möglich"
 - **R3** — The status SHALL be one of toxic, not toxic, or unknown. WHEN a value is missing or unsupported, the skill SHALL report unknown, never not toxic.
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
-- **R4** — The skill SHALL report "not toxic" only when three independent sources name both the species and the group.
+- **R4** — The skill SHALL report "not toxic" only when three independent sources, at least one of them reliable, name both the species and the group, no reliable or supporting source reports a hazard, and every main source for the group could be read in full. (Tightened after the diff review; confirmed by the operator on 2026-12-30.)
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
 - **R5** — WHEN one reliable source reports a hazard, the skill SHALL issue a precautionary warning marked as such.
   - _dimension_: `acceptance_criteria` · _status_: `confirmed` · _source_: issue #123, teach-back
 - **R6** — WHEN a source names only the genus, the skill SHALL count it directly for a genus entry (`spp.`), and for a single species only as a precautionary warning marked "supported at genus level only". It SHALL NOT derive "not toxic" from it.
   - _dimension_: `edge_cases` · _status_: `confirmed` · _source_: "Warnung ja, Entwarnung nie"
-- **R7** — The skill SHALL report grazing animals as one result carrying the most cautious value, naming the animals it is supported for and those without evidence. It SHALL report "not toxic" only when horses and ruminants are both supported.
+- **R7** — The skill SHALL report grazing animals as one result carrying the most cautious value, naming the animals it is supported for and those without evidence. It SHALL report "not toxic" only with three independent sources each for horses and for ruminants. (Tightened after the diff review; confirmed by the operator on 2026-12-30.)
   - _dimension_: `domain_objects` · _status_: `confirmed` · _source_: "Ein Urteil, Tierart genannt"
 - **R8** — The severity SHALL use Kamerplanter's scale (none, mild, moderate, severe). WHEN a source describes effects without a grade, the skill SHALL map them through a fixed table in the spec and mark the grade as derived; WHEN it describes no effects either, the severity SHALL be unknown.
   - _dimension_: `domain_objects` · _status_: `confirmed` · _source_: "Aus Symptomen ableiten, markiert"

@@ -42,21 +42,23 @@ Write a genus entry with `spp.`, for example `Rhododendron spp.`.
 
 | Status | Means |
 |--------|-------|
-| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources do, `precautionary` means fewer. Both are warnings |
-| `not toxic` | Three independent sources name this plant and this group and call it harmless, and no reliable source reports a hazard |
+| `toxic` | At least one reliable source reports a hazard for this group. `corroborated` means three independent sources, at least one of them reliable, each name this plant and this group; `precautionary` is everything else. Both are warnings |
+| `not toxic` | Three independent sources, at least one of them reliable, name this plant and this group and call it harmless, none reports a hazard, and the run could read every main source for the group |
 | `unknown` | Everything else. **Treat it as "nobody has shown that it is safe"** |
 
-Expect many `unknown` results. In the first measured run, the text of the BfR list and the CliniTox page with the effects per animal could not be read from inside a run; the report lists such sources. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
+Expect many `unknown` results. In the first measured run, the text of the BfR list and the CliniTox page with the effects per animal could not be read from inside a run; the report lists such sources. As long as they stay unreadable, a run cannot call a plant `not toxic` for children or for any animal. A plant that is missing from a list of toxic plants is not thereby harmless, so the run does not count that as evidence.
 
-The severity is `mild`, `moderate`, or `severe`. Where sources differ, the report takes the most cautious value, so `severe` often describes the worst reported case and not the usual one. `graded` means a source graded it. `derived` means the run placed the reported effects in a fixed table, which is its own reading.
+The severity is `mild`, `moderate`, `severe`, or `unknown`. `unknown` beside `toxic` means that the source gives no detail, not that the effect is small. Where sources differ, the report takes the most cautious value, so `severe` often describes the worst reported case and not the usual one. `graded` means a source graded it. `derived` means the run placed the reported effects, or a CliniTox grade, in a fixed table, which is its own reading.
 
-Grazing animals get one result with the most cautious value. The line below the table names the animals it is supported for and those without evidence.
+Grazing animals get one result with the most cautious value. The line below the table names the animals it is supported for and those without evidence. `not toxic` needs three sources for horses and three for ruminants.
 
 The last lines are made for a script, one per species:
 
 ```text
 TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>
 ```
+
+In this line, `not toxic` is written `not-toxic`, and `<name>` is the name as you typed it.
 
 A name that matches no accepted plant name ends in `not matched` and gets no judgement.
 
