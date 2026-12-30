@@ -22,8 +22,8 @@ parameters:
     requirement: optional
     default: ""
     description: >-
-      Garden whose own catalog entries are compared too, as its tenant name.
-      Leave empty to compare with the shared catalog only.
+      Kamerplanter garden slug, to compare the garden's own catalog entries
+      too. Leave empty to compare with the shared catalog only.
 
   - key: report_language
     input_type: string

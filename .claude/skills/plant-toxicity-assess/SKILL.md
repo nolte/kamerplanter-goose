@@ -94,7 +94,7 @@ Contact allergen and pollen allergen: `yes`, `no` or `unknown`, each with source
 
 ### 6. Compare with the record
 
-Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the accepted name and every synonym from step 1, then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. If you were given a tenant, pass it as `tenant` to both tools: only then do they include the garden's own species. Without one, say that only the shared catalog was compared. A `null` and an absent field both mean "no data".
+Where the `kamerplanter` server answers: page through `mcp__kamerplanter__list_species` (`limit` 100, `offset` rising until `total`) to find the `species_key`, looking for the accepted name and every synonym from step 1, then call `mcp__kamerplanter__get_species_info` and read `toxicity` and `allergen_info`. If you were given a tenant, pass it as `tenant` to both tools: only then do they include the garden's own species. Without one, say that only the shared catalog was compared. If the server rejects the tenant, say so and compare with the shared catalog only. A `null` and an absent field both mean "no data".
 
 Say which name matched, and report every record if several names match. Report a stored `false` as `false (may be the default, not an all-clear)`: the model there defaults to it.
 
@@ -106,6 +106,7 @@ Proposal, directed at `nolte/kamerplanter`:
 
 - Add a hazard: one reliable source is enough, marked `precautionary`.
 - Clear a stored hazard: only with the full condition for `not toxic`, and a stored allergen only with the full condition for `no`.
+- Raise a stored severity: one reliable source is enough, as for a new hazard.
 - Lower a stored severity: only when three independent sources, at least one of them reliable, support the lower value, every step 2 source was read in full, no source gives the stored value or a higher one, and none of children, dogs and cats is `unknown` or has the severity `unknown`. The one stored value covers all three, so each of them that is `toxic` needs its own three sources. A list without an entry supports no value. Otherwise keep the stored value and name the one found beside it.
 - Name every group and every allergen that stays `unknown`. The model there stores `is_toxic_children`, `is_toxic_dogs`, `is_toxic_cats`, `contact_allergen` and `pollen_allergen` as booleans that default to `false`, so an unnamed unknown turns into an all-clear.
 - Grazing animals have no field there. Say so.
@@ -162,7 +163,7 @@ Governed by `spec/process/plant-toxicity-assessment/en.md`.
 - The BfR list names only plants that can cause moderate or severe poisoning in small children. A plant missing from it may still be harmful.
 - The Bonn list files many plants under the genus, and some under outdated names (`Azalea floribunda`).
 - CliniTox entries carry animal-specific notes under the grade. For *Fagus sylvatica* the plant is graded weakly toxic and the horse strongly toxic, so reading only the headline grade misses the horse.
-- CliniTox has several pages per plant: `NNNN_bot.htm` (description, toxic parts, grade) and `NNNN_tox.htm` (effects per animal). The `_tox` page pauses for about a minute after "Hauptwirkstoffe" and then sends the effects. A short timeout cuts it off there without an error. If the effects per animal are missing, the page is incomplete; the `_bot` page still carries the grade. Say so.
+- CliniTox has several pages per plant: a `_bot` page (description, toxic parts, grade) and a `_tox` page (effects per animal). Their numbers often differ: *Zamioculcas* has `0190_bot.htm` and `0123_tox.htm`, and `0190_tox.htm` is another plant. Follow the `_tox` link on the `_bot` page, never build the address, and check that the page names the plant, its genus or its family. The `_tox` page pauses for about a minute after "Hauptwirkstoffe" and then sends the effects. A short timeout cuts it off there without an error. If the effects per animal are missing, the page is incomplete; the `_bot` page still carries the grade. Say so.
 - CliniTox pages cover several plants, and a finding can belong to another one: the cattle finding on the *Hemerocallis* page is about *Narthecium*.
 - A plant that CliniTox calls non-toxic has only the `_bot` page, and the verdict names no animal. It counts for no group.
 - The BfR document is a PDF. The web fetch tool may save it to a file instead of showing its text; read that saved file. If its text still cannot be read, report it as not reachable.
