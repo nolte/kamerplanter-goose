@@ -26,5 +26,6 @@ Specifications for this repository. The canonical language is `en`; `de.md` is a
 | process | [site-analysis-and-crop-selection](process/site-analysis-and-crop-selection/en.md) | Site Analysis and Crop Selection | [Standortanalyse und Kulturwahl](process/site-analysis-and-crop-selection/de.md) | draft | local | 2026-11-06 |
 | process | [species-baseline-verification](process/species-baseline-verification/en.md) | Species Baseline Verification | [Überprüfung der Speziesbaseline](process/species-baseline-verification/de.md) | draft | local | 2026-12-30 |
 | process | [watering-and-fertilization-decisions](process/watering-and-fertilization-decisions/en.md) | Watering and Fertilisation Decisions | [Entscheidungen zu Bewässerung und Düngung](process/watering-and-fertilization-decisions/de.md) | draft | local | 2026-11-06 |
+| process | [woody-plant-care-assessment](process/woody-plant-care-assessment/en.md) | Woody-Plant Care Assessment | [Beurteilung der Gehölzpflege](process/woody-plant-care-assessment/de.md) | draft | local | 2026-12-31 |
 
 <!-- Regenerate with the `spec` skill (operation 4). Do not edit by hand. -->
