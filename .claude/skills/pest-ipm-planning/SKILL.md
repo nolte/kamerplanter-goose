@@ -55,7 +55,7 @@ Exactly four, in this order. Each step names its stage, what it rests on and its
 1. **Confirmation and monitoring.** The observation that would raise the evidence tier, usually the one the pest report named: an inspection of the named plant part, a sticky trap, the person checking the leaf undersides with a hand lens. A monitoring method is general knowledge of the taxon, **labelled "not recorded"** (tier 5, level 8): the pest record carries no monitoring field. Recording what was found is an inspection a later apply step would write.
 2. **Environmental correction.** Rule 5 of `decision-policy`: correct an environmental cause before treating the plant. For a **disease**, cite its `environmental_triggers` verbatim (tier 2, level 4) against the plant's situation and the health hand-off's `environment` and `water` candidates. For a **pest**, any humidity or temperature correction is general knowledge, **labelled "not recorded"**: the pest record has no humidity ecology. Without the health hand-off, or with one whose `environment` and `water` candidates are both `not assessable`, and for a disease also without `environmental_triggers` to set against the plant's situation, report stage 2 as `not assessed`, naming what would assess it. A `not assessed` stage 2 is neither done nor unavailable: it blocks every stage-4 measure (step 4).
 3. **Cultural and mechanical controls.** Removing affected parts, isolating the plant, hosing off, barriers, traps, sanitation: general knowledge, labelled "not recorded", unless a recorded treatment's `treatment_type` plainly places it here. In an **open** setting, the conservation and encouragement of natural enemies belongs here.
-4. **Targeted treatment.** Only when the threshold of step 1 is met. Below it, stop after stage 3 and say that a treatment is not justified, naming the monitoring method of stage 1 as what would change that. At the threshold, order the measures **biological before chemical**: a beneficial release (in an **enclosed** setting) and biological treatments first, chemical ones after, and say why the earlier stages are not enough before opening with a chemical. Check each beneficial against `preys_on`, as the pest process requires; one that does not list the candidate is a finding, not a measure.
+4. **Targeted treatment.** Only when the threshold of step 1 is met. Below it, stop after stage 3 and say that a treatment is not justified, naming the monitoring method of stage 1 as what would change that. At the threshold, order the measures **biological before chemical**: a beneficial release (in an **enclosed** setting) and biological treatments first, chemical ones after, and say why the earlier stages are not enough before opening with a chemical. Check each beneficial against `preys_on`, as the pest process requires; one that does not list the candidate is a finding, not a measure (step 4 says when it does).
 
 A `treatment_type` whose stage is not plain from its value is reported as **"stage not determinable from the record"**, with the value as read: the value set is not recorded. Never guess its stage.
 
@@ -63,7 +63,7 @@ The setting comes from the caller. Without it, state it as inferred from the sit
 
 ### 4. Give every measure its block
 
-The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it, unless its `preys_on` lists only others.
+The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it, unless no value of its `preys_on` matches the candidate.
 
 **A treatment** carries all three parts, in this shape:
 
@@ -82,10 +82,12 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 - (a) the identification meets the threshold, with the tier named;
 - (b) each earlier stage done or unavailable, as for a treatment. A stage 2 that was not assessed blocks it the same way: "not recommendable: environmental side not assessed";
-- (c) `preys_on` lists the candidate. One that lists only others is a finding, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
+- (c) `preys_on` lists the candidate: at least one value matches, as defined below the list. With values of which none matches, it is a finding against the catalogue, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
 - (d) the setting is enclosed. An enclosed setting inferred from a site type or location that names an enclosure (greenhouse, tent, indoors) is enough, and is named as uncertainty. `frost_sensitivity` and `hardiness_zones` describe the species, not where the plant stands, so they never settle it. An open setting gives "not recommendable: open setting", with conservation in stage 3 instead; a setting that cannot be told gives "not recommendable: setting not known".
 
-When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and never supply them. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
+**A value matches** when it names the pest itself or a group the pest belongs to, as a slug, a scientific name, a common name, a genus or a family; one matching value is enough. The values are catalogue slugs (`spider_mite`, `aphid`), so never expect the scientific name there: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value naming another species does not match, even one of the same group (`thrips_frankliniella` for `Echinothrips americanus`), nor does one narrower than the pest as recorded, nor one whose meaning is not plain.
+
+When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and also the species to release when `scientific_name` is a family or another group; never supply any of them. The order of `beneficials[]` does not say which one is the specialist. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 
 ### 5. Give each step its kind
 
@@ -97,7 +99,7 @@ When several fail, name each. **The interval check does not apply to a release**
 | a treatment at the threshold, prerequisites (a) to (c) holding and no exclusion applying | recommendation |
 | a release with its prerequisites (a) to (d) holding | recommendation |
 | a treatment or release excluded, not recommendable, or below the threshold | observation, with the reason |
-| a beneficial whose `preys_on` lists only others | observation |
+| a beneficial with no matching `preys_on` value | observation |
 
 **The named mutation**: a monitoring step names the inspection-recording tool as the write a later apply step would make; a treatment or a release names `no tool measured`, since the measured catalog has no tool that records either. Both are named, never called.
 
@@ -130,11 +132,11 @@ STAGE 4 — TARGETED TREATMENT
       safety:        safety_interval_days <as read>; protective_equipment <as read>; dosage_per_liter <as read>; application_method <as read>; active_ingredient <as read | null: rotation claim cannot be made>
       status:        recommendable | excluded (<interval exceeds time to harvest>) | not recommendable: interval cannot be checked (<time to harvest not established | interval not recorded>) | not recommendable: environmental side not assessed
   | RELEASE <common_name> (<scientific_name>)
-      prerequisites: identification <tier>; earlier stages <done | unavailable: reason | stage 2 not assessed: blocks, <what would assess it>>; preys_on <as read>; setting <enclosed | open | not known> (caller | inferred: <from what>); supplier's instructions and local rules: outside the record — confirm before releasing
+      prerequisites: identification <tier>; earlier stages <done | unavailable: reason | stage 2 not assessed: blocks, <what would assess it>>; preys_on <as read, the matching value named>; setting <enclosed | open | not known> (caller | inferred: <from what>); supplier's instructions and local rules: outside the record — confirm before releasing
       interval check: does not apply (release)
-      not in the record: release rate, timing
+      not in the record: release rate, timing<, species to release: only <family or group> is named>
       status:        recommendable | not recommendable: <environmental side not assessed | prey not recorded | open setting | setting not known>
-  beneficials: <each, preys_on checked: lists the candidate | does not (finding) | not recorded>
+  beneficials: <each, preys_on checked: lists the candidate (<matching value>) | does not (finding) | not recorded>
   not recorded: <contraindications; the beneficial against broad-spectrum conflict, where it applies>
 FINDINGS
   domain: pest management | subject: <plant key> | kind: recommendation or observation

@@ -5,7 +5,7 @@ description: "Judges whether a suspected pest or disease on a Kamerplanter plant
 
 # Assess pest pressure
 
-Decides **tenability** before treatment. A catalogue of 34 pests always returns the closest match to a described symptom, and the closest match is right often enough that a wrong one reads as plausible — then selects a treatment, wastes a beneficial release, or breaks a pre-harvest interval.
+Decides **tenability** before treatment. A catalogue of a few dozen pests always returns the closest match to a described symptom, and the closest match is right often enough that a wrong one reads as plausible — then selects a treatment, wastes a beneficial release, or breaks a pre-harvest interval.
 
 The plant's context must already be established by `plant-context-collect`. This skill never reads photos and never writes. Tools are on the `kamerplanter` MCP server as `mcp__kamerplanter__<tool>`, all read-only.
 
@@ -70,7 +70,11 @@ A family- or superfamily-rank `scientific_name` (`Aphididae`, `Sciaridae`, `Cocc
 
 ### 4. Check the control side
 
-**Beneficials.** `beneficials[].preys_on` states what each natural enemy actually takes. Check the listed enemy against the identified pest rather than trusting the association — measured, the beneficials attached to `Tetranychus urticae` lead with `Coccinellidae`, a generalist aphid predator and not the specialist a mite infestation calls for. An enemy that does not list the pest in `preys_on` is a finding.
+**Beneficials.** `beneficials[].preys_on` states what each natural enemy actually takes. Check the listed enemy against the identified pest rather than trusting the association, and quote the value that matched.
+
+**A value matches** when it names the pest itself or a group the pest belongs to, as a slug, a scientific name, a common name, a genus or a family; one matching value is enough. The values are catalogue slugs (`spider_mite`, `aphid`), so never expect the scientific name there: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value naming another species does not match, even one of the same group (`thrips_frankliniella` for `Echinothrips americanus`), nor does one narrower than the pest as recorded, nor one whose meaning is not plain. An entry with no matching value is a finding against the catalogue.
+
+The order of the list says nothing about who is the specialist: measured, the list for `Tetranychus urticae` opens with lacewings and closes with predatory mites. When `scientific_name` is a family or another group, say that the species to release is not recorded. An empty `beneficials[]` is a gap in the catalogue, not evidence that the pest has no natural enemy.
 
 Enclosed and open settings differ in kind: under glass or in a tent beneficials are *introduced* deliberately; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 

@@ -35,10 +35,10 @@ Read in `nolte/kamerplanter` at 9d3f29763 (source, not a live server):
 
 - **Values are catalogue slugs, not names.** `src/backend/app/domain/models/beneficial.py` ("`preys_on` referenziert pest-Slugs"). Seeded, `pest_taxonomy.py`: Coccinellidae `aphid, spider_mite, mealybug`; Chrysopidae `aphid, spider_mite, thrips_frankliniella`; Syrphidae `aphid`; Phytoseiidae `spider_mite, thrips_frankliniella, thrips_echinothrips`; Encarsia formosa `whitefly`.
 - **The server already does the match.** `ipm_repository.py`, `get_beneficials_for_pest_slug`: a beneficial is nested in `get_pest` only when its `preys_on` contains the pest's own slug. `get_pest` does not return that slug.
-- **Specialists come first** since 3652cee4b (2026-08-08). The spec's measurement of 2026-08-07 ("lead with `Coccinellidae`") is older.
+- The order is not a sign of the specialist: the server sorts by the number of `preys_on` values, and ties fall back to the name (live read: `Chrysopidae` first, `Phytoseiidae` last for spider mites). The spec's measurement of 2026-08-07 ("lead with `Coccinellidae`") is older.
 - Four of the five beneficials are recorded at family rank, so the record names no species to buy.
 - Runs of the current skill, three per case: real slugs give recommendable in 3/3; a family name in 3/3; only foreign slugs give a finding in 3/3. **The feared divergence was not reproduced.**
-- **Unestablished**: what the deployed server returns. `localhost:3000` refuses the connection. A `get_pest` read of several pests would settle it.
+- **Live read (P1)**, approved server, 2026-12-31: 41 pests, six with beneficials, the same slugs as in the source; every nested entry held a value for its pest.
 
 ## Scope
 
@@ -110,3 +110,8 @@ Which server P1 may read; asked in the single gate.
 |---|---|---|---|---|
 
 ## Dispatch log
+
+- 2026-12-31 P1 generalist — `list_pests` and 41 `get_pest` reads; slugs confirmed
+- 2026-12-31 P2 nolte-shared:spec — four files, equal counts in en and de
+- 2026-12-31 P3 generalist — both skills; validators green
+- 2026-12-31 P4 generalist — real slugs 3/3 and family name 1/1 match; foreign slugs 1/1 and another species of the group 3/3 do not
