@@ -19,7 +19,7 @@ Der Lauf **liest nur**. Er behandelt nichts, setzt nichts frei und hält nichts 
 
 Eine Behandlung wird nur an der eigenen Schwelle der Schädlingsprüfung erreicht: eine erfasste Inspektion, die den Organismus nennt, oder ein Foto, das ihn zeigt, zusammen mit Katalogdaten, die nicht widersprechen. Dieses Rezept liest kein Foto, daher erreicht hier nur eine erfasste Inspektion die Schwelle; für Fotobelege führe die [Beurteilung der Pflanzengesundheit](plant-health-assessment.md) mit `entry_key` aus. Ein beschriebenes Symptom allein erreicht sie nicht. **Unterhalb der Schwelle endet der Plan nach der Stufe der kulturellen und mechanischen Maßnahmen** und nennt die Überwachungsmethode, die den Beleg anheben würde — eine Gelbtafel, dein eigener Blick mit der Lupe auf die Blattunterseiten, eine Inspektion des befallenen Teils. Das ist das gewöhnliche Ergebnis, und der Überwachungsschritt ist der nützliche Teil.
 
-Überwachungsmethoden und die Vorliebe eines Schädlings für trockene oder feuchte Luft sind im Schädlingskatalog **nicht festgehalten**; der Plan kennzeichnet sie als Allgemeinwissen. Eine Krankheit ist besser bedient: Ihr Datensatz nennt die Umweltauslöser, und die Umweltkorrektur zitiert sie. **Eine nicht beurteilte Umweltseite sperrt jede Behandlung**: Erst die Umwelt korrigieren, dann die Pflanze behandeln. Dieses Rezept führt keine Gesundheitsbeurteilung aus, daher ist bei einem Schädling die Umweltseite hier immer nicht beurteilt, und eine Schädlingsbehandlung ist aus diesem Rezept allein nie empfehlbar; der Bericht sagt, was sie beurteilen würde.
+Überwachungsmethoden und die Vorliebe eines Schädlings für trockene oder feuchte Luft sind im Schädlingskatalog **nicht festgehalten**; der Plan kennzeichnet sie als Allgemeinwissen. Eine Krankheit ist besser bedient: Ihr Datensatz nennt die Umweltauslöser, und die Umweltkorrektur zitiert sie. **Eine nicht beurteilte Umweltseite sperrt jede Behandlung und jede Nützlingsfreilassung**: Erst die Umwelt korrigieren, dann die Pflanze behandeln. Dieses Rezept führt keine Gesundheitsbeurteilung aus, daher ist bei einem Schädling die Umweltseite hier immer nicht beurteilt, und weder eine Schädlingsbehandlung noch eine Freilassung ist aus diesem Rezept allein je empfehlbar; der Bericht sagt, was sie beurteilen würde.
 
 ## Bevor du beginnst
 
@@ -45,13 +45,13 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | ja | — |
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug aus `list_tenants` |
 | `suspicion` | nein | der Plan arbeitet nur aus dem erfassten Inspektionsverlauf der Pflanze |
-| `placement` | nein | geschlossen oder offen wird als erschlossen genannt; Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
+| `placement` | nein | geschlossen oder offen wird aus Standort oder Ort der Pflanze erschlossen, und eine Freilassung ist nicht empfehlbar, wenn keiner einen geschlossenen Raum nennt; Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
 | `harvest_date` | nein | die Zeit bis zur Ernte kommt aus den Tagen bis zur Reife der Sorte oder steht nicht fest |
 | `as_of` | nein | keine Zeit bis zur Ernte kann berechnet werden |
 
 ## Wartezeit und Erntedatum
 
-Jede Behandlung im Plan trägt einen festen Block:
+Jede Behandlung im Plan, auch eine biologische, trägt einen festen Block:
 
 - **Voraussetzungen**: Die Bestimmung erreicht die Schwelle, mit ihrer Stufe; die früheren Stufen sind erledigt oder nicht verfügbar, mit dem Grund; ob die Pflanze geerntet werden darf, und die Zeit bis zur Ernte; und das Produktetikett sowie die örtlichen Pflanzenschutzregeln, die **nicht im Datenbestand stehen**: immer als „vor der Anwendung bestätigen“ aufgeführt und von dir zu prüfen. Sie entscheiden nicht, ob eine Behandlung empfehlbar ist; das tun die anderen Voraussetzungen.
 - **Sicherheitsauflagen**, genau so aus dem Datenbestand zitiert, wie er sie hält, nie skaliert oder umgerechnet: die Wartezeit in Tagen, die Schutzausrüstung, die Dosierung je Liter, die Anwendungsart und der Wirkstoff.
@@ -59,14 +59,17 @@ Jede Behandlung im Plan trägt einen festen Block:
 
 Die Zeit bis zur Ernte ist dein `harvest_date` minus `as_of` oder, ohne Erntedatum, die Tage bis zur Reife der Sorte minus die Tage seit dem Pflanzen. Dieser Ersatzweg setzt eine Ernte bei Reife voraus und übergeht eine frühe oder fortlaufende Ernte — Babyleaf, Kräuter, Schnittsalat —, gib für solche `harvest_date` an. Sie wird nie aus dem Erntereife-Tool des Servers genommen, dessen Antwort hier nirgends festgehalten ist.
 
-Biologische Maßnahmen kommen vor chemischen, und ein Nützling wird gegen das geprüft, was er tatsächlich frisst. Dass ein breit wirkendes Mittel eine Nützlingsfreilassung zunichtemacht, ist Allgemeinwissen, das der Datenbestand nicht trägt; der Plan nennt es als solches.
+Eine **Nützlingsfreilassung** ist hier keine Behandlung und braucht keine Wartezeit: Der Datenbestand trägt für sie keine, ebenso wenig wie die Sicherheitsauflagen oben. Sie ist empfehlbar, wenn die Schwelle erreicht ist, die früheren Stufen erledigt oder nicht verfügbar sind, der Nützling laut Datenbestand den Schädling frisst und die Pflanze geschlossen steht. Im Freiland rät der Plan stattdessen, natürliche Gegenspieler zu schonen. Wie viele wann freizulassen sind, steht nicht im Datenbestand; folge der Anleitung des Anbieters und den örtlichen Regeln.
+
+Biologische Maßnahmen kommen vor chemischen. Dass ein breit wirkendes Mittel eine Nützlingsfreilassung zunichtemacht, ist Allgemeinwissen, das der Datenbestand nicht trägt; der Plan nennt es als solches.
 
 ## Das Ergebnis lesen
 
 | Schlusszeile | Bedeutet |
 |--------------|----------|
 | `IPM: <n> steps, treatment justified — <plant_key>` | mindestens eine Behandlung erreicht die Schwelle, und jede Voraussetzung gilt; lies ihren Sicherheitsblock, bevor du handelst |
-| `IPM: <n> steps, treatment not justified — <plant_key>` | das übliche Ergebnis: Der Kandidat liegt unter der Schwelle, oder jede Behandlung ist ausgeschlossen oder nicht prüfbar |
+| `IPM: <n> steps, treatment justified (release only) — <plant_key>` | eine Nützlingsfreilassung ist empfehlbar, aber keine Behandlung |
+| `IPM: <n> steps, treatment not justified — <plant_key>` | das übliche Ergebnis: Der Kandidat liegt unter der Schwelle, oder weder eine Behandlung noch eine Freilassung ist empfehlbar |
 | `IPM: <n> steps, treatment not applicable — <plant_key>` | die Schädlingsprüfung nennt keinen Schädlings- oder Krankheitskandidaten |
 | `IPM: not planned — <plant_key>` | ein Schritt schlug fehl, und kein Plan kam zustande |
 

@@ -19,7 +19,7 @@ The run **only reads**. It treats nothing, releases nothing and records nothing,
 
 A treatment is reached only at the pest check's own threshold: a recorded inspection naming the organism, or a photo showing it together with catalogue data that do not contradict it. This recipe reads no photo, so here the threshold is met only by a recorded inspection; for photo evidence, run the [plant health assessment](plant-health-assessment.md) with `entry_key`. A described symptom alone does not reach it. **Below the threshold the plan stops after the cultural and mechanical stage** and names the monitoring method that would raise the evidence — a sticky trap, checking the leaf undersides yourself with a hand lens, an inspection of the affected part. That is the ordinary result, and the monitoring step is the useful part.
 
-Monitoring methods, and a pest's preference for dry or humid air, are **not recorded** in the pest catalogue; the plan labels them as general knowledge. A disease is better served: its record names the environmental triggers, and the environmental correction quotes them. **An environmental side that was not assessed blocks every treatment**: correct the environment before treating the plant. This recipe runs no health assessment, so for a pest the environmental side is always not assessed here, and a pest treatment is never recommendable from this recipe alone; the report says what would assess it.
+Monitoring methods, and a pest's preference for dry or humid air, are **not recorded** in the pest catalogue; the plan labels them as general knowledge. A disease is better served: its record names the environmental triggers, and the environmental correction quotes them. **An environmental side that was not assessed blocks every treatment and every beneficial release**: correct the environment before treating the plant. This recipe runs no health assessment, so for a pest the environmental side is always not assessed here, and neither a pest treatment nor a release is ever recommendable from this recipe alone; the report says what would assess it.
 
 ## Before you start
 
@@ -45,13 +45,13 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | yes | — |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 | `suspicion` | no | the plan works from the plant's recorded inspection history alone |
-| `placement` | no | enclosed or open is stated as inferred; introducing beneficials and conserving them are different advice |
+| `placement` | no | enclosed or open is inferred from the plant's site or location, and a release is not recommendable when neither names an enclosure; introducing beneficials and conserving them are different advice |
 | `harvest_date` | no | the time to harvest comes from the cultivar's days to maturity, or is not established |
 | `as_of` | no | no time to harvest can be computed |
 
 ## Safety interval and harvest date
 
-Every treatment in the plan carries a fixed block:
+Every treatment in the plan, biological ones included, carries a fixed block:
 
 - **Prerequisites**: the identification meets the threshold, with its tier; the earlier stages are done or unavailable, with the reason; whether the plant may be harvested, and the time left until the harvest; and the product label and local plant-protection rules, which are **not in the record**: always listed as "confirm before applying", and yours to check. They do not decide whether a treatment is recommendable; the other prerequisites do.
 - **Safety constraints**, quoted from the record exactly as it holds them, never scaled or converted: the safety interval in days, the protective equipment, the dosage per litre, the application method and the active ingredient.
@@ -59,14 +59,17 @@ Every treatment in the plan carries a fixed block:
 
 The time to harvest is your `harvest_date` minus `as_of`, or, without a harvest date, the cultivar's days to maturity minus the days since planting. That fallback assumes one harvest at maturity and ignores an early or continuous harvest — baby leaf, herbs, cut-and-come-again — so give `harvest_date` for those. It is never taken from the server's harvest-readiness tool, whose answer is not recorded anywhere here.
 
-Biological measures come before chemical ones, and a beneficial is checked against what it actually preys on. That a broad-spectrum product wipes out a beneficial release is general knowledge the record does not carry; the plan states it as such.
+A **beneficial release** is not a treatment here and needs no safety interval: the record holds none for it, and none of the safety constraints above. It is recommendable when the threshold is met, the earlier stages are done or unavailable, the record says the beneficial preys on the pest, and the plant stands enclosed. Outdoors, the plan advises conserving natural enemies instead. How many to release and when is not in the record; follow the supplier's instructions and the local rules.
+
+Biological measures come before chemical ones. That a broad-spectrum product wipes out a beneficial release is general knowledge the record does not carry; the plan states it as such.
 
 ## Read the outcome
 
 | Closing line | Means |
 |--------------|-------|
 | `IPM: <n> steps, treatment justified — <plant_key>` | at least one treatment meets the threshold and every prerequisite holds; read its safety block before acting |
-| `IPM: <n> steps, treatment not justified — <plant_key>` | the usual result: the candidate is below the threshold, or every treatment is excluded or cannot be checked |
+| `IPM: <n> steps, treatment justified (release only) — <plant_key>` | a beneficial release is recommendable, and no treatment is |
+| `IPM: <n> steps, treatment not justified — <plant_key>` | the usual result: the candidate is below the threshold, or no treatment and no release is recommendable |
 | `IPM: <n> steps, treatment not applicable — <plant_key>` | the pest check names no pest or disease candidate |
 | `IPM: not planned — <plant_key>` | a step failed and no plan could be reached |
 

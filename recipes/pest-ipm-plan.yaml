@@ -32,7 +32,8 @@ parameters:
     description: >-
       Enclosed (greenhouse, tent, indoors) or open (outdoors), in your words.
       Introducing beneficials and conserving them are different advice; without
-      it, the setting is stated as inferred.
+      it, the setting is inferred from the plant's site or location, and a
+      release is not recommendable when neither names an enclosure.
 
   - key: harvest_date
     input_type: string
@@ -156,12 +157,13 @@ prompt: |
   one line. Then the plan exactly as the skill returned it: the candidate,
   the threshold, the setting, the time to harvest, the four stages in order,
   and for every treatment its prerequisites, its safety constraints quoted
-  from the record and its status, then the beneficial check, what is not
+  from the record and its status, for every beneficial release its own
+  prerequisites and its status, then the beneficial check, what is not
   recorded, and the findings with their named mutations, which nothing
   calls. Then any tool error reported verbatim.
 
   Close with one line, on a single line:
-  `IPM: <n> steps, treatment <justified | not justified | not applicable> — {{ plant_key }}`
+  `IPM: <n> steps, treatment <justified | justified (release only) | not justified | not applicable> — {{ plant_key }}`
   where `<n>` is the number of steps across the four stages. If a step failed
   and no plan could be reached, close instead with
   `IPM: not planned — {{ plant_key }}`.
