@@ -104,6 +104,7 @@ None.
 | MUST NOT forbids judging *Hedera helix* (blocking) | diff review @ 515b2e0 | fixed directly | WCVP: accepted entry plus a `MISAPPLIED` one | none |
 | last line hides the judged plant | diff review @ 515b2e0 | fixed directly, `judged-as` | recipe, step 4 | none |
 | acceptance criterion against D2; short D1 in guides; entries without an accepted plant | diff review @ 515b2e0 | fixed directly | spec, guides, skill step 1 | none |
+| sentence on unplaced entries also fits `ACCEPTED` ones; no outcome when none is left | diff review @ bb283e8 | fixed directly | WCVP: `Hedera helix` L. is `ACCEPTED` with empty `accepted` | none |
 | WCVP lookup without rank markers in `woody-plant-care-assess` | class sweep | fixed directly | `Hydrangea macrophylla f. normalis`: 0 entries, without `f.`: 2 | none |
 
 ## Dispatch log

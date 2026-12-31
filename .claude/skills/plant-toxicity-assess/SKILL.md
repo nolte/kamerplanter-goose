@@ -26,7 +26,7 @@ Run steps 1 to 5 for each species before starting the next.
 - For an `spp.` entry, search both for the genus name without `spp.`. There, an answer at rank `GENUS` with exactly that genus name is a match, also when `matchType` is `HIGHERRANK`.
 - Every other `FUZZY` or `HIGHERRANK` answer is no match: report the suggested name and judge nothing.
 
-**Decide which plant it is.** An entry without an accepted plant, such as one with the status `DOUBTFUL`, points to none: leave it out here and name it in the remarks. Take the first line that fits:
+**Decide which plant it is.** An entry that is not `ACCEPTED` and names no accepted plant, such as one with the status `DOUBTFUL`, points to none: leave it out here and name it in the remarks. If no entry is left, the name is not matched. Take the first line that fits:
 
 1. An entry has the status `ACCEPTED`: judge that one.
 2. The name is a genus name that is only a synonym (`Azalea`, `Sansevieria`): not matched, because its species may have moved to another genus than the one it points to. *Azalea* points to *Kalmia*, but garden azaleas are *Rhododendron*. Name the genus it points to and the one its garden plants belong to now, and ask for one.
