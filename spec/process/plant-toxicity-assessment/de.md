@@ -33,7 +33,8 @@ Bevor eine Quelle zählt, wird der Name abgeglichen. Der akzeptierte Name und se
 - Eine Quelle, die ein Synonym verwendet, zählt so, wie es die Tabelle unten sagt, wobei das Synonym vermerkt wird.
 - Eine Quelle, die nur einen Trivialnamen nennt, zählt nur, wenn sie auch zeigt, welche Art sie meint. „Ahorn“ in einer Liste sagt nichts über *Acer campestre*; das wird als Bemerkung berichtet.
 - Eine unscharfe Übereinstimmung oder eine auf höherer Rangstufe als gefragt ist keine Übereinstimmung, außer bei einer Sorte, die wie ihre Art beurteilt wird, und bei einer Sorte oder Handelshybride ohne Artnamen, deren Gattung gefunden wurde.
-- Ein Name ohne eigenen akzeptierten Eintrag, der mehrere akzeptierte Pflanzen meinen kann, wird nur beurteilt, wenn genau eine davon in der Gattung des eingegebenen Namens steht und der Name ein Synonym dieser Pflanze ist, also nicht fälschlich für sie verwendet wurde. Der Bericht nennt dann die anderen. *Dracaena marginata* wird als *Dracaena reflexa* var. *angustifolia* beurteilt, und *Aloe purpurea* wird genannt. In jedem anderen Fall wird der Name nicht beurteilt, und der Bericht führt die Pflanzen auf: *Prunus dulcis* kann die Mandel oder *Prunus avium* meinen, beide in *Prunus*.
+- Ein Name ohne eigenen akzeptierten Eintrag, der mehrere akzeptierte Pflanzen meinen kann, wird nur beurteilt, wenn genau eine davon in der Gattung des eingegebenen Namens steht, der Name ein Synonym dieser Pflanze ist, also nicht fälschlich für sie verwendet wurde, und keine der Pflanzen in einer anderen Gattung das Epitheton des eingegebenen Namens trägt, gleich auf welcher Rangstufe und mit welcher Endung. Der Bericht sagt dann unter der Überschrift, dass der Name mehrdeutig ist, und nennt die anderen; unter diesem Namen ist keine Gruppe `not toxic` und kein Allergen `no`. *Dracaena marginata* wird als *Dracaena reflexa* var. *angustifolia* beurteilt, und *Aloe purpurea* wird genannt. In jedem anderen Fall wird der Name nicht beurteilt, und der Bericht führt die Pflanzen auf: *Prunus dulcis* kann die Mandel oder *Prunus avium* meinen, beide in *Prunus*. Ein Epitheton, das in einer anderen Gattung wiederkehrt, zeigt, dass die Art dorthin verschoben wurde: *Aloe variegata* ist meist die Zimmerpflanze, die heute *Gonialoe variegata* heißt, während eine wenig bekannte Verwendung des Namens auf *Aloe vera* verweist.
+- Ein Eintrag ohne akzeptierte Pflanze verweist auf keine. Er zählt hier nicht, und der Bericht nennt ihn.
 - Ein Gattungsname, der nur ein Synonym ist, wird nicht beurteilt, denn seine Arten können heute woanders stehen: *Azalea* verweist auf *Kalmia*, Gartenazaleen gehören aber zu *Rhododendron*.
 - Antwortet die taxonomische Quelle nicht, sagt der Bericht, dass die Namenssuche nicht erreichbar war, und nicht, dass der Name nicht passt.
 - Ließen sich die Synonyme, auch die aller Einträge unterhalb der Pflanze, nicht bis zum Ende lesen, darf von keiner Liste gesagt werden, sie habe keinen Eintrag zur Pflanze.
@@ -50,7 +51,7 @@ Bevor eine Quelle zählt, wird der Name abgeglichen. Der akzeptierte Name und se
 „Varietät oder Unterart“ schließt im ganzen Dokument eine Form und jeden anderen Rang unterhalb der Art ein. Ein **Nominat-Eintrag** ist der Eintrag, der den Artnamen wiederholt, etwa *Beta vulgaris* subsp. *vulgaris* oder *Hedera helix* f. *helix*. Quellen trennen ihn selten von seiner Art, deshalb gilt:
 
 - Wird die Art beurteilt, zählen der akzeptierte Name und die Synonyme ihres Nominat-Eintrags voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung.
-- Wird ein Nominat-Eintrag beurteilt, zählen der akzeptierte Name und die Synonyme seiner Art und ihrer anderen Nominat-Einträge genauso: voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung.
+- Wird ein Nominat-Eintrag beurteilt, zählen der akzeptierte Name und die Synonyme seiner Art und ihrer anderen Nominat-Einträge genauso: voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung. Der Bericht sagt, dass die Quellen die Art nennen.
 - Wird eine andere Varietät oder Unterart beurteilt, zählen alle diese Namen als Namen der übergeordneten Art.
 - Jedes andere Synonym zählt wie die Pflanze, zu der es gehört: das Synonym der übergeordneten Art wie diese Art, das Synonym eines Eintrags unterhalb der Art wie dieser Eintrag.
 
@@ -139,7 +140,7 @@ Bei einem Eintrag mit `spp.` stehen die Gattung und jede frühere Gattung für d
 
 ### Was `not toxic` verhindert
 
-Folgendes verhindert `not toxic` für eine Gruppe. Es trägt keine Warnung, und der Bericht nennt es. Eine Gefahr, die eindeutig nur eine andere Gruppe betrifft, sperrt nicht.
+Folgendes verhindert `not toxic` für eine Gruppe. Es trägt keine Warnung, und der Bericht nennt es. Eine Gefahr, die eindeutig nur eine andere Gruppe betrifft, sperrt nicht. Das gilt nicht für eine Seite, die sich nicht vollständig lesen ließ, und nicht für eine Suche, die ausgelassen wurde oder fehlschlug: Sie sperren jede Gruppe, die sie abdecken könnten, gleich was der Titel sagt.
 
 - ein Titel oder ein Textauszug aus Suchergebnissen, der auf eine Gefahr unter einem Namen hindeutet, der in einer Liste als Eintrag zur Pflanze gilt
 - eine Seite einer anderen verlässlichen Quelle über die Pflanze, die sich nicht vollständig lesen ließ
@@ -148,7 +149,7 @@ Folgendes verhindert `not toxic` für eine Gruppe. Es trägt keine Warnung, und 
 - eine Gefahr unter einem fälschlich verwendeten Namen oder für eine frühere Gattung, wo sie keine Warnung trägt
 - eine Suche nach Gefahren, die ausgelassen wurde oder fehlschlug
 
-Bei einem Titel, einem Textauszug oder einer ungelesenen Seite endet die Sperre, sobald die Seite selbst, nicht nur ihre Zusammenfassung, vollständig gelesen wurde und keine Gefahr für die Pflanze zeigt, die diese Gruppe abdeckt. Eine allgemeine Aussage wie „Tiere“ deckt die unter Gruppen genannten Gruppen ab. Bei einer einzelnen Art, aber nicht bei einer Hybride oder Sorte ohne Artnamen, beendet auch eine Seite die Sperre, die die Gefahr nur anderen Arten zuschreibt und nichts über die Gattung oder Familie als Ganzes sagt. Eine Art, die mit einem fälschlich verwendeten Namen der Pflanze bezeichnet ist, ist keine solche andere Art. Eine Art, die mit einem geteilten Synonym bezeichnet ist, ist es nur dann, wenn die Seite durch Trivialnamen, Bild oder Beschreibung zeigt, dass sie die andere Pflanze meint.
+Bei einem Titel, einem Textauszug oder einer ungelesenen Seite endet die Sperre, sobald die Seite selbst, nicht nur ihre Zusammenfassung, vollständig gelesen wurde und keine Gefahr für die Pflanze zeigt oder nur Gefahren, die eindeutig andere Gruppen betreffen. Eine allgemeine Aussage wie „Tiere“ deckt die unter Gruppen genannten Gruppen ab, und für diese Sperre deckt eine Gefahr, die keine Gruppe nennt, jede Gruppe ab. Bei einer einzelnen Art, aber nicht bei einer Hybride oder Sorte ohne Artnamen, beendet auch eine Seite die Sperre, die die Gefahr nur anderen Arten zuschreibt und nichts über die Gattung oder Familie als Ganzes sagt. Eine Art, die mit einem fälschlich verwendeten Namen der Pflanze bezeichnet ist, ist keine solche andere Art. Eine Art, die mit einem geteilten Synonym bezeichnet ist, ist es nur dann, wenn die Seite durch Trivialnamen, Bild oder Beschreibung zeigt, dass sie die andere Pflanze meint.
 
 ### Was als Entwarnung zählt
 
@@ -243,7 +244,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - **MUSS [MUST]** es sagen, wenn eine Gefahr auf einer allgemeinen Aussage beruht, die die Gruppe nicht nennt
 - **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Aussage über Gattung, Familie oder die Art einer Varietät beruht, als `genus level only`, `family level only` oder `species level only` kennzeichnen, außer bei einer Aussage über die Art eines beurteilten Nominat-Eintrags, die für eine Gefahr voll zählt, und **DARF NICHT [MUST NOT]** `not toxic` aus einer solchen Aussage ableiten
 - **MUSS [MUST]** den Namen gegen akzeptierte Namen und Synonyme abgleichen, bevor eine Quelle zählt, und **DARF NICHT [MUST NOT]** eine Quelle zählen, die nur einen mehrdeutigen Trivialnamen nennt
-- **DARF NICHT [MUST NOT]** einen Namen beurteilen, der mehrere akzeptierte Pflanzen meinen kann, es sei denn, genau eine davon steht in der Gattung des eingegebenen Namens und trägt ihn als Synonym, und **MUSS [MUST]** die anderen nennen
+- **DARF NICHT [MUST NOT]** einen Namen ohne eigenen akzeptierten Eintrag beurteilen, der mehrere akzeptierte Pflanzen meinen kann, außer nach der Gattungsregel oben, und **MUSS [MUST]** dann die anderen nennen und **DARF NICHT [MUST NOT]** `not toxic` berichten
 - **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, solange nicht für Pferde und für Wiederkäuer jeweils drei unabhängige Quellen vorliegen
 - **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen verwertbaren Grad noch Folgen beschreibt
 - **MUSS [MUST]** den vorsichtigeren Schweregrad vorschlagen, wo Quellen abweichen, und **MUSS [MUST]** die abweichenden Werte mit ihren Quellen zeigen
@@ -264,7 +265,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 
 - [ ] Jede Art hat ein Ergebnis für alle vier Gruppen
 - [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen, ohne eine verlässliche darunter, mit einer Hauptquelle für die Gruppe, die nicht vollständig gelesen wurde, mit einem ungelesenen Hinweis auf eine Gefahr oder ohne die Suche nach Gefahren
-- [ ] Ein Name, der mehrere Pflanzen meinen kann, wird nur nach der Gattungsregel beurteilt, und der Bericht nennt die anderen Pflanzen
+- [ ] Ein Name ohne eigenen akzeptierten Eintrag, der mehrere Pflanzen meinen kann, wird nur nach der Gattungsregel beurteilt, nie als `not toxic`, und der Bericht nennt die anderen Pflanzen
 - [ ] Eine Art, zu der nichts gefunden wurde, ist in allen vier Gruppen `unknown`
 - [ ] Jedes Ergebnis `toxic` zitiert mindestens eine verlässliche Quelle und trägt seine Grundlage
 - [ ] Jeder Schweregrad trägt seine Herkunft, und ein abweichender Schweregrad wird mit seiner Quelle gezeigt

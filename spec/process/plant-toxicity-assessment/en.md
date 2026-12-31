@@ -33,7 +33,8 @@ Before any source counts, the name is matched. The accepted name and its synonym
 - A source that uses a synonym counts as the table below says, with the synonym noted.
 - A source that gives only a common name counts only when it also shows which species it means. "Maple" on a list says nothing about *Acer campestre*; it is reported as a remark.
 - A fuzzy match, or a match at a higher rank than asked for, is not a match, except for a cultivar, which is judged as its species, and for a cultivar or trade hybrid without a species name whose genus is matched.
-- A name that has no accepted entry of its own and can mean several accepted plants is judged only when exactly one of them is in the genus of the given name and the name is a synonym of that one, not misapplied to it. The report then names the others. *Dracaena marginata* is judged as *Dracaena reflexa* var. *angustifolia*, and *Aloe purpurea* is named. In every other case the name is not judged, and the report lists the plants: *Prunus dulcis* can mean the almond or *Prunus avium*, both in *Prunus*.
+- A name that has no accepted entry of its own and can mean several accepted plants is judged only when exactly one of them is in the genus of the given name, the name is a synonym of that one and not misapplied to it, and none of the plants in another genus carries the epithet of the given name, at any rank and with any ending. The report then says under the heading that the name is ambiguous and names the others, and no group is `not toxic` and no allergen `no` under that name. *Dracaena marginata* is judged as *Dracaena reflexa* var. *angustifolia*, and *Aloe purpurea* is named. In every other case the name is not judged, and the report lists the plants: *Prunus dulcis* can mean the almond or *Prunus avium*, both in *Prunus*. An epithet that reappears in another genus shows that the species was moved there: *Aloe variegata* is mostly the houseplant now called *Gonialoe variegata*, while an obscure use of the name points to *Aloe vera*.
+- An entry without an accepted plant points to none. It does not count here, and the report names it.
 - A genus name that is only a synonym is not judged, because its species may have moved elsewhere: *Azalea* points to *Kalmia*, but garden azaleas are *Rhododendron*.
 - Where the taxonomic source does not answer, the report says that the name lookup was not reachable, and not that the name does not match.
 - Where the synonyms, including those of every record below the plant, could not be read to the end, no list counts as having no entry for the plant.
@@ -50,7 +51,7 @@ Before any source counts, the name is matched. The accepted name and its synonym
 "Variety or subspecies" includes a form and every other rank below the species throughout this document. A **nominal record** is the one that repeats the species' name, such as *Beta vulgaris* subsp. *vulgaris* or *Hedera helix* f. *helix*. Sources rarely separate it from its species, so:
 
 - When the species is judged, the accepted name and the synonyms of its nominal record count in full for a hazard, also toward `corroborated`, and never for an all-clear.
-- When a nominal record is judged, the accepted name and the synonyms of its species, and of the species' other nominal records, count in the same way: in full for a hazard, also toward `corroborated`, and never for an all-clear.
+- When a nominal record is judged, the accepted name and the synonyms of its species, and of the species' other nominal records, count in the same way: in full for a hazard, also toward `corroborated`, and never for an all-clear. The report says that the sources name the species.
 - When any other variety or subspecies is judged, all these names count as names of its parent species.
 - Any other synonym counts like the plant it belongs to: a synonym of the parent species like that species, a synonym of a record below the species like that record.
 
@@ -139,7 +140,7 @@ For an `spp.` entry the genus and every former genus stand in for the names of i
 
 ### What blocks `not toxic`
 
-The following block `not toxic` for a group. They support no warning, and the report names them. A hazard that is clearly about another group only does not block.
+The following block `not toxic` for a group. They support no warning, and the report names them. A hazard that is clearly about another group only does not block. That does not hold for a page that could not be read in full, or for a search that was left out or failed: these block every group they could cover, whatever the title says.
 
 - a title or a search snippet that points to a hazard under any name that makes a list entry for the plant
 - a page of any other reliable source about the plant that could not be read in full
@@ -148,7 +149,7 @@ The following block `not toxic` for a group. They support no warning, and the re
 - a hazard under a misapplied name, or for a former genus, where it supports no warning
 - a search for hazards that was left out or failed
 
-For a title, a snippet, or an unread page the block ends once the page itself, not its abstract, was read in full and shows no hazard for the plant that covers this group. A general statement such as "animals" covers the groups named under Groups. For a single species, but not for a hybrid or cultivar without a species name, a page also ends the block when it ties the hazard only to other species and says nothing about the genus or family as a whole. A species named by a misapplied name of the plant is not such another species. One named by a shared synonym is, but only where the page shows by its common name, picture, or description that it means the other plant.
+For a title, a snippet, or an unread page the block ends once the page itself, not its abstract, was read in full and shows no hazard for the plant, or only hazards that are clearly about other groups. A general statement such as "animals" covers the groups named under Groups, and for this block a hazard that names no group covers every group. For a single species, but not for a hybrid or cultivar without a species name, a page also ends the block when it ties the hazard only to other species and says nothing about the genus or family as a whole. A species named by a misapplied name of the plant is not such another species. One named by a shared synonym is, but only where the page shows by its common name, picture, or description that it means the other plant.
 
 ### What counts as an all-clear
 
@@ -243,7 +244,7 @@ The report states that the judgement was compiled by an AI from the cited source
 - **MUST** say so when a hazard rests on a general statement that does not name the group
 - **MUST** mark a hazard for a single species that rests on a genus, family, or parent-species statement as `genus level only`, `family level only`, or `species level only`, except a statement on the species of a judged nominal record, which counts in full for a hazard, and **MUST NOT** derive `not toxic` from such a statement
 - **MUST** match the name against accepted names and synonyms before counting a source, and **MUST NOT** count a source that gives only an ambiguous common name
-- **MUST NOT** judge a name that can mean several accepted plants, unless exactly one of them is in the genus of the given name and holds it as a synonym, and **MUST** name the others
+- **MUST NOT** judge a name without an accepted entry of its own that can mean several accepted plants, except under the genus rule above, and then **MUST** name the others and **MUST NOT** report `not toxic`
 - **MUST** name, for grazing animals, the animals with and without evidence, and **MUST NOT** report `not toxic` for them without three independent sources each for horses and for ruminants
 - **MUST** state the origin of every severity as `graded` or `derived`, and **MUST** report the severity as `unknown` when the source describes neither a usable grade nor effects
 - **MUST** propose the more cautious severity where sources differ, and **MUST** show the differing values with their sources
@@ -264,7 +265,7 @@ The report states that the judgement was compiled by an AI from the cited source
 
 - [ ] Every species has a result for all four groups
 - [ ] No result is `not toxic` with fewer than three independent sources naming the subject and the group, at least one of them reliable, with a main source for the group not read in full, with an unread hint of a hazard, or without the search for hazards
-- [ ] A name that can mean several plants is judged only under the genus rule, and the report names the other plants
+- [ ] A name without an accepted entry of its own that can mean several plants is judged only under the genus rule, never as `not toxic`, and the report names the other plants
 - [ ] A species for which nothing was found is `unknown` in all four groups
 - [ ] Every `toxic` result cites at least one reliable source and carries its basis
 - [ ] Every severity carries its origin, and a differing severity is shown with its source

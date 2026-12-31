@@ -42,6 +42,7 @@ created: "2026-12-31"
 
 - D1 (operator): a name for several plants is judged only when exactly one of them is in the genus of the given name; the others are named in the remarks. Otherwise the run asks, as today.
 - D2 (operator): when a nominal record is judged, a hazard stated for its species counts in full, also toward `corroborated`; never toward an all-clear.
+  Narrowed by the operator after the review: no other plant may carry the epithet in another genus, and an ambiguous name never gives `not toxic`.
 - D3 (operator): the server run uses the lab instance, read-only, with address and key set for that run only.
 - D4: every other change follows the wording the issue proposes. No change may turn an `unknown` into `not toxic` on weaker evidence than three independent sources that name the plant and the group.
 
@@ -97,5 +98,16 @@ None.
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| genus rule judges `Aloe variegata` as *Aloe vera* (blocking) | diff review @ 515b2e0 | fixed directly, rule narrowed by the operator | WCVP: `Aloe variegata` L. to *Gonialoe variegata*, Forssk. to *Aloe vera* | none |
+| block ends on a hazard that names no group (blocking) | diff review @ 515b2e0 | fixed directly | skill step 4, "Before `not toxic`" | none |
+| "another group" exception covers unread pages and failed searches (blocking) | diff review @ 515b2e0 | fixed directly | same passage | none |
+| MUST NOT forbids judging *Hedera helix* (blocking) | diff review @ 515b2e0 | fixed directly | WCVP: accepted entry plus a `MISAPPLIED` one | none |
+| last line hides the judged plant | diff review @ 515b2e0 | fixed directly, `judged-as` | recipe, step 4 | none |
+| acceptance criterion against D2; short D1 in guides; entries without an accepted plant | diff review @ 515b2e0 | fixed directly | spec, guides, skill step 1 | none |
+| WCVP lookup without rank markers in `woody-plant-care-assess` | class sweep | fixed directly | `Hydrangea macrophylla f. normalis`: 0 entries, without `f.`: 2 | none |
 
 ## Dispatch log
+
+- 2026-12-31 P1 by `nolte-shared:spec` rules — en and de changed, same structure
+- 2026-12-31 P2 generalist — skill, recipe, guides
+- 2026-12-31 P3 on 515b2e0 — `Dracaena marginata` and `Hedera helix f. helix` judged, exit 0; record 15550 compared
