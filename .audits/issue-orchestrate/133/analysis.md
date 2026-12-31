@@ -110,6 +110,14 @@ none beyond the design above, which the single gate confirms
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| mismatching `preys_on` had two rules, no kind | diff review @ 9599874 | fixed directly | SKILL.md:66 against :85; fixture runs now give one observation | none |
+| guides said only treatments are blocked by stage 2 | diff review @ 9599874 | fixed directly | docs/en/guides/pest-ipm-plan.md:22 against SKILL.md:166 | none |
+| enclosed setting could be inferred from species fields | diff review @ 9599874 | fixed directly | SKILL.md:62 and :86; runs: hardiness only gives setting not known, site type greenhouse gives recommendable | none |
+| same organism in both lists | diff review @ 9599874 | dismissed | no such record seen; a get_pest read over several pests would settle it | none |
+| closing-line conditions overlapped | diff review @ 9599874 | fixed directly | SKILL.md:146 | none |
+| `preys_on` match rule across ranks missing (predates) | diff review @ 9599874 | open, reported to operator | no recorded values; a get_pest read over several pests would settle it | none |
+| stage 2 assessed but correction outstanding (predates) | diff review @ 9599874 | open, reported to operator | SKILL.md:70 has no status for it; needs an operator decision | none |
+| care-planning named only treatments | diff review @ 9599874 | fixed directly | .claude/skills/care-planning/SKILL.md:28 | none |
 
 ## Dispatch log
 

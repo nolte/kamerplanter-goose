@@ -63,7 +63,7 @@ The setting comes from the caller. Without it, state it as inferred (site type, 
 
 ### 4. Give every measure its block
 
-The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it.
+The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it, unless its `preys_on` lists only others.
 
 **A treatment** carries all three parts, in this shape:
 
@@ -82,8 +82,8 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 - (a) the identification meets the threshold, with the tier named;
 - (b) each earlier stage done or unavailable, as for a treatment. A stage 2 that was not assessed blocks it the same way: "not recommendable: environmental side not assessed";
-- (c) `preys_on` lists the candidate. One that lists only others is a finding, not a measure, and gets no block. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
-- (d) the setting is enclosed. An inferred enclosed setting is enough, and is named as uncertainty. An open setting gives "not recommendable: open setting", with conservation in stage 3 instead; a setting that cannot be told gives "not recommendable: setting not known".
+- (c) `preys_on` lists the candidate. One that lists only others is a finding, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
+- (d) the setting is enclosed. An enclosed setting inferred from a site type or location that names an enclosure (greenhouse, tent, indoors) is enough, and is named as uncertainty. `frost_sensitivity` and `hardiness_zones` describe the species, not where the plant stands: from them alone the setting is not known. An open setting gives "not recommendable: open setting", with conservation in stage 3 instead; a setting that cannot be told gives "not recommendable: setting not known".
 
 When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and never supply them. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 
@@ -97,6 +97,7 @@ When several fail, name each. **The interval check does not apply to a release**
 | a treatment at the threshold, prerequisites (a) to (c) holding and no exclusion applying | recommendation |
 | a release with its prerequisites (a) to (d) holding | recommendation |
 | a treatment or release excluded, not recommendable, or below the threshold | observation, with the reason |
+| a beneficial whose `preys_on` lists only others | observation |
 
 **The named mutation**: a monitoring step names the inspection-recording tool as the write a later apply step would make; a treatment or a release names `no tool measured`, since the measured catalog has no tool that records either. Both are named, never called.
 
@@ -143,7 +144,7 @@ FINDINGS
 TREATMENT: justified | justified (release only) | not justified | not applicable
 ```
 
-Give one finding per step. `TREATMENT: justified` when at least one stage-4 measure is recommendable, and a release counts; write `justified (release only)` when no treatment is recommendable but a release is; `not justified` when a candidate exists but the threshold is not met or every measure is excluded or not recommendable; `not applicable` when there is no candidate. Return no field that was not read. The facts two runs over the same input must agree on are the stages and their steps, the threshold, the kinds, the exclusions, the quoted safety values, the evidence levels and the missing-data list; retrieval times and prose may differ, and byte-identical prose is not claimed.
+Give one finding per step. A recommendable release counts as a justified measure: `TREATMENT: justified` when at least one treatment is recommendable, with or without a release; `justified (release only)` when a release is recommendable and no treatment is; `not justified` when a candidate exists but the threshold is not met or every measure is excluded or not recommendable; `not applicable` when there is no candidate. Return no field that was not read. The facts two runs over the same input must agree on are the stages and their steps, the threshold, the kinds, the exclusions, the quoted safety values, the evidence levels and the missing-data list; retrieval times and prose may differ, and byte-identical prose is not claimed.
 
 ## Hard rules
 
