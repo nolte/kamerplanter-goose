@@ -123,7 +123,7 @@ Indoor and outdoor differ in kind here, not degree: under glass or in a tent, be
 
 **Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical before biological, biological before chemical. A recommendation that opens with a chemical, without stating why the earlier tiers are exhausted or unavailable, is incomplete regardless of whether the chemical works.
 
-`safety_interval_days` is the pre-harvest Karenz and is checked against the plant, not quoted in the abstract. When `allows_harvest` is true and a harvest is near, a treatment whose interval exceeds the remaining time is excluded, and saying so is the recommendation. When the interval or the time to harvest is not known, the interval cannot be checked, and the treatment is named but not recommended. A missing `allows_harvest` (`null` or absent) is handled like true: it says nothing about whether the plant is eaten.
+`safety_interval_days` is the pre-harvest Karenz and is checked against the plant, not quoted in the abstract. When `allows_harvest` is true and a harvest is near, a treatment whose interval exceeds the remaining time is excluded, and saying so is the recommendation. Unless `allows_harvest` is false, an interval or a time to harvest that is not known means the interval cannot be checked, and the treatment is named but not recommended. A missing `allows_harvest` (`null`, absent, or a failed species read) is handled like true: it says nothing about whether the plant is eaten.
 
 Two measures sharing an active ingredient or a mode of action must not be recommended in sequence as if they were alternatives; that is how resistance is selected for. Where `active_ingredient` is `null`, the mode of action is unknown from the record and the rotation claim cannot be made.
 
@@ -148,7 +148,8 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - **MUST** distinguish *not contradicted* from *identified* in the output, and **MUST** list the tests that could not be run
 - **MUST** check `safety_interval_days` against the plant's harvest situation unless `allows_harvest` is false, and **MUST** exclude a treatment whose interval exceeds the time remaining
 - **MUST NOT** recommend a treatment when that check cannot be made, because the interval or the time to harvest is not known, and **MUST** say so as "interval cannot be checked"
-- **MUST** handle an `allows_harvest` that is `null` or absent like true and name it as missing, and **MUST NOT** read it as false
+- **MUST** take the time to harvest only from a harvest date and an assessment date the caller supplies, and **MUST NOT** estimate it from `harvest_months` or the current date
+- **MUST** handle an `allows_harvest` that is `null` or absent, including after a failed species read, like true and name it as missing, and **MUST NOT** read it as false
 - **MUST NOT** call `confirm_care_task`, `add_plant_diary_entry`, or any other state-changing tool from a recipe under this spec
 - **SHOULD** verify each entry in `beneficials[]` against the identified pest via `preys_on`, and **SHOULD** report a mismatch as a finding
 - **SHOULD** state whether a control measure is meant for an enclosed or an open setting, since introduction and conservation of natural enemies are different recommendations
@@ -167,7 +168,7 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - [ ] No claim about host range, humidity ecology, or monitoring method is presented as recorded
 - [ ] A disease assessment citing a moisture condition cites `environmental_triggers`
 - [ ] Every named treatment carries its `safety_interval_days` and a statement about the plant's harvest situation
-- [ ] No treatment is recommended whose interval cannot be checked, and a missing `allows_harvest` is named as missing and never read as false
+- [ ] No treatment is recommended whose interval cannot be checked, unless `allows_harvest` is false, and a missing `allows_harvest` is named as missing and never read as false
 - [ ] Recommendations respect the IPM ordering, or state why not
 - [ ] Beneficial recommendations are checked against `preys_on` and mismatches are reported
 - [ ] A catalogue defect is reported as a finding, not corrected in place

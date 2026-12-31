@@ -101,8 +101,10 @@ prompt: |
 
   Then, in order: the reasoning in at most five sentences; each rejected
   candidate with the test that rejected it; the recommended measures in IPM
-  order with each safety interval against the plant's harvest situation; and any
-  catalogue defect found, directed at nolte/kamerplanter.
+  order with each safety interval against the plant's harvest situation; each
+  treatment not recommended because its interval is too long or cannot be
+  checked, with what is missing (`allows_harvest`, the interval, or the time to
+  harvest); and any catalogue defect found, directed at nolte/kamerplanter.
 
   Close with one line, `PEST: <status> — <candidate or none> (tier <n>)`, and —
   when the status is not `identified` — a second line naming the single

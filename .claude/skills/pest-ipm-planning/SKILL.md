@@ -71,7 +71,7 @@ Every measure in stage 4 carries all three parts, in this shape:
   - `safety_interval_days` greater than the time to harvest: **excluded**, and saying so is the result for that measure.
   - `allows_harvest` true and no time to harvest established: **"not recommendable: interval cannot be checked"**.
   - `allows_harvest` true and `safety_interval_days` not recorded (null or absent): **"not recommendable: interval cannot be checked"** as well. A missing interval is never read as zero.
-  - `allows_harvest` missing (`null`, absent, or the species read failed): **handled like true**, so both lines above apply. The measure can be recommendable only when the interval and the time to harvest are both known and the interval fits. Name `allows_harvest` as missing data in every such block, and never read it as false: an edible plant may be behind it.
+  - `allows_harvest` missing (`null`, absent, or the species read failed): **handled like true**, so the three lines above apply. The measure can be recommendable only when the interval and the time to harvest are both known and the interval fits. Name `allows_harvest` as missing data in every such block, and never read it as false: an edible plant may be behind it.
   - `allows_harvest` false, as read: the interval check does not apply; say so. This is the only value that lifts it.
   - Two measures sharing an `active_ingredient` are never offered as alternatives; where `active_ingredient` is `null`, say that the rotation claim cannot be made.
   - A broad-spectrum measure beside a beneficial release: state the conflict as general knowledge, **not recorded** (contraindications are not in the record).
@@ -134,7 +134,7 @@ Give one finding per step. `TREATMENT: justified` when at least one stage-4 meas
 - Never reach stage 4 below the pest process's threshold.
 - Never state a monitoring method, a pest's humidity preference or a contraindication as recorded.
 - Never scale, convert or invent a dosage, an interval or a protective measure; quote them.
-- Never recommend a treatment whose interval exceeds, or cannot be checked against, the time to harvest, never read a missing interval as zero, and never read a missing `allows_harvest` as false.
+- Never recommend a treatment whose interval exceeds, or cannot be checked against, the time to harvest, unless `allows_harvest` is false as read, never read a missing interval as zero, and never read a missing `allows_harvest` as false.
 - Never offer two measures sharing an `active_ingredient` as alternatives.
 - Never read the current date into the facts.
 - Call no Home Assistant tool.
