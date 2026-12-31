@@ -49,8 +49,8 @@ parameters:
     default: ""
     description: >-
       The date to judge against (YYYY-MM-DD). Without it, no time to harvest
-      can be computed, and a treatment on a harvestable plant is not
-      recommendable.
+      can be computed, and a treatment is not recommendable on a plant that is
+      harvestable or whose record does not say whether it is.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
