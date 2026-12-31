@@ -60,9 +60,9 @@ Die letzten Zeilen sind für ein Skript gedacht, eine je Art:
 TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>
 ```
 
-In dieser Zeile steht `not-toxic` für `not toxic`, und `<name>` ist der Name, wie du ihn eingegeben hast.
+In dieser Zeile steht `not-toxic` für `not toxic`, und `<name>` ist der Name, wie du ihn eingegeben hast. Hat die Pflanze einen anderen akzeptierten Namen, endet die Zeile mit ` | judged-as=<akzeptierter Name>`.
 
-Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil. Antwortet der Namensdienst nicht, endet die Zeile mit `name lookup not reachable`; starte das Rezept dann später noch einmal. Beides ist keine Entwarnung.
+Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil. Das gilt auch für einen alten Namen, der mehrere Pflanzen meinen kann, etwa `Prunus dulcis`; der Bericht führt sie auf, und du startest das Rezept noch einmal mit einer davon. In einem Fall urteilt der Lauf trotzdem: Genau eine der Pflanzen steht in der Gattung, die du eingegeben hast, und nichts deutet darauf hin, dass die gemeinte Pflanze in eine andere Gattung verschoben wurde. `Dracaena marginata` wird als *Dracaena reflexa* var. *angustifolia* beurteilt. Der Bericht sagt dann, dass der Name mehrdeutig ist, nennt die anderen Pflanzen und nennt die Pflanze nie `not toxic`. Antwortet der Namensdienst nicht, endet die Zeile mit `name lookup not reachable`; starte das Rezept dann später noch einmal. Beides ist keine Entwarnung.
 
 ## Quellen
 
