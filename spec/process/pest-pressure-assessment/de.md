@@ -5,7 +5,7 @@ Portfolio-Scope: local
 
 ## Kontext
 
-Einen Schädling zu benennen ist nicht dasselbe, wie ihn zu diagnostizieren. Ein Katalog mit 34 Schädlingen liefert zu einem beschriebenen Schadbild immer den nächstliegenden Treffer, und der nächstliegende Treffer stimmt oft genug, dass ein falscher plausibel klingt. Der Preis des falschen Namens ist nicht akademisch: Er wählt eine Behandlung aus. Eine Raubmilbe gegen Thripse zu empfehlen, die sich als Blattläuse entpuppen, verschenkt eine Nützlingsfreilassung; ein Breitband-Insektizid neben einem Nützling zu empfehlen, neutralisiert den Nützling; überhaupt etwas innerhalb der Karenzzeit einer kurz vor der Ernte stehenden Kultur zu empfehlen, ist ein Lebensmittelsicherheits-Fehler, kein gärtnerischer.
+Einen Schädling zu benennen ist nicht dasselbe, wie ihn zu diagnostizieren. Ein Katalog mit einigen Dutzend Schädlingen liefert zu einem beschriebenen Schadbild immer den nächstliegenden Treffer, und der nächstliegende Treffer stimmt oft genug, dass ein falscher plausibel klingt. Der Preis des falschen Namens ist nicht akademisch: Er wählt eine Behandlung aus. Eine Raubmilbe gegen Thripse zu empfehlen, die sich als Blattläuse entpuppen, verschenkt eine Nützlingsfreilassung; ein Breitband-Insektizid neben einem Nützling zu empfehlen, neutralisiert den Nützling; überhaupt etwas innerhalb der Karenzzeit einer kurz vor der Ernte stehenden Kultur zu empfehlen, ist ein Lebensmittelsicherheits-Fehler, kein gärtnerischer.
 
 **Was eine echte Bestimmung von einer plausiblen trennt, ist selten das Schadbild. Es ist die Frage, ob die Biologie des Organismus zur Pflanze, zum Medium, zur Jahreszeit und zum Raum passt, in dem er angeblich lebt.** Diese Prüfung ist mechanisch, wo der Datensatz sie trägt — eine Milbe mit `pest_type: insect` ist falsch, wie gut das Schadbild auch passt — und unmöglich, wo er schweigt.
 
@@ -13,7 +13,7 @@ Diese Spezifikation existiert, weil er an bestimmten, benennbaren Stellen schwei
 
 Es ist das Gegenstück zur [Pflanzengesundheits-Bildanalyse](../plant-health-image-analysis/de.md), kein Teil davon, und es komponiert mit ihr genauso wie die [Erkennung von Nährstoff-Ungleichgewichten](../nutrient-imbalance-detection/de.md). Dort ist ein Schädlingsbefund einer von mehreren möglichen — neben Mangel, Krankheit und Trockenheit —, und das Bild ist der Hauptbeleg. Hier ist die Schädlingsfrage der ganze Gegenstand, Inspektionshistorie und Katalog sind die Hauptbelege, und das Bild bestätigt oder widerlegt.
 
-Alles als *gemessen* Gekennzeichnete wurde am 2026-08-07 von der Referenzinstanz gelesen.
+Alles als *gemessen* Gekennzeichnete wurde am 2026-08-07 von der Referenzinstanz gelesen, sofern kein anderes Datum dabei steht.
 
 Leserschaft: Autorinnen und Autoren schädlingsbezogener Rezepte in diesem Repository sowie alle, die eine von ihnen vorgeschlagene Maßnahme prüfen, bevor danach gehandelt wird.
 
@@ -43,7 +43,7 @@ Leserschaft: Autorinnen und Autoren schädlingsbezogener Rezepte in diesem Repos
 
 ### Der Katalog, und wo er endet
 
-Gemessen meldet `list_pests` 34 Schädlinge und `list_diseases` 34 Krankheiten. `get_pest` lieferte zu `Tetranychus urticae` genau diese Felder:
+Gemessen am 2026-08-07 meldete `list_pests` 34 Schädlinge und `list_diseases` 34 Krankheiten; am 2026-12-31 waren es 41 Schädlinge. `get_pest` lieferte zu `Tetranychus urticae` am ersten Datum genau diese Felder; am zweiten trug es zusätzlich `name` und `common_names_i18n`, letzteres auch in `beneficials[]`:
 
 | Vorhanden | Gemessener Wert |
 |-----------|-----------------|
@@ -117,7 +117,13 @@ Ob der Organismus dort sein kann, wo die Pflanze steht. Eine Gewächshaus-Weiße
 
 Übersteht ein Kandidat die Tests, ist die Maßnahmenseite besser durch den Datensatz gedeckt als die Bestimmung es war.
 
-**Nützlinge.** `beneficials[].preys_on` benennt, was jeder Gegenspieler tatsächlich nimmt. Prüfe den genannten Gegenspieler gegen den bestimmten Schädling, statt der Verknüpfung zu vertrauen: Gemessen führen die an `Tetranychus urticae` hängenden Nützlinge mit `Coccinellidae` — einem generalistischen Blattlausräuber und nicht dem Spezialisten, den ein Spinnmilbenbefall verlangt. Ein Gegenspieler, der den Schädling nicht in `preys_on` führt, ist ein Befund.
+**Nützlinge.** `beneficials[].preys_on` benennt, was jeder Gegenspieler tatsächlich nimmt. Prüfe den genannten Gegenspieler gegen den bestimmten Schädling, statt der Verknüpfung zu vertrauen.
+
+*Was das Feld enthält.* Gemessen über alle 41 Schädlinge am 2026-12-31 sind die Werte Katalog-Slugs und keine Namen: `spider_mite`, `aphid`, `mealybug`, `whitefly`, `thrips_frankliniella`, `thrips_echinothrips`. Den Slug des Schädlings selbst liefert `get_pest` nicht. Nur sechs Schädlinge tragen überhaupt einen Nützling, und jeder aufgeführte hielt einen Wert für seinen Schädling. So wählt der Server sie aus: Er hängt einen Nützling nur an, wenn dessen `preys_on` den Slug des Schädlings enthält (gelesen im Quellcode von `nolte/kamerplanter` bei 9d3f29763, `get_beneficials_for_pest_slug`). Ein leeres `beneficials[]` ist eine Lücke im Katalog und kein Beleg, dass der Schädling keinen Gegenspieler hat.
+
+*Wann ein Eintrag passt.* Ein Wert genügt. Ein Wert passt, wenn er den Schädling selbst oder eine Gruppe nennt, zu der der Schädling gehört, ob als Slug, wissenschaftlicher Name, Trivialname, Gattung oder Familie: `spider_mite` und `Tetranychidae` passen beide zu `Tetranychus urticae`. Ein Wert, der eine andere Art nennt, passt nicht, auch nicht aus derselben Gruppe: `thrips_frankliniella` passt nicht zu `Echinothrips americanus`. Ebenso wenig passt ein Wert, der enger ist als der Schädling, wie er festgehalten ist, oder einer, dessen Bedeutung nicht klar ist. Ein Eintrag, der Werte hat, von denen keiner passt, ist ein Befund gegen den Katalog, denn der Server sollte ihn nicht liefern. Ein `preys_on`, das null oder leer ist oder fehlt, ist keines von beiden: Die Beute ist nicht festgehalten, und der Gegenspieler wird nicht empfohlen. Die Prüfung gilt nur für `beneficials[]`: Eine Freilassung, die unter `treatments[]` festgehalten ist, ist eine Behandlung und trägt kein `preys_on`.
+
+*Was ein passender Wert nicht sagt.* Er macht den Gegenspieler nicht zum Spezialisten, und sein Platz in der Liste ist nur ein schwaches Zeichen. Der Server stellt den Eintrag mit den wenigsten Werten in `preys_on` voran und ordnet bei Gleichstand nach dem Namen: Bei `Tetranychus urticae` begann die Liste mit `Chrysopidae` und endete mit den Raubmilben (`Phytoseiidae`), alle drei mit drei Werten. Vier der fünf Nützlinge sind als Familie festgehalten, der Eintrag sagt also nicht, welche Art freizulassen ist. Eine Freilassung unter `treatments[]` kann eine nennen, wie `Phytoseiulus persimilis` bei `Tetranychus urticae`.
 
 Innen- und Freilandraum unterscheiden sich hier grundsätzlich, nicht graduell: Unter Glas oder im Zelt werden Nützlinge gezielt *eingebracht*, und die Frage ist welche Art und wann; im Freiland werden sie *gefördert und erhalten*, und eine Freilassungsempfehlung ist dort meist die falsche Form von Rat.
 
@@ -151,7 +157,8 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - **MUSS [MUST]** die Zeit bis zur Ernte nur aus einem Erntedatum und einem Beurteilungsdatum nehmen, die der Aufrufer liefert, und **DARF NICHT [MUST NOT]** sie aus `harvest_months` oder dem aktuellen Datum schätzen
 - **MUSS [MUST]** ein `allows_harvest`, das `null` ist oder fehlt, auch nach einem gescheiterten Lesen der Art, wie wahr behandeln und als fehlend nennen, und **DARF NICHT [MUST NOT]** es als falsch lesen
 - **DARF NICHT [MUST NOT]** aus einem Rezept unter dieser Spezifikation `confirm_care_task`, `add_plant_diary_entry` oder ein anderes zustandsänderndes Tool aufrufen
-- **SOLLTE [SHOULD]** jeden Eintrag in `beneficials[]` über `preys_on` gegen den bestimmten Schädling prüfen und **SOLLTE** eine Nichtübereinstimmung als Befund melden
+- **SOLLTE [SHOULD]** jeden Eintrag in `beneficials[]` über `preys_on` gegen den bestimmten Schädling prüfen, nach der Regel unter „Von der Bestimmung zur Maßnahme“, und dabei den passenden Wert zitieren, und **SOLLTE** einen Eintrag, dessen Werte nicht passen, als Befund gegen den Katalog melden und einen ohne Werte als nicht festgehaltene Beute
+- **SOLLTE [SHOULD]** sagen, dass der Eintrag keine freizulassende Art nennt, wenn der `scientific_name` eines Nützlings eine Familie oder eine andere Gruppe ist, und **SOLLTE NICHT [SHOULD NOT]** den ersten Eintrag von `beneficials[]` als den Spezialisten darstellen
 - **SOLLTE [SHOULD]** angeben, ob eine Maßnahme für einen geschlossenen oder offenen Raum gedacht ist, da Einbringung und Erhaltung von Gegenspielern verschiedene Empfehlungen sind
 - **SOLLTE [SHOULD]** die Nachweismethode benennen, die die Belegstufe heben würde, statt eine Behandlung zu nennen, solange die Bestimmung unter Stufe 2 liegt
 - **SOLLTE [SHOULD]** die IPM-Hierarchie in der Reihenfolge der angebotenen Maßnahmen wahren und **SOLLTE** begründen, warum eine frühere Stufe entfällt, wenn mit einer späteren begonnen wird
@@ -170,7 +177,7 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - [ ] Jede genannte Behandlung trägt ihre `safety_interval_days` und eine Aussage zur Erntesituation der Pflanze
 - [ ] Keine Behandlung wird empfohlen, deren Karenz sich nicht prüfen lässt, außer wenn `allows_harvest` falsch ist, und ein fehlendes `allows_harvest` wird als fehlend genannt und nie als falsch gelesen
 - [ ] Empfehlungen wahren die IPM-Reihenfolge oder begründen die Abweichung
-- [ ] Nützlingsempfehlungen sind gegen `preys_on` geprüft und Nichtübereinstimmungen gemeldet
+- [ ] Nützlingsempfehlungen sind nach der Regel gegen `preys_on` geprüft, der passende Wert ist zitiert, ein Eintrag, dessen Werte nicht passen, ist gegen den Katalog gemeldet, und einer ohne Werte als nicht festgehaltene Beute
 - [ ] Ein Katalogfehler wird als Befund gemeldet, nicht an Ort und Stelle korrigiert
 - [ ] Kein Rezept unter dieser Spezifikation ruft ein zustandsänderndes Tool auf
 - [ ] Die Ausgabe unterscheidet *nicht widerlegt* von *bestimmt*
@@ -187,6 +194,7 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 ## Quelle
 
 - Gemessen gegen die Kamerplanter-Referenzinstanz am 2026-08-07 über `POST /api/v1/mcp`, nur lesend: `list_pests` (34), `get_pest` (`Tetranychus urticae`, vollständige Feldmenge inkl. verschachtelter `treatments[]` und `beneficials[]`), `list_diseases` (34, `environmental_triggers` beobachtet), `get_plant_inspections` (leere Historie), `get_species_info` (`Allium porrum`, `Spathiphyllum wallisii`), `list_phase_definitions` (29). Kein Schreibtool wurde aufgerufen.
+- Gemessen gegen dieselbe Instanz am 2026-12-31, nur lesend: `list_pests` (41) und `get_pest` für jeden davon, für die Werte von `beneficials[].preys_on`.
 - Fachverfahren übernommen aus `nolte/kamerplanter`, `.claude/skills/check-pest-data/SKILL.md` — die Signaturtabelle der Ernährungsweisen, die Zuordnung Taxon zu `pest_type`, die Größenordnungen der Generationsdauern, die Unterscheidung von Innen- und Freilandmaßnahmen sowie die IPM-Reihenfolge. Jener Skill beurteilt die dortige `ipm.yaml`; diese Spezifikation regelt dieselbe Beurteilung, angewandt auf das, was der MCP-Server liefert.
 - Begleitende Verfahren: [Pflanzengesundheits-Bildanalyse](../plant-health-image-analysis/de.md), [Erkennung von Nährstoff-Ungleichgewichten](../nutrient-imbalance-detection/de.md)
 - Rezeptmechanik: [Das Goose-Rezeptprojekt-Muster](../../goose/recipe-project-pattern/de.md)
