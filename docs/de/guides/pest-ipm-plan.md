@@ -45,7 +45,7 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | ja | — |
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug aus `list_tenants` |
 | `suspicion` | nein | der Plan arbeitet nur aus dem erfassten Inspektionsverlauf der Pflanze |
-| `placement` | nein | geschlossen oder offen wird als erschlossen genannt; Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
+| `placement` | nein | geschlossen oder offen wird aus Standort oder Ort der Pflanze erschlossen, und eine Freilassung ist nicht empfehlbar, wenn keiner einen geschlossenen Raum nennt; Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
 | `harvest_date` | nein | die Zeit bis zur Ernte kommt aus den Tagen bis zur Reife der Sorte oder steht nicht fest |
 | `as_of` | nein | keine Zeit bis zur Ernte kann berechnet werden |
 

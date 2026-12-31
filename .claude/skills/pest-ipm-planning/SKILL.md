@@ -59,7 +59,7 @@ Exactly four, in this order. Each step names its stage, what it rests on and its
 
 A `treatment_type` whose stage is not plain from its value is reported as **"stage not determinable from the record"**, with the value as read: the value set is not recorded. Never guess its stage.
 
-The setting comes from the caller. Without it, state it as inferred (site type, `frost_sensitivity`, `hardiness_zones`) and say that introduction and conservation are different recommendations.
+The setting comes from the caller. Without it, state it as inferred from the site type or the location. `frost_sensitivity` and `hardiness_zones` alone do not settle it: the setting is then `not stated`. In both cases say that introduction and conservation are different recommendations.
 
 ### 4. Give every measure its block
 
@@ -83,7 +83,7 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 - (a) the identification meets the threshold, with the tier named;
 - (b) each earlier stage done or unavailable, as for a treatment. A stage 2 that was not assessed blocks it the same way: "not recommendable: environmental side not assessed";
 - (c) `preys_on` lists the candidate. One that lists only others is a finding, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
-- (d) the setting is enclosed. An enclosed setting inferred from a site type or location that names an enclosure (greenhouse, tent, indoors) is enough, and is named as uncertainty. `frost_sensitivity` and `hardiness_zones` describe the species, not where the plant stands: from them alone the setting is not known. An open setting gives "not recommendable: open setting", with conservation in stage 3 instead; a setting that cannot be told gives "not recommendable: setting not known".
+- (d) the setting is enclosed. An enclosed setting inferred from a site type or location that names an enclosure (greenhouse, tent, indoors) is enough, and is named as uncertainty. `frost_sensitivity` and `hardiness_zones` describe the species, not where the plant stands, so they never settle it. An open setting gives "not recommendable: open setting", with conservation in stage 3 instead; a setting that cannot be told gives "not recommendable: setting not known".
 
 When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and never supply them. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 

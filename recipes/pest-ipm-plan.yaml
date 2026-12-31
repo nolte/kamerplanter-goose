@@ -32,7 +32,8 @@ parameters:
     description: >-
       Enclosed (greenhouse, tent, indoors) or open (outdoors), in your words.
       Introducing beneficials and conserving them are different advice; without
-      it, the setting is stated as inferred.
+      it, the setting is inferred from the plant's site or location, and a
+      release is not recommendable when neither names an enclosure.
 
   - key: harvest_date
     input_type: string

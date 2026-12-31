@@ -45,7 +45,7 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | yes | — |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 | `suspicion` | no | the plan works from the plant's recorded inspection history alone |
-| `placement` | no | enclosed or open is stated as inferred; introducing beneficials and conserving them are different advice |
+| `placement` | no | enclosed or open is inferred from the plant's site or location, and a release is not recommendable when neither names an enclosure; introducing beneficials and conserving them are different advice |
 | `harvest_date` | no | the time to harvest comes from the cultivar's days to maturity, or is not established |
 | `as_of` | no | no time to harvest can be computed |
 
