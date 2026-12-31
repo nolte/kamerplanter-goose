@@ -90,7 +90,7 @@ Never offer two measures sharing an `active_ingredient` as alternatives; that se
 
 ### 5. Report
 
-State the candidate, the tier supporting it, which tests it survived, and **which could not be run because the record is silent**, by name. List a treatment that is excluded, or whose interval cannot be checked, apart from the recommended ones, with the reason and what is missing, `allows_harvest` included. Rank findings by consequence: a claim that would cause a wrong or harmful measure above one merely incomplete, above a refinement.
+State the candidate, the tier supporting it, which tests it survived, and **which could not be run because the record is silent**, by name. List a treatment that is excluded, or whose interval cannot be checked, apart from the recommended ones, with the reason and what is missing. Name a missing `allows_harvest` for every treatment, also a recommended one. Rank findings by consequence: a claim that would cause a wrong or harmful measure above one merely incomplete, above a refinement.
 
 A catalogue defect found along the way is reported as a finding against the catalogue and directed at `nolte/kamerplanter` — never corrected here.
 
