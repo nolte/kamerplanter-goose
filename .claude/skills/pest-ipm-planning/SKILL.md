@@ -87,7 +87,7 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 **A value matches** when it names the pest itself or a group the pest belongs to, as a slug, a scientific name, a common name, a genus or a family; one matching value is enough. The values are catalogue slugs (`spider_mite`, `aphid`), so never expect the scientific name there: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value naming another species does not match, even one of the same group (`thrips_frankliniella` for `Echinothrips americanus`), nor does one narrower than the pest as recorded, nor one whose meaning is not plain.
 
-When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and also the species to release when `scientific_name` is a family or another group; never supply any of them. Never present the first entry of `beneficials[]` as the specialist: the order rests on the number of `preys_on` values, then on the name. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
+When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and never supply them. When `scientific_name` is a family or another group, say that the entry names no species to release, and name the entry of `treatments[]` that does, if there is one; that entry stays a treatment with its own block and status. Never present the first entry of `beneficials[]` as the specialist: the order rests on the number of `preys_on` values, then on the name. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 
 ### 5. Give each step its kind
 
@@ -134,7 +134,8 @@ STAGE 4 — TARGETED TREATMENT
   | RELEASE <common_name> (<scientific_name>)
       prerequisites: identification <tier>; earlier stages <done | unavailable: reason | stage 2 not assessed: blocks, <what would assess it>>; preys_on <as read, the matching value named>; setting <enclosed | open | not known> (caller | inferred: <from what>); supplier's instructions and local rules: outside the record — confirm before releasing
       interval check: does not apply (release)
-      not in the record: release rate, timing<, species to release: only <family or group> is named>
+      not in the record: release rate, timing
+      species to release: <scientific_name> | not named by this entry (only <family or group>)<; named by treatment <treatment_key>: <species>, see its status>
       status:        recommendable | not recommendable: <environmental side not assessed | prey not recorded | open setting | setting not known>
   beneficials: <each, preys_on checked: lists the candidate (<matching value>) | does not (finding) | not recorded>
   not recorded: <contraindications; the beneficial against broad-spectrum conflict, where it applies>
