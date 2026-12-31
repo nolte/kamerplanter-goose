@@ -9,7 +9,7 @@ Answers "what should be done, in which order" for a candidate the pest process a
 
 It writes nothing. A plan is a proposal to a person; recording an inspection or a treatment is a separate, later apply step that this skill names and never calls.
 
-Every tool below is on the `kamerplanter` MCP server, addressed as `mcp__kamerplanter__<tool>`, and read-only. Tool behaviour is quoted from `spec/mcp/kamerplanter-mcp-server/en.md` and `spec/process/pest-pressure-assessment/en.md`, measured 2026-08-07 and 2026-08-16 and not re-measured for this skill.
+Every tool below is on the `kamerplanter` MCP server, addressed as `mcp__kamerplanter__<tool>`, and read-only. Tool behaviour is quoted from `spec/mcp/kamerplanter-mcp-server/en.md` and `spec/process/pest-pressure-assessment/en.md`, measured 2026-08-07, 2026-08-16 and, for the values of `preys_on`, 2026-12-31.
 
 ## Input
 
@@ -63,7 +63,7 @@ The setting comes from the caller. Without it, state it as inferred from the sit
 
 ### 4. Give every measure its block
 
-The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it, unless no value of its `preys_on` matches the candidate.
+The list an entry comes from decides its block. An entry of `treatments[]` is a **treatment** and gets the full block below, whatever its name or type: a biological one, or one named after an organism, included. An entry of `beneficials[]` is a **release** and gets the block after it, unless its `preys_on` has values of which none matches the candidate.
 
 **A treatment** carries all three parts, in this shape:
 
@@ -87,7 +87,7 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 **A value matches** when it names the pest itself or a group the pest belongs to, as a slug, a scientific name, a common name, a genus or a family; one matching value is enough. The values are catalogue slugs (`spider_mite`, `aphid`), so never expect the scientific name there: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value naming another species does not match, even one of the same group (`thrips_frankliniella` for `Echinothrips americanus`), nor does one narrower than the pest as recorded, nor one whose meaning is not plain.
 
-When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and also the species to release when `scientific_name` is a family or another group; never supply any of them. The order of `beneficials[]` does not say which one is the specialist. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
+When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and also the species to release when `scientific_name` is a family or another group; never supply any of them. Never present the first entry of `beneficials[]` as the specialist: the order rests on the number of `preys_on` values, then on the name. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 
 ### 5. Give each step its kind
 

@@ -13,7 +13,7 @@ This spec exists because the record is silent in specific, knowable places. Meas
 
 It is the counterpart to [plant health image analysis](../plant-health-image-analysis/en.md), not a part of it, and it composes with it the same way [nutrient imbalance detection](../nutrient-imbalance-detection/en.md) does. There, a pest reading is one possible finding among deficiency, disease, and drought, and the image is the primary evidence. Here, the pest question is the whole subject, the inspection history and the catalogue are the primary evidence, and the image corroborates or contradicts.
 
-Everything marked *measured* was read from the reference instance on 2026-08-07.
+Everything marked *measured* was read from the reference instance on 2026-08-07, unless it names another date.
 
 Readers: authors of pest-related recipes in this repository, and anyone reviewing a control measure one proposes before acting on it.
 
@@ -121,9 +121,9 @@ Once a candidate survives, the control side is better served by the record than 
 
 *What the field holds.* Measured over all 41 pests on 2026-12-31, the values are catalogue slugs, not names: `spider_mite`, `aphid`, `mealybug`, `whitefly`, `thrips_frankliniella`, `thrips_echinothrips`. `get_pest` does not return the slug of the pest itself. Only six pests carry any beneficial, and every one listed held a value for its pest. The server selects them that way: it nests a beneficial only when its `preys_on` contains the pest's own slug (read in the source of `nolte/kamerplanter` at 9d3f29763, `get_beneficials_for_pest_slug`). An empty `beneficials[]` is a gap in the catalogue, not evidence that the pest has no natural enemy.
 
-*When an entry matches.* One value is enough. A value matches when it names the pest itself or a group the pest belongs to, whether as a slug, a scientific name, a common name, a genus or a family: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value that names another species does not match, even one of the same group: `thrips_frankliniella` does not match `Echinothrips americanus`. Neither does a value narrower than the pest as recorded, nor one whose meaning is not plain. An entry with no matching value is a finding against the catalogue, since the server should not return it.
+*When an entry matches.* One value is enough. A value matches when it names the pest itself or a group the pest belongs to, whether as a slug, a scientific name, a common name, a genus or a family: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value that names another species does not match, even one of the same group: `thrips_frankliniella` does not match `Echinothrips americanus`. Neither does a value narrower than the pest as recorded, nor one whose meaning is not plain. An entry that has values of which none matches is a finding against the catalogue, since the server should not return it. A `preys_on` that is null, empty or absent is neither: the prey is not recorded, and the enemy is not recommended. The check applies to `beneficials[]` only: a release recorded in `treatments[]` is a treatment and carries no `preys_on`.
 
-*What a match does not say.* It does not make the enemy a specialist, and neither does its place in the list: for `Tetranychus urticae` the list opened with `Chrysopidae` and closed with the predatory mites (`Phytoseiidae`), all three with three values. Four of the five beneficials are recorded as a family, so the record does not say which species to release.
+*What a match does not say.* It does not make the enemy a specialist, and its place in the list is only a weak sign. The server puts the entry with the fewest `preys_on` values first and breaks ties by name: for `Tetranychus urticae` the list opened with `Chrysopidae` and closed with the predatory mites (`Phytoseiidae`), all three with three values. Four of the five beneficials are recorded as a family, so the entry does not say which species to release. A release recorded in `treatments[]` may name one, as `Phytoseiulus persimilis` for `Tetranychus urticae`.
 
 Indoor and outdoor differ in kind here, not degree: under glass or in a tent, beneficials are *introduced* deliberately and the question is which species and when; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 
@@ -157,8 +157,8 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - **MUST** take the time to harvest only from a harvest date and an assessment date the caller supplies, and **MUST NOT** estimate it from `harvest_months` or the current date
 - **MUST** handle an `allows_harvest` that is `null` or absent, including after a failed species read, like true and name it as missing, and **MUST NOT** read it as false
 - **MUST NOT** call `confirm_care_task`, `add_plant_diary_entry`, or any other state-changing tool from a recipe under this spec
-- **SHOULD** verify each entry in `beneficials[]` against the identified pest via `preys_on`, by the match rule under "From identification to control", quoting the value that matched, and **SHOULD** report an entry with no matching value as a finding against the catalogue
-- **SHOULD** say that the species to release is not recorded when a beneficial's `scientific_name` is a family or another group, and **SHOULD NOT** present the first entry of `beneficials[]` as the specialist
+- **SHOULD** verify each entry in `beneficials[]` against the identified pest via `preys_on`, by the match rule under "From identification to control", quoting the value that matched, and **SHOULD** report an entry whose values do not match as a finding against the catalogue, and one without values as prey not recorded
+- **SHOULD** say that the entry names no species to release when a beneficial's `scientific_name` is a family or another group, and **SHOULD NOT** present the first entry of `beneficials[]` as the specialist
 - **SHOULD** state whether a control measure is meant for an enclosed or an open setting, since introduction and conservation of natural enemies are different recommendations
 - **SHOULD** name the monitoring method that would raise the evidence tier, in place of a treatment, whenever the identification rests below tier 2
 - **SHOULD** respect the IPM hierarchy in the order measures are offered, and **SHOULD** state why an earlier tier is unavailable when opening with a later one
@@ -177,7 +177,7 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - [ ] Every named treatment carries its `safety_interval_days` and a statement about the plant's harvest situation
 - [ ] No treatment is recommended whose interval cannot be checked, unless `allows_harvest` is false, and a missing `allows_harvest` is named as missing and never read as false
 - [ ] Recommendations respect the IPM ordering, or state why not
-- [ ] Beneficial recommendations are checked against `preys_on` by the match rule, the matching value is quoted, and an entry with no matching value is reported against the catalogue
+- [ ] Beneficial recommendations are checked against `preys_on` by the match rule, the matching value is quoted, an entry whose values do not match is reported against the catalogue, and one without values as prey not recorded
 - [ ] A catalogue defect is reported as a finding, not corrected in place
 - [ ] No recipe under this spec calls a state-changing tool
 - [ ] The output distinguishes *not contradicted* from *identified*

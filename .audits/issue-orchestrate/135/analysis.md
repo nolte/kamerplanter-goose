@@ -108,6 +108,13 @@ Which server P1 may read; asked in the single gate.
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| null `preys_on` had two answers | diff review @ 6e0c5b4 | fixed directly | pest-ipm-planning/SKILL.md:66 against :85; null run gives prey not recorded | none |
+| list order called meaningless | diff review @ 6e0c5b4 | fixed directly | kamerplanter ipm.py:100-119 | none |
+| dates and scope of measurements outdated | diff review @ 6e0c5b4 | fixed directly | pest-pressure-assessment en/de:16 | none |
+| server spec field list outdated | diff review @ 6e0c5b4 | fixed directly | kamerplanter-mcp-server en/de:193; live read | none |
+| prey check reach over treatments[] unclear | diff review @ 6e0c5b4 | fixed directly | pest-pressure-assess step 4 | none |
+| species to release said to be missing from the record | P4 run | fixed directly | live record of Tetranychus urticae, treatment 9126 | none |
+| releases in treatments[] with interval 0 are refused without a harvest date | P4 run | open, reported to operator | pp-mite run; changes the interval rule, outside the approved plan | none |
 
 ## Dispatch log
 
