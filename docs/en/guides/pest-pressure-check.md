@@ -54,7 +54,7 @@ The pest catalogue is thinner than the disease catalogue, and the recipe says so
 
 ## Read the outcome
 
-The report opens with a field table — candidate, status, evidence tier, inspection count, and the tests the record could not support — then gives the reasoning in at most five sentences, each rejected candidate with the test that rejected it, and the recommended measures in IPM order with their safety intervals checked against the plant's harvest situation.
+The report opens with a field table — candidate, status, evidence tier, inspection count, and the tests the record could not support — then gives the reasoning in at most five sentences, each rejected candidate with the test that rejected it, and the recommended measures in IPM order with their safety intervals checked against the plant's harvest situation. A treatment whose interval cannot be checked is named but not recommended: its interval is not recorded, or the time to harvest is not known. A plant whose record does not say whether it is harvested is checked as if it were.
 
 | Closing line | Means |
 |--------------|-------|

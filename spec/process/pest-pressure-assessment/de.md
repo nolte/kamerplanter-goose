@@ -123,7 +123,7 @@ Innen- und Freilandraum unterscheiden sich hier grundsätzlich, nicht graduell: 
 
 **Behandlungen.** `treatment_type` und `application_method` verorten eine Maßnahme in der IPM-Hierarchie — kulturell und physikalisch vor biologisch, biologisch vor chemisch. Eine Empfehlung, die mit einer chemischen beginnt, ohne zu sagen, warum die früheren Stufen erschöpft oder nicht verfügbar sind, ist unvollständig, unabhängig davon, ob das Mittel wirkt.
 
-`safety_interval_days` ist die Karenz vor der Ernte und wird gegen die Pflanze geprüft, nicht abstrakt zitiert. Ist `allows_harvest` wahr und die Ernte nah, scheidet eine Behandlung aus, deren Karenz die verbleibende Zeit überschreitet — und das zu sagen, ist die Empfehlung.
+`safety_interval_days` ist die Karenz vor der Ernte und wird gegen die Pflanze geprüft, nicht abstrakt zitiert. Ist `allows_harvest` wahr und die Ernte nah, scheidet eine Behandlung aus, deren Karenz die verbleibende Zeit überschreitet — und das zu sagen, ist die Empfehlung. Ist die Karenz oder die Zeit bis zur Ernte nicht bekannt, lässt sich die Karenz nicht prüfen, und die Behandlung wird genannt, aber nicht empfohlen. Ein fehlendes `allows_harvest` (`null` oder nicht vorhanden) wird wie wahr behandelt: Es sagt nichts darüber, ob die Pflanze gegessen wird.
 
 Zwei Maßnahmen mit demselben Wirkstoff oder Wirkmechanismus dürfen nicht nacheinander als Alternativen empfohlen werden; so züchtet man Resistenz heran. Ist `active_ingredient` gleich `null`, ist der Wirkmechanismus aus dem Datensatz unbekannt und die Rotationsaussage nicht zu treffen.
 
@@ -146,7 +146,9 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - **MUSS [MUST]** jede Aussage zu Wirtsspektrum, Feuchte-Ökologie, Nachweismethode oder Gegenanzeige als nicht belegt kennzeichnen, da gemessen keines dieser Felder auf `get_pest` existiert
 - **DARF NICHT [MUST NOT]** eine Feuchtepräferenz eines Schädlings als belegt darstellen; für eine Krankheit **MUSS** es `environmental_triggers` zitieren, wo vorhanden
 - **MUSS [MUST]** in der Ausgabe *nicht widerlegt* von *bestimmt* unterscheiden und **MUSS** die nicht laufbaren Tests auflisten
-- **MUSS [MUST]** `safety_interval_days` gegen die Erntesituation prüfen, sobald `allows_harvest` wahr ist, und **MUSS** eine Behandlung ausschließen, deren Karenz die verbleibende Zeit überschreitet
+- **MUSS [MUST]** `safety_interval_days` gegen die Erntesituation prüfen, außer wenn `allows_harvest` falsch ist, und **MUSS** eine Behandlung ausschließen, deren Karenz die verbleibende Zeit überschreitet
+- **DARF NICHT [MUST NOT]** eine Behandlung empfehlen, wenn sich diese Prüfung nicht durchführen lässt, weil die Karenz oder die Zeit bis zur Ernte nicht bekannt ist, und **MUSS [MUST]** das als „interval cannot be checked“ ausweisen
+- **MUSS [MUST]** ein `allows_harvest`, das `null` ist oder fehlt, wie wahr behandeln und als fehlend nennen, und **DARF NICHT [MUST NOT]** es als falsch lesen
 - **DARF NICHT [MUST NOT]** aus einem Rezept unter dieser Spezifikation `confirm_care_task`, `add_plant_diary_entry` oder ein anderes zustandsänderndes Tool aufrufen
 - **SOLLTE [SHOULD]** jeden Eintrag in `beneficials[]` über `preys_on` gegen den bestimmten Schädling prüfen und **SOLLTE** eine Nichtübereinstimmung als Befund melden
 - **SOLLTE [SHOULD]** angeben, ob eine Maßnahme für einen geschlossenen oder offenen Raum gedacht ist, da Einbringung und Erhaltung von Gegenspielern verschiedene Empfehlungen sind
@@ -165,6 +167,7 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - [ ] Keine Aussage zu Wirtsspektrum, Feuchte-Ökologie oder Nachweismethode wird als belegt dargestellt
 - [ ] Eine Krankheitsbeurteilung, die eine Feuchtebedingung anführt, zitiert `environmental_triggers`
 - [ ] Jede genannte Behandlung trägt ihre `safety_interval_days` und eine Aussage zur Erntesituation der Pflanze
+- [ ] Keine Behandlung wird empfohlen, deren Karenz sich nicht prüfen lässt, und ein fehlendes `allows_harvest` wird als fehlend genannt und nie als falsch gelesen
 - [ ] Empfehlungen wahren die IPM-Reihenfolge oder begründen die Abweichung
 - [ ] Nützlingsempfehlungen sind gegen `preys_on` geprüft und Nichtübereinstimmungen gemeldet
 - [ ] Ein Katalogfehler wird als Befund gemeldet, nicht an Ort und Stelle korrigiert

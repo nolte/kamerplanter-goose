@@ -80,6 +80,7 @@ Readers: authors of garden skills and recipes in this repository, and the people
 - **MUST** take the time to harvest only from the caller's planned harvest date or from the growth-stage harvest hand-off (days since `planted_on` against `days_to_maturity`), **MUST** name as uncertainty that this fallback ignores an early or continuous harvest (baby leaf, herbs), and **MUST NOT** take it from `get_harvest_readiness`, whose response fields are not recorded
 - **MUST** give every such measure a safety-constraints block quoting `safety_interval_days`, `protective_equipment[]`, `dosage_per_liter`, `application_method` and `active_ingredient` verbatim from the record, and **MUST NOT** scale, convert or invent any of them
 - **MUST** exclude a measure whose `safety_interval_days` exceeds the time remaining to harvest, and **MUST** report a measure as "not recommendable: interval cannot be checked" when `allows_harvest` is true and either the time to harvest is not established or `safety_interval_days` is not recorded (null or absent)
+- **MUST** treat an `allows_harvest` that is `null` or absent, including after a failed species read, like true: the measure is recommendable only when the interval and the time to harvest are both known and the interval fits. It **MUST** name `allows_harvest` as missing data, and **MUST NOT** read the missing value as false
 - **MUST NOT** offer two measures sharing an `active_ingredient` as alternatives, and **MUST** say that the rotation claim cannot be made where `active_ingredient` is `null`
 - **MUST** state, as not recorded, the conflict between a beneficial release and a broad-spectrum measure, and the product label and local plant-protection rules as a prerequisite outside the record, always listed for the person to confirm before applying and never by itself deciding whether a measure is recommendable
 - **MUST** take the enclosed or open setting from the caller, or state it as inferred, as the pest process requires
@@ -123,6 +124,7 @@ Readers: authors of garden skills and recipes in this repository, and the people
 - [ ] An IPM plan has the four stages in order, and reaches a targeted treatment only at the pest process's threshold
 - [ ] Below the threshold the plan names a monitoring method, labelled as not recorded
 - [ ] Every targeted treatment carries its prerequisites and its safety constraints quoted verbatim, and is excluded or not recommendable when its interval exceeds or cannot be checked against the time to harvest, including when the interval is not recorded
+- [ ] A missing `allows_harvest` (null or absent) is checked like true, is named as missing in the measure's block, and never lifts the interval check
 - [ ] No two measures sharing an active ingredient are offered as alternatives, and an unplaceable `treatment_type` is reported as such
 - [ ] Both skills return findings in the care planning plug-in shape, and a monitoring step names `create_inspection` as a mutation that nothing calls
 - [ ] Two runs over the same input give the same facts on a fixed fixture, and the result says what is not claimed

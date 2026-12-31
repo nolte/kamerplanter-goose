@@ -65,13 +65,14 @@ The setting comes from the caller. Without it, state it as inferred (site type, 
 
 Every measure in stage 4 carries all three parts, in this shape:
 
-- **Prerequisites**: (a) the identification meets the threshold, with the tier named; (b) each earlier stage done or unavailable, with the reason. **A stage 2 that was not assessed is neither**: it blocks the measure, which is then "not recommendable: environmental side not assessed", naming what would assess it (the health assessment's hand-off, or the plant's situation for a disease's `environmental_triggers`); (c) the harvest situation: `allows_harvest` as read, and the time to harvest, computed only from the caller's planned harvest date minus the assessment date, or from the growth-stage harvest hand-off (`days_to_maturity` minus the days since `planted_on`), each stated with its source. The `days_to_maturity` fallback assumes one harvest at maturity: name as uncertainty that it ignores an early or continuous harvest (baby leaf, herbs, cut-and-come-again), and that the caller's harvest date is the better source. Never from the harvest-readiness read, whose fields are not recorded. Without an assessment date there is no time to harvest. (d) The product label and the local plant-protection rules: always listed as "outside the record — confirm before applying". It is shown for the person to check and never decides whether the measure is recommendable; (a) to (c) decide that.
+- **Prerequisites**: (a) the identification meets the threshold, with the tier named; (b) each earlier stage done or unavailable, with the reason. **A stage 2 that was not assessed is neither**: it blocks the measure, which is then "not recommendable: environmental side not assessed", naming what would assess it (the health assessment's hand-off, or the plant's situation for a disease's `environmental_triggers`); (c) the harvest situation: `allows_harvest` as read, or `missing` when it is `null` or absent, and the time to harvest, computed only from the caller's planned harvest date minus the assessment date, or from the growth-stage harvest hand-off (`days_to_maturity` minus the days since `planted_on`), each stated with its source. The `days_to_maturity` fallback assumes one harvest at maturity: name as uncertainty that it ignores an early or continuous harvest (baby leaf, herbs, cut-and-come-again), and that the caller's harvest date is the better source. Never from the harvest-readiness read, whose fields are not recorded. Without an assessment date there is no time to harvest. (d) The product label and the local plant-protection rules: always listed as "outside the record — confirm before applying". It is shown for the person to check and never decides whether the measure is recommendable; (a) to (c) decide that.
 - **Safety constraints**, quoted verbatim from the record and never scaled, converted or invented: `safety_interval_days`, `protective_equipment[]`, `dosage_per_liter`, `application_method`, `active_ingredient`. A field the record does not carry is `not recorded`.
 - **Exclusions**:
   - `safety_interval_days` greater than the time to harvest: **excluded**, and saying so is the result for that measure.
   - `allows_harvest` true and no time to harvest established: **"not recommendable: interval cannot be checked"**.
   - `allows_harvest` true and `safety_interval_days` not recorded (null or absent): **"not recommendable: interval cannot be checked"** as well. A missing interval is never read as zero.
-  - `allows_harvest` false: the interval check does not apply; say so.
+  - `allows_harvest` missing (`null`, absent, or the species read failed): **handled like true**, so both lines above apply. The measure can be recommendable only when the interval and the time to harvest are both known and the interval fits. Name `allows_harvest` as missing data in every such block, and never read it as false: an edible plant may be behind it.
+  - `allows_harvest` false, as read: the interval check does not apply; say so. This is the only value that lifts it.
   - Two measures sharing an `active_ingredient` are never offered as alternatives; where `active_ingredient` is `null`, say that the rotation claim cannot be made.
   - A broad-spectrum measure beside a beneficial release: state the conflict as general knowledge, **not recorded** (contraindications are not in the record).
 
@@ -102,7 +103,7 @@ IPM PLAN
   threshold:   met (tier <n>) | not met (tier <n>) | not applicable
   setting:     enclosed | open (caller) | inferred: <from what> | not stated
   as of:       <date> (caller | growth-stage hand-off) | none
-  time to harvest: <days, from planned harvest date | from days_to_maturity> | not established (<reason>) | not applicable (allows_harvest false)
+  time to harvest: <days, from planned harvest date | from days_to_maturity> | not established (<reason>) | not applicable (allows_harvest false, as read)
 STAGE 1 — CONFIRMATION AND MONITORING
   <step, what it rests on, level; a method labelled "not recorded">
 STAGE 2 — ENVIRONMENTAL CORRECTION
@@ -112,7 +113,7 @@ STAGE 3 — CULTURAL AND MECHANICAL CONTROLS
 STAGE 4 — TARGETED TREATMENT
   not justified: <why, and the monitoring step that would change it> | not applicable
   | TREATMENT <treatment_key> <name> (<treatment_type> | stage not determinable from the record)
-      prerequisites: identification <tier>; earlier stages <done | unavailable: reason | stage 2 not assessed: blocks, <what would assess it>>; allows_harvest <value>; time to harvest <days, source, uncertainty | not established>; product label and local rules: outside the record — confirm before applying
+      prerequisites: identification <tier>; earlier stages <done | unavailable: reason | stage 2 not assessed: blocks, <what would assess it>>; allows_harvest <true | false | missing (null | absent | read failed): checked like true>; time to harvest <days, source, uncertainty | not established>; product label and local rules: outside the record — confirm before applying
       safety:        safety_interval_days <as read>; protective_equipment <as read>; dosage_per_liter <as read>; application_method <as read>; active_ingredient <as read | null: rotation claim cannot be made>
       status:        recommendable | excluded (<interval exceeds time to harvest>) | not recommendable: interval cannot be checked (<time to harvest not established | interval not recorded>) | not recommendable: environmental side not assessed
   beneficials: <each, preys_on checked: lists the candidate | does not (finding)>
@@ -133,7 +134,7 @@ Give one finding per step. `TREATMENT: justified` when at least one stage-4 meas
 - Never reach stage 4 below the pest process's threshold.
 - Never state a monitoring method, a pest's humidity preference or a contraindication as recorded.
 - Never scale, convert or invent a dosage, an interval or a protective measure; quote them.
-- Never recommend a treatment whose interval exceeds, or cannot be checked against, the time to harvest, and never read a missing interval as zero.
+- Never recommend a treatment whose interval exceeds, or cannot be checked against, the time to harvest, never read a missing interval as zero, and never read a missing `allows_harvest` as false.
 - Never offer two measures sharing an `active_ingredient` as alternatives.
 - Never read the current date into the facts.
 - Call no Home Assistant tool.
