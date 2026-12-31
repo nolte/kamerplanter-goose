@@ -62,7 +62,7 @@ TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status
 
 In dieser Zeile steht `not-toxic` für `not toxic`, und `<name>` ist der Name, wie du ihn eingegeben hast.
 
-Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil. Antwortet der Namensdienst nicht, endet die Zeile mit `name lookup not reachable`; starte das Rezept dann später noch einmal. Beides ist keine Entwarnung.
+Ein Name, der zu keinem akzeptierten Pflanzennamen passt, endet mit `not matched` und bekommt kein Urteil. Das gilt auch für einen alten Namen, der mehrere Pflanzen meinen kann, etwa `Prunus dulcis`; der Bericht führt sie auf, und du startest das Rezept noch einmal mit einer davon. Steht nur eine dieser Pflanzen in der Gattung, die du eingegeben hast, beurteilt der Lauf diese und nennt die anderen: `Dracaena marginata` wird als *Dracaena reflexa* var. *angustifolia* beurteilt. Antwortet der Namensdienst nicht, endet die Zeile mit `name lookup not reachable`; starte das Rezept dann später noch einmal. Beides ist keine Entwarnung.
 
 ## Quellen
 

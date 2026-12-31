@@ -61,7 +61,7 @@ TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status
 
 In this line, `not toxic` is written `not-toxic`, and `<name>` is the name as you typed it.
 
-A name that matches no accepted plant name ends in `not matched` and gets no judgement. If the name service does not answer, the line ends in `name lookup not reachable`; run the recipe again later. Neither is an all-clear.
+A name that matches no accepted plant name ends in `not matched` and gets no judgement. So does an old name that can mean several plants, such as `Prunus dulcis`; the report lists them, and you run the recipe again with one of them. If only one of these plants is in the genus you typed, the run judges that one and names the others: `Dracaena marginata` is judged as *Dracaena reflexa* var. *angustifolia*. If the name service does not answer, the line ends in `name lookup not reachable`; run the recipe again later. Neither is an all-clear.
 
 ## Sources
 

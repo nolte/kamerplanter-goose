@@ -28,16 +28,36 @@ Die beiden möglichen Fehler wiegen nicht gleich. Eine falsche Warnung kostet je
 
 Die Eingabe besteht aus einem oder mehreren wissenschaftlichen Namen. Ein Gattungseintrag wird mit `spp.` geschrieben (`Rhododendron spp.`). Ein Trivialname wird nicht als Gegenstand eines Urteils angenommen, weil ein Trivialname Pflanzen unterschiedlicher Giftigkeit umfasst.
 
-Bevor eine Quelle zählt, wird der Name abgeglichen: Der akzeptierte Name und seine Synonyme werden in einer taxonomischen Quelle nachgeschlagen (WCVP, auch über GBIF abrufbar, oder gleichwertig), und eine Quelle, die ein Synonym verwendet, zählt so, wie es die Tabelle unten sagt, wobei das Synonym vermerkt wird. Eine Quelle, die nur einen Trivialnamen nennt, zählt nur, wenn sie auch zeigt, welche Art sie meint. „Ahorn“ in einer Liste sagt nichts über *Acer campestre*; das wird als Bemerkung berichtet. Eine unscharfe Übereinstimmung oder eine auf höherer Rangstufe als gefragt ist keine Übereinstimmung, außer bei einer Sorte, die wie ihre Art beurteilt wird, und bei einer Sorte oder Handelshybride ohne Artnamen, deren Gattung gefunden wurde. Ein Name ohne eigenen akzeptierten Eintrag, der mehrere akzeptierte Pflanzen meinen kann, wird nicht beurteilt; der Bericht führt sie auf. Ebenso wenig wird ein Gattungsname beurteilt, der nur ein Synonym ist, denn seine Arten können heute woanders stehen: *Azalea* verweist auf *Kalmia*, Gartenazaleen gehören aber zu *Rhododendron*. Antwortet die taxonomische Quelle nicht, sagt der Bericht, dass die Namenssuche nicht erreichbar war, und nicht, dass der Name nicht passt. Ließen sich die Synonyme, auch die aller Einträge unterhalb der Pflanze, nicht bis zum Ende lesen, darf von keiner Liste gesagt werden, sie habe keinen Eintrag zur Pflanze.
+Bevor eine Quelle zählt, wird der Name abgeglichen. Der akzeptierte Name und seine Synonyme werden in einer taxonomischen Quelle nachgeschlagen (WCVP, auch über GBIF abrufbar, oder gleichwertig), und zwar unter dem bloßen Namen: ohne Hybridzeichen, Rangbezeichnungen (`subsp.`, `var.`, `f.`) und Autoren. Nennt die Eingabe einen Rang, geht ein Eintrag mit diesem Rang einem mit einem anderen Rang vor.
+
+- Eine Quelle, die ein Synonym verwendet, zählt so, wie es die Tabelle unten sagt, wobei das Synonym vermerkt wird.
+- Eine Quelle, die nur einen Trivialnamen nennt, zählt nur, wenn sie auch zeigt, welche Art sie meint. „Ahorn“ in einer Liste sagt nichts über *Acer campestre*; das wird als Bemerkung berichtet.
+- Eine unscharfe Übereinstimmung oder eine auf höherer Rangstufe als gefragt ist keine Übereinstimmung, außer bei einer Sorte, die wie ihre Art beurteilt wird, und bei einer Sorte oder Handelshybride ohne Artnamen, deren Gattung gefunden wurde.
+- Ein Name ohne eigenen akzeptierten Eintrag, der mehrere akzeptierte Pflanzen meinen kann, wird nur beurteilt, wenn genau eine davon in der Gattung des eingegebenen Namens steht und der Name ein Synonym dieser Pflanze ist, also nicht fälschlich für sie verwendet wurde. Der Bericht nennt dann die anderen. *Dracaena marginata* wird als *Dracaena reflexa* var. *angustifolia* beurteilt, und *Aloe purpurea* wird genannt. In jedem anderen Fall wird der Name nicht beurteilt, und der Bericht führt die Pflanzen auf: *Prunus dulcis* kann die Mandel oder *Prunus avium* meinen, beide in *Prunus*.
+- Ein Gattungsname, der nur ein Synonym ist, wird nicht beurteilt, denn seine Arten können heute woanders stehen: *Azalea* verweist auf *Kalmia*, Gartenazaleen gehören aber zu *Rhododendron*.
+- Antwortet die taxonomische Quelle nicht, sagt der Bericht, dass die Namenssuche nicht erreichbar war, und nicht, dass der Name nicht passt.
+- Ließen sich die Synonyme, auch die aller Einträge unterhalb der Pflanze, nicht bis zum Ende lesen, darf von keiner Liste gesagt werden, sie habe keinen Eintrag zur Pflanze.
 
 | Die Quelle nennt | Gegenstand ist ein Gattungseintrag (`spp.`) | Gegenstand ist eine einzelne Art |
 |------------------|---------------------------------------------|----------------------------------|
-| Die Art oder ein Synonym | Beleg nur für diese Art, als solcher benannt; eine Gefahr trägt außerdem eine Vorsichtswarnung für die Gattung | Zählt voll. Ein Synonym zählt für die Pflanze, zu der es gehört: das Synonym der übergeordneten Art wie diese Art, das Synonym eines Eintrags unterhalb der Art wie dieser Eintrag. Ausnahme, wenn die Art beurteilt wird: Der akzeptierte Name und die Synonyme ihres Nominat-Eintrags, also des Eintrags, der den Artnamen wiederholt (etwa *Beta vulgaris* subsp. *vulgaris*), zählen voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung. Bei jeder anderen Varietät oder Unterart zählen sie als Namen der übergeordneten Art. „Varietät oder Unterart“ schließt im ganzen Dokument eine Form und jeden anderen Rang unterhalb der Art ein |
-| Die Gattung; für eine einzelne Art auch die Gattung eines Synonyms | Zählt voll. Eine Gefahr, die für eine Gattung genannt wird, die ein Synonym von ihr ist, trägt eine Vorsichtswarnung mit dem Namen dieser Gattung und nie „nicht giftig“; eine Gefahr, die für eine andere frühere Gattung ihrer Arten genannt wird, verhindert nur „nicht giftig“ | Gefahr: Vorsichtswarnung mit der Kennzeichnung `genus level only`. Keine Gefahr: zählt nicht |
+| Die Art oder ein Synonym | Beleg nur für diese Art, als solcher benannt; eine Gefahr trägt außerdem eine Vorsichtswarnung für die Gattung | Zählt voll. Ein Synonym zählt für die Pflanze, zu der es gehört, und es gelten die Regeln für Nominat-Einträge unter der Tabelle |
+| Die Gattung; für eine einzelne Art auch die Gattung eines Synonyms | Zählt voll. Eine Gefahr, die für eine Gattung genannt wird, die ein Synonym von ihr ist, trägt eine Vorsichtswarnung mit dem Namen dieser Gattung und nie „nicht giftig“. Eine Gefahr, die für eine andere frühere Gattung ihrer Arten genannt wird, verhindert nur „nicht giftig“, es sei denn, die Seite zeigt durch Artnamen, Trivialnamen, Bild oder Beschreibung, dass sie Pflanzen der beurteilten Gattung meint: Dann trägt sie eine Vorsichtswarnung mit dem Namen der früheren Gattung und nie „nicht giftig“. Eine Seite, die „Azalea“ einstuft und Gartenazaleen zeigt, warnt für `Rhododendron spp.` | Gefahr: Vorsichtswarnung mit der Kennzeichnung `genus level only`. Keine Gefahr: zählt nicht |
 | Die Familie | Gefahr: Vorsichtswarnung mit der Kennzeichnung `family level only`. Keine Gefahr: zählt nicht | Wie links |
-| Die Art, wenn der Eintrag eine Varietät oder Unterart ist | Entfällt | Gefahr: Vorsichtswarnung mit der Kennzeichnung `species level only`. Keine Gefahr: zählt nicht |
+| Die Art, wenn der Eintrag eine Varietät oder Unterart, aber kein Nominat-Eintrag ist | Entfällt | Gefahr: Vorsichtswarnung mit der Kennzeichnung `species level only`. Keine Gefahr: zählt nicht |
 | Eine Varietät, Unterart oder Sorte der Art | Wie in der ersten Zeile | Gefahr: Vorsichtswarnung, die sie nennt. Keine Gefahr: zählt nicht |
 | Eine andere Art der Gattung | Wie in der ersten Zeile | Zählt nicht |
+
+„Varietät oder Unterart“ schließt im ganzen Dokument eine Form und jeden anderen Rang unterhalb der Art ein. Ein **Nominat-Eintrag** ist der Eintrag, der den Artnamen wiederholt, etwa *Beta vulgaris* subsp. *vulgaris* oder *Hedera helix* f. *helix*. Quellen trennen ihn selten von seiner Art, deshalb gilt:
+
+- Wird die Art beurteilt, zählen der akzeptierte Name und die Synonyme ihres Nominat-Eintrags voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung.
+- Wird ein Nominat-Eintrag beurteilt, zählen der akzeptierte Name und die Synonyme seiner Art und ihrer anderen Nominat-Einträge genauso: voll für eine Gefahr, auch für `corroborated`, und nie für eine Entwarnung.
+- Wird eine andere Varietät oder Unterart beurteilt, zählen alle diese Namen als Namen der übergeordneten Art.
+- Jedes andere Synonym zählt wie die Pflanze, zu der es gehört: das Synonym der übergeordneten Art wie diese Art, das Synonym eines Eintrags unterhalb der Art wie dieser Eintrag.
+
+Zwei Arten von Namen brauchen Vorsicht:
+
+- Ein **geteiltes Synonym** trägt auch eine andere Pflanze, als akzeptierten Namen oder als Synonym. Es zählt für die Pflanze, die die Seite erkennbar meint. Ist das nicht erkennbar, trägt eine Gefahr eine Vorsichtswarnung, nie `corroborated`, und der Bericht sagt, dass der Name geteilt ist.
+- Ein **fälschlich verwendeter Name** gehört zu einer anderen Pflanze und wurde irrtümlich für diese benutzt, wie *Solanum sodomeum* für *Solanum linnaeanum*. Eine Gefahr unter diesem Namen verhindert `not toxic`. Er trägt nie eine Entwarnung und eine Warnung nur, wenn die Seite erkennbar die beurteilte Pflanze meint.
 
 Eine Gefahr, die von einem Pilz auf der Pflanze ausgeht, zählt, wobei diese Bedingung genannt wird, denn wer die Pflanze frisst, ist ihr ausgesetzt. Ein Pflanzenschutzmittel oder ein anderer aufgebrachter Stoff zählt nicht.
 
@@ -84,9 +104,66 @@ Gelesen am 2026-12-30 über einfache HTTP-Anfragen. Ein Lauf des Rezepts ohne Ob
 
 Eine Untersuchung auf ein einzelnes Gift und ein Schluss aus fehlender Literatur sagen nicht, dass eine Pflanze harmlos ist. Beide zählen nicht für `not toxic`.
 
-Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und eine Gruppe, die sonst `not toxic` wäre, ist `unknown`. Eine Warnung aus einer anderen verlässlichen Quelle bleibt bestehen, und die Gruppe ist `toxic`. Eine Hauptquelle gilt als gelesen, wenn ihre Liste gelesen wurde und keinen Eintrag zur Pflanze hat, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`. Vor `not toxic` sucht der Lauf gezielt nach Gefahren, und zwar unter jeder Art von Namen, die in einer Liste als Eintrag zur Pflanze gilt: dem akzeptierten Namen, den deutschen und englischen Trivialnamen, der Gattung, der Gattung eines Synonyms, der Familie, der Art einer Varietät oder Unterart, den akzeptierten Unterarten, Varietäten und Formen einer Art und jedem Synonym, wobei für ein Synonym unterhalb der Art dessen Artname genügt; bei einem Gattungseintrag stehen die Gattung und jede frühere Gattung für die Namen ihrer Arten, und die Trivialnamen und die Familie werden ebenfalls gesucht. Ein Name, der fälschlich für die Pflanze verwendet wurde, gehört zu einer anderen Pflanze: Eine Gefahr unter diesem Namen verhindert `not toxic`, er trägt aber nie eine Entwarnung und eine Warnung nur, wenn die Seite erkennbar die beurteilte Pflanze meint. Ein Synonym, das auch eine andere Pflanze trägt, als akzeptierten Namen oder als Synonym, zählt für die Pflanze, die die Seite erkennbar meint; ist das nicht erkennbar, trägt eine Gefahr eine Vorsichtswarnung, nie `corroborated`, und der Bericht sagt, dass der Name geteilt ist. Sorten und ähnliche Schreibweisen brauchen keine eigene Suche. Auch Folgendes verhindert `not toxic`; es trägt keine Warnung, und der Bericht nennt es: ein Titel oder ein Textauszug aus Suchergebnissen, der auf eine Gefahr unter einem Namen hindeutet, der in einer Liste als Eintrag zur Pflanze gilt, es sei denn, er betrifft eindeutig nur eine andere Gruppe; eine Seite einer anderen verlässlichen Quelle über die Pflanze, die sich nicht vollständig lesen ließ; eine geöffnete Seite, die eine Gefahr unter einem Trivialnamen berichtet, der diese Pflanze meinen kann; eine geöffnete Seite einer Quelle, die nie ausreicht, wenn sie eine Gefahr unter einem Namen berichtet, der in einer Liste als Eintrag zur Pflanze gilt; beides gilt nicht, wenn die Seite eindeutig nur eine andere Gruppe betrifft; und eine Suche nach Gefahren, die ausgelassen wurde oder fehlschlug. Bei einem Titel, einem Textauszug oder einer ungelesenen Seite endet die Sperre, sobald die Seite selbst, nicht nur ihre Zusammenfassung, vollständig gelesen wurde und keine Gefahr für die Pflanze zeigt; bei einer einzelnen Art, aber nicht bei einer Hybride oder Sorte ohne Artnamen, gehört dazu eine Seite, die die Gefahr nur anderen Arten zuschreibt und nichts über die Gattung oder Familie als Ganzes sagt; eine Art, die mit einem fälschlich verwendeten oder geteilten Namen der Pflanze bezeichnet ist, ist keine solche andere Art. Eine Aussage zählt nur dann als Entwarnung, wenn sie die ganze Pflanze ohne Bedingung meint, wenn die Sätze der Seite zu Folgen und Warnungen gelesen wurden und wenn ein verwendetes Synonym oder ein Trivialname für keine andere Pflanze steht (der akzeptierte Name erfüllt das, es sei denn, die Seite meint erkennbar eine andere Pflanze); eine Seite, die offenbar eine andere Liste wiederholt, ist keine eigene Quelle. Ein Satz über Pflanzenmaterial im Allgemeinen ist weder eine Gefahr noch eine Bedingung. Ein Schaden, der eine Bedingung braucht, etwa Blähungen bei Wiederkäuern (Pansentympanie) oder Nitrat, ist eine Gefahr; ein mechanischer Schaden, etwa durch Dornen oder Ersticken, ist eine Bemerkung; Nadelkristalle aus Kalziumoxalat sind eine Vergiftung, kein mechanischer Schaden. Eine Liste hat einen Eintrag zur Pflanze, wenn sie den akzeptierten Namen, ein Synonym, die Gattung, die Gattung eines Synonyms, die Familie als Ganzes (nicht die Familienangabe im Eintrag einer anderen Pflanze), die Art einer Varietät oder Unterart, eine Varietät, Unterart oder Sorte der Art, bei einem Gattungseintrag irgendeine Art der Gattung oder einen früheren Namen einer solchen Art oder einen deutschen oder englischen Trivialnamen der Pflanze nennt; eine ähnliche Schreibweise zählt ebenfalls, und im Zweifel ist es ein Eintrag. Ein Eintrag, der eine Gefahr berichtet und sich der Pflanze nicht sicher zuordnen lässt, verhindert `not toxic`, trägt keine Warnung und wird als Bemerkung berichtet, außer unter einem Synonym, das auch eine andere Pflanze trägt; dieses zählt wie oben gesagt. Eine Liste gilt erst als gelesen, wenn sie ganz zu sehen war, bei ASPCA der ganze Teil mit den giftigen Pflanzen; eine einzelne Seite einer mehrseitigen Liste ist nicht die Liste, ebenso wenig eine Zusammenfassung oder eine Antwort über sie. Der Lauf muss das Ende der Liste selbst gesehen haben. Hat die Liste einen Eintrag mit eigener Seite, gilt die Quelle erst als gelesen, wenn auch diese Seite gelesen wurde; dort beschriebene Folgen sind eine Gefahr, ganz gleich, wie die Liste die Pflanze einstuft.
+### Die Hauptquellen lesen
 
-Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für diesen Gegenstand und diese Gruppe berichten; sonst `precautionary`. Bei Weidetieren gelten die drei Quellen für Pferde oder für Wiederkäuer, und der Bericht sagt, für welche. Für eine einzelne Art zählt eine Aussage über ihre Gattung, ihre Familie, die Art einer Varietät oder eine Varietät oder Sorte der Art, außer ihrem Nominat-Eintrag, nie zu `corroborated`, für einen Gattungseintrag eine Aussage über seine Familie oder eine einzelne Art ebenso wenig. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
+Ließ sich eine der oben genannten Hauptquellen, die die Gruppe abdeckt, nicht vollständig lesen, kann die Gefahr auf dieser Seite stehen, und eine Gruppe, die sonst `not toxic` wäre, ist `unknown`. Eine Warnung aus einer anderen verlässlichen Quelle bleibt bestehen, und die Gruppe ist `toxic`.
+
+- Eine Hauptquelle gilt als gelesen, wenn ihre Liste gelesen wurde und keinen Eintrag zur Pflanze hat, ebenso CliniTox, wenn es die Pflanze ungiftig nennt und die Beschreibungsseite gelesen wurde. Beides zählt nicht für `not toxic`.
+- Eine Liste gilt erst als gelesen, wenn sie ganz zu sehen war, bei ASPCA der ganze Teil mit den giftigen Pflanzen. Eine einzelne Seite einer mehrseitigen Liste ist nicht die Liste, ebenso wenig eine Zusammenfassung oder eine Antwort über sie. Der Lauf muss das Ende der Liste selbst gesehen haben.
+- Hat die Liste einen Eintrag mit eigener Seite, gilt die Quelle erst als gelesen, wenn auch diese Seite gelesen wurde. Dort beschriebene Folgen sind eine Gefahr, ganz gleich, wie die Liste die Pflanze einstuft.
+
+Eine Liste hat einen Eintrag zur Pflanze, wenn sie eines davon nennt; im Zweifel ist es ein Eintrag:
+
+- den akzeptierten Namen, ein Synonym oder einen fälschlich für die Pflanze verwendeten Namen
+- die Gattung oder die Gattung eines Synonyms
+- die Familie als Ganzes, nicht die Familienangabe im Eintrag einer anderen Pflanze
+- die Art einer Varietät oder Unterart
+- eine Varietät, Unterart oder Sorte der Art
+- bei einem Gattungseintrag irgendeine Art der Gattung oder einen früheren Namen einer solchen Art
+- einen deutschen oder englischen Trivialnamen der Pflanze
+- eine ähnliche Schreibweise eines dieser Namen
+
+Ein Eintrag, der eine Gefahr berichtet und sich der Pflanze nicht sicher zuordnen lässt, verhindert `not toxic`, trägt keine Warnung und wird als Bemerkung berichtet. Ein Eintrag unter einem geteilten Synonym ist die Ausnahme und zählt wie oben gesagt.
+
+### Die Suche vor `not toxic`
+
+Vor `not toxic` sucht der Lauf gezielt nach Gefahren, und zwar unter jeder Art von Namen, die in einer Liste als Eintrag zur Pflanze gilt:
+
+- dem akzeptierten Namen, jedem Synonym und jedem fälschlich verwendeten Namen; für einen Namen unterhalb der Art genügt dessen Artname
+- den deutschen und englischen Trivialnamen
+- der Gattung, der Gattung eines Synonyms und der Familie
+- der Art einer Varietät oder Unterart
+- den akzeptierten Unterarten, Varietäten und Formen einer Art
+
+Bei einem Eintrag mit `spp.` stehen die Gattung und jede frühere Gattung für die Namen ihrer Arten, und die Trivialnamen und die Familie werden ebenfalls gesucht. Sorten und ähnliche Schreibweisen brauchen keine eigene Suche.
+
+### Was `not toxic` verhindert
+
+Folgendes verhindert `not toxic` für eine Gruppe. Es trägt keine Warnung, und der Bericht nennt es. Eine Gefahr, die eindeutig nur eine andere Gruppe betrifft, sperrt nicht.
+
+- ein Titel oder ein Textauszug aus Suchergebnissen, der auf eine Gefahr unter einem Namen hindeutet, der in einer Liste als Eintrag zur Pflanze gilt
+- eine Seite einer anderen verlässlichen Quelle über die Pflanze, die sich nicht vollständig lesen ließ
+- eine geöffnete Seite, die eine Gefahr unter einem Trivialnamen berichtet, der diese Pflanze meinen kann
+- eine geöffnete Seite einer Quelle, die nie ausreicht, wenn sie eine Gefahr unter einem Namen berichtet, der in einer Liste als Eintrag zur Pflanze gilt, außer unter einem geteilten Synonym, bei dem die Seite erkennbar die andere Pflanze meint
+- eine Gefahr unter einem fälschlich verwendeten Namen oder für eine frühere Gattung, wo sie keine Warnung trägt
+- eine Suche nach Gefahren, die ausgelassen wurde oder fehlschlug
+
+Bei einem Titel, einem Textauszug oder einer ungelesenen Seite endet die Sperre, sobald die Seite selbst, nicht nur ihre Zusammenfassung, vollständig gelesen wurde und keine Gefahr für die Pflanze zeigt, die diese Gruppe abdeckt. Eine allgemeine Aussage wie „Tiere“ deckt die unter Gruppen genannten Gruppen ab. Bei einer einzelnen Art, aber nicht bei einer Hybride oder Sorte ohne Artnamen, beendet auch eine Seite die Sperre, die die Gefahr nur anderen Arten zuschreibt und nichts über die Gattung oder Familie als Ganzes sagt. Eine Art, die mit einem fälschlich verwendeten Namen der Pflanze bezeichnet ist, ist keine solche andere Art. Eine Art, die mit einem geteilten Synonym bezeichnet ist, ist es nur dann, wenn die Seite durch Trivialnamen, Bild oder Beschreibung zeigt, dass sie die andere Pflanze meint.
+
+### Was als Entwarnung zählt
+
+Eine Aussage zählt nur dann als Entwarnung, wenn alles davon zutrifft:
+
+- Sie meint die ganze Pflanze ohne Bedingung.
+- Die Sätze der Seite zu Folgen und Warnungen wurden gelesen.
+- Nennt die Seite die Pflanze nur mit einem Synonym oder einem Trivialnamen, steht dieser Name für keine andere Pflanze. Eine Seite, die den akzeptierten Namen nennt, erfüllt das, gleich welcher Trivialname daneben steht, es sei denn, die Seite meint erkennbar eine andere Pflanze.
+- Die Seite wiederholt nicht offenbar eine andere Liste. Tut sie das, ist sie keine eigene Quelle.
+
+Ein Satz über Pflanzenmaterial im Allgemeinen ist weder eine Gefahr noch eine Bedingung. Ein Schaden, der eine Bedingung braucht, etwa Blähungen bei Wiederkäuern (Pansentympanie) oder Nitrat, ist eine Gefahr. Ein mechanischer Schaden, etwa durch Dornen oder Ersticken, ist eine Bemerkung. Nadelkristalle aus Kalziumoxalat sind eine Vergiftung, kein mechanischer Schaden.
+
+### Grundlage
+
+Ein Status `toxic` trägt seine Grundlage: `corroborated`, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für diesen Gegenstand und diese Gruppe berichten; sonst `precautionary`. Bei Weidetieren gelten die drei Quellen für Pferde oder für Wiederkäuer, und der Bericht sagt, für welche. Für eine einzelne Art zählt eine Aussage über ihre Gattung, ihre Familie, die Art einer Varietät oder eine Varietät oder Sorte der Art nie zu `corroborated`; ein Nominat-Eintrag und seine Art sind die Ausnahme, in beide Richtungen. Für einen Gattungseintrag zählt eine Aussage über seine Familie oder eine einzelne Art ebenso wenig. **Eine Vorsichtswarnung ist eine Warnung**, kein schwächerer Status, und der Bericht formuliert sie nie als Verdacht, den man übergehen kann.
 
 Berichtet eine verlässliche Quelle eine Gefahr und andere berichten keine, ist der Status `toxic`, und der Widerspruch wird gezeigt.
 
@@ -120,11 +197,18 @@ Kontakt- und Pollenallergene stehen in eigenen Zeilen, jeweils `yes`, `no` oder 
 
 ## Vergleich mit dem Kamerplanter-Datensatz
 
-Der Vergleich ist optional. Ist der Server erreichbar und die Art unter ihrem akzeptierten Namen oder einem Synonym im Katalog, verglichen ohne Hybridzeichen, Rangbezeichnungen und Autoren, zeigt der Bericht die gespeicherten Werte `toxicity` und `allergen_info` neben dem Urteil. Der akzeptierte Name zählt hier immer; von den Synonymen zählen nur die der Pflanze selbst, und keines, das fälschlich verwendet wird; trägt auch eine andere Pflanze das Synonym, so entscheiden die im Datensatz gespeicherten Trivialnamen, die Gattung oder die Familie, und ein Eintrag, bei dem das offen bleibt, ist nur eine Bemerkung; wird eine Art beurteilt, so wird auch ein Eintrag unter dem akzeptierten Namen oder einem Synonym ihres Nominat-Eintrags verglichen, aber nur eine Warnung oder ein höherer Schweregrad darf dafür vorgeschlagen werden, und dasselbe gilt für einen Eintrag der Art, wenn ihr Nominat-Eintrag beurteilt wird; jeder andere Eintrag zu einer übergeordneten Art oder zu einem weiteren Eintrag unterhalb der Art ist der Datensatz einer anderen Pflanze und bekommt keinen Vorschlag. Bekommt der Lauf einen Tenant, werden auch die eigenen Katalogeinträge des Gartens verglichen; sonst sagt der Bericht, dass nur der gemeinsame Katalog verglichen wurde. Ohne Treffer oder ohne erreichbaren Server ist das Urteil ohne sie vollständig, und der Bericht nennt den Grund: Server nicht erreichbar oder Art nicht im Katalog.
+Der Vergleich ist optional. Ist der Server erreichbar und die Art im Katalog, zeigt der Bericht die gespeicherten Werte `toxicity` und `allergen_info` neben dem Urteil. Namen werden ohne Hybridzeichen, Rangbezeichnungen und Autoren verglichen.
+
+- Der akzeptierte Name zählt immer, ebenso ein Synonym der Pflanze selbst. Ein fälschlich verwendeter Name zählt nie.
+- Trägt auch eine andere Pflanze das Synonym, entscheiden die im Datensatz gespeicherten Trivialnamen, die Gattung oder die Familie, welche Pflanze gemeint ist. Ein Eintrag, bei dem das offen bleibt, ist nur eine Bemerkung.
+- Wird eine Art beurteilt, wird auch ein Eintrag unter dem akzeptierten Namen oder einem Synonym ihres Nominat-Eintrags verglichen, aber nur eine Warnung oder ein höherer Schweregrad darf dafür vorgeschlagen werden. Dasselbe gilt für einen Eintrag der Art, wenn ihr Nominat-Eintrag beurteilt wird.
+- Jeder andere Eintrag zu einer übergeordneten Art oder zu einem weiteren Eintrag unterhalb der Art ist der Datensatz einer anderen Pflanze. Er ist eine Bemerkung und bekommt keinen Vorschlag.
+- Bekommt der Lauf einen Tenant, werden auch die eigenen Katalogeinträge des Gartens verglichen. Sonst sagt der Bericht, dass nur der gemeinsame Katalog verglichen wurde.
+- Ohne Treffer oder ohne erreichbaren Server ist das Urteil ohne den Vergleich vollständig, und der Bericht nennt den Grund: Server nicht erreichbar oder Art nicht im Katalog.
 
 Ein gespeicherter Wert ist keine Quelle. Er ist das, was geprüft wird, und zählt nie für einen Status.
 
-Ein `toxicity` mit dem Wert `null` und ein fehlendes bedeuten beide „keine Daten“. Der Server liefert es seit `nolte/kamerplanter`-Commit `3652cee4b` vom 2026-08-08 als ausdrückliches `null`; ein älterer Server lässt es weg.
+Ein `toxicity` mit dem Wert `null` und ein fehlendes bedeuten beide „keine Daten“. Der Server liefert es seit `nolte/kamerplanter`-Commit `3652cee4b` vom 2026-08-08 als ausdrückliches `null`; ein älterer Server lässt es weg. Die Referenzinstanz lieferte am 2026-12-31 `null` für Arten ohne Wert.
 
 Ein Vorschlag richtet sich an `nolte/kamerplanter` und folgt der Ungleichheit: Eine Gefahr darf aus einer verlässlichen Quelle vorgeschlagen werden und wird als `precautionary` gekennzeichnet; eine gespeicherte Gefahr zu entfernen verlangt die volle Bedingung für `not toxic`. Eine Gefahr aus nur einer Quelle vorzuschlagen ist die Ausnahme von der Regel des Baseline-Prozesses, dass nur drei Quellen eine Korrektur erlauben, und sie gilt nur für das Hinzufügen einer Warnung und das Anheben eines gespeicherten Schweregrads. Ein gespeicherter Schweregrad wird nur gesenkt, wenn drei unabhängige Quellen, davon mindestens eine verlässliche, den niedrigeren Wert stützen, jede Hauptquelle vollständig gelesen wurde, keine Quelle den gespeicherten oder einen höheren Wert nennt und weder Kinder noch Hunde noch Katzen `unknown` sind oder den Schweregrad `unknown` haben. Der eine gespeicherte Wert gilt für alle drei Gruppen, deshalb braucht jede davon, die `toxic` ist, ihre eigenen drei Quellen. Sonst bleibt er stehen, und der gefundene Wert wird daneben genannt. Eine Liste ohne Eintrag stützt keinen Wert.
 
@@ -157,8 +241,9 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - **MUSS [MUST]** `toxic` berichten, wenn eine verlässliche Quelle eine Gefahr für die Gruppe berichtet, und **MUSS [MUST]** es als `precautionary` kennzeichnen, sofern nicht drei unabhängige Quellen, davon mindestens eine verlässliche, jeweils eine Gefahr für den Gegenstand und die Gruppe berichten
 - **DARF NICHT [MUST NOT]** eine Untersuchung auf ein einzelnes Gift oder einen Schluss aus fehlender Literatur für `not toxic` zählen
 - **MUSS [MUST]** es sagen, wenn eine Gefahr auf einer allgemeinen Aussage beruht, die die Gruppe nicht nennt
-- **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Aussage über Gattung, Familie oder die Art einer Varietät beruht, als `genus level only`, `family level only` oder `species level only` kennzeichnen und **DARF NICHT [MUST NOT]** `not toxic` aus einer solchen Aussage ableiten
+- **MUSS [MUST]** eine Gefahr für eine einzelne Art, die auf einer Aussage über Gattung, Familie oder die Art einer Varietät beruht, als `genus level only`, `family level only` oder `species level only` kennzeichnen, außer bei einer Aussage über die Art eines beurteilten Nominat-Eintrags, die für eine Gefahr voll zählt, und **DARF NICHT [MUST NOT]** `not toxic` aus einer solchen Aussage ableiten
 - **MUSS [MUST]** den Namen gegen akzeptierte Namen und Synonyme abgleichen, bevor eine Quelle zählt, und **DARF NICHT [MUST NOT]** eine Quelle zählen, die nur einen mehrdeutigen Trivialnamen nennt
+- **DARF NICHT [MUST NOT]** einen Namen beurteilen, der mehrere akzeptierte Pflanzen meinen kann, es sei denn, genau eine davon steht in der Gattung des eingegebenen Namens und trägt ihn als Synonym, und **MUSS [MUST]** die anderen nennen
 - **MUSS [MUST]** für Weidetiere die Tiere mit und ohne Beleg nennen und **DARF NICHT [MUST NOT]** `not toxic` für sie berichten, solange nicht für Pferde und für Wiederkäuer jeweils drei unabhängige Quellen vorliegen
 - **MUSS [MUST]** die Herkunft jedes Schweregrads als `graded` oder `derived` angeben und **MUSS [MUST]** den Schweregrad als `unknown` berichten, wenn die Quelle weder einen verwertbaren Grad noch Folgen beschreibt
 - **MUSS [MUST]** den vorsichtigeren Schweregrad vorschlagen, wo Quellen abweichen, und **MUSS [MUST]** die abweichenden Werte mit ihren Quellen zeigen
@@ -179,6 +264,7 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 
 - [ ] Jede Art hat ein Ergebnis für alle vier Gruppen
 - [ ] Kein Ergebnis lautet `not toxic` mit weniger als drei unabhängigen Quellen, die den Gegenstand und die Gruppe nennen, ohne eine verlässliche darunter, mit einer Hauptquelle für die Gruppe, die nicht vollständig gelesen wurde, mit einem ungelesenen Hinweis auf eine Gefahr oder ohne die Suche nach Gefahren
+- [ ] Ein Name, der mehrere Pflanzen meinen kann, wird nur nach der Gattungsregel beurteilt, und der Bericht nennt die anderen Pflanzen
 - [ ] Eine Art, zu der nichts gefunden wurde, ist in allen vier Gruppen `unknown`
 - [ ] Jedes Ergebnis `toxic` zitiert mindestens eine verlässliche Quelle und trägt seine Grundlage
 - [ ] Jeder Schweregrad trägt seine Herkunft, und ein abweichender Schweregrad wird mit seiner Quelle gezeigt
@@ -197,11 +283,10 @@ Der Bericht sagt, dass eine KI das Urteil aus den genannten Quellen zusammengest
 - Ob die Spalte der Folgen `moderate` und `severe` dort trennt, wo eine Fachperson es täte. Es gilt dieselbe Einschränkung.
 - Ob die schwerste berichtete Folge zu wenig über den üblichen Verlauf sagt. Bei den ersten 21 Arten fielen die meisten Ergebnisse `toxic` auf `severe`, darunter auch solche, deren Quellen den schweren Verlauf als selten bezeichnen. Die Regel wurde für #123 bestätigt, und die Häufigkeit wird daneben berichtet.
 - Wie `nolte/kamerplanter` künftig `unknown` je Gruppe und Weidetiere abbildet. Bis dahin gehen beide beim Speichern eines Vorschlags verloren.
-- Was die laufende Referenzinstanz heute für `toxicity` liefert. Das Verhalten mit `null` wurde im Quellcode des Servers gelesen, die Instanz wurde nicht abgefragt.
 
 ## Quelle
 
-- Issue [#123](https://github.com/nolte/kamerplanter-goose/issues/123) und [die dazu erhobenen Anforderungen](../../../project/requirements/issue-123-plant-toxicity-assess.md)
+- Issue [#123](https://github.com/nolte/kamerplanter-goose/issues/123) und [die dazu erhobenen Anforderungen](../../../project/requirements/issue-123-plant-toxicity-assess.md); Issue [#129](https://github.com/nolte/kamerplanter-goose/issues/129) zu den Sonderfällen bei Namen und Sperren
 - BfR, *Bekanntmachung einer Liste besonders giftiger Gartenpflanzen und einheimischer Pflanzen in der freien Natur*, 19. Mai 2021, [BAnz AT 02.07.2021 B4](https://www.bundesanzeiger.de/pub/publication/cb9rFDxrsetJdU4RBZu/content/cb9rFDxrsetJdU4RBZu/BAnz%20AT%2002.07.2021%20B4.pdf): Kategorien 2 und 3 und ihre Definitionen
 - CliniTox, Universität Zürich, [Erläuterungen zu den Graden](https://www.vetpharm.uzh.ch/GIFTDB/PFLANZEN/pfl_erl.htm)
 - Informationszentrale gegen Vergiftungen Bonn, [Pflanzenliste](https://gizbonn.de/giftzentrale-bonn/pflanzen)
