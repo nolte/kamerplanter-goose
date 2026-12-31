@@ -51,7 +51,7 @@ goose run --recipe pest-ipm-plan \
 
 ## Wartezeit und Erntedatum
 
-Jede Behandlung im Plan trägt einen festen Block:
+Jede Behandlung im Plan, auch eine biologische, trägt einen festen Block:
 
 - **Voraussetzungen**: Die Bestimmung erreicht die Schwelle, mit ihrer Stufe; die früheren Stufen sind erledigt oder nicht verfügbar, mit dem Grund; ob die Pflanze geerntet werden darf, und die Zeit bis zur Ernte; und das Produktetikett sowie die örtlichen Pflanzenschutzregeln, die **nicht im Datenbestand stehen**: immer als „vor der Anwendung bestätigen“ aufgeführt und von dir zu prüfen. Sie entscheiden nicht, ob eine Behandlung empfehlbar ist; das tun die anderen Voraussetzungen.
 - **Sicherheitsauflagen**, genau so aus dem Datenbestand zitiert, wie er sie hält, nie skaliert oder umgerechnet: die Wartezeit in Tagen, die Schutzausrüstung, die Dosierung je Liter, die Anwendungsart und der Wirkstoff.
@@ -59,14 +59,17 @@ Jede Behandlung im Plan trägt einen festen Block:
 
 Die Zeit bis zur Ernte ist dein `harvest_date` minus `as_of` oder, ohne Erntedatum, die Tage bis zur Reife der Sorte minus die Tage seit dem Pflanzen. Dieser Ersatzweg setzt eine Ernte bei Reife voraus und übergeht eine frühe oder fortlaufende Ernte — Babyleaf, Kräuter, Schnittsalat —, gib für solche `harvest_date` an. Sie wird nie aus dem Erntereife-Tool des Servers genommen, dessen Antwort hier nirgends festgehalten ist.
 
-Biologische Maßnahmen kommen vor chemischen, und ein Nützling wird gegen das geprüft, was er tatsächlich frisst. Dass ein breit wirkendes Mittel eine Nützlingsfreilassung zunichtemacht, ist Allgemeinwissen, das der Datenbestand nicht trägt; der Plan nennt es als solches.
+Eine **Nützlingsfreilassung** ist hier keine Behandlung und braucht keine Wartezeit: Der Datenbestand trägt für sie keine, ebenso wenig wie die Sicherheitsauflagen oben. Sie ist empfehlbar, wenn die Schwelle erreicht ist, die früheren Stufen erledigt oder nicht verfügbar sind, der Nützling laut Datenbestand den Schädling frisst und die Pflanze geschlossen steht. Im Freiland rät der Plan stattdessen, natürliche Gegenspieler zu schonen. Wie viele wann freizulassen sind, steht nicht im Datenbestand; folge der Anleitung des Anbieters und den örtlichen Regeln.
+
+Biologische Maßnahmen kommen vor chemischen. Dass ein breit wirkendes Mittel eine Nützlingsfreilassung zunichtemacht, ist Allgemeinwissen, das der Datenbestand nicht trägt; der Plan nennt es als solches.
 
 ## Das Ergebnis lesen
 
 | Schlusszeile | Bedeutet |
 |--------------|----------|
 | `IPM: <n> steps, treatment justified — <plant_key>` | mindestens eine Behandlung erreicht die Schwelle, und jede Voraussetzung gilt; lies ihren Sicherheitsblock, bevor du handelst |
-| `IPM: <n> steps, treatment not justified — <plant_key>` | das übliche Ergebnis: Der Kandidat liegt unter der Schwelle, oder jede Behandlung ist ausgeschlossen oder nicht prüfbar |
+| `IPM: <n> steps, treatment justified (release only) — <plant_key>` | eine Nützlingsfreilassung ist empfehlbar, aber keine Behandlung |
+| `IPM: <n> steps, treatment not justified — <plant_key>` | das übliche Ergebnis: Der Kandidat liegt unter der Schwelle, oder weder eine Behandlung noch eine Freilassung ist empfehlbar |
 | `IPM: <n> steps, treatment not applicable — <plant_key>` | die Schädlingsprüfung nennt keinen Schädlings- oder Krankheitskandidaten |
 | `IPM: not planned — <plant_key>` | ein Schritt schlug fehl, und kein Plan kam zustande |
 

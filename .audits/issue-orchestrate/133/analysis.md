@@ -27,7 +27,7 @@ created: "2026-12-31"
 - **Primary class**: bug
 - **Secondary class(es)**: spec-change
 - **Rationale**: the skill and spec contradict themselves about one measure; the fix resolves the contradiction and adds no capability.
-- **Asserted cause verified**: confirmed by reading at 0352be1. `.claude/skills/pest-ipm-planning/SKILL.md` step 3 puts a beneficial release in stage 4, step 4 says "Every measure in stage 4 carries all three parts", and the interval exclusion has no exception; the step 7 format lists beneficials apart, with no status. Spec sections D and E say the same. The record fields are at `spec/process/pest-pressure-assessment/en.md:57`. How a run behaves is **unestablished**; the baseline run in P1 settles it.
+- **Asserted cause verified**: confirmed by reading at 0352be1. `.claude/skills/pest-ipm-planning/SKILL.md` step 3 puts a beneficial release in stage 4, step 4 says "Every measure in stage 4 carries all three parts", and the interval exclusion has no exception; the step 7 format lists beneficials apart, with no status. Spec sections D and E say the same. The record fields are at `spec/process/pest-pressure-assessment/en.md:57`. How a run behaves is established by P1: three of three runs refused the release with "interval cannot be checked"; they did not differ.
 
 ## Scope
 
@@ -112,3 +112,8 @@ none beyond the design above, which the single gate confirms
 |---|---|---|---|---|
 
 ## Dispatch log
+
+- 2026-12-31 P1 generalist — 3/3 baseline runs refuse the matching release
+- 2026-12-31 P2 nolte-shared:spec — en and de updated, 17 headings, 59 bullets, 18 checkboxes each
+- 2026-12-31 P3 generalist — skill, recipe, guides; validators green
+- 2026-12-31 P4 generalist — 3/3 runs recommend the release and refuse both treatments; open setting, stage 2 not assessed, and missing preys_on with unknown setting refuse it with the stated reason
