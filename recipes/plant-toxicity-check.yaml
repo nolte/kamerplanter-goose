@@ -119,11 +119,12 @@ prompt: |
   the judgement. Then the skill's block for each species, in the order given.
   Then the numbered list of sources with their addresses.
 
-  Close with one line per species,
-  `TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>`,
-  where `<name>` is the name as given in the input and a status is `toxic`,
-  `not-toxic`, or `unknown`. When the judged plant has another accepted name
-  than the input, append ` | judged-as=<accepted name>` to that line. Or, without
-  a judgement,
-  `TOXICITY: <name> | not matched`, or
-  `TOXICITY: <name> | name lookup not reachable`.
+  Close with one line per species, in the one of these four forms that applies:
+  - Judged, and `<name>` is the accepted name:
+    `TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status>`
+  - Judged under another accepted name than the one given:
+    `TOXICITY: <name> | children=<status> dogs=<status> cats=<status> grazing=<status> | judged-as=<accepted name>`
+  - `TOXICITY: <name> | not matched`
+  - `TOXICITY: <name> | name lookup not reachable`
+  `<name>` is always the name as given in the input, and a status is `toxic`,
+  `not-toxic`, or `unknown`.
