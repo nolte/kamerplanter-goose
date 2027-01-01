@@ -34,7 +34,7 @@ Call `mcp__kamerplanter__get_species_info` once per **distinct** `species_key`, 
 
 ### 4. Planting runs
 
-Call `mcp__kamerplanter__list_planting_runs`. Pass nothing but `tenant`; the server spec names no filter for it. Pagination behaviour is unmeasured: if the response looks partial, say so in the field's value; never report a partial list as complete.
+Call `mcp__kamerplanter__list_planting_runs` with `tenant` and `limit` 100, the maximum. Page with `offset` until a page returns fewer runs than the limit, and stop after 20 pages. Pass no `status`: its values are not recorded. The shape of a run is not measured, so quote what comes back; never report a partial list as complete.
 
 ### 5. Substrates
 
@@ -46,14 +46,14 @@ Call `mcp__kamerplanter__get_due_care_tasks`. A due task is a request from the s
 
 ### 7. Everything the garden level does not hold
 
-Mark these fields absent and give the reason. The reason names its kind: `no source` (the measured catalog offers none) or `not collected` (a source exists but is read per plant, not at garden level):
+Mark these fields absent and give the reason. The reason names its kind: `no source` (the measured catalog offers none), `not collected` (a source exists but is read per plant, not at garden level) or `not measured` (a tool exists, but was never called):
 
 | Field | Reason |
 |-------|--------|
 | Beds and containers | `no source`: the server spec names no tool that says whether a location is a bed or a container |
 | Weather | `no source` |
 | Current measurements, historical observations | `not collected`: per-plant evidence, collected by `plant-context-collect` and the diary, not at garden level |
-| Site attributes (beyond the keys) | `no source`: no read tool for a site's own attributes is named in the server spec |
+| Site attributes (beyond the keys) | `not measured`: `get_location` is described as returning a location's type, area, light and frost exposure, but was never called, and no tool reads a site |
 | User goals and constraints | Present only if the caller supplied them; otherwise `no source` |
 
 ### 8. Report

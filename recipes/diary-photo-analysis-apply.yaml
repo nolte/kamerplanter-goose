@@ -95,8 +95,9 @@ prompt: |
 
   Step 3 — Read the photos.
   Load the skill `plant-photo-read` and follow it against the context from
-  step 2. Produce findings, gaps, and — if the images do not show this plant —
-  a refusal.
+  step 2. Produce findings, gaps, and — if no image shows a
+  plant that can be judged — a refusal. When every plant shown is of
+  another species than the recorded one, that is a finding, not a refusal.
 
   Step 4 — Submit.
   Return to `diary-analysis-claim` and follow its submit step. Set model to the

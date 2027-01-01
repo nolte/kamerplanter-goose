@@ -30,6 +30,7 @@ goose run --recipe species-baseline-check \
 | Parameter | Pflicht | Wirkung, wenn weggelassen |
 |-----------|:-------:|---------------------------|
 | `species_key` | ja | — |
+| `plant_key` | nein | die Phase und das Überwinterungsprofil der Pflanze werden als nicht geprüft gemeldet |
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug über `list_tenants` |
 
 `tenant` ist hier keine Zierde: Die Frostdaten des Aussaatkalenders gelten je Garten, und Zeitprüfungen hängen an deinem eigenen letzten Frost, den Eisheiligen und dem ersten Frost — nicht an einer Faustregel.
@@ -38,7 +39,7 @@ goose run --recipe species-baseline-check \
 
 Der Artdatensatz liefert nur seine befüllten Felder zurück. Ein fehlender Schlüssel heißt deshalb „für diese Art nicht befüllt“ — nie „trifft nicht zu“. Der Lauf listet daher **vor** jeder Prüfung auf, welche Felder vorhanden und welche abwesend sind, und hält Prüfungen, die nicht laufen konnten, getrennt von Prüfungen, die liefen und bestanden. Beides zusammenzuwerfen machte aus einer Lücke eine falsche Sicherheit.
 
-Danach ermittelt er den Lebenszyklus und hält beim ersten Schritt an, der ihn festlegt: die Zuordnung der Instanz selbst, dann Wachstumsperioden und Monatsfelder, dann das Überwinterungsprofil, dann Recherche unter der Drei-Quellen-Regel. Botanischer und kultivierter Zyklus werden getrennt genannt, wo sie sich unterscheiden — Lauch ist zweijährig und wird einjährig kultiviert, und nur eines davon beantwortet eine Erntefrage.
+Danach ermittelt er den Lebenszyklus zuerst aus Wachstumsperioden und Monatsfeldern, dann durch Recherche unter der Drei-Quellen-Regel, wo diese den botanischen Zyklus offenlassen. Mit einem `plant_key` liest er auch die zugewiesene Phase der Pflanze und ihr Überwinterungsprofil; sie können das Ergebnis stützen oder ihm widersprechen, entscheiden es aber nie, denn auch eine zweijährige Pflanze ruht über den Winter. Botanischer und kultivierter Zyklus werden getrennt genannt, wo sie sich unterscheiden — Lauch ist zweijährig und wird einjährig kultiviert, und nur eines davon beantwortet eine Erntefrage.
 
 ## Was eine Korrektur erlaubt
 

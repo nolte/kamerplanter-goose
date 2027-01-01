@@ -52,7 +52,7 @@ Only the top level moves anything. **A run that finds twelve doubtful values and
 
 ### 1. Read the record
 
-Call `mcp__kamerplanter__get_species_info` with the `species_key`. Where a cultivar is in play, also `mcp__kamerplanter__get_cultivar` — its `traits` and `days_to_maturity` narrow the species expectation.
+Call `mcp__kamerplanter__get_species_info` with the `species_key` and `tenant`. Where a cultivar is in play, also `mcp__kamerplanter__get_cultivar` with `tenant` — without it, an entry the garden added itself is missing. The cultivar's `traits` and `days_to_maturity` narrow the species expectation.
 
 List which of the fields below are present and which are absent, before checking anything. That list is half the deliverable.
 

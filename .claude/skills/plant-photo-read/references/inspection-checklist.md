@@ -40,7 +40,7 @@ Runs first and can end the analysis.
 - Is it sharp enough, and is the subject large enough in frame, to judge anything?
 - How many distinct plants are in frame? This number governs A2 and limits every later attribution.
 
-Fails here → the whole analysis is a refusal (`status: failed`), not a set of weak findings.
+No recognisable plant, or none that can be judged → the whole analysis is a refusal (`status: failed`), not a set of weak findings. **A species mismatch is not such a failure**: when no photo shows a plant that could be the recorded species, it is the one finding of a completed analysis, and A2 to A9 are `not-assessable` against the recorded species.
 
 ## A2 — Distribution pattern
 

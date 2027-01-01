@@ -13,6 +13,15 @@ parameters:
     requirement: required
     description: "Kamerplanter species to verify."
 
+  - key: plant_key
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      A plant of this species in the garden. Its phase and overwintering
+      profile support or contradict the lifecycle; without it both checks are
+      reported as not run.
+
   - key: tenant
     input_type: string
     requirement: optional
@@ -79,8 +88,10 @@ prompt: |
   that ran and passed.
 
   Step 2 — Resolve the lifecycle.
-  Load the skill `plant-lifecycle-resolve` and follow it for the same species.
-  Stop at the first resolution step that settles the cycle. State the botanical
+  Load the skill `plant-lifecycle-resolve` and follow it for the same species,
+  with plant "{{ plant_key }}" if that is not empty. Without it, steps 1 and 3
+  of the skill are not run. Follow the skill's rule for when research is
+  needed. State the botanical
   and the cultivated cycle separately where they differ.
 
   Step 3 — Report.

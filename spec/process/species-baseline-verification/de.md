@@ -140,10 +140,10 @@ Ein Feld kann allein plausibel und im Verbund unmöglich sein. Ausdrücklich zu 
 
 ## Den Lebenszyklus auflösen
 
-Wo der Zyklus nicht erfasst ist, wird er in dieser Reihenfolge bestimmt — und die Reihenfolge zählt, weil jeder Schritt die Frage ohne den nächsten klären kann:
+Wo der Zyklus nicht erfasst ist, wird er in dieser Reihenfolge bestimmt — und die Reihenfolge zählt, weil ein späterer Schritt nur nötig ist, wenn die früheren die Frage offenlassen. Der erste und der dritte lesen eine Pflanze und stützen oder widersprechen nur; ist nur eine Art gegeben, entfallen sie und werden als nicht gelaufen gemeldet:
 
-1. **Die Zuweisung der Instanz selbst.** Die `current_phase` der Pflanze gegen `list_phase_definitions` — eine Pflanze mit zugewiesener `dormancy` wird vom System als mehrjährig behandelt, was der Artdatensatz auch nahelegen mag.
-2. **`growing_periods[]` und die Monatsfelder.** Aussaat und Ernte innerhalb eines Kalenderjahres ohne Dormanz deuten auf einjährig; ein Blühfenster im Jahr nach der Aussaat auf zweijährig; wiederkehrende Blüte und Ernte mit Dormanzphase auf mehrjährig.
+1. **Die Zuweisung der Instanz selbst.** Die `current_phase` der Pflanze gegen `list_phase_definitions`, nur wenn der Aufrufer eine Pflanze nennt. Eine zugewiesene `dormancy` stützt mehrjährig und klärt nichts: Auch eine zweijährige Pflanze ruht über den Winter, und eine Phase kann falsch zugewiesen sein.
+2. **`growing_periods[]` und die Monatsfelder.** Aussaat und Ernte innerhalb eines Kalenderjahres zeigen einen einjährigen Anbau und lassen den botanischen Zyklus offen; ein Blühfenster im Jahr nach der Aussaat auf zweijährig; wiederkehrende Blüte und Ernte mit Dormanzphase auf mehrjährig.
 3. **`list_overwintering_profiles`** für die Pflanze — eingedenk dessen, dass ein `auto_generated`-Profil bestätigt und nicht belegt.
 4. **Recherchiert, unter der Drei-Quellen-Regel**, wo der Datensatz schweigt oder sich selbst widerspricht.
 

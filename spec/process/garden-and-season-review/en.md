@@ -118,7 +118,7 @@ Readers: authors of garden skills and recipes in this repository, and the people
 ## Open Questions
 
 - **Whether `list_plants` accepts `include_archived`, and what an archived plant carries.** Used by two files here and not recorded in the server spec; whether an archive date is returned is unrecorded. One read call on a reachable instance would settle both.
-- **How much of a season's diary is readable.** At most eight entries are opened per plant and the listing signature is unmeasured; until it is, coverage is stated rather than assumed.
+- **How much of a season's diary is readable.** At most eight entries are opened per plant and of the listing only the parameter names are known, not its defaults or its order; until they are measured, coverage is stated rather than assumed.
 - **A source for yield.** None is recorded; until one is, yield is a caller statement at level 3.
 - **Where a person's statement sits.** Read as level 3, marked `caller`, carrying the open question the growth stage spec records.
 - **Whether a review should be persisted.** A diary-entry `-apply` sibling would be a follow-up once the policy on writes changes.

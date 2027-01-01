@@ -21,7 +21,7 @@ Both the site profile and at least one candidate must be present. Calendar at mo
 
 ### 2. Read the candidate
 
-Call `mcp__kamerplanter__get_species_info` with the `species_key`, and `include_cultivars` when a cultivar is named. The species record returns only its populated fields: an absent key means "not populated". Use the cultivar's value when it carries the attribute and the species' value otherwise, and record which, per attribute used.
+Call `mcp__kamerplanter__get_species_info` with the `species_key` and `tenant`, and `include_cultivars` when a cultivar is named. Without `tenant`, a species the garden added itself is missing. The species record returns only its populated fields: an absent key means "not populated". Use the cultivar's value when it carries the attribute and the species' value otherwise, and record which, per attribute used.
 
 ### 3. Choose the growing period
 

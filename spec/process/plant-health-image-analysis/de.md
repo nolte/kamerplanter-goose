@@ -73,6 +73,7 @@ Gelingt eine Beanspruchung nicht, hält der Lauf nichts, meist weil ein anderer 
 
 `get_diary_entry` für den Eintrag aufrufen, dann zusammentragen, was die Lesart braucht:
 
+- `get_plant` zum `plant_key` des Eintrags — der Eintrag nennt die Sorte, trägt aber weder ihren Schlüssel noch das Substrat
 - `get_species_info` zum `species_key` — die Artbasis
 - `list_phase_definitions`, um `current_phase` in seine Definition aufzulösen, die `stress_tolerance`, `watering_interval_days` und `typical_duration_days` trägt
 - `get_cultivar`, wenn `cultivar_key` gesetzt ist — Merkmale und `days_to_maturity` verengen die Arterwartung
@@ -138,7 +139,7 @@ Die `confidence` eines Befunds betrifft den Beleg, nicht die Sprachgewandtheit d
 
 - **Ein Befund** — das Bild zeigt etwas, und der Instanzkontext macht daraus eine Abweichung vom Normalen. Die Konfidenz spiegelt, wie eindeutig das sichtbare Merkmal ist.
 - **Eine Lücke** — die Frage ist berechtigt, aber das Bild kann sie nicht beantworten (die Blattunterseiten sind nicht sichtbar, das Foto ist unscharf, der Ausschnitt lässt das Substrat weg). Wird als Lücke gemeldet, samt dem, was sie auflösen würde, nie als Befund niedriger Konfidenz.
-- **Eine Verweigerung** — das Bild zeigt nicht die Pflanze oder gar keine Pflanze. `status: "failed"` mit einem `error`, der das sagt.
+- **Eine Verweigerung** — kein Bild zeigt eine erkennbare Pflanze, oder keines zeigt sie deutlich genug für ein Urteil. `status: "failed"` mit einem `error`, der das sagt. Gehört jede gezeigte Pflanze zu einer anderen als der erfassten Art, ist das keine Verweigerung, sondern der eine Befund einer abgeschlossenen Analyse, denn keine andere Erwartung gilt. Kann eine davon die erfasste Art sein, wird diese analysiert.
 
 Ein Lauf, der nichts Auffälliges findet, reicht `completed` mit leerer Befundliste ein und einer Zusammenfassung, die sagt, dass die Pflanze für ihre Art und Phase normal wirkt. Gesund ist ein Ergebnis.
 

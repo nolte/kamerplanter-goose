@@ -17,13 +17,15 @@ Call `mcp__kamerplanter__list_tenants`. Take the `tenant` slug from the caller w
 
 ### 2. Anchor on the plant
 
-With a `plant_key`, call `mcp__kamerplanter__get_plant`. With an `entry_key` instead, call `mcp__kamerplanter__get_diary_entry`, which already carries the plant context inline and saves a call.
+With a `plant_key`, call `mcp__kamerplanter__get_plant`. With an `entry_key` instead, call `mcp__kamerplanter__get_diary_entry` first, take its `plant_key`, and then call `mcp__kamerplanter__get_plant` with it: the entry carries the cultivar's name but not its key, and no substrate. Pass `tenant` on both.
 
-Record: `plant_key`, `instance_id`, `species_key`, `cultivar_key`, `current_phase`, `phase_started_at`, `planted_on`, `location_name`.
+Record: `plant_key`, `instance_id`, `species_key`, `cultivar_key`, `current_phase`, `phase_started_at`, `planted_on`, `location_name`, `substrate_key`. A key neither response carries goes into the gaps list. The plant's medium decides what a feeding result means, so a missing `substrate_key` is named there too.
+
+**The observation date** is the entry's `created_at`, or the date the caller gives. Without either there is none; say so.
 
 ### 3. Species baseline
 
-Call `mcp__kamerplanter__get_species_info` with the `species_key`. When `cultivar_key` is set, also call `mcp__kamerplanter__get_cultivar` — its `traits` and `days_to_maturity` narrow the species expectation to the variety.
+Call `mcp__kamerplanter__get_species_info` with the `species_key` and `tenant`. When `cultivar_key` is set, also call `mcp__kamerplanter__get_cultivar` with `tenant` — without it, a species or cultivar the garden added itself is missing. The cultivar's `traits` and `days_to_maturity` narrow the species expectation to the variety.
 
 Carry these fields forward; each one shifts what counts as normal:
 
@@ -35,6 +37,7 @@ Carry these fields forward; each one shifts what counts as normal:
 | `nutrient_demand_level` | Whether a deficiency reading is plausible under the recorded feeding history |
 | `frost_sensitivity`, `hardiness_zones` | Whether cold damage is admissible at this date and location |
 | `bloom_months`, `harvest_months` | Whether flowers or fruit are on schedule, early, or overdue |
+| `growing_periods[]` | The sowing and harvest months of each period, as returned. With more than one, the top-level months are their union and too wide to judge against |
 | `allows_harvest`, `harvest_pattern` | Whether ripeness is a question worth asking |
 | `base_temp_gdd` | How much growth to expect since `planted_on` |
 | `toxicity` | Never the health reading — only handling and consumption advice |
@@ -45,7 +48,7 @@ Carry these fields forward; each one shifts what counts as normal:
 
 Call `mcp__kamerplanter__list_phase_definitions` and match `current_phase`. The definition carries `stress_tolerance`, `watering_interval_days`, and `typical_duration_days`.
 
-Compute and record: whether `phase_started_at` plus `typical_duration_days` is already in the past. An overdue phase reframes "not flowering yet" from normal to notable.
+Compute and record: whether `phase_started_at` plus `typical_duration_days` lies before the observation date. Without an observation date, record `not computed (no observation date)`. An overdue phase reframes "not flowering yet" from normal to notable.
 
 ### 5. Care and pressure history
 
@@ -65,7 +68,7 @@ The gaps list is not a footnote. A missing field means the corresponding questio
 
 - Never infer the species from anything other than `species_key`. If a caller reports a photo that appears to show a different plant, that contradiction is the caller's finding to report, not a reason to re-anchor this context.
 - Never fill an absent field with a typical value, a genus-level guess, or a general assumption. Absent goes into the gaps list.
-- Judge all timing against the date of the observation being analysed — a diary entry's `created_at` — never against today, unless the caller states there is no observation date.
+- Judge all timing against the date of the observation being analysed — a diary entry's `created_at` — never against today. Without an observation date, compute no timing.
 - Call no tool that changes state. Forbidden by name: `mcp__kamerplanter__confirm_care_task`, `mcp__kamerplanter__archive_plant`, `mcp__kamerplanter__set_plant_location`, `mcp__kamerplanter__create_site`, `mcp__kamerplanter__add_plant_diary_entry`, `mcp__kamerplanter__claim_diary_analysis`, `mcp__kamerplanter__submit_diary_analysis`, `mcp__kamerplanter__transition_plant_phase`, `mcp__kamerplanter__assign_species_phase_sequence`, `mcp__kamerplanter__assign_nutrient_plan`, `mcp__kamerplanter__record_feeding_event`, `mcp__kamerplanter__create_inspection`, `mcp__kamerplanter__clone_nutrient_plan`, `mcp__kamerplanter__set_nutrient_plan_phase_targets`, `mcp__kamerplanter__create_substrate_mix`, `mcp__kamerplanter__set_plant_substrate`, `mcp__kamerplanter__create_location`, `mcp__kamerplanter__create_plant`, `mcp__kamerplanter__create_planting_run`, `mcp__kamerplanter__create_succession_plan`, `mcp__kamerplanter__generate_succession_runs`.
 - Report a tool error verbatim and continue with the remaining steps. A partial context with a named gap is useful; a context that hides a failed call is not.
 

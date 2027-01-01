@@ -48,7 +48,7 @@ Leser: Autoren von Garten-Skills und -Rezepten in diesem Repository, der Autor d
 | Fruchtfolgeabstand | Nur der Aufrufer: `rotation_years`, eine ganze Zahl | Keine Quelle; keine Zahl ist eingebaut |
 | Bedarfsreihenfolge | Nur der Aufrufer: `demand_sequence`, Werte durch Kommas getrennt | Die Wertemenge von `nutrient_demand_level` |
 | Bedingungen | Nur der Aufrufer: Einträge durch Semikolons getrennt, `pin=bed:season:species_key[:cultivar_key]`, `exclude=bed:species_key[:cultivar_key]` oder freier Text | — |
-| Die Pflanzdurchläufe des Gartens | `list_planting_runs` | Ihre Form und ihre Parameter |
+| Die Pflanzdurchläufe des Gartens | `list_planting_runs` | Ihre Form |
 
 - **MUSS [MUST]** jede Liste an ihrem Trennzeichen und jeden Eintrag an seinen Doppelpunkten trennen und **DARF NICHT [MUST NOT]** den zusammengesetzten Text als Namen weitergeben; ein Beetname ist der Text vor dem ersten Doppelpunkt eines `beds`-Eintrags
 - **MUSS [MUST]** eine doppelt genannte Saison einmal zählen und einmal im Kopf melden, **MUSS [MUST]** anhalten und das Problem benennen, wenn die übrigen Saisons keine aufeinanderfolgenden ganzen Jahre sind, und **DARF NICHT [MUST NOT]** eine Lücke füllen

@@ -118,7 +118,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 ## Offene Fragen
 
 - **Ob `list_plants` `include_archived` annimmt und was eine archivierte Pflanze trägt.** Von zwei Dateien hier verwendet und in der Server-Spezifikation nicht festgehalten; ob ein Archivierungsdatum geliefert wird, ist nicht festgehalten. Ein Lesezugriff auf eine erreichbare Instanz würde beides klären.
-- **Wie viel vom Tagebuch einer Saison lesbar ist.** Höchstens acht Einträge werden je Pflanze geöffnet, und die Signatur der Auflistung ist nicht gemessen; bis sie es ist, wird die Abdeckung genannt statt angenommen.
+- **Wie viel vom Tagebuch einer Saison lesbar ist.** Höchstens acht Einträge werden je Pflanze geöffnet, und von der Auflistung sind nur die Parameternamen bekannt, nicht ihre Vorgaben und ihre Reihenfolge; bis sie gemessen sind, wird die Abdeckung genannt statt angenommen.
 - **Eine Quelle für Ertrag.** Keine ist festgehalten; bis eine existiert, ist Ertrag eine Aussage des Aufrufers auf Stufe 3.
 - **Wo die Aussage einer Person steht.** Als Stufe 3 gelesen, mit `caller` gekennzeichnet, und trägt die offene Frage weiter, die die Spezifikation zum Wachstumsstadium festhält.
 - **Ob eine Rückschau gespeichert werden sollte.** Ein `-apply`-Geschwister mit Tagebucheintrag wäre eine Folgearbeit, sobald sich die Regel zu Schreibzugriffen ändert.

@@ -48,7 +48,7 @@ Readers: authors of garden skills and recipes in this repository, the author of 
 | Rotation interval | The caller only: `rotation_years`, a whole number | No source; no number is built in |
 | Demand order | The caller only: `demand_sequence`, values separated by commas | The value set of `nutrient_demand_level` |
 | Constraints | The caller only: entries separated by semicolons, `pin=bed:season:species_key[:cultivar_key]`, `exclude=bed:species_key[:cultivar_key]`, or free text | — |
-| The garden's planting runs | `list_planting_runs` | Their shape and parameters |
+| The garden's planting runs | `list_planting_runs` | Their shape |
 
 - **MUST** split every list at its separator and each entry at its colons, and **MUST NOT** pass the joined text on as a name; a bed name is the text before the first colon of a `beds` entry
 - **MUST** count a season listed twice once and report it once in the header, and **MUST** stop and name the problem when the remaining seasons are not consecutive whole years, and **MUST NOT** fill a gap

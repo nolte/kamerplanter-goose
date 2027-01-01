@@ -48,7 +48,9 @@ Three outcomes, and they must not collapse into one another:
 |---------|------|--------|
 | **Finding** | Visible and a departure from normal for this species and phase | Reported with `confidence` and `rationale` |
 | **Gap** | The question is legitimate but the image cannot answer it | Reported as a gap, naming what would resolve it |
-| **Refusal** | The image does not show this plant, or shows no plant at all | The whole analysis fails; say so |
+| **Refusal** | No photo shows a recognisable plant, or none shows one clearly enough to judge anything | The whole analysis fails; say so |
+
+**A plant of another species than recorded is a finding, not a refusal.** This applies only when no photo shows a plant that could be the recorded species. When one does, analyse that plant and describe the others as neighbours. Otherwise report the mismatch as the only finding, because every other expectation belongs to the recorded species, and acquit the axes A2 to A9 as `not-assessable` with that reason.
 
 A gap is never a low-confidence finding. "The leaf undersides are not visible, so mite pressure could not be assessed" is honest; a 0.2-confidence mite finding from the same photo is not.
 

@@ -27,7 +27,7 @@ Rank every claim by what it rests on. A lower tier corroborates or contradicts a
 
 ### 1. Gather the target side
 
-Call `mcp__kamerplanter__get_plant_nutrient_plan`. When a plan exists, resolve the phase that applies at the observation's date using `phase_started_at` against each phase's `week_start` and `week_end`, then read that phase's `target_ec_ms` and `npk_ratio`.
+Call `mcp__kamerplanter__get_plant_nutrient_plan`. When a plan exists, resolve the phase that applies at the observation's date, for a recorded feeding its `timestamp`, using `phase_started_at` against each phase's `week_start` and `week_end`, then read that phase's `target_ec_ms` and `npk_ratio`.
 
 When it returns `{"plan": null}` — an ordinary and common state — say so, fall back to the species `nutrient_demand_level` and the phase definition, and confine the result to a qualitative direction. Do not synthesise a `target_ec_ms`.
 
@@ -43,13 +43,13 @@ From the diary entries' `measurements`: any EC, pH, or runoff value.
 
 Decide *read but empty* against *not read* on the caller's read report — how many entries were listed, opened, and carried no `measurements` — never on an empty measurement list. An empty diary is the common case, and reading emptiness as a caller bug turns the ordinary run into a reported defect. Where no read report arrived, say the diary was not read and name that as the gap.
 
-An empty result after a real read is ordinary. It puts the assessment at tier 3 or below, which is a legitimate outcome and not a failed run.
+An empty result after a real read is ordinary. It means no tier 1 evidence. Recorded feedings with amounts can still reach tier 2; without them the assessment ends at tier 3 or below, which is a legitimate outcome and not a failed run.
 
 `measurements` is an open object with no declared schema, so normalise the keys before use and **discard any value whose unit or provenance is ambiguous**, stating that you did. A number labelled `ec` may be millisiemens or microsiemens, from the tank or the runoff; guessing turns tier 1 evidence into a wrong answer with high confidence.
 
 ### 3. Read the substrate
 
-Call `mcp__kamerplanter__list_substrates` with `tenant` and match the plant's medium; without `tenant` a mix the garden created itself is missing from the list. `ph_base`, `ec_base_ms`, `buffer_capacity`, and `cec_meq_per_100g` decide how far a reading may drift before it means anything, and how fast a correction will act.
+Call `mcp__kamerplanter__list_substrates` with `tenant` and match the plant's `substrate_key` from the context block; without `tenant` a mix the garden created itself is missing from the list. **Without a `substrate_key`, or with one that matches nothing, the medium is unknown**: name it as a gap, never guess it from the species, the location or a plan's `recommended_substrate_type`, and give no time for a correction to act. Then tier 2 is not reached in either direction, because the medium may hold reserves or none. Of the tier 1 readings, one from the runoff still decides; one from the tank decides only when its EC is above the target: report oversupply, with no correction but to feed nothing more until the medium is known. A tank EC below the target leaves the direction undetermined. `ph_base`, `ec_base_ms`, `buffer_capacity`, and `cec_meq_per_100g` decide how far a reading may drift before it means anything, and how fast a correction will act.
 
 The same weekly dose is unremarkable in a high-CEC, well-buffered medium and an oversupply in an inert one. A plan's `recommended_substrate_type` states which it assumed; a mismatch with the actual medium undermines every target comparison and is a finding in its own right.
 
@@ -64,6 +64,8 @@ The same weekly dose is unremarkable in a high-CEC, well-buffered medium and an 
 The separator between the first and third state is almost never the leaf. It is a pH or EC reading. Where none exists, obtaining one *is* the recommended action.
 
 ### 5. Report
+
+State the plant's medium (`substrate_key` and name, or unknown). List the recorded feedings the diagnostics read returned, each with its date, volume, products and EC and pH readings as read, and the window used; or say that none was recorded inside that window. `fertilization-decision` takes them from here.
 
 State the direction, the tier that established it, and — when a correction is proposed — what it assumes about the base water. Give the time a correction needs to show, derived from the substrate's buffering, so nobody re-corrects too early.
 

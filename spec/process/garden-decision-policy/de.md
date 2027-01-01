@@ -85,7 +85,7 @@ Ein Gartenkontext ist eine normalisierte Sicht auf einen Garten. Er ist ein Wert
 | Standort und Ort | `site_key`, `location_key` aus `list_plants` / `get_plant`; `list_plants_at_location` | Eigenschaften des Standorts selbst: kein lesendes Werkzeug genannt |
 | Beete und Gefäße | Keine Quelle gemessen | Ob ein Ort ein Beet oder ein Gefäß ist, ist kein Feld, das die Server-Spezifikation nennt |
 | Kulturen und Sorten | `list_plants` (`species_key`), `get_species_info`, `list_cultivars`, `get_cultivar` | — |
-| Pflanzdurchläufe | `list_planting_runs` | Das Paginierungsverhalten ist nicht gemessen |
+| Pflanzdurchläufe | `list_planting_runs` | Nimmt `status`, `offset` und `limit` (Vorgabe 25, 1–100); der Aufbau eines zurückgegebenen Durchlaufs ist nicht gemessen |
 | Wachstumsstadium | `current_phase_key` aus `list_plants`. Je Pflanze, nicht auf Gartenebene: `get_plant_phase_status`, `get_plant_phase_history` | Ein Phasenzustand `unresolved` ist ein fehlendes Stadium, kein normales |
 | Aktuelle Messungen | Keine auf Gartenebene: `not collected`. Je Pflanze: Tagebucheinträge (`list_diary_entries`, `get_diary_entry`) | Der Schlüsselsatz von `measurements` |
 | Historische Beobachtungen | Keine auf Gartenebene: `not collected`. Je Pflanze: `get_plant_inspections`, `list_diary_entries`, `get_plant_care_log` | — |

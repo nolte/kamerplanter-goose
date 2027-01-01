@@ -76,8 +76,8 @@ prompt: |
 
   Step 2 — Recorded measurements.
   Tier 1 of the evidence ladder is a measured value from a diary entry, and
-  nothing else in this run fetches one. Without this step the assessment can
-  never rise above tier 3 and always refuses.
+  nothing else in this run fetches one. Without this step every tier 1
+  reading is missed.
 
   Load the skill `diary-measurements-read` and follow it for plant
   "{{ plant_key }}" in garden "{{ tenant }}", or in the garden step 1 resolved
