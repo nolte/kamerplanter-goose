@@ -23,14 +23,14 @@ git clone https://github.com/nolte/kamerplanter-goose.git
 cd kamerplanter-goose
 ```
 
-Do not run `direnv allow` on the `.envrc` in the clone. It holds the maintainer's addresses and password-manager paths. On your machine those lookups fail, both systems drop out of the run behind a `Failed to start extension` warning, and the result looks like a Goose problem.
+Do not run `direnv allow` on the `.envrc` in the clone. It holds the maintainer's addresses and password-manager paths. On your machine those lookups fail, both systems drop out of the run behind a `Failed to start extension` warning, and the result looks like a Goose problem. If you are logged in to the GitHub CLI, it also passes your GitHub token to every run (see step 2).
 
 ## 2. Set the environment
 
-Run these lines in the shell you start Goose from, with your own addresses and lookups:
+Run these lines in the shell you start Goose from, with your own addresses and lookups. `pass` is only an example: use the command of your own password manager.
 
 ```sh
-# no trailing slash: the recipes append `/api/...`
+# no trailing slash: `extensions.yaml` appends `/api/...`
 export KAMERPLANTER_URL="https://kamerplanter.example.com"
 export HA_URL="https://ha.example.com"
 
@@ -45,9 +45,18 @@ export GOOSE_RECIPE_PATH="$PWD/recipes"
 export GOOSE_ADDITIONAL_CONFIG_FILES="$PWD/extensions.yaml"
 ```
 
+The lines apply to this shell only. Run them again in a new terminal, from inside the clone, because `$PWD` must point to it.
+
+Without a password manager, type the key in without it being shown or stored in your shell history. In bash or zsh:
+
+```sh
+read -rs KAMERPLANTER_API_KEY; export KAMERPLANTER_API_KEY
+read -rs HA_MCP_TOKEN; export HA_MCP_TOKEN
+```
+
 With `GITHUB_MCP_PAT` empty, every run prints a `Failed to start extension 'github'` warning. That is expected. If you fill it in, your GitHub token is sent to GitHub's Copilot MCP endpoint.
 
-If you use direnv, replace the lines in `.envrc` with your own first, and only then run `direnv allow`. Keep the two `TASK_*` variables if you want to use the `task` commands. The file is tracked by git, so never write a key into it as text. Every variable is listed in the [reference](../references/index.md#environment-variables).
+If you use direnv, replace the lines in `.envrc` with your own first, and only then run `direnv allow`. Do not overlook `GITHUB_MCP_PAT`: the file fills it from `gh auth token`. Replace that line with `export GITHUB_MCP_PAT=""`, or your GitHub token is sent along on every run. Keep the two `TASK_*` variables if you want to use the `task` commands. The file is tracked by git, so never write a key into it as text. Every variable is listed in the [reference](../references/index.md#environment-variables).
 
 ## 3. Check the connection
 
@@ -55,9 +64,9 @@ If you use direnv, replace the lines in `.envrc` with your own first, and only t
 goose run --recipe connectivity-check
 ```
 
-The run prints one line per step and ends with `VERDICT: PASS` once both systems answer. Its first step lists the gardens your key can read; note the short name (slug) of yours, because other recipes take it as `tenant`.
+The run prints one line per step and ends with `VERDICT: PASS` when all four steps pass. Its first step lists the gardens your key can read; note the short name (slug) of yours, because other recipes take it as `tenant`.
 
-If it ends with `VERDICT: FAIL`, or stops before it starts, look the message up in [what a failure is telling you](../guides/connectivity-check.md#what-a-failure-is-telling-you). Fix that before you run anything else: a recipe that cannot reach your data may still give an answer.
+If a step says `SKIP`, the run does not pass either: see [read the outcome](../guides/connectivity-check.md#read-the-outcome). If it ends with `VERDICT: FAIL`, or stops before it starts, look the message up in [what a failure is telling you](../guides/connectivity-check.md#what-a-failure-is-telling-you). Fix that before you run anything else: a recipe that cannot reach your data may still give an answer.
 
 ## 4. Ask about your garden
 

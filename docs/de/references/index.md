@@ -12,7 +12,7 @@ Nachschlagematerial: die mitgelieferten Rezepte, die gemeinsamen MCP-Extensions,
 
 ## Rezepte
 
-Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check`, `plant-master-data-check` und die `-apply`-Rezepte für Pläne, Bewässerung und Düngung (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) laden keinen und laufen von überall — genau das macht sie über `GOOSE_RECIPE_GITHUB_REPO` nutzbar. Die drei Plan-Rezepte darunter lösen ein relatives `plan_file` gegen das Arbeitsverzeichnis auf.
+Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check`, `plant-master-data-check` und die `-apply`-Rezepte für Pläne, Bewässerung und Düngung (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) laden keinen und laufen von überall, solange `GOOSE_RECIPE_PATH` auf den Klon zeigt. Die drei Plan-Rezepte darunter lösen ein relatives `plan_file` gegen das Arbeitsverzeichnis auf.
 
 `provider-plugin-check` lädt ebenfalls keinen Skill und braucht dieses Checkout trotzdem: Seine letzten drei Sonden dispatchen Agents, die in diesem Baum definiert sind. Anderswo gestartet meldet es sie als unerreichbar — eine falsche Messung, kein fehlgeschlagener Lauf, und für eines der beiden verglichenen Verzeichnisse nicht vom echten Ergebnis zu unterscheiden.
 
@@ -83,10 +83,10 @@ Zwei Regeln gelten, wenn du eine solche Datei schreibst oder änderst:
 | `GITHUB_MCP_PAT` | jeden Lauf: muss gesetzt sein, darf leer sein | leer lassen, solange du die Extension `github` nicht brauchst |
 | `GOOSE_ADDITIONAL_CONFIG_FILES` | jeden Lauf | Pfad zu `extensions.yaml` |
 | `GOOSE_RECIPE_PATH` | Rezepte aus dem Klon über ihren Namen starten | Pfad zu `recipes/`; mehrere Verzeichnisse mit `:` trennen |
-| `GOOSE_RECIPE_GITHUB_REPO` | Rezepte ohne Klon über ihren Namen starten | `nolte/kamerplanter-goose`; eine eigene `extensions.yaml` brauchst du trotzdem |
+| `GOOSE_RECIPE_GITHUB_REPO` | hier nichts | nicht setzen: Goose sucht auf `main` einen Ordner je Rezept, die Rezepte hier sind aber einzelne Dateien, also findet es keines |
 | `TASK_X_REMOTE_TASKFILES`, `TASK_TRUSTED_HOSTS` | nur die `task`-Befehle | `1` und `raw.githubusercontent.com` |
 
-Eine Variable, die unter den `env_keys` einer Extension steht, wirkt fehlend anders als leer. Fehlt sie, stoppt sie jeden Lauf vor dem Start, mit `Configuration value not found: <VAR>`. Ist sie leer, fällt nur ihre Extension aus dem Lauf, mit der Warnung `Failed to start extension`.
+Eine Variable, die unter den `env_keys` einer Extension steht, wirkt fehlend anders als leer. Fehlt sie, stoppt sie jeden Lauf vor dem Start, mit `Configuration value not found: <VAR>`, es sei denn, Goose findet in seiner eigenen Konfiguration einen Wert dieses Namens. Ist sie leer, fällt nur ihre Extension aus dem Lauf, mit der Warnung `Failed to start extension`.
 
 ## Projekt-Skills
 

@@ -12,7 +12,7 @@ Reference material: the shipped recipes, the shared MCP extensions, the environm
 
 ## Recipes
 
-A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, `plant-master-data-check`, and the `-apply` recipes for plans, watering, and feeding (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) load none and run from anywhere — which is what lets them be used over `GOOSE_RECIPE_GITHUB_REPO`. The three plan recipes among them resolve a relative `plan_file` against the working directory.
+A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, `plant-master-data-check`, and the `-apply` recipes for plans, watering, and feeding (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) load none and run from anywhere, as long as `GOOSE_RECIPE_PATH` points at the clone. The three plan recipes among them resolve a relative `plan_file` against the working directory.
 
 `provider-plugin-check` loads no skill either and still needs this checkout: its last three probes dispatch agents defined in this tree. Started elsewhere it reports them as unreachable, which is a wrong measurement rather than a failed run — and indistinguishable from the genuine result for one of the two directories it compares.
 
@@ -83,10 +83,10 @@ Two rules apply when you write or change such a file:
 | `GITHUB_MCP_PAT` | every run: must be set, may be empty | leave it empty unless you need the `github` extension |
 | `GOOSE_ADDITIONAL_CONFIG_FILES` | every run | path to `extensions.yaml` |
 | `GOOSE_RECIPE_PATH` | running a recipe from the clone by name | path to `recipes/`; separate several directories with `:` |
-| `GOOSE_RECIPE_GITHUB_REPO` | running a recipe by name without a clone | `nolte/kamerplanter-goose`; you still need an `extensions.yaml` of your own |
+| `GOOSE_RECIPE_GITHUB_REPO` | nothing here | leave it unset: Goose looks for a folder per recipe on `main`, and the recipes here are single files, so it finds none |
 | `TASK_X_REMOTE_TASKFILES`, `TASK_TRUSTED_HOSTS` | the `task` commands only | `1` and `raw.githubusercontent.com` |
 
-A variable listed under an extension's `env_keys` behaves differently when it is missing and when it is empty. Missing, it stops every run before it starts, with `Configuration value not found: <VAR>`. Empty, it only removes its extension from the run, behind a `Failed to start extension` warning.
+A variable listed under an extension's `env_keys` behaves differently when it is missing and when it is empty. Missing, it stops every run before it starts, with `Configuration value not found: <VAR>`, unless Goose finds a value of that name in its own configuration. Empty, it only removes its extension from the run, behind a `Failed to start extension` warning.
 
 ## Project skills
 

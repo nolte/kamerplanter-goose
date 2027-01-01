@@ -72,7 +72,7 @@ This is why one recipe can serve two report shapes over the same orchestration: 
 
 - `GOOSE_RECIPE_PATH` accepts several directories separated by `:`
 - Discovery is **flat** — `*.yaml` directly under each directory; nested folders are not walked
-- `GOOSE_RECIPE_GITHUB_REPO` takes `owner/repo` and fetches recipes by name
+- `GOOSE_RECIPE_GITHUB_REPO` takes `owner/repo` and fetches recipes by name. It looks for a directory named after the recipe at the root of `origin/main`, so a flat `recipes/` directory is not served. Measured 2027-01-01 on Goose 1.45.0 against this repository: `goose run --recipe connectivity-check --explain` stopped with `fatal: not a valid object name: origin/main:connectivity-check` and `No recipe file found`
 - It fetches **recipes only**. A shared extensions file is not part of that transfer, so a recipe consumed this way arrives with no servers unless the consumer supplies the config separately
 
 ### Where constraints are enforced

@@ -17,7 +17,7 @@ This run **only reads**. It calls no tool that changes state, and it never print
 ## Before you start
 
 - **The environment must carry the endpoints and credentials**: `KAMERPLANTER_URL`, `KAMERPLANTER_API_KEY`, `HA_URL`, `HA_MCP_TOKEN`, `GITHUB_MCP_PAT` (set, but it may be empty), and `GOOSE_ADDITIONAL_CONFIG_FILES` pointing at an `extensions.yaml`. To start the recipe by name from a clone, `GOOSE_RECIPE_PATH` must point at its `recipes/`. [Getting Started](../getting-started/index.md#2-set-the-environment) has the lines to copy. Write your own `.envrc` for this — the one checked in here holds the maintainer's addresses and password-manager paths, and on your machine those lookups fail silently.
-- **This recipe loads no project skill**, so it runs from any working directory — including over `GOOSE_RECIPE_GITHUB_REPO` without a clone. It still needs `extensions.yaml`: a recipe with no servers attached has nothing to probe.
+- **This recipe loads no project skill**, so it runs from any working directory. It still needs `extensions.yaml`: a recipe with no servers attached has nothing to probe.
 
 ## Run it
 

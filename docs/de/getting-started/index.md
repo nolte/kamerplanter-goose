@@ -23,14 +23,14 @@ git clone https://github.com/nolte/kamerplanter-goose.git
 cd kamerplanter-goose
 ```
 
-Führe `direnv allow` nicht mit der `.envrc` aus dem Klon aus. Sie enthält die Adressen und Passwortmanager-Pfade des Maintainers. Auf deiner Maschine schlagen diese Abfragen fehl, beide Systeme fallen mit der Warnung `Failed to start extension` aus dem Lauf, und das Ergebnis sieht nach einem Goose-Problem aus.
+Führe `direnv allow` nicht mit der `.envrc` aus dem Klon aus. Sie enthält die Adressen und Passwortmanager-Pfade des Maintainers. Auf deiner Maschine schlagen diese Abfragen fehl, beide Systeme fallen mit der Warnung `Failed to start extension` aus dem Lauf, und das Ergebnis sieht nach einem Goose-Problem aus. Bist du in der GitHub-CLI angemeldet, gibt sie außerdem dein GitHub-Token an jeden Lauf weiter (siehe Schritt 2).
 
 ## 2. Umgebung setzen
 
-Führe diese Zeilen in der Shell aus, aus der du Goose startest, mit deinen eigenen Adressen und Abfragen:
+Führe diese Zeilen in der Shell aus, aus der du Goose startest, mit deinen eigenen Adressen und Abfragen. `pass` ist nur ein Beispiel: Nimm den Befehl deines eigenen Passwortmanagers.
 
 ```sh
-# ohne Schrägstrich am Ende: Die Rezepte hängen `/api/...` an
+# ohne Schrägstrich am Ende: `extensions.yaml` hängt `/api/...` an
 export KAMERPLANTER_URL="https://kamerplanter.example.com"
 export HA_URL="https://ha.example.com"
 
@@ -45,9 +45,18 @@ export GOOSE_RECIPE_PATH="$PWD/recipes"
 export GOOSE_ADDITIONAL_CONFIG_FILES="$PWD/extensions.yaml"
 ```
 
+Die Zeilen gelten nur für diese Shell. Führe sie in einem neuen Terminal erneut aus, und zwar im Klon, denn `$PWD` muss auf ihn zeigen.
+
+Ohne Passwortmanager gibst du den Key so ein, dass er weder angezeigt noch im Shell-Verlauf gespeichert wird. In bash oder zsh:
+
+```sh
+read -rs KAMERPLANTER_API_KEY; export KAMERPLANTER_API_KEY
+read -rs HA_MCP_TOKEN; export HA_MCP_TOKEN
+```
+
 Mit leerem `GITHUB_MCP_PAT` gibt jeder Lauf die Warnung `Failed to start extension 'github'` aus. Das ist so erwartet. Trägst du einen Wert ein, wird dein GitHub-Token an den Copilot-MCP-Endpunkt von GitHub gesendet.
 
-Wenn du direnv nutzt, ersetze zuerst die Zeilen in der `.envrc` durch deine eigenen und führe erst danach `direnv allow` aus. Behalte die beiden `TASK_*`-Variablen, wenn du die `task`-Befehle nutzen willst. Die Datei wird von git verfolgt, schreib also nie einen Key im Klartext hinein. Alle Variablen stehen in der [Referenz](../references/index.md#umgebungsvariablen).
+Wenn du direnv nutzt, ersetze zuerst die Zeilen in der `.envrc` durch deine eigenen und führe erst danach `direnv allow` aus. Übersieh dabei `GITHUB_MCP_PAT` nicht: Die Datei füllt es aus `gh auth token`. Ersetze diese Zeile durch `export GITHUB_MCP_PAT=""`, sonst wird dein GitHub-Token bei jedem Lauf mitgesendet. Behalte die beiden `TASK_*`-Variablen, wenn du die `task`-Befehle nutzen willst. Die Datei wird von git verfolgt, schreib also nie einen Key im Klartext hinein. Alle Variablen stehen in der [Referenz](../references/index.md#umgebungsvariablen).
 
 ## 3. Verbindung prüfen
 
@@ -55,9 +64,9 @@ Wenn du direnv nutzt, ersetze zuerst die Zeilen in der `.envrc` durch deine eige
 goose run --recipe connectivity-check
 ```
 
-Der Lauf druckt eine Zeile je Schritt und endet mit `VERDICT: PASS`, wenn beide Systeme antworten. Der erste Schritt listet die Gärten auf, die dein Key lesen darf. Merke dir den Kurznamen (Slug) deines Gartens, denn andere Rezepte erwarten ihn als `tenant`.
+Der Lauf druckt eine Zeile je Schritt und endet mit `VERDICT: PASS`, wenn alle vier Schritte bestehen. Der erste Schritt listet die Gärten auf, die dein Key lesen darf. Merke dir den Kurznamen (Slug) deines Gartens, denn andere Rezepte erwarten ihn als `tenant`.
 
-Endet er mit `VERDICT: FAIL` oder bricht er vor dem Start ab, schlag die Meldung unter [Was ein Fehlschlag dir sagt](../guides/connectivity-check.md#was-ein-fehlschlag-dir-sagt) nach. Behebe das, bevor du etwas anderes ausführst: Ein Rezept, das deine Daten nicht erreicht, gibt unter Umständen trotzdem eine Antwort.
+Meldet ein Schritt `SKIP`, gilt der Lauf ebenfalls nicht als bestanden: siehe [Das Ergebnis lesen](../guides/connectivity-check.md#das-ergebnis-lesen). Endet er mit `VERDICT: FAIL` oder bricht er vor dem Start ab, schlag die Meldung unter [Was ein Fehlschlag dir sagt](../guides/connectivity-check.md#was-ein-fehlschlag-dir-sagt) nach. Behebe das, bevor du etwas anderes ausführst: Ein Rezept, das deine Daten nicht erreicht, gibt unter Umständen trotzdem eine Antwort.
 
 ## 4. Nach deinem Garten fragen
 
