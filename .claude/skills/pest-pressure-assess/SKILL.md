@@ -78,6 +78,16 @@ The first entry is not to be presented as the specialist: the server sorts by th
 
 Enclosed and open settings differ in kind: under glass or in a tent beneficials are *introduced* deliberately; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 
+**A release needs a setting**, whether it is listed in `beneficials[]` or in `treatments[]` with `application_method: release`. An enclosed setting, stated by the caller or read from a site type or location that names an enclosure, meets the rule. Otherwise only an entry that itself names one of these organisms meets it:
+
+| The entry itself names | open setting | setting not known |
+|---|---|---|
+| *Trichogramma*, any species | met | met |
+| *Chrysoperla carnea* or *Adalia bipunctata* | met, as larvae only | met; outdoors as larvae only |
+| anything else, a family or group included (`Chrysopidae`, `Coccinellidae`, `Phytoseiidae`) | not met | not met |
+
+Where the rule is not met, do not recommend the release: report it with "open setting" or "setting not known", because released enemies can disperse and native species should be used outdoors, never because it would not work there. An exception settles the setting and not the effect. Where one of the two limited to larvae is recommended by exception, say that the person should order larvae, not eggs or adults.
+
 **Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical, then biological, then chemical. Opening with a chemical without stating why the earlier tiers are exhausted is incomplete regardless of efficacy. This skill does not assess the environmental side: beside the recommended measures, say that an environmental cause is checked and corrected first.
 
 `safety_interval_days` is the pre-harvest Karenz. Check it unless the species record says `allows_harvest: false`:
@@ -95,7 +105,7 @@ Never offer two measures sharing an `active_ingredient` as alternatives; that se
 
 ### 5. Report
 
-State the candidate, the tier supporting it, which tests it survived, and **which could not be run because the record is silent**, by name. List a treatment that is excluded, or whose interval cannot be checked, apart from the recommended ones, with the reason and what is missing. Name a missing `allows_harvest` for every treatment, also a recommended one. Rank findings by consequence: a claim that would cause a wrong or harmful measure above one merely incomplete, above a refinement.
+State the candidate, the tier supporting it, which tests it survived, and **which could not be run because the record is silent**, by name. List a treatment that is excluded, or whose interval cannot be checked, and a release whose setting rule is not met, apart from the recommended ones, with the reason and what is missing. Name a missing `allows_harvest` for every treatment, also a recommended one. Rank findings by consequence: a claim that would cause a wrong or harmful measure above one merely incomplete, above a refinement.
 
 A catalogue defect found along the way is reported as a finding against the catalogue and directed at `nolte/kamerplanter` — never corrected here.
 
@@ -106,6 +116,7 @@ A catalogue defect found along the way is reported as a finding against the cata
 - **Never** report an empty inspection history as absence of pressure.
 - **Never** write *identified* where the evidence supports *not contradicted*.
 - **Never** recommend a treatment whose `safety_interval_days` exceeds the time to harvest or cannot be checked against it, unless `allows_harvest` is false as read or a recorded 0 meets an `application_method` of `release` or `cultural`, and **never** read a missing `allows_harvest` as false.
+- **Never** recommend a release from either list in an open or unknown setting, unless the entry itself names an organism of the setting table.
 - **Never** correct a catalogue defect in place; report it.
 - When a symptom fits a nutrient explanation equally well, hand it to `nutrient-imbalance-assess` rather than deciding between them here.
 - Report an absent tool as an explicit step result naming the tool. Never substitute another.

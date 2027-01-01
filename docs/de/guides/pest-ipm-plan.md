@@ -45,7 +45,7 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | ja | — |
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug aus `list_tenants` |
 | `suspicion` | nein | der Plan arbeitet nur aus dem erfassten Inspektionsverlauf der Pflanze |
-| `placement` | nein | geschlossen oder offen wird aus Standort oder Ort der Pflanze erschlossen, und eine Freilassung ist nicht empfehlbar, wenn keiner einen geschlossenen Raum nennt; Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
+| `placement` | nein | geschlossen oder offen wird aus Standort oder Ort der Pflanze erschlossen, und wenn keiner einen geschlossenen Raum nennt, sind die meisten Freilassungen nicht empfehlbar (siehe unten); Nützlinge einsetzen und sie schonen sind verschiedene Ratschläge |
 | `harvest_date` | nein | die Zeit bis zur Ernte kommt aus den Tagen bis zur Reife der Sorte oder steht nicht fest |
 | `as_of` | nein | keine Zeit bis zur Ernte kann berechnet werden |
 | `steps_done` | nein | kein Schritt gilt als erledigt, und eine nötige Umweltkorrektur sperrt jede Behandlung und jede Freilassung |
@@ -60,7 +60,9 @@ Jede Behandlung im Plan, auch eine biologische, trägt einen festen Block:
 
 Die Zeit bis zur Ernte ist dein `harvest_date` minus `as_of` oder, ohne Erntedatum, die Tage bis zur Reife der Sorte minus die Tage seit dem Pflanzen. Dieser Ersatzweg setzt eine Ernte bei Reife voraus und übergeht eine frühe oder fortlaufende Ernte — Babyleaf, Kräuter, Schnittsalat —, gib für solche `harvest_date` an. Sie wird nie aus dem Erntereife-Tool des Servers genommen, dessen Antwort hier nirgends festgehalten ist.
 
-Eine **Nützlingsfreilassung** ist hier keine Behandlung und braucht keine Wartezeit: Der Datenbestand trägt für sie keine, ebenso wenig wie die Sicherheitsauflagen oben. Sie ist empfehlbar, wenn die Schwelle erreicht ist, keine Umweltkorrektur unbeurteilt ist oder aussteht, der Nützling laut Datenbestand den Schädling frisst und die Pflanze geschlossen steht. Im Freiland rät der Plan stattdessen, natürliche Gegenspieler zu schonen. Wie viele wann freizulassen sind, steht nicht im Datenbestand; folge der Anleitung des Anbieters und den örtlichen Regeln.
+Eine **Nützlingsfreilassung** ist hier keine Behandlung und braucht keine Wartezeit: Der Datenbestand trägt für sie keine, ebenso wenig wie die Sicherheitsauflagen oben. Sie ist empfehlbar, wenn die Schwelle erreicht ist, keine Umweltkorrektur unbeurteilt ist oder aussteht, der Nützling laut Datenbestand den Schädling frisst und der Standort dazu passt, wie im nächsten Absatz beschrieben. Wie viele wann freizulassen sind, steht nicht im Datenbestand; folge der Anleitung des Anbieters und den örtlichen Regeln.
+
+**Wo eine Freilassung empfehlbar ist.** Dieselbe Regel gilt für jede Freilassung, auch für eine, die der Katalog als Behandlung führt, etwa eine Raubmilbe. Im Gewächshaus, im Zelt oder drinnen steht der Standort nicht im Weg. Im Freien oder bei unbekanntem Standort kommen nur drei infrage: *Trichogramma* sowie die Larven der Florfliege *Chrysoperla carnea* und des Zweipunkt-Marienkäfers *Adalia bipunctata*. Der Eintrag muss die Art nennen; „Marienkäfer“ allgemein genügt nicht. Jede andere Freilassung ist dort nicht empfehlbar, denn freigelassene Gegenspieler können abwandern, und im Freiland sollten heimische Arten eingesetzt werden. Im Freien rät der Plan stattdessen, natürliche Gegenspieler zu schonen; ist der Standort nicht bekannt, sagt er das. Eine Ausnahme sagt nichts darüber, wie gut die Freilassung wirkt. Die Quellen stehen in der [Spezifikation des Schädlingsprozesses](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/pest-pressure-assessment/de.md).
 
 Biologische Maßnahmen kommen vor chemischen. Dass ein breit wirkendes Mittel eine Nützlingsfreilassung zunichtemacht, ist Allgemeinwissen, das der Datenbestand nicht trägt; der Plan nennt es als solches.
 
