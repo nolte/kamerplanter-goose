@@ -36,7 +36,7 @@ goose run --recipe daily-garden-check \
 | `weather` | no | every weather factor is `no source`: the server has none, and this check reads none from Home Assistant |
 | `steps_done` | no | no step counts as done, and a needed environmental correction blocks every treatment and release |
 
-In `steps_done`, name the plant key with each step, for example `plant-1: shaded and misted`. Write `all plants` for a step that holds for every one. With several plants, a statement without a plant key counts for none, and the plan says so.
+In `steps_done`, name the plant key with each step, for example `plant-1: shaded and misted`. Write `all plants` for a step that holds for every one. With several plants, a statement without a plant key counts for none, and the report quotes it as not counted.
 
 `plants` is a comma-separated list of plant instance keys. **At most five are checked**, in the order you give them; every further key is reported as not checked. The limit keeps the number of per-plant calls bounded: the check never reads every plant of a garden.
 

@@ -36,7 +36,7 @@ goose run --recipe daily-garden-check \
 | `weather` | nein | jeder Wetterfaktor ist `no source`: Der Server hat keine Quelle, und diese Prüfung liest keine aus Home Assistant |
 | `steps_done` | nein | kein Schritt gilt als erledigt, und eine nötige Umweltkorrektur sperrt jede Behandlung und jede Freilassung |
 
-Nenne in `steps_done` zu jedem Schritt den Pflanzenschlüssel, zum Beispiel `plant-1: schattiert und besprüht`. Schreib `alle Pflanzen`, wenn ein Schritt für jede gilt. Bei mehreren Pflanzen zählt eine Angabe ohne Schlüssel für keine, und der Plan sagt das.
+Nenne in `steps_done` zu jedem Schritt den Pflanzenschlüssel, zum Beispiel `plant-1: schattiert und besprüht`. Schreib `alle Pflanzen`, wenn ein Schritt für jede gilt. Bei mehreren Pflanzen zählt eine Angabe ohne Schlüssel für keine, und der Bericht führt sie als nicht gezählt auf.
 
 `plants` ist eine durch Kommas getrennte Liste von Pflanzenschlüsseln. **Höchstens fünf werden geprüft**, in der Reihenfolge, in der du sie nennst; jeder weitere Schlüssel wird als nicht geprüft gemeldet. Die Grenze hält die Zahl der Aufrufe je Pflanze klein: Die Prüfung liest nie jede Pflanze eines Gartens.
 

@@ -193,7 +193,9 @@ prompt: |
   `NO ACTION, EVIDENCE INSUFFICIENT` and `DOMAINS` (one status per domain:
   nutrient, pest, watering, fertilisation, growth stage, weather, plant health,
   pest management). Then, per plant checked, its read report line from
-  `diary-measurements-read`, and any tool error reported verbatim.
+  `diary-measurements-read`, every statement of the steps done above that
+  could not be assigned to a plant, quoted and marked as not counted, and any
+  tool error reported verbatim.
 
   Close with the line `APPLY: none — this check reports and applies nothing`.
   The very last line of the output is this one, on a single line:
