@@ -3,7 +3,7 @@ title: Plant master data check
 audience: [plant-owner, self-hoster]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Plant master data check
@@ -12,7 +12,7 @@ Every later analysis reads the same four fields, and a plant missing one of them
 
 It audits record-keeping, not plants. Nothing it reports is a statement about a plant's health.
 
-This run **only reads**, and it loads no project skill, so it runs from any working directory — including over `GOOSE_RECIPE_GITHUB_REPO` without a clone.
+This run **only reads**, and it loads no project skill, so it runs from any working directory.
 
 ## Run it
 

@@ -3,16 +3,16 @@ title: References
 audience: [recipe-author, self-hoster, maintainer]
 content_mode: meta
 track: developer-docs
-last_updated: 2026-11-06
+last_updated: 2027-01-01
 ---
 
 # References
 
-Reference material: the shipped recipes with their parameters, the shared MCP extension definitions, the project skills, and the environment variables every run consumes.
+Reference material: the shipped recipes, the shared MCP extensions, the environment variables every run consumes, and the project skills. The parameters of a recipe are in its guide. For a first setup, start with [Getting Started](../getting-started/index.md).
 
 ## Recipes
 
-A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, and `plant-master-data-check` load none and run from anywhere — which is what lets them be used over `GOOSE_RECIPE_GITHUB_REPO`.
+A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, `plant-master-data-check`, and the `-apply` recipes for plans, watering, and feeding (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) load none and run from anywhere, as long as `GOOSE_RECIPE_PATH` points at the clone's `recipes/`. The three plan recipes among them resolve a relative `plan_file` against the working directory.
 
 `provider-plugin-check` loads no skill either and still needs this checkout: its last three probes dispatch agents defined in this tree. Started elsewhere it reports them as unreachable, which is a wrong measurement rather than a failed run — and indistinguishable from the genuine result for one of the two directories it compares.
 
@@ -56,6 +56,37 @@ Each recipe has a guide of its own, linked from its name.
 | [`domain-review`](../guides/domain-review.md) | to `.audits/` only | Reviews a recipe or spec as one grower persona |
 | [`diary-photo-analysis-apply`](../guides/diary-analysis-queue.md) | **yes** | Analyses one queued diary entry and submits the result |
 | [`diary-analysis-queue-apply`](../guides/diary-analysis-queue.md) | **yes** | Works through the analysis queue, entry by entry |
+
+## Extensions
+
+Every MCP server is declared once, in [`extensions.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/extensions.yaml), and loaded through `GOOSE_ADDITIONAL_CONFIG_FILES`. No recipe here declares its own.
+
+| Extension | Address | Credential | Used by the recipes |
+|-----------|---------|------------|---------------------|
+| `kamerplanter` | `${KAMERPLANTER_URL}/api/v1/mcp` | `KAMERPLANTER_API_KEY`, as `X-API-Key` | yes |
+| `home_assistant` | `${HA_URL}/api/mcp` | `HA_MCP_TOKEN`, as bearer token | yes |
+| `github` | `https://api.githubcopilot.com/mcp` | `GITHUB_MCP_PAT`, as bearer token | no |
+
+Two rules apply when you write or change such a file:
+
+- List every `${VARIABLE}` an extension uses under its `env_keys`. Otherwise Goose sends the literal text, and the server answers `401` as if the key were wrong.
+- An `extensions:` block inside a recipe replaces this file for that run; it does not add to it.
+
+## Environment variables
+
+| Variable | Needed for | Value |
+|----------|------------|-------|
+| `KAMERPLANTER_URL` | every run | address of Kamerplanter, without a trailing slash |
+| `KAMERPLANTER_API_KEY` | every run | API key of a Kamerplanter account |
+| `HA_URL` | every run | address of Home Assistant, without a trailing slash |
+| `HA_MCP_TOKEN` | every run | long-lived access token |
+| `GITHUB_MCP_PAT` | every run: must be set, may be empty | leave it empty unless you need the `github` extension |
+| `GOOSE_ADDITIONAL_CONFIG_FILES` | every run | path to `extensions.yaml` |
+| `GOOSE_RECIPE_PATH` | running a recipe from the clone by name | path to `recipes/`; separate several directories with `:` |
+| `GOOSE_RECIPE_GITHUB_REPO` | nothing here | leave it unset: Goose looks for a folder per recipe on `main`, and the recipes here are single files, so it finds none |
+| `TASK_X_REMOTE_TASKFILES`, `TASK_TRUSTED_HOSTS` | the `task` commands only | `1` and `raw.githubusercontent.com` |
+
+A variable listed under an extension's `env_keys` behaves differently when it is missing and when it is empty. Missing, it stops every run before it starts, with `Configuration value not found: <VAR>`, unless Goose finds a value of that name in its own configuration. Empty, it only removes its extension from the run, behind a `Failed to start extension` warning.
 
 ## Project skills
 
@@ -107,4 +138,4 @@ Loaded by name from `.claude/skills/`. Discovery is relative to the Goose proces
 
 ## Agents
 
-`.claude/agents/` holds measurement probes only, never working artefacts. A project agent is dispatchable from that directory and nowhere else — not from `.agents/agents/`, which Goose's own documentation recommends, and not from a plugin. See the [recipe project pattern spec](https://github.com/nolte/kamerplanter-goose/blob/main/spec/goose/recipe-project-pattern/en.md).
+`.claude/agents/` holds measurement probes only, never working artefacts. A project agent is dispatchable from that directory and nowhere else — not from `.agents/agents/`, which Goose's own documentation recommends, and not from a plugin. See the [recipe project pattern spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/goose/recipe-project-pattern/en.md).

@@ -50,16 +50,14 @@ export HA_URL="https://ha.example.com"
 export KAMERPLANTER_API_KEY=$(pass path/to/kamerplanter/token-mcp)
 export HA_MCP_TOKEN=$(pass path/to/homeassistant/token-mcp)
 
-# empty, not unset: an unset env_keys variable stops every run (see below)
+# empty, not unset: an unset env_keys variable stops every run
 export GITHUB_MCP_PAT=""
 
 export GOOSE_RECIPE_PATH="$PWD/recipes"
 export GOOSE_ADDITIONAL_CONFIG_FILES="$PWD/extensions.yaml"
 ```
 
-`extensions.yaml` also lists a third system, GitHub. No recipe here uses it yet; it is kept for work on the knowledge documents this repository draws on. Set `GITHUB_MCP_PAT` to the empty string — `export GITHUB_MCP_PAT=""` — and Goose skips it with a `Failed to start extension 'github'` warning, which is the right setting for everyone not doing that work. Do not leave it unset: an unset variable in any extension's `env_keys` stops every run before it starts, with `Configuration value not found: GITHUB_MCP_PAT`. Set it — as the maintainer's `.envrc` does, from `gh auth token` — and your GitHub token is sent to a Copilot endpoint. Worth knowing before you copy that line.
-
-**Do not run `direnv allow` on the `.envrc` that ships here.** It is checked into git and filled with the maintainer's own addresses and password-manager paths. On your machine those lookups fail, both systems drop out behind a `Failed to start extension` warning that scrolls past, and the run reports that no systems are configured at all — which looks like a Goose problem and is not one. Put your own lines in, keeping the two `TASK_*` variables the file already sets, or the `task` commands below stop before they start.
+**Do not run `direnv allow` on the `.envrc` that ships here** before you have put your own lines in: it holds the maintainer's addresses and password-manager paths, and on your machine those lookups fail. It also fills `GITHUB_MCP_PAT` from `gh auth token`, which sends your GitHub token to GitHub's Copilot MCP endpoint on every run; set it to `""` instead. [Getting Started](docs/en/getting-started/index.md) ([Deutsch](docs/de/getting-started/index.md)) explains both, and walks you from here to a first answer about your garden.
 
 Then check that your systems answer:
 
@@ -149,18 +147,13 @@ goose run --recipe <name> --explain        # what this one needs, before it cost
 
 Recipes ending in `-apply` change something in Kamerplanter, and say so in their description. `domain-review` is the one exception to the naming: it touches no garden, but it does write its report into `.audits/` in your checkout. Everything else only reads. Two more, `provider-surface-check` and `provider-plugin-check`, exist to check what an AI assistant can actually do here — useful after an upgrade, uninteresting otherwise.
 
-### Using the recipes without cloning
+### Why you need the clone
 
-Goose can fetch recipes from this repository by name:
+Goose can fetch recipes from a GitHub repository by name, through `GOOSE_RECIPE_GITHUB_REPO`. **That does not work with this repository**: Goose looks for a folder per recipe on the `main` branch, and the recipes here are single files under `recipes/`. The run stops with `No recipe file found`.
 
-```sh
-export GOOSE_RECIPE_GITHUB_REPO="nolte/kamerplanter-goose"
-goose run --recipe connectivity-check
-```
+It would not be enough either. Goose fetches the recipe only: the extension config, `extensions.yaml`, has to be supplied separately through `GOOSE_ADDITIONAL_CONFIG_FILES`, and the know-how under `.claude/skills/` stays behind.
 
-That gets you the recipe but **not** `extensions.yaml`, and a recipe with no systems attached has nothing to talk to. Point `GOOSE_ADDITIONAL_CONFIG_FILES` at a copy of that file — from a clone, or your own equivalent — or the run starts with no access to anything. The same goes for the recipes that load know-how from `.claude/skills/`: those need the clone.
-
-If you write that file yourself, list every `${VARIABLE}` you use under that entry's `env_keys`. Leave one out and Goose sends the text `${YOUR_KEY}` as the key itself; the server answers with a plain authentication error, and it reads exactly like a wrong key rather than a missing line.
+If you write an `extensions.yaml` of your own, list every `${VARIABLE}` you use under that entry's `env_keys`. Leave one out and Goose sends the text `${YOUR_KEY}` as the key itself; the server answers with a plain authentication error, and it reads exactly like a wrong key rather than a missing line.
 
 ### About your API key
 

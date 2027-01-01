@@ -3,16 +3,16 @@ title: Referenzen
 audience: [recipe-author, self-hoster, maintainer]
 content_mode: meta
 track: developer-docs
-last_updated: 2026-11-06
+last_updated: 2027-01-01
 ---
 
 # Referenzen
 
-Nachschlagematerial: die mitgelieferten Rezepte mit ihren Parametern, die gemeinsamen MCP-Extension-Definitionen, die Projekt-Skills und die Umgebungsvariablen, die jeder Lauf konsumiert.
+Nachschlagematerial: die mitgelieferten Rezepte, die gemeinsamen MCP-Extensions, die Umgebungsvariablen, die jeder Lauf konsumiert, und die Projekt-Skills. Die Parameter eines Rezepts stehen in seiner Anleitung. Für die erste Einrichtung beginne mit [Erste Schritte](../getting-started/index.md).
 
 ## Rezepte
 
-Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check` und `plant-master-data-check` laden keines und laufen von überall — genau das macht sie über `GOOSE_RECIPE_GITHUB_REPO` nutzbar.
+Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check`, `plant-master-data-check` und die `-apply`-Rezepte für Pläne, Bewässerung und Düngung (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) laden keinen und laufen von überall, solange `GOOSE_RECIPE_PATH` auf `recipes/` im Klon zeigt. Die drei Plan-Rezepte darunter lösen ein relatives `plan_file` gegen das Arbeitsverzeichnis auf.
 
 `provider-plugin-check` lädt ebenfalls keinen Skill und braucht dieses Checkout trotzdem: Seine letzten drei Sonden dispatchen Agents, die in diesem Baum definiert sind. Anderswo gestartet meldet es sie als unerreichbar — eine falsche Messung, kein fehlgeschlagener Lauf, und für eines der beiden verglichenen Verzeichnisse nicht vom echten Ergebnis zu unterscheiden.
 
@@ -56,6 +56,37 @@ Zu jedem Rezept gibt es eine eigene Anleitung, verlinkt über seinen Namen.
 | [`domain-review`](../guides/domain-review.md) | nur nach `.audits/` | Prüft ein Rezept oder eine Spezifikation aus Sicht einer Anbau-Persona |
 | [`diary-photo-analysis-apply`](../guides/diary-analysis-queue.md) | **ja** | Analysiert einen wartenden Tagebucheintrag und übermittelt das Ergebnis |
 | [`diary-analysis-queue-apply`](../guides/diary-analysis-queue.md) | **ja** | Arbeitet die Analyse-Warteschlange Eintrag für Eintrag ab |
+
+## Extensions
+
+Jeder MCP-Server ist genau einmal deklariert, in [`extensions.yaml`](https://github.com/nolte/kamerplanter-goose/blob/develop/extensions.yaml), und wird über `GOOSE_ADDITIONAL_CONFIG_FILES` geladen. Kein Rezept hier deklariert eigene.
+
+| Extension | Adresse | Zugangsdaten | Von den Rezepten genutzt |
+|-----------|---------|--------------|--------------------------|
+| `kamerplanter` | `${KAMERPLANTER_URL}/api/v1/mcp` | `KAMERPLANTER_API_KEY`, als `X-API-Key` | ja |
+| `home_assistant` | `${HA_URL}/api/mcp` | `HA_MCP_TOKEN`, als Bearer-Token | ja |
+| `github` | `https://api.githubcopilot.com/mcp` | `GITHUB_MCP_PAT`, als Bearer-Token | nein |
+
+Zwei Regeln gelten, wenn du eine solche Datei schreibst oder änderst:
+
+- Liste jede `${VARIABLE}`, die eine Extension verwendet, unter ihren `env_keys` auf. Sonst sendet Goose den Text wörtlich, und der Server antwortet mit `401`, als wäre der Key falsch.
+- Ein `extensions:`-Block in einem Rezept ersetzt diese Datei für den Lauf; er ergänzt sie nicht.
+
+## Umgebungsvariablen
+
+| Variable | Nötig für | Wert |
+|----------|-----------|------|
+| `KAMERPLANTER_URL` | jeden Lauf | Adresse von Kamerplanter, ohne Schrägstrich am Ende |
+| `KAMERPLANTER_API_KEY` | jeden Lauf | API-Key eines Kamerplanter-Kontos |
+| `HA_URL` | jeden Lauf | Adresse von Home Assistant, ohne Schrägstrich am Ende |
+| `HA_MCP_TOKEN` | jeden Lauf | langlebiges Zugriffstoken |
+| `GITHUB_MCP_PAT` | jeden Lauf: muss gesetzt sein, darf leer sein | leer lassen, solange du die Extension `github` nicht brauchst |
+| `GOOSE_ADDITIONAL_CONFIG_FILES` | jeden Lauf | Pfad zu `extensions.yaml` |
+| `GOOSE_RECIPE_PATH` | Rezepte aus dem Klon über ihren Namen starten | Pfad zu `recipes/`; mehrere Verzeichnisse mit `:` trennen |
+| `GOOSE_RECIPE_GITHUB_REPO` | hier nichts | nicht setzen: Goose sucht auf `main` einen Ordner je Rezept, die Rezepte hier sind aber einzelne Dateien, also findet es keines |
+| `TASK_X_REMOTE_TASKFILES`, `TASK_TRUSTED_HOSTS` | nur die `task`-Befehle | `1` und `raw.githubusercontent.com` |
+
+Eine Variable, die unter den `env_keys` einer Extension steht, wirkt fehlend anders als leer. Fehlt sie, stoppt sie jeden Lauf vor dem Start, mit `Configuration value not found: <VAR>`, es sei denn, Goose findet in seiner eigenen Konfiguration einen Wert dieses Namens. Ist sie leer, fällt nur ihre Extension aus dem Lauf, mit der Warnung `Failed to start extension`.
 
 ## Projekt-Skills
 
@@ -107,4 +138,4 @@ Werden namentlich aus `.claude/skills/` geladen. Die Auffindung ist relativ zum 
 
 ## Agents
 
-`.claude/agents/` enthält ausschließlich Messsonden, keine Arbeitsartefakte. Ein Projekt-Agent ist aus genau diesem Verzeichnis dispatchbar und aus keinem anderen — nicht aus `.agents/agents/`, das Gooses eigene Dokumentation empfiehlt, und nicht aus einem Plugin. Siehe die [Spezifikation des Rezeptprojekt-Musters](https://github.com/nolte/kamerplanter-goose/blob/main/spec/goose/recipe-project-pattern/de.md).
+`.claude/agents/` enthält ausschließlich Messsonden, keine Arbeitsartefakte. Ein Projekt-Agent ist aus genau diesem Verzeichnis dispatchbar und aus keinem anderen — nicht aus `.agents/agents/`, das Gooses eigene Dokumentation empfiehlt, und nicht aus einem Plugin. Siehe die [Spezifikation des Rezeptprojekt-Musters](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/goose/recipe-project-pattern/de.md).

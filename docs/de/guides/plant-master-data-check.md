@@ -3,7 +3,7 @@ title: Pflanzenstammdaten-Prüfung
 audience: [plant-owner, self-hoster]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Pflanzenstammdaten-Prüfung
@@ -12,7 +12,7 @@ Jede spätere Analyse liest dieselben vier Felder, und eine Pflanze, der eines d
 
 Geprüft wird die Buchführung, nicht die Pflanze. Nichts in diesem Bericht ist eine Aussage über den Gesundheitszustand.
 
-Dieser Lauf **liest nur** und lädt keinen Projekt-Skill, läuft also aus jedem Arbeitsverzeichnis — auch über `GOOSE_RECIPE_GITHUB_REPO` ohne Clone.
+Dieser Lauf **liest nur** und lädt keinen Projekt-Skill, läuft also aus jedem Arbeitsverzeichnis.
 
 ## Ausführen
 

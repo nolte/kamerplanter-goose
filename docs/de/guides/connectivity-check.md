@@ -3,7 +3,7 @@ title: Verbindungsprüfung
 audience: [self-hoster, plant-owner]
 content_mode: how-to
 track: developer-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Verbindungsprüfung
@@ -16,8 +16,8 @@ Dieser Lauf **liest nur**. Er ruft kein Werkzeug auf, das Zustand ändert, und d
 
 ## Bevor du startest
 
-- **Die Umgebung muss Endpunkte und Zugangsdaten liefern**: `KAMERPLANTER_URL`, `KAMERPLANTER_API_KEY`, `HA_URL`, `HA_MCP_TOKEN` und `GOOSE_ADDITIONAL_CONFIG_FILES`, das auf eine `extensions.yaml` zeigt. Schreib dafür deine eigene `.envrc` — die hier eingecheckte enthält die Adressen und Passwortmanager-Pfade des Maintainers, und auf deiner Maschine schlagen diese Lookups stillschweigend fehl.
-- **Dieses Rezept lädt keinen Projekt-Skill** und läuft daher aus jedem Arbeitsverzeichnis — auch über `GOOSE_RECIPE_GITHUB_REPO` ohne Clone. Es braucht trotzdem `extensions.yaml`: Ein Rezept ohne angebundene Server hat nichts zu prüfen.
+- **Die Umgebung muss Endpunkte und Zugangsdaten liefern**: `KAMERPLANTER_URL`, `KAMERPLANTER_API_KEY`, `HA_URL`, `HA_MCP_TOKEN`, `GITHUB_MCP_PAT` (gesetzt, darf aber leer sein) und `GOOSE_ADDITIONAL_CONFIG_FILES`, das auf eine `extensions.yaml` zeigt. Damit du das Rezept aus einem Klon über seinen Namen starten kannst, muss `GOOSE_RECIPE_PATH` auf dessen `recipes/` zeigen. [Erste Schritte](../getting-started/index.md#2-umgebung-setzen) enthält die Zeilen zum Kopieren. Schreib dafür deine eigene `.envrc` — die hier eingecheckte enthält die Adressen und Passwortmanager-Pfade des Maintainers, und auf deiner Maschine schlagen diese Lookups stillschweigend fehl.
+- **Dieses Rezept lädt keinen Projekt-Skill** und läuft daher aus jedem Arbeitsverzeichnis. Es braucht trotzdem `extensions.yaml`: Ein Rezept ohne angebundene Server hat nichts zu prüfen.
 
 ## Ausführen
 

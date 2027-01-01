@@ -72,7 +72,7 @@ Deshalb kann ein Rezept zwei Berichtsformen über derselben Orchestrierung bedie
 
 - `GOOSE_RECIPE_PATH` akzeptiert mehrere Verzeichnisse, getrennt durch `:`
 - Das Auffinden ist **flach** — `*.yaml` direkt unter jedem Verzeichnis; Unterordner werden nicht durchlaufen
-- `GOOSE_RECIPE_GITHUB_REPO` nimmt `owner/repo` und holt Rezepte nach Namen
+- `GOOSE_RECIPE_GITHUB_REPO` nimmt `owner/repo` und holt Rezepte nach Namen. Es sucht im Wurzelverzeichnis von `origin/main` ein Verzeichnis mit dem Namen des Rezepts, ein flaches `recipes/`-Verzeichnis wird also nicht bedient. Gemessen am 2027-01-01 mit Goose 1.45.0 gegen dieses Repository: `goose run --recipe connectivity-check --explain` brach ab mit `fatal: not a valid object name: origin/main:connectivity-check` und `No recipe file found`
 - Es holt **nur Rezepte**. Eine geteilte Extension-Datei ist nicht Teil dieser Übertragung, sodass ein so bezogenes Rezept ohne Server ankommt, sofern der Konsument die Konfiguration nicht separat bereitstellt
 
 ### Wo Nebenbedingungen durchgesetzt werden
