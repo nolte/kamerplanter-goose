@@ -1,6 +1,7 @@
 ---
 name: probe-agents-dir
 description: Measurement instrument, not a working agent. Identical in every respect to probe-agent-reachable except that it lives under .agents/agents/ — the location Goose's own documentation recommends for project agents. Exists so provider-plugin-check can tell which discovery layer is actually serving a dispatch.
+tools: Read
 model: haiku
 ---
 

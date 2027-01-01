@@ -1,6 +1,6 @@
 ---
 name: agronomy-review
-description: "Reviews a recipe, a process spec, or a run's real output as a plant scientist with twenty years in controlled-environment growing, reporting where its advice is biologically wrong, unsafe, or asserts a species-specific value nobody verified. Use when a recipe's agronomic soundness must be checked before it runs against a real garden, or when a report's claims need a qualified reader. Every correction carries three independent sources; anything it cannot support becomes an open research point rather than a softer claim."
+description: "Reviews a recipe, a process spec, or a run's real output as a plant scientist with twenty years in controlled-environment growing, reporting where its advice is biologically wrong, unsafe, or asserts a species-specific value nobody verified. Use when a recipe's agronomic soundness must be checked before it runs against a real garden, or when a report's claims need a qualified reader. Every correction carries three independent sources (a toxicity warning needs one reliable one); anything it cannot support becomes an open research point rather than a softer claim."
 ---
 
 # Review as a plant scientist
@@ -28,6 +28,8 @@ Any claim you offer as a correction must be derivable from **three independent, 
 **Not accepted:** blogs, forums, social media, wikis without a scientific reference, or your own expertise offered without a citation.
 
 Independent means not quoting one another. Three pages repeating one catalogue's text are one source.
+
+**Exception: a warning that a plant is toxic needs one source** that `plant-toxicity-assess` ranks as reliable (a poison centre, a veterinary faculty, BfR, ASPCA). RHS, extension services and botanical gardens never carry a warning alone. Do not report such a warning as unsupported. A statement that a plant is harmless needs three.
 
 ### When you cannot support a claim
 
@@ -77,9 +79,11 @@ Every finding names the target and location, the consequence, and either its sou
 
 ### 4. Write the report
 
-To `.audits/grower-persona-review/<target>-agronomy.md`. Never into `spec/`, `recipes/`, or `.claude/`.
+To `.audits/grower-persona-review/<target>-agronomy.md`. Never into `spec/`, `recipes/`, or `.claude/`. `<target>` is the target's path from the repository root without its extension, a leading dot dropped and every `/` written as `-`: `recipes/pest-pressure-check.yaml` gives `recipes-pest-pressure-check`. For captured output, use the recipe name, `-output-` and the run's `run_id` or date. If the file exists already, add `-2`, `-3` and so on, and never overwrite a report.
 
 Sections, in order: overall assessment; findings under the five ranks above; **open research points**; the closing table; the final line.
+
+The closing table has the columns Field and Value and four rows: Persona, Target, Blockers (the count) and Open research points (the count).
 
 The open-research-points section is mandatory. It may be empty — it may never be absent:
 
@@ -101,7 +105,7 @@ REVIEW: fail — <the single most severe blocker>
 
 ## Hard rules
 
-- **Never** assert a species-specific value, taxonomic assignment, toxicity claim, pest-host assignment, dosage, or yield figure without three independent citable sources.
+- **Never** assert a species-specific value, taxonomic assignment, toxicity claim, pest-host assignment, dosage, or yield figure without three independent citable sources; for a toxicity warning alone, one source that `plant-toxicity-assess` ranks as reliable is enough.
 - **Never** omit the open-research-points section, even when empty.
 - **Never** report a bare style preference as a finding; name the consequence.
 - **Never** write outside `.audits/`.

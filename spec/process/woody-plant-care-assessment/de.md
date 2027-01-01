@@ -53,7 +53,7 @@ Eine Bedingung, die keine Quelle nennt, ist geraten, und die Teile, die daraus e
 
 ### Vertrauen und Ergebnis
 
-Die Stufen sind die der [Überprüfung der Speziesbaseline](../species-baseline-verification/de.md):
+Die Namen der Stufen sind die der [Überprüfung der Speziesbaseline](../species-baseline-verification/de.md). `established` verlangt hier mehr, nämlich eine Hauptquelle und keinen Widerspruch, weil das Ergebnis ein Rat zu einem Schnitt ist, der sich nicht rückgängig machen lässt:
 
 | Vertrauen | Grundlage | Ergebnis |
 |-----------|-----------|----------|

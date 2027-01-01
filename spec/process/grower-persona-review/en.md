@@ -71,11 +71,11 @@ Finds everything that assumes a single plant in a pot indoors — and the season
 
 ## Evidence discipline
 
-Inherited unchanged from the source cluster, because the failure it prevents is the one a persona review is most prone to: an authoritative-sounding species-specific number that nobody checked.
+Inherited from the source cluster, with one exception for toxicity warnings, because the failure it prevents is the one a persona review is most prone to: an authoritative-sounding species-specific number that nobody checked.
 
 **Never invent, estimate, or infer a domain fact from context.** This binds all four lenses, not only `agronomy`. It applies to species-specific values (PPFD, temperature, pH, EC, VPD), taxonomy, toxicity and safety claims, pest-to-host assignments, nutrient requirements and dosages, and yield or growth-rate figures.
 
-Any agronomic claim offered as a correction must be derivable from **three independent, checkable sources**: peer-reviewed literature; official institutions (JKI, BfN, EPPO, FAO, USDA, RHS, ASPCA); recognised reference works; standardised databases (GBIF, POWO, CABI, Tropicos); or manufacturer data sheets for product-specific values. **Not accepted:** blogs, forums, social media, wikis without a scientific reference, or the reviewer's own expertise offered without a citation.
+Any agronomic claim offered as a correction must be derivable from **three independent, checkable sources**: peer-reviewed literature; official institutions (JKI, BfN, EPPO, FAO, USDA, RHS, ASPCA); recognised reference works; standardised databases (GBIF, POWO, CABI, Tropicos); or manufacturer data sheets for product-specific values. One exception follows [plant toxicity assessment](../plant-toxicity-assessment/en.md): a warning that a plant is toxic needs one source that specification ranks as reliable (RHS is not one), a statement that it is harmless needs three. **Not accepted:** blogs, forums, social media, wikis without a scientific reference, or the reviewer's own expertise offered without a citation.
 
 A claim that cannot be supported becomes an open research point, not a softer assertion. Every review carries a section listing them — the section may be empty, but it may never be absent:
 
@@ -100,7 +100,7 @@ Every finding names the target and location, the persona consequence, and — fo
 
 ## Output
 
-One report per persona per target. Reports are written under `.audits/grower-persona-review/`, never into `spec/`: a review is an observation at a point in time, and `spec/` holds what is intended to be true.
+One report per persona per target. Reports are written under `.audits/grower-persona-review/`, never into `spec/`: a review is an observation at a point in time, and `spec/` holds what is intended to be true. The file name is the target's path from the repository root without its extension, a leading dot dropped and every `/` written as `-`, followed by the persona: `recipes-pest-pressure-check-agronomy.md`. For captured output it is the recipe name, `-output-` and the run's `run_id` or date. An existing report is never overwritten.
 
 Each report closes with a fixed table and a machine-readable final line, matching the convention every recipe here follows:
 
@@ -114,11 +114,11 @@ REVIEW: fail — <the single most severe blocker>
 ## Requirements
 
 - **MUST** review as exactly one persona per run, and **MUST NOT** blend personas or average their verdicts
-- **MUST NOT** assert a species-specific value, taxonomic assignment, toxicity claim, pest-host assignment, dosage, or yield figure without three independent citable sources
+- **MUST NOT** assert a species-specific value, taxonomic assignment, toxicity claim, pest-host assignment, dosage, or yield figure without three independent citable sources, except that a toxicity warning needs one reliable source
 - **MUST** carry an open-research-points section in every report, empty if nothing is outstanding, and **MUST NOT** omit it
 - **MUST** state a persona consequence for every finding, and **MUST NOT** report a bare style preference as a finding
 - **MUST** write reports under `.audits/grower-persona-review/` and **MUST NOT** write into `spec/`, `recipes/`, or `.claude/`
-- **MUST** close with the fixed table and one `REVIEW:` line
+- **MUST** close with the fixed table (persona, target, number of blockers, number of open research points) and one `REVIEW:` line
 - **MUST NOT** call any Kamerplanter or Home Assistant tool; the review reads files in this checkout
 - **MUST NOT** restate recipe-mechanics rules owned by [the recipe project pattern](../../goose/recipe-project-pattern/en.md), and **SHOULD** route a mechanics defect to `tests/validate_recipes.py` as a proposed check instead
 - **MUST NOT** treat `AUDIENCES.md` IDs as personas, and **SHOULD** name the relationship explicitly when a finding touches both axes
@@ -131,7 +131,7 @@ REVIEW: fail — <the single most severe blocker>
 
 - [ ] Every report identifies exactly one persona
 - [ ] Every report contains an open-research-points section
-- [ ] No agronomic correction appears without three sources or an open-research-point number
+- [ ] No agronomic correction appears without three sources, one reliable source for a toxicity warning, or an open-research-point number
 - [ ] Every finding names a persona consequence
 - [ ] Every report ends with exactly one `REVIEW:` line
 - [ ] No report is written outside `.audits/`
