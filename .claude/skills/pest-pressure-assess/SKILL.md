@@ -78,13 +78,13 @@ The first entry is not to be presented as the specialist: the server sorts by th
 
 Enclosed and open settings differ in kind: under glass or in a tent beneficials are *introduced* deliberately; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 
-**Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical, then biological, then chemical. Opening with a chemical without stating why the earlier tiers are exhausted is incomplete regardless of efficacy.
+**Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical, then biological, then chemical. Opening with a chemical without stating why the earlier tiers are exhausted is incomplete regardless of efficacy. This skill does not assess the environmental side: beside the recommended measures, say that an environmental cause is checked and corrected first.
 
 `safety_interval_days` is the pre-harvest Karenz. Check it unless the species record says `allows_harvest: false`:
 
 - An interval that exceeds the time remaining to harvest excludes the treatment — and saying so *is* the recommendation.
 - An interval that is not recorded, or a time to harvest that is not known, gives **"interval cannot be checked"**: name the treatment with what is missing, and do not recommend it. A missing interval is never read as zero.
-- **An interval recorded as 0** passes without a time to harvest when `application_method` is `release` or `cultural` as read, because no product is applied: say "0 days recorded, no product applied". A spray, drench, granule or any other method, or one that is not recorded, gets no such exception.
+- **An interval recorded as 0** passes without a time to harvest when `application_method` is `release` or `cultural` as read: say "0 days recorded, method release" or "0 days recorded, method cultural". Never write that no product is applied when the name names a substance (dabbing with spirit); name that as uncertainty. A spray, drench, granule or any other method, or one that is not recorded, gets no such exception.
 - A missing `allows_harvest` (`null`, absent, or the species read failed) is handled like true and named as missing. It is never read as false: an edible plant may be behind it.
 
 The time to harvest is the caller's planned harvest date minus the caller's assessment date. Without both it is not known: never estimate it from `harvest_months` or from today's date.

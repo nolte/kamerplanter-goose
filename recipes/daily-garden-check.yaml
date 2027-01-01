@@ -152,9 +152,11 @@ prompt: |
      returned them.
   10. Load the skill `pest-ipm-planning` and follow it with the pest report of
      item 4, the context of item 1, the hand-off blocks of items 7 and 9, the
-     steps done above that name this plant (a statement that names no plant
-     counts only when one plant is checked), and no planned harvest date and
-     no setting. Its own reads are the catalogue
+     steps done above, and no planned harvest date and no setting. Hand over
+     the statements that name this plant or say they hold for all plants. A
+     statement that names no plant counts when only one plant is checked;
+     with several, hand it over marked as not assigned to a plant, so that
+     the plan reports it and counts it for none. Its own reads are the catalogue
      records of the candidate the pest report names, nothing else. Keep its
      plan and its findings as it returned them; they are the only source of a
      pest or disease measure (monitoring or treatment) for this plant. If this
