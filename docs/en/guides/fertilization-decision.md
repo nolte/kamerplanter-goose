@@ -45,10 +45,12 @@ goose run --recipe fertilization-decision \
 
 | The nutrient check says | Decision | Rests on |
 |-------------------------|----------|----------|
-| undersupply, established as a direction, and no environmental cause named | `feed` | insufficient nutrition |
-| oversupply | `do not feed` | insufficient nutrition is ruled out |
-| unavailability at adequate supply, or an environmental cause named | `do not feed` | an environmental cause: correct that first |
+| oversupply, or supply on target | `do not feed` | insufficient nutrition is ruled out |
+| unavailability at adequate supply, or an environmental cause named, whatever the direction | `do not feed` | an environmental cause: correct that first |
+| undersupply, established as a direction | `feed` | insufficient nutrition |
 | direction undetermined, or a suspicion | `insufficient evidence` | an uncertain diagnosis |
+
+The first row that applies decides. `do not feed` at supply on target means no extra feeding; the plan's ordinary feeding goes on.
 
 - **When the evidence is thin, it prefers the cautious answer.** A plant with no nutrient plan, no diary measurement and only confirmed feeding reminders ends at `insufficient evidence`. The reminders say that a feeding happened, not how much, and the nutrient check treats a frequency without amounts as weak evidence.
 - **A dose appears only when the mixing protocol returned one**, and then with the assumption it made about your base water. Without that result the dose is `unknown`; the recipe never gives a concentration, a mixing order or an amount from general knowledge.

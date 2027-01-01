@@ -69,8 +69,8 @@ Readers: authors of garden skills and recipes in this repository, and the people
 ### F. The next-cycle block
 
 - **MUST** return `crops` in the format the planning recipes take (`species_key[:cultivar_key]`, comma-separated), each crop marked `keep`, `reconsider` or `no evidence` with the evidence it rests on: `reconsider` when a level 1 to 3 item or a caller statement records a problem, taking precedence over `keep`; `keep` only when the caller reports a success (a yield the caller marks as a success, or a note) and no problem is recorded; `no evidence` otherwise, including for a yield figure alone
-- **MUST** return `goals` as free text drawn only from the lessons and the caller's notes, `constraints` as free text carrying only recorded or caller-stated site and environmental observations and never a lesson, and `harvest_window` in the caller's month words, drawn only from harvest results and caller statements, each absent with the reason when nothing supplies it; `;` and `:` are reserved separators in the caller's parameters, and free text containing them is reported verbatim and unparsed
-- **MUST** return location history lines `location_name:season:species_key[:cultivar_key]`, labelled "location, not bed"
+- **MUST** return `goals` as free text drawn only from the lessons and the caller's notes, `constraints` as free text carrying only recorded or caller-stated site and environmental observations and never a lesson, and `harvest_window` in the caller's month words, drawn only from caller statements, since a harvest result carries no window, each absent with the reason when nothing supplies it; `;` and `:` are reserved separators in the caller's parameters, and free text containing them is reported verbatim and unparsed
+- **MUST** return location history lines `location_name:season:species_key[:cultivar_key]`, labelled "location, not bed", with the span as the season, or in scope `garden` the year of the date the review runs up to; without such a date the lines **MUST** be absent with the reason
 - **MUST NOT** write the block anywhere; it is handed over as text
 
 ### G. Determinism

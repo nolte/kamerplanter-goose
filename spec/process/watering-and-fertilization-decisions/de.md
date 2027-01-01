@@ -36,14 +36,14 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 ### A. Eingaben
 
 - **MUSS [MUST]** den Pflanzenkontext-Block von `plant-context-collect`, den Leseberichts-Block und die Messwerte von `diary-measurements-read` und den Gartenkontext-Block von `garden-context` so übernehmen, wie sie sind, und **DARF NICHT [MUST NOT]** ein Tool aufrufen, um zu holen, was einer dieser Blöcke schon enthält
-- **MUSS [MUST]** nur die Tatsachen, für die der Server keine Quelle hat, als vom Aufrufer geliefert annehmen und mit `caller` kennzeichnen: Wetter und Vorhersage, das Gefäß oder Beet, Bewässerungsvorgaben, Nutzervorgaben, die EC der Wasserquelle sowie Tank- und Dosierzustand
+- **MUSS [MUST]** nur die Tatsachen, für die der Server keine Quelle hat, als vom Aufrufer geliefert annehmen und mit `caller` kennzeichnen: Wetter und Vorhersage, das Gefäß oder Beet, Bewässerungsvorgaben, Nutzervorgaben, das Beurteilungsdatum, die EC der Wasserquelle sowie Tank- und Dosierzustand
 - **MUSS [MUST]** jede fehlende Eingabe als fehlend mit Grund melden, `no source` oder `not collected`, und **DARF NICHT [MUST NOT]** sie auffüllen
 - **DARF NICHT [MUST NOT]** einen Home-Assistant-Sensor als Beleg zu einer Pflanze verwenden, weil keine Zuordnung von Sensor zu Pflanze festgehalten ist
 
 ### B. Die Bewässerungsentscheidung
 
 - **MUSS [MUST]** genau eines von `water now`, `wait` und `insufficient evidence` liefern
-- **MUSS [MUST]** `water now` nur mit einem Beleg zum gegenwärtigen Zustand der Pflanze liefern und **MUSS [MUST]** diesen Beleg im Ergebnis nennen: Eine jüngste Messung in einem Tagebucheintrag dieser Pflanze zählt als Stufe 1
+- **MUSS [MUST]** `water now` nur mit einem Beleg zum gegenwärtigen Zustand der Pflanze liefern und **MUSS [MUST]** diesen Beleg im Ergebnis nennen: Eine jüngste Messung in einem Tagebucheintrag dieser Pflanze zählt als Stufe 1, und eine am Beurteilungsdatum des Aufrufers erfasste ist aktuell; ein Ergebnis, das auf einer Messung ruht, **MUSS [MUST]** sagen, ob sie auf der trockenen Seite des Zielwerts des Aufrufers liegt, innerhalb davon oder auf der nassen Seite
 - **MUSS [MUST]** die bestätigten Erinnerungen des Pflegeprotokolls und ihre Intervalle als Stufe 3 lesen, und das `watering_interval_days` der Phasendefinition sowie die Art- und Phasenanforderungen als Vorannahmen der Stufe 4, die **DÜRFEN NICHT [MUST NOT]** allein entscheiden
 - **DARF NICHT [MUST NOT]** `water now` liefern, weil eine Erinnerung fällig ist, ein Intervall oder ein Zeitplan verstrichen ist oder die Pflanze vermutlich trocken ist (Regel 2 der Entscheidungsrichtlinie)
 - **MUSS [MUST]** `insufficient evidence` liefern, wenn über den gegenwärtigen Zustand der Pflanze nichts bekannt ist, und **MUSS [MUST]** die Beobachtung nennen, die ihn liefern würde
@@ -55,9 +55,9 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 - **MUSS [MUST]** genau eines von `feed`, `do not feed` und `insufficient evidence` liefern
 - **MUSS [MUST]** den Nährstoffbericht so übernehmen, wie er ist, und **DARF NICHT [MUST NOT]** seine Richtung oder seine Stufenregel neu ableiten, neu einordnen oder übersteuern
 - **MUSS [MUST]** `feed` nur liefern, wenn der Nährstoffprozess Unterversorgung als Richtung festgestellt hat und keine Umweltursache genannt ist
-- **MUSS [MUST]** `do not feed` liefern, wenn die Richtung Überversorgung oder Nichtverfügbarkeit bei ausreichender Versorgung ist oder eine Umweltursache genannt ist (Regel 5 der Entscheidungsrichtlinie), und **MUSS [MUST]** es als gewöhnliches Ergebnis behandeln
-- **MUSS [MUST]** `insufficient evidence` liefern, wenn der Nährstoffprozess die Richtung unbestimmt oder bei einem Verdacht lässt
-- **MUSS [MUST]** sagen, auf welchem von unzureichender Ernährung, einer Umweltursache und einer unsicheren Diagnose das Ergebnis ruht, oder dass unzureichende Ernährung ausgeschlossen ist (Überversorgung)
+- **MUSS [MUST]** `do not feed` liefern, wenn die Richtung Überversorgung, Versorgung im Ziel oder Nichtverfügbarkeit bei ausreichender Versorgung ist oder wenn, gleich bei welcher Richtung, eine Umweltursache genannt ist (Regel 5 der Entscheidungsrichtlinie), und **MUSS [MUST]** es als gewöhnliches Ergebnis behandeln
+- **MUSS [MUST]** `insufficient evidence` liefern, wenn der Nährstoffprozess die Richtung unbestimmt oder bei einem Verdacht lässt und keine Umweltursache genannt ist
+- **MUSS [MUST]** sagen, auf welchem von unzureichender Ernährung, einer Umweltursache und einer unsicheren Diagnose das Ergebnis ruht, oder dass unzureichende Ernährung ausgeschlossen ist (Überversorgung oder Versorgung im Ziel)
 - **MUSS [MUST]** die jüngste Düngung aus den erfassten Düngungen nehmen, die der Nährstoffbericht trägt und die Datum und Menge enthalten, und aus den bestätigten Erinnerungen des Pflegeprotokolls, die keine Menge tragen, **MUSS [MUST]** sagen, worauf von beidem eine Aussage ruht, und **DARF NICHT [MUST NOT]** eine Menge nennen, die der Datenbestand nicht hält
 - **MUSS [MUST]** das konservative Ergebnis bevorzugen, wenn der Beleg unvollständig ist
 
@@ -101,7 +101,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 - [ ] Eine fehlende Messung wird als fehlend gemeldet, und Bodenfeuchte wird nicht aus einem mehrdeutigen `measurements`-Schlüssel gelesen
 - [ ] Jedes Ergebnis trägt Beleg, Konfidenz, Unsicherheit und fehlende Daten
 - [ ] Die Düngeentscheidung übernimmt den Nährstoffbericht so, wie er ist, und leitet weder seine Richtung noch seine Stufenregel neu ab
-- [ ] `feed` erscheint nur bei festgestellter Unterversorgung ohne genannte Umweltursache, und `do not feed` wird bei Überversorgung, Nichtverfügbarkeit und genannter Umweltursache geliefert
+- [ ] `feed` erscheint nur bei festgestellter Unterversorgung ohne genannte Umweltursache, und `do not feed` wird bei Überversorgung, Versorgung im Ziel, Nichtverfügbarkeit und genannter Umweltursache geliefert
 - [ ] Das Ergebnis sagt, auf welchem von unzureichender Ernährung, einer Umweltursache und einer unsicheren Diagnose es ruht, oder dass unzureichende Ernährung ausgeschlossen ist
 - [ ] Keine Konzentration, Dosis oder Mischreihenfolge erscheint außer aus `calculate_mixing_protocol`, mit genannter Basiswasser-Annahme, und ein fehlendes Ergebnis ergibt eine unbekannte Dosis
 - [ ] Kein Home-Assistant-Sensor wird als Beleg verwendet, und keine Eingabe ohne Quelle wird aufgefüllt

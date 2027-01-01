@@ -59,7 +59,7 @@ goose run --recipe weather-impact-check \
 | Hitze- und Kälteereignisse | eine Hitzewelle, eine Frostnacht oder einen Kälteeinbruch |
 | Vorhersageänderungen | eine Änderung zwischen jetzt und der Vorhersage |
 
-- **Eine Schwelle hat eine Quelle, oder sie wird nicht verwendet.** Die Frostempfindlichkeit oder die Winterhärtezonen der Art oder die Stresstoleranz der Phase, so gelesen, wie sie erfasst sind; Allgemeinwissen nur, wenn es als solches gekennzeichnet ist. Ohne eine ist die Wirkung `not assessed`.
+- **Eine Schwelle hat eine Quelle, oder sie wird nicht verwendet.** Die Frostempfindlichkeit oder die Winterhärtezonen der Art oder die Stresstoleranz der Phase, so gelesen, wie sie erfasst sind; eine als `sensitive` erfasste Art gilt bei genanntem Frost oder einem Minimum von höchstens 0 °C als exponiert; Allgemeinwissen nur, wenn es als solches gekennzeichnet ist. Ohne eine ist die Wirkung `not assessed`.
 - **Wetter ist kein Symptom.** Symptome kommen nur aus einer Fotolesung, einem Tagebucheintrag oder einer erfassten Inspektion und stehen in einem eigenen Block. Ein Symptom und eine Exposition werden höchstens als „consistent with“ verknüpft, was ein Verdacht ist, keine Diagnose.
 - **Das Dampfdruckdefizit** wird nur aus einer Temperatur und einer Luftfeuchte von derselben Zeit und demselben Ort berechnet, mit genannter Formel, und ohne Urteil gemeldet: Für es ist kein Zielwert festgehalten.
 - **Eine Empfehlung braucht eine Schwelle aus dem Datenbestand und eine Pflanze, die du draußen oder geschützt verortest.** Eine eigene Schwelle kannst du nicht setzen. Alles andere ist eine Beobachtung.

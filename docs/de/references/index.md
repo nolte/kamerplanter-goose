@@ -23,7 +23,7 @@ Zu jedem Rezept gibt es eine eigene Anleitung, verlinkt über seinen Namen.
 | [`connectivity-check`](../guides/connectivity-check.md) | nein | Prüft beide MCP-Server nur lesend und druckt PASS/FAIL je Schritt |
 | [`provider-surface-check`](../guides/provider-surface-check.md) | nein | Inventarisiert die Werkzeuge, die der Agent unter dem aktuellen Provider tatsächlich hält |
 | [`provider-plugin-check`](../guides/provider-plugin-check.md) | nein | Ob Plugin-Skills, Plugin-Agents und Projekt-Agents aus einem Lauf erreichbar sind |
-| [`nutrient-imbalance-check`](../guides/nutrient-imbalance-check.md) | nein | Unter-, Überversorgung oder Nichtverfügbarkeit bei ausreichender Versorgung, für eine Pflanze |
+| [`nutrient-imbalance-check`](../guides/nutrient-imbalance-check.md) | nein | Unterversorgung, Überversorgung, Nichtverfügbarkeit bei ausreichender Versorgung oder Versorgung im Ziel, für eine Pflanze |
 | [`pest-pressure-check`](../guides/pest-pressure-check.md) | nein | Ob ein Schädlings- oder Krankheitsverdacht biologisch tragfähig ist |
 | [`daily-garden-check`](../guides/daily-garden-check.md) | nein | Was in einem Garten heute Aufmerksamkeit verdient, nach Dringlichkeit geordnet; wendet nichts an |
 | [`watering-decision`](../guides/watering-decision.md) | nein | Jetzt gießen, warten oder zu wenig Beleg, für eine Pflanze; gießt nichts |

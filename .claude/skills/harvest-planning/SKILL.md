@@ -52,7 +52,7 @@ Discard a `measurements` key whose meaning or unit is ambiguous, and say that yo
 
 ### 5. Read the harvest readiness tool
 
-If the tool is present, call `mcp__kamerplanter__get_harvest_readiness` once with the plant and the garden, and nothing else; if it is absent, say so by name as the result of this step (`not called (tool absent: get_harvest_readiness)`). Its arguments and its response fields are not recorded in any spec here: report the response as returned, assume no field name, and assign it **no level**. On a `validation.error` or any other error, report it verbatim and continue: no result depends on this call.
+If the tool is present, call `mcp__kamerplanter__get_harvest_readiness` once per run with `tenant` and nothing else, and use the one response for every plant: the tool takes `limit` and `tenant`, and no plant. For each plant report only what the response says about its key. A plant the response does not name is `not in the response`, which says nothing about its readiness, since the default `limit` is not recorded. If the tool is absent, say so by name as the result of this step (`not called (tool absent: get_harvest_readiness)`). Its response fields are not recorded in any spec here: report the part about the plant as returned, assume no field name, and assign it **no level**. On a `validation.error` or any other error, report it verbatim and continue: no result depends on this call.
 
 ### 6. Read the weather risk
 
@@ -84,7 +84,7 @@ Never infer from the care log, the inspections or the diary that a treatment was
 | an indicator at level 1 to 3 that the crop is ripe for the intended use | `ready` |
 | an indicator at level 1 to 3 of development toward ripeness that has not reached it | `approaching` |
 | an indicator at level 1 to 3 that the crop is not developing toward ripeness yet | `not ready` |
-| a photo reading of ripeness, corroborated by a timing prior of step 3 | `ready`, `approaching` or `not ready`, with the confidence stated as `level 4 prior + photo reading (level 3 corroboration)` |
+| a photo reading of ripeness, corroborated by a timing prior of step 3 | `ready`, `approaching` or `not ready`, with the confidence stated as `level 4 prior, corroborated by a photo reading (no level)` |
 | only priors, the readiness tool's response, or an uncorroborated photo reading | `insufficient evidence` |
 | no maturity indicator | `insufficient evidence` |
 
@@ -99,7 +99,7 @@ Apply `decision-policy`: evidence (level, source, retrieved-at, one entry each),
 ### 10. Plan, for scope `plan`
 
 - **Which plants**: at most five, the first five by plant key as text; every further plant is `not planned (limit of five)`, and a plant whose context could not be read is `not planned (<error verbatim>)`; both count as not planned. With none given, report the crops and planting runs from the garden context as context only, compute no window and no readiness, and name the `plants` parameter as what would supply them.
-- **Readiness per plant**: steps 1 to 9 for each.
+- **Readiness per plant**: steps 1 to 9 for each, where the call of step 5 is made once and its response is read for every plant.
 - **Order**: by the window's start month, the first month of the selected period's `harvest_months` as recorded, a plant with an unknown window after every known one; then by readiness (`ready`, `approaching`, `not ready`, `insufficient evidence`, `not harvestable`); then by plant key, as text. The window start is the calendar month of the window's first month within the season, so a window that crosses the year boundary (for example November to February) sorts by its calendar start month; that is intended, not a defect. The order of the input has no effect. A plant whose gate is `blocked until <date>` is listed with its gate and never as harvestable before that date.
 - **Workload**: count plants per window start month, and plants `ready` or `approaching`. State hours or effort only from the caller's capacity, and "over capacity" only when that capacity is in the same unit as the counts (for example plants per week); otherwise say the counts cannot be compared with it.
 - **Storage and use**: the caller's storage conditions and intended use, marked `caller`; without them, `not modeled in the measured catalog`. No yield, harvest amount or shelf life is recorded, so none is stated.
@@ -117,7 +117,7 @@ HARVEST READINESS
   intended use:   <caller words> | not stated
   indicators:     <each, with level and source> | none
   priors:         window <months, period, before | inside | after> | unknown (<reason>) | not computed (<reason>); maturity position <n of m> | not computed (<reason>); growth stage <result, direction> | absent (<reason>); accumulated GDD <value, base, method, span> | absent (<reason>), level: no level, GDD target for maturity: no source
-  readiness tool: <as returned> | error <verbatim> | not called (tool absent: get_harvest_readiness)   level: no level
+  readiness tool: <as returned> | not in the response | error <verbatim> | not called (tool absent: get_harvest_readiness)   level: no level
   weather risk:   <harvest-timing exposures, threshold, level> | none | no source
   gate:           clear | blocked until <date> | unknown (<reason>) | not computed (<reason>)
   evidence:       <level, source, retrieved-at, one entry each>

@@ -84,13 +84,15 @@ Ein Lauf, dessen höchste verfügbare Stufe 3 oder darunter liegt, meldet einen 
 
 ## Die Richtung bestimmen
 
-Drei Zustände sind zu unterscheiden, denn ihre Korrekturen gehen auseinander und zwei von ihnen teilen sich ein Symptom.
+Drei Zustände eines Ungleichgewichts sind zu unterscheiden, denn ihre Korrekturen gehen auseinander und zwei von ihnen teilen sich ein Symptom. Ein viertes Ergebnis sagt, dass keines vorliegt.
 
 **Unterversorgung.** Symptome, die zu einem bestimmten Nährstoff passen, Zufuhr unterhalb des Phasenziels — niedriger gemessener EC, längere Düngeintervalle als im Plan oder ein Medium mit niedriger CEC, das nichts hält — und kein Hinweis auf eine Aufnahmeblockade. Die Korrektur bewegt sich auf das Phasenziel zu.
 
 **Überversorgung.** Gemessener EC oberhalb des Phasenziels oder eine Zufuhrhäufigkeit über dem Plan in einem schwach puffernden Medium, typischerweise mit Rand- oder Spitzennekrose an älteren wie neueren Blättern, sichtbarer Kruste oder Ablagerung auf der Medienoberfläche und ausbleibender Besserung nach dem Düngen. Die Korrektur senkt die Konzentration oder spült; Düngen ist kontraindiziert.
 
-**Nichtverfügbarkeit bei ausreichender Versorgung.** Mangelsymptome, während die Zufuhr das Phasenziel erreicht. Als Ursachen kommen in Frage: ein pH außerhalb dessen, was `ph_base` und `buffer_capacity` des Substrats erwarten ließen, ein EC, der trotz passender Verhältnisse die Aufnahme behindert, oder Antagonismus, bei dem ein im Überschuss vorliegendes Ion ein anderes unterdrückt. **Die Korrektur ist hier nicht mehr vom fehlenden Nährstoff.** Ein Lauf, der diesen Zustand nicht von Unterversorgung trennen kann, sagt das und schlägt keine Düngung vor.
+**Nichtverfügbarkeit bei ausreichender Versorgung.** Mangelsymptome, während die Zufuhr das Phasenziel erreicht, und ein Befund, der sie erklärt. Ein Symptom allein belegt diesen Zustand nicht. Als Ursachen kommen in Frage: ein pH außerhalb dessen, was `ph_base` und `buffer_capacity` des Substrats erwarten ließen, ein EC, der trotz passender Verhältnisse die Aufnahme behindert, oder Antagonismus, bei dem ein im Überschuss vorliegendes Ion ein anderes unterdrückt. **Die Korrektur ist hier nicht mehr vom fehlenden Nährstoff.** Ein Lauf, der diesen Zustand nicht von Unterversorgung trennen kann, sagt das und schlägt keine Düngung vor.
+
+**Versorgung im Ziel.** Gemessener EC oder rekonstruierte Zufuhr auf dem Phasenziel, innerhalb der Drift, die das Substrat puffert, ohne gemeldetes Mangelsymptom oder mit einem Symptom, das kein Befund zur Aufnahme erklärt, obwohl der pH gemessen wurde und zum Substrat passt; die Ernährung erklärt das Symptom dann nicht. Mit einem Symptom und ohne pH-Messwert bleibt die Richtung unbestimmt. Über den Plan hinaus gibt es nichts zu düngen. Ein gemessener pH, der nicht passt, wird auch ohne gemeldetes Symptom genannt und korrigiert. Ohne dieses Ergebnis könnte ein Lauf, der alles in Ordnung findet, nur sagen, dass er es nicht weiß.
 
 Was den ersten vom dritten Zustand trennt, ist fast nie das Blatt. Es ist ein pH- oder EC-Messwert, und wo keiner existiert, ist dessen Erhebung die empfohlene Maßnahme.
 
@@ -118,7 +120,7 @@ Eine vorgeschlagene Korrektur nennt das angestrebte Ziel, die Belegstufe dahinte
 
 ## Anforderungen
 
-- **MUSS [MUST]** die Richtung — Unterversorgung, Überversorgung oder Nichtverfügbarkeit bei ausreichender Versorgung — bestimmen, bevor eine Korrektur vorgeschlagen wird, und **DARF NICHT [MUST NOT]** diese Richtung allein aus sichtbaren Symptomen ableiten
+- **MUSS [MUST]** die Richtung — Unterversorgung, Überversorgung oder Nichtverfügbarkeit bei ausreichender Versorgung — bestimmen, bevor eine Korrektur vorgeschlagen wird, und **DARF NICHT [MUST NOT]** diese Richtung allein aus sichtbaren Symptomen ableiten; Versorgung im Ziel **MUSS [MUST]** als eigenes Ergebnis gemeldet werden, belegt auf Stufe 1 oder 2, und **DARF NICHT [MUST NOT]** aus dem Fehlen von Symptomen geschlossen werden
 - **MUSS [MUST]** jede Aussage mit der Belegstufe kennzeichnen, auf der sie ruht, und **DARF NICHT [MUST NOT]** eine niedrigere Stufe eine höhere aufheben lassen
 - **MUSS [MUST]** keine Dosisänderung vorschlagen, wenn die höchste verfügbare Belegstufe 3 oder darunter liegt, und **MUSS [MUST]** stattdessen die Messung benennen, die die Richtung klären würde
 - **MUSS [MUST]** `ph_base`, `ec_base_ms`, `buffer_capacity` und `cec_meq_per_100g` des Substrats lesen, bevor beurteilt wird, ob eine Zufuhrhöhe übermäßig ist, da dieselbe Gabe je Medium anders wirkt; ist das Medium unbekannt, **DARF** Stufe 2 die Richtung **NICHT [MUST NOT]** entscheiden, weder zu Unter- noch zu Überversorgung, ein Drainagewert entscheidet weiterhin, und ein Tankwert nur in Richtung Überversorgung, ohne andere Korrektur als nicht weiter zu düngen

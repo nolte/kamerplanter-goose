@@ -52,10 +52,10 @@ Where each class takes its status from:
 
 | Class | Owning source | Its own positive result | Its own negative result |
 |-------|---------------|-------------------------|-------------------------|
-| `nutrient` | the nutrient report, and the fertilisation finding | a direction the report establishes, with the tier it names | the report rules an imbalance out |
+| `nutrient` | the nutrient report, and the fertilisation finding | a direction the report establishes, with the tier it names | the direction `supply on target`, which rules an imbalance out |
 | `pest` | the pest report, pest candidate | status `identified` | status `rejected` for a pest candidate it tested |
 | `disease` | the pest report, disease candidate | status `identified` | status `rejected` for a disease candidate it tested |
-| `water` | the watering finding, the care log's watering confirmations, moisture measurements | decision `water now` (a measured dry state) | decision `wait` on a measured state within the target |
+| `water` | the watering finding, the care log's watering confirmations, moisture measurements | decision `water now` (a measured dry state: too little water), or `wait` on a measured state on the wet side of the target (too much water); say which | decision `wait` on a measured state within the target |
 | `environment` | the weather hand-off | none: a "consistent with" link is a suspicion at most | the hand-off says `placement: outdoors` **and** each of the six factors is `no exposure in the supplied data` |
 | `development` | the growth-stage result, read against the phase definition and the species months | a stage at level 1 to 3 in which the presenting change is expected (for example senescing lower leaves in fruit) | a stage at level 1 to 3 in which the change is not expected |
 | `abiotic handling/site` | the caller's observation, the care log (a repeatedly snoozed repotting) | none: no process owns it, so a suspicion at most | none |

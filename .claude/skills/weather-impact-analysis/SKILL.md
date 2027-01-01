@@ -32,7 +32,7 @@ For each of these six factors, give exactly one status:
 
 | Factor | `exposure` when the supplied data |
 |--------|-----------------------------------|
-| temperature extremes | name a minimum or maximum that reaches a threshold of step 3, or name frost or a heat spell |
+| temperature extremes | name a minimum or maximum that reaches a threshold of step 3, a minimum at or below 0 °C whatever the record says, or name frost or a heat spell |
 | rainfall | name rain, heavy rain, hail or a dry spell |
 | wind | name strong wind, gusts or a storm |
 | humidity | give a relative humidity beyond a threshold of step 3, or name fog, prolonged wetness or very dry air; a stated humidity within every threshold, or with none to compare it with, is `no exposure in the supplied data` ("18 °C, 55 % RH" is no exposure) |
@@ -45,8 +45,8 @@ For each of these six factors, give exactly one status:
 
 An exposure is judged only against a threshold that has one of these two sources, named with its level; the caller is not one of them:
 
-- the species `frost_sensitivity` or `hardiness_zones` and the phase's `stress_tolerance` (level 4), read literally: their value sets are not recorded, so state the value as read and do not assume its meaning;
-- general knowledge, only labelled as level 8 and not from the record (for example "air at or below 0 °C is frost").
+- the species `frost_sensitivity` or `hardiness_zones` and the phase's `stress_tolerance` (level 4), stated as read. One value is compared: `frost_sensitivity: sensitive` is the record saying that frost harms the plant, so it is reached when the data name frost or a minimum at or below 0 °C, which is what frost means and no second threshold. `hardy` gives no threshold for frost. Any other value, and a `stress_tolerance` that names no number with a unit, is stated as read and not compared, because its meaning is not recorded;
+- general knowledge, only labelled as level 8 and not from the record (for example "strong wind can break tall plants").
 
 With no threshold, say `no threshold recorded` and leave the impact `not assessed`. The comparison of a weather value with a threshold is level 6 at best: a claim that rests on two items takes the level of the weaker.
 
@@ -119,7 +119,7 @@ Give one finding per exposure and one for the factors with no source. **An expos
 ## Gotchas
 
 - Most runs without a `weather` parameter end with every factor `no source`. That is the honest result: the measured Kamerplanter catalog has no weather tool.
-- The value sets of `frost_sensitivity` (measured `sensitive` and `hardy`) and `stress_tolerance` are not recorded. A threshold read from them is quoted, not interpreted.
+- The value sets of `frost_sensitivity` (measured `sensitive` and `hardy`) and `stress_tolerance` are not fully recorded. Only `sensitive` is compared with a weather value (step 3); everything else is quoted, not interpreted. That comparison is this repository's own reading of the word, not a measured definition.
 - The decision policy ranks species data (level 4) above weather (level 6), yet a frost is a question where the weather decides. This skill does not re-rank; it reports the exposure at level 6 and the threshold at its own level, and the open question stays with the decision policy.
 - This skill itself was not run against a live instance, and the Home Assistant weather entity is unmeasured; treat the first real run as the measurement.
 

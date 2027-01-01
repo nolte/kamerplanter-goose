@@ -23,7 +23,7 @@ Each recipe has a guide of its own, linked from its name.
 | [`connectivity-check`](../guides/connectivity-check.md) | no | Probes both MCP servers read-only and prints PASS/FAIL per step |
 | [`provider-surface-check`](../guides/provider-surface-check.md) | no | Inventories the tools the agent actually holds under the current provider |
 | [`provider-plugin-check`](../guides/provider-plugin-check.md) | no | Whether plugin skills, plugin agents, and project agents are reachable from a run |
-| [`nutrient-imbalance-check`](../guides/nutrient-imbalance-check.md) | no | Undersupply, oversupply, or unavailability at adequate supply, for one plant |
+| [`nutrient-imbalance-check`](../guides/nutrient-imbalance-check.md) | no | Undersupply, oversupply, unavailability at adequate supply, or supply on target, for one plant |
 | [`pest-pressure-check`](../guides/pest-pressure-check.md) | no | Whether a pest or disease suspicion is biologically tenable |
 | [`daily-garden-check`](../guides/daily-garden-check.md) | no | What deserves attention in a garden today, ordered by urgency; applies nothing |
 | [`watering-decision`](../guides/watering-decision.md) | no | Water now, wait, or not enough evidence, for one plant; waters nothing |

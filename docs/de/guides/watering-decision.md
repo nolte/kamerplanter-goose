@@ -33,6 +33,7 @@ Der gemessene Katalog hat eine Quelle für den gegenwärtigen Zustand einer Pfla
 goose run --recipe watering-decision \
   --params plant_key=42 \
   --params tenant=my-garden \
+  --params as_of=2026-11-03 \
   --params constraints="Substratfeuchte zwischen 30 und 50 % halten"
 ```
 
@@ -43,6 +44,7 @@ goose run --recipe watering-decision \
 | `weather` | nein | Wetter und Vorhersage sind unbekannt; der Server hat dafür keine Quelle |
 | `container` | nein | das Gefäß oder Beet ist unbekannt; der Server hat dafür kein Feld |
 | `constraints` | nein | kein Feuchte-Zielwert ist genannt, ein Messwert hat also nichts zum Vergleichen, (der gemessene Datenbestand trägt keinen) |
+| `as_of` | nein | kein Beurteilungsdatum: ein Messwert gilt nur dann als aktuell, wenn du es selbst dazusagst |
 
 ## Was es entscheidet
 
@@ -54,6 +56,7 @@ goose run --recipe watering-decision \
 | gar kein Wert | `insufficient evidence` |
 
 - **Das Gießintervall einer Phase, die Artdaten und die Phasenanforderungen sind Vorannahmen.** Sie sagen, was normal ist, und entscheiden nichts allein; der Bericht führt sie als Vorannahmen auf.
+- **Ein Messwert vom Datum, das du als `as_of` angibst, gilt als aktuell.** Ein älterer wird mit seinem Datum genannt und entscheidet nicht. Ein Messwert über dem Zielwert ergibt `wait`, und der Bericht sagt, dass er auf der feuchten Seite liegt.
 - **Wetter, das du angibst, kann ändern, wie sicher die Antwort ist, nie die Antwort allein.**
 - **Kein Sensor dient als Beleg.** Der Datenbestand hält keine Zuordnung von einem Home-Assistant-Sensor zu einer Pflanze, und ein Feuchtewert aus einem mehrdeutigen Tagebuchschlüssel wird verworfen, nicht geraten.
 

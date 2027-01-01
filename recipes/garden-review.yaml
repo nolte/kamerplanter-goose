@@ -154,7 +154,8 @@ prompt: |
   Step 2 — Garden.
   Load the skill `garden-context` and follow it for garden "{{ tenant }}".
   Keep the block it returns, including its absent fields and the garden slug
-  it resolved.
+  it resolved. Then load the skill `decision-policy` and keep it: steps 5 and 7
+  apply it.
 
   Step 3 — All plants, archived included.
   {% if season %}
@@ -202,7 +203,8 @@ prompt: |
   error verbatim and skipped; the other plants are still reviewed.
 
   Step 6 — Policy.
-  Load the skill `decision-policy` and keep it for the next step.
+  Apply `decision-policy`, already loaded, to the next step. If its text is no
+  longer in your context, load it again.
 
   Step 7 — Review.
   {% if season %}

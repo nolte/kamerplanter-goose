@@ -45,10 +45,12 @@ goose run --recipe fertilization-decision \
 
 | Die Nährstoffprüfung sagt | Entscheidung | Beruht auf |
 |---------------------------|--------------|------------|
-| Unterversorgung, als Richtung festgestellt, und keine Umweltursache genannt | `feed` | unzureichender Ernährung |
-| Überversorgung | `do not feed` | unzureichende Ernährung ist ausgeschlossen |
-| Nichtverfügbarkeit bei ausreichender Versorgung oder eine genannte Umweltursache | `do not feed` | einer Umweltursache: Behebe zuerst diese |
+| Überversorgung oder Versorgung im Ziel | `do not feed` | unzureichende Ernährung ist ausgeschlossen |
+| Nichtverfügbarkeit bei ausreichender Versorgung oder, gleich bei welcher Richtung, eine genannte Umweltursache | `do not feed` | einer Umweltursache: Behebe zuerst diese |
+| Unterversorgung, als Richtung festgestellt | `feed` | unzureichender Ernährung |
 | Richtung unbestimmt oder ein Verdacht | `insufficient evidence` | einer unsicheren Diagnose |
+
+Die erste zutreffende Zeile entscheidet. `do not feed` bei Versorgung im Ziel heißt: keine zusätzliche Düngung; die gewöhnliche Düngung nach Plan läuft weiter.
 
 - **Ist der Beleg dünn, bevorzugt es die vorsichtige Antwort.** Eine Pflanze ohne Nährstoffplan, ohne Tagebuchmessung und nur mit bestätigten Düngeerinnerungen endet bei `insufficient evidence`. Die Erinnerungen sagen, dass gedüngt wurde, nicht wie viel, und die Nährstoffprüfung behandelt eine Häufigkeit ohne Mengen als schwachen Beleg.
 - **Eine Dosis erscheint nur, wenn das Mischprotokoll eine geliefert hat**, und dann mit der Annahme, die es zu deinem Basiswasser getroffen hat. Ohne dieses Ergebnis ist die Dosis `unknown`; das Rezept nennt nie eine Konzentration, eine Mischreihenfolge oder eine Menge aus Allgemeinwissen.
