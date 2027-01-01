@@ -126,6 +126,10 @@ prompt: |
     request from the schedule, not a measurement of the plant.
   - Report a tool error verbatim as a step result and continue with the rest.
 
+  Loaded skills: If the text of a loaded skill is no longer in your context, or only its
+  beginning is, load it again before you apply it, together with the reference
+  files it names. This run loads more skill text than a compacted context keeps.
+
   Step 1 — Garden.
   Load the skill `garden-context` and follow it for garden "{{ tenant }}". Keep
   the block it returns, including its list of absent fields and the garden slug

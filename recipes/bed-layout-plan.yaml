@@ -255,6 +255,10 @@ prompt: |
   Every step that loads a skill reports the load as its result. If a skill
   cannot be loaded, report that as the step result naming the skill and stop.
 
+  Loaded skills: If the text of a loaded skill is no longer in your context, or only its
+  beginning is, load it again before you apply it, together with the reference
+  files it names. This run loads more skill text than a compacted context keeps.
+
   Step 1 — Garden.
   Load the skill `garden-context` and follow it for garden "{{ tenant }}". Keep
   the block it returns.
