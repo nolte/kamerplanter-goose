@@ -14,12 +14,12 @@ on:
         default: false
 
 # Thin caller for the canonical reusable in nolte/gh-plumbing. The reusable
-# resolves the draft, verifies version-bearing-file alignment and the
-# `chore(release): <tag>` commit, then flips draft -> published. See
+# resolves the draft, runs its checks, then flips draft -> published. Its
+# version-file checks do not apply here, see .github/release-automation.yml. See
 # spec/project/release-automation/ and spec/project/release-skill-layer/.
 #
-# No `asset-filename` here: this repository ships recipes consumed from the
-# checkout or over GOOSE_RECIPE_GITHUB_REPO, not a packaged release artifact.
+# No `asset-filename` here: this repository ships recipes consumed from a
+# checkout, not a packaged release artifact.
 #
 # When `vars.PORTFOLIO_APP_ID` is set, the reusable mints a short-lived
 # GitHub-App installation token from `secrets.PORTFOLIO_APP_PRIVATE_KEY` and

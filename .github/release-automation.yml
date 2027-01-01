@@ -1,0 +1,11 @@
+# Read by nolte/gh-plumbing's reusable-release-publish.yml, which
+# .github/workflows/release-publish.yml calls. The list replaces the default
+# for the detected project type.
+#
+# Empty on purpose: the git tag is the only release version here, and no file
+# follows it. The `version` in pyproject.toml belongs to the recipe contract
+# validator, which is never published ("Private :: Do Not Upload"), and the
+# `version` in each recipe is that recipe's own. Without this file the workflow
+# takes the one in pyproject.toml for the release version and requires a
+# `chore(release): <tag>` commit for every release.
+version_bearing_files: []
