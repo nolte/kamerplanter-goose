@@ -90,6 +90,8 @@ Never infer from the care log, the inspections or the diary that a treatment was
 
 When indicators disagree, the higher level stands and the lower is listed as contradicting it (`decision-policy` step 4). A prior that disagrees with the indicator is reported as a contradiction and does not move the result. `insufficient evidence` is the ordinary result for a plant nobody has looked at recently: name the observation that would settle it, usually the person's own look at the crop.
 
+**A ripe crop is not a harvest recommendation while a treatment may still be on it.** The result keeps its value, but the finding is an observation when a treatment was supplied and the gate is anything other than `clear`; the statement then names the gate first. With no treatment supplied the gate decides nothing, and the finding says that the person should check whether anything was applied.
+
 ### 9. Weigh it
 
 Apply `decision-policy`: evidence (level, source, retrieved-at, one entry each), confidence from the highest level that supports the result, uncertainty (what would change it), missing data (each input it did not have, with the observation that would supply it).
@@ -123,7 +125,7 @@ HARVEST READINESS
   uncertainty:    <what would change the result>
   missing:        <each input it did not have, with the observation that would supply it>
 FINDING
-  domain: harvest | subject: <plant key> | kind: recommendation (ready or approaching on a level 1 to 3 indicator) or observation (every other result)
+  domain: harvest | subject: <plant key> | kind: recommendation (ready or approaching on a level 1 to 3 indicator, and no supplied treatment stands in the way) or observation (every other case)
   statement / evidence / confidence / what would change it / missing data, as above
   mutation (named, never called): no tool measured
   consequence: <only if an input states one, otherwise absent>

@@ -109,11 +109,11 @@ Die Leitern im [Nährstoffprozess](../nutrient-imbalance-detection/de.md) und im
 | Bestehende Stufe | Nährstoffprozess | Schädlingsprozess | Stufe der Rangfolge |
 |------------------|------------------|-------------------|---------------------|
 | Messwert aus einem Tagebucheintrag | Stufe 1 | — | 1, oder 2, wenn nicht mehr aktuell |
-| Erfasste Inspektion, die den Organismus nennt | — | Stufe 1 | 3 |
+| Neueste erfasste Inspektion, die den Organismus nennt, wenn sie für heute spricht | — | Stufe 1 | 3 |
 | Plansoll gegen rekonstruierte Versorgung | Stufe 2 | — | Die Stufe ihres schwächsten Eingangs (Abschnitt A): höchstens 4, die Stufe des Plansolls |
 | Katalogfelder | — | Stufe 2 | 4 |
 | Muster im Pflegeprotokoll | Stufe 3 | — | 3 |
-| Situationspassung: Kategorie, Phase, Jahreszeit, Pflegehistorie, Umgebung | — | Stufe 3 | 4 und 5, mit der Pflegehistorie bei 3 |
+| Situationspassung: Kategorie, Phase, Jahreszeit, Pflegehistorie, Umgebung | — | Stufe 3 | 4 und 5, mit der Pflegehistorie bei 3; eine Inspektion oder ein Foto, das nicht mehr für heute spricht, höchstens 4 |
 | Sichtbare Symptome aus einem Bild | Stufe 4 | Stufe 4 | Keine Stufe: eine Lesung (Abschnitt A); Stufe 3, sobald bestätigt |
 | Nährstoffbedarfsstufe der Art und Phasenerwartung | Stufe 5 | — | 4 |
 | Allgemeinwissen über das Taxon, als nicht aus dem Datensatz gekennzeichnet | — | Stufe 5 | 8 |

@@ -44,8 +44,8 @@ goose run --recipe plant-health-assessment \
 | `observations` | nein | nichts von dir dazu, wie die Pflanze aussieht |
 | `entry_key` | nein | kein Foto wird gelesen |
 | `weather` | nein | jeder Wetterfaktor ist `no source`; der Kandidat `environment` ist nicht beurteilbar |
-| `placement` | nein | jede Wetterexposition steht unter dem Vorbehalt, wo die Pflanze steht |
-| `as_of` | nein | das Datum des jüngsten gelesenen Tagebucheintrags wird verwendet; ohne einen, oder mit `observations` und ohne `as_of`, wird keine Zeit berechnet |
+| `placement` | nein | jede Wetterexposition steht unter dem Vorbehalt, wo die Pflanze steht, und mildes Wetter schließt nichts aus: Nur bei einer Pflanze, die du draußen verortest, kann es dem Kandidaten `environment` widersprechen |
+| `as_of` | nein | das Datum des jüngsten gelesenen Tagebucheintrags wird für Zeitangaben verwendet; für einen Schädling gilt dann keine Inspektion und kein Foto als aktuell. Ohne einen solchen Eintrag, oder mit `observations` und ohne `as_of`, wird keine Zeit berechnet |
 
 ## Was es entscheidet
 

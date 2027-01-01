@@ -51,8 +51,9 @@ parameters:
     requirement: optional
     default: ""
     description: >-
-      The date to judge against (YYYY-MM-DD). Without it, no time to harvest
-      can be computed, and a treatment is not recommendable on a plant that is
+      The date to judge against (YYYY-MM-DD), usually today. Without it, no
+      inspection counts as current and no treatment or release is recommended;
+      no time to harvest can be computed either, and a treatment is not recommendable on a plant that is
       harvestable or whose record does not say whether it is, unless its
       recorded interval is 0 days for a release or a cultural measure.
 
@@ -64,6 +65,9 @@ parameters:
       Environmental, cultural or mechanical steps you have already carried out,
       or cannot carry out and why, in your words. A needed environmental
       correction blocks every treatment and release until it is reported here.
+      Reporting a step does not replace the assessment of the environment.
+      This recipe makes none, so against a pest no treatment and no release is
+      recommendable from it, whatever is reported here.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
@@ -136,7 +140,8 @@ prompt: |
 
   Step 2 — Candidate.
   Load the skill `pest-pressure-assess` and follow it against that context,
-  testing the suspicion above if it is not empty. Keep its report as it
+  testing the suspicion above if it is not empty, with the assessment date,
+  planned harvest date and setting above where they are not empty. Keep its report as it
   returned it: the candidate and its key, the status, the tier, the tests
   run and not run, the beneficial check and the treatments it named.
 

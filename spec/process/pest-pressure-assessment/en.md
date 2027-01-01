@@ -72,13 +72,28 @@ Rank every claim by what it rests on. A lower tier corroborates or contradicts a
 
 | Tier | Evidence | Weight |
 |------|----------|--------|
-| 1 | A recorded inspection naming the organism, with pressure level and findings | Establishes presence on its own |
+| 1 | The newest recorded inspection, when it names the organism as present and speaks for today (see below) | Establishes presence on its own |
 | 2 | Catalogue fields — `pest_type`, `lifecycle_days`, `optimal_temp_*`, `damage_symptoms`, or a disease's `environmental_triggers` | Confirms or falsifies a candidate; cannot establish presence |
-| 3 | Situation fit — species `plant_category`, phase, season, care history, enclosure | Narrows the candidate set, never selects from it |
+| 3 | Situation fit — species `plant_category`, phase, season, care history, enclosure, and an inspection or photo that does not speak for today | Narrows the candidate set, never selects from it |
 | 4 | Visible symptoms from a photo | Localises and stages; establishes presence only for an organism visible as itself, never for one inferred from damage |
 | 5 | General knowledge of the taxon not in the record — host range, humidity ecology, monitoring method, natural enemies beyond `beneficials[]` | Reasoning aid only. **Always labelled as not from the record** |
 
-**A treatment is proposed only when the identification rests on tier 1, or on tier 4 plus an uncontradicted tier 2.** Below that, the deliverable is the observation that would resolve it — which is usually a named monitoring method, not another photo.
+**When an inspection or a photo speaks for today.** A pest population changes within one generation, so an old finding is history. The newest inspection replaces every older one: when it does not name the organism as present, nothing older establishes presence, neither an inspection that did nor a photo dated before it. An inspection or a photo speaks for today when its own date, or the date of the diary entry that holds the photo, lies no further before the caller's assessment date than the candidate's `lifecycle_days`, or for a disease its `incubation_period_days`, and not after that date. When its date, the assessment date or that field is missing, it does not speak for today, and the report says which is missing. The limit is a rule of this repository, chosen because the record carries the value; no source was consulted for it.
+
+**A treatment is proposed only when the identification rests on tier 1, or on a tier-4 photo that shows the organism itself, never only its damage, plus an uncontradicted tier 2, and when no falsification test contradicts the candidate.** This is the treatment threshold. Below it, the deliverable is the observation that would resolve it — which is usually a named monitoring method, not another photo.
+
+## The status of a candidate
+
+Every candidate tested carries exactly one status, its catalogue key, and its tier. Other processes read these values, so they are defined here and nowhere else:
+
+| Status | When |
+|--------|------|
+| `rejected` | a test ruled the candidate out, and no tier-1 inspection names it |
+| `identified` | the treatment threshold is met |
+| `not contradicted` | at least one test could run, none contradicts the candidate, and the threshold is not met |
+| `undetermined` | every other case: no test could run and the threshold is not met, the candidate is not in the catalogue, or a tier-1 inspection names it and a test contradicts it |
+
+So `identified` and a met threshold are the same statement, and a run without an assessment date never reaches either.
 
 ## The falsification tests
 
@@ -164,6 +179,9 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - **MUST** label every claim resting on host range, humidity ecology, monitoring method, or contraindication as not recorded, since measured none of these exists on `get_pest`
 - **MUST NOT** state a humidity preference for a pest as though it were recorded; for a disease **MUST** cite `environmental_triggers` where it carries one
 - **MUST** distinguish *not contradicted* from *identified* in the output, and **MUST** list the tests that could not be run
+- **MUST** give each candidate exactly one status of the table "The status of a candidate", with its `pest_key` or `disease_key`, in a fixed report block that other skills read
+- **MUST** count only the newest inspection, and an inspection or a photo only when it speaks for today as defined under "The evidence ladder", and **MUST NOT** recommend a treatment without an assessment date from the caller
+- **MUST NOT** reach the treatment threshold on a photo that shows only damage
 - **MUST** check `safety_interval_days` against the plant's harvest situation unless `allows_harvest` is false, and **MUST** exclude a treatment whose interval exceeds the time remaining
 - **MUST NOT** recommend a treatment when that check cannot be made, because the interval or the time to harvest is not known, and **MUST** say so as "interval cannot be checked"
 - **MUST** let an interval recorded as 0 pass without a time to harvest when `application_method` is `release` or `cultural`, and **MUST NOT** extend this to another or a missing method, or to an interval that is not recorded
@@ -197,6 +215,8 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - [ ] A catalogue defect is reported as a finding, not corrected in place
 - [ ] No recipe under this spec calls a state-changing tool
 - [ ] The output distinguishes *not contradicted* from *identified*
+- [ ] An inspection that is not the newest, is too old, or cannot be dated against an assessment date reaches no treatment, and neither does a photo of damage alone
+- [ ] Every candidate in the report carries one of the four status values, its key and its tier
 
 ## Open Questions
 

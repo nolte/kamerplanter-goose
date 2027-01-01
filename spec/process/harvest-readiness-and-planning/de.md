@@ -81,7 +81,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 ### G. Einklinkform
 
 - **MUSS [MUST]** neben dem Ergebnis oder dem Plan Befunde in der Form liefern, die die Spezifikation zur Pflegeplanung in ihrem Abschnitt C festlegt
-- **MUSS [MUST]** `ready` und `approaching`, die auf einem Merkmal der Stufe 1 bis 3 ruhen, als Empfehlungen ausgeben und jedes andere Ergebnis als Beobachtung
+- **MUSS [MUST]** `ready` und `approaching`, die auf einem Merkmal der Stufe 1 bis 3 ruhen, als Empfehlungen ausgeben, außer wenn bei einer vom Aufrufer angegebenen Behandlung nicht feststeht, dass ihre Wartezeit abgelaufen ist (Sperre `blocked until <date>`, `unknown` für eine angegebene Behandlung oder `not computed` mit einer angegebenen Behandlung), und jedes andere Ergebnis als Beobachtung
 - **MUSS [MUST]** die Folge eines Befunds fehlen lassen, sofern keine Eingabe eine nennt, und **MUSS [MUST]** die Mutation als `no tool measured` nennen, weil der Katalog kein Ernte-Schreib-Tool enthält
 
 ### H. Determinismus

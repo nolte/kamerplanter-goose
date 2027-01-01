@@ -44,8 +44,8 @@ goose run --recipe plant-health-assessment \
 | `observations` | no | nothing from you about what the plant looks like |
 | `entry_key` | no | no photo is read |
 | `weather` | no | every weather factor is `no source`; the `environment` candidate is not assessable |
-| `placement` | no | every weather exposure is conditional on where the plant stands |
-| `as_of` | no | the date of the newest diary entry read is used; with none, or with `observations` and no `as_of`, no timing is computed |
+| `placement` | no | every weather exposure is conditional on where the plant stands, and mild weather rules nothing out: only for a plant you place outdoors can it contradict the `environment` candidate |
+| `as_of` | no | the date of the newest diary entry read is used for timing; no inspection or photo then counts as current for a pest. Without such an entry, or with `observations` and no `as_of`, no timing is computed |
 
 ## What it decides
 

@@ -28,6 +28,30 @@ parameters:
       Kamerplanter garden slug. Leave empty to let the run discover it from
       list_tenants.
 
+  - key: as_of
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      The date to judge against (YYYY-MM-DD), usually today. Without it no
+      inspection counts as current, so no treatment is recommended.
+
+  - key: harvest_date
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      The planned harvest date (YYYY-MM-DD), for checking a treatment's safety
+      interval. Needs as_of.
+
+  - key: placement
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      Enclosed (greenhouse, tent, indoors) or open (outdoors), in your words.
+      Without it, the setting is inferred from the plant's site or location.
+
 # No `extensions:` block on purpose — see extensions.yaml.
 
 instructions: |
@@ -47,6 +71,11 @@ prompt: |
   plant's recorded inspection history alone. Read-only run. Use MCP tools only:
   do not shell out, do not fetch URLs, and read or write no local file other
   than loading the named skills and the files they instruct you to read.
+
+  What the caller supplied (empty means not given):
+  - assessment date: "{{ as_of }}"
+  - planned harvest date: "{{ harvest_date }}"
+  - setting: "{{ placement }}"
 
   Hard constraints for this entire run:
   - Call NO tool that changes state.
@@ -81,10 +110,15 @@ prompt: |
   "{{ plant_key }}". Carry its gaps list forward.
 
   Step 2 — Assess.
-  Load the skill `pest-pressure-assess` and follow it against that context.
+  Load the skill `pest-pressure-assess` and follow it against that context,
+  with the assessment date, planned harvest date and setting above, passing
+  only the ones that are not empty. Never use today's date in their place.
   Establish the evidence tier first, then run the falsification tests in order.
-  Propose a control measure only on tier 1, or on tier 4 plus an uncontradicted
-  tier 2. Below that, name the monitoring method that would resolve it.
+  Propose a control measure only when the skill's treatment threshold is met:
+  the newest inspection names the organism as present, or a photo shows the
+  organism itself and the catalogue does not contradict it, and either one
+  speaks for today as the skill defines it. A photo of damage alone never
+  meets it, and neither does a photo mentioned in the suspicion. Below that, name the monitoring method that would resolve it.
 
   Step 3 — Report.
   Print this and nothing after it:
@@ -96,7 +130,7 @@ prompt: |
   | Candidate | scientific name and catalogue key, or "none tenable" |
   | Status | identified / not contradicted / rejected / undetermined |
   | Evidence tier | 1-5, and what the evidence was |
-  | Inspection history | count of recorded inspections, or "not inspected" |
+  | Inspection history | count, date of the newest, and whether it speaks for today; or "not inspected" |
   | Tests not run | the checks the record could not support, by name |
 
   Then, in order: the reasoning in at most five sentences; each rejected

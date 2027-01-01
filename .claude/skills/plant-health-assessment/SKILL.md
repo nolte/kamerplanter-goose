@@ -56,9 +56,11 @@ Where each class takes its status from:
 | `pest` | the pest report, pest candidate | status `identified` | status `rejected` for a pest candidate it tested |
 | `disease` | the pest report, disease candidate | status `identified` | status `rejected` for a disease candidate it tested |
 | `water` | the watering finding, the care log's watering confirmations, moisture measurements | decision `water now` (a measured dry state) | decision `wait` on a measured state within the target |
-| `environment` | the weather hand-off | none: a "consistent with" link is a suspicion at most | every factor `no exposure in the supplied data` |
+| `environment` | the weather hand-off | none: a "consistent with" link is a suspicion at most | the hand-off says `placement: outdoors` **and** each of the six factors is `no exposure in the supplied data` |
 | `development` | the growth-stage result, read against the phase definition and the species months | a stage at level 1 to 3 in which the presenting change is expected (for example senescing lower leaves in fruit) | a stage at level 1 to 3 in which the change is not expected |
 | `abiotic handling/site` | the caller's observation, the care log (a repeatedly snoozed repotting) | none: no process owns it, so a suspicion at most | none |
+
+**Mild weather outdoors says nothing about a plant that is not out there.** With no exposure in the hand-off, `environment` is `not assessable` when the placement is indoors, sheltered or not stated, or when any factor is `no source`; name what is missing. It is never `contradicted` then, because that would lift the block the IPM plan puts on a treatment.
 
 **Never upgrade a domain's result.** A pest or disease candidate the pest process left `not contradicted` is a `suspicion` here and keeps the words `not contradicted`; a nutrient direction it left undetermined stays undetermined and is a `suspicion` at most. Carry the tier and the tests not run exactly as the report gave them. **A pest report that tested no pest (or no disease) candidate leaves that class `not assessable`**, with the reason "no candidate tested": an empty inspection history means nobody looked, not that nothing is there, and only a `rejected` for a tested candidate makes the class `contradicted`. A candidate resting on one symptom is a suspicion, as rule 1 of `decision-policy` requires.
 
@@ -114,7 +116,7 @@ RESULT
   missing:     <each input it did not have, with the observation that would supply it>
 HAND-OFF: IPM PLANNING
   pest or disease candidate: <as the pest report returned it: candidate, key, status, tier, tests not run> | none named
-  environment: <status, with the exposures it rests on>
+  environment: <status, with the placement and the exposures or factor statuses it rests on>
   water:       <status, with what it rests on>
 FINDING
   domain: plant health | subject: <plant key> | kind: observation

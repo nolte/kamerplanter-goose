@@ -16,7 +16,7 @@ Every tool below is on the `kamerplanter` MCP server, addressed as `mcp__kamerpl
 - **The pest report** from `pest-pressure-assess`, as it returned it: the pest or disease candidate with its catalogue key, its status, the tier, the tests run and not run, the beneficial check, the treatments it named with their safety intervals, and the observation that would settle it.
 - **The plant context block** from `plant-context-collect`: `allows_harvest`, `planted_on`, the cultivar's `days_to_maturity`, the inspections, the gaps list.
 - **The IPM hand-off** from `plant-health-assessment`, optional: the `environment` and `water` candidates with what they rest on.
-- **The harvest hand-off** from `growth-stage-assessment`, optional: the days since `planted_on` against `days_to_maturity`, and its assessment date.
+- **The harvest hand-off** from `growth-stage-assessment`, optional: the days since `planted_on` against `days_to_maturity`, and its assessment date with its origin (`caller` or `newest observation`).
 - **Caller facts**, each optional, marked `caller`: the setting (enclosed: greenhouse, tent, indoors; or open: outdoors), the planned harvest date, the assessment date, and the **steps done**: which environmental, cultural or mechanical steps were carried out, or cannot be carried out and why. Only this statement reports a step as done; never infer it from the care log, the diary, an inspection or a changed measurement. A hand-off that itself quotes the caller saying so counts. Never read the current date.
 
 Without the pest report, stop and say that `pest-pressure-assess` must run first. A report that names no pest or disease candidate gives the valid empty plan "no pest or disease candidate".
@@ -25,11 +25,11 @@ Without the pest report, stop and say that `pest-pressure-assess` must run first
 
 ### 1. Take the candidate as given
 
-The status is one of the four values this skill reads from the pest report, and nothing else; the pest skill's own wording stays authoritative:
+The status is one of the four values `pest-pressure-assess` defines in its step 3; read it from the report's `status` line and give none yourself:
 
 | Status read | Means here | Order |
 |-------------|------------|-------|
-| `identified` | the report established the organism | highest |
+| `identified` | the treatment threshold is met | highest |
 | `not contradicted` | the candidate survived every test the record could support, which is weaker than identified | second |
 | `undetermined` | the report could not decide, for lack of evidence | third |
 | `rejected` | a test the report ran ruled the candidate out | lowest |
@@ -38,7 +38,7 @@ The status is one of the four values this skill reads from the pest report, and 
 
 Plan only for a candidate the pest report names, with its status and tier unchanged. Never identify, never resolve a candidate from memory, never re-run a falsification test, and never write *identified* where the report says *not contradicted*. A `rejected` candidate gets no plan, only the line saying it was rejected and by which test.
 
-**The treatment threshold** is the pest process's own: tier 1, or tier 4 plus an uncontradicted tier 2. Say whether it is met, with the tier.
+**The treatment threshold** is the pest process's own, and the report's `threshold` line says whether it is met. Carry it with the tier. A report without that line, or one that says `met` for a candidate that is not `identified`, counts as not met.
 
 ### 2. Read the record, only for the keys named
 
@@ -55,7 +55,7 @@ Exactly four, in this order. Each step names its stage, what it rests on and its
 1. **Confirmation and monitoring.** The observation that would raise the evidence tier, usually the one the pest report named: an inspection of the named plant part, a sticky trap, the person checking the leaf undersides with a hand lens. A monitoring method is general knowledge of the taxon, **labelled "not recorded"** (tier 5, level 8): the pest record carries no monitoring field. Recording what was found is an inspection a later apply step would write.
 2. **Environmental correction.** Rule 5 of `decision-policy`: correct an environmental cause before treating the plant. For a **disease**, cite its `environmental_triggers` verbatim (tier 2, level 4) against the plant's situation and the health hand-off's `environment` and `water` candidates. For a **pest**, any humidity or temperature correction is general knowledge, **labelled "not recorded"**: the pest record has no humidity ecology. Settle every possible cause, one by one:
    - **The causes to settle** are the `environment` and the `water` candidate of the health hand-off. For a disease whose record names at least one `environmental_triggers` entry, they are instead each of those entries, plus either candidate that is `supported` or `suspicion`. An empty, `null` or absent trigger list names none, so the two candidates count.
-   - **Ruled out**: the candidate is `contradicted`, or the plant's situation for the trigger is known and does not fit.
+   - **Ruled out**: the candidate is `contradicted`, or the plant's situation for the trigger is known and does not fit. The weather is the plant's situation only for a plant the caller places outdoors.
    - **Needs a correction**: the candidate is `supported` or `suspicion`, or the trigger fits the plant's situation.
    - **Not assessed**: everything else, such as no hand-off, a candidate `not assessable`, or a trigger whose counterpart at the plant is unknown. Name what would assess it.
 
@@ -67,7 +67,7 @@ Exactly four, in this order. Each step names its stage, what it rests on and its
 
    `not assessed` and `outstanding` each block every stage-4 measure (step 4). A step the caller reports as done does not lift `not assessed`: nothing says it was the right correction.
 3. **Cultural and mechanical controls.** Removing affected parts, isolating the plant, hosing off, barriers, traps, sanitation: general knowledge, labelled "not recorded", unless a recorded treatment's `treatment_type` plainly places it here. A step the caller does not report as done or unavailable is **proposed**. It blocks nothing: a stage-4 measure stays recommendable, and its status names the proposed steps it comes after. Only a step this plan recommends for the plant as it stands now belongs in that list: never a supporting one, one that is excluded or not recommendable, or one for the next planting (crop rotation). In an **open** setting, the conservation and encouragement of natural enemies belongs here.
-4. **Targeted treatment.** Only when the threshold of step 1 is met. Below it, stop after stage 3 and say that a treatment is not justified, naming the monitoring method of stage 1 as what would change that. At the threshold, order the measures **mechanical, then biological, then chemical**: substances typed `mechanical` or `cultural` first, then beneficial releases (where the setting rule of step 4 is met) and biological treatments, chemical ones last, and say why the earlier stages are not enough before opening with a chemical. Check each beneficial against `preys_on`, as the pest process requires; one that does not list the candidate is a finding, not a measure (step 4 says when it does).
+4. **Targeted treatment.** Only when the threshold of step 1 is met. Below it, stop after stage 3 and say that a treatment is not justified, naming the monitoring method of stage 1 as what would change that. At the threshold, order the measures **mechanical, then biological, then chemical**: substances typed `mechanical` or `cultural` first, then beneficial releases (where the setting rule of step 4 is met) and biological treatments, chemical ones last, and say why the earlier stages are not enough before opening with a chemical. Check each beneficial against `preys_on`, as the pest process requires; one that does not list the candidate is a finding, not a measure (step 4 says where the rule is).
 
 A `treatment_type` whose stage is not plain from its value is reported as **"stage not determinable from the record"**, with the value as read: the value set is not recorded. Never guess its stage.
 
@@ -81,7 +81,7 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 **A treatment** carries all three parts, in this shape:
 
-- **Prerequisites**: (a) the identification meets the threshold, with the tier named; (b) stage 2 is done, unavailable or not needed, with the reason. **A stage 2 that was not assessed blocks the treatment**, which is then "not recommendable: environmental side not assessed", naming what would assess it (the health assessment's hand-off, or the plant's situation for a disease's `environmental_triggers`). **An outstanding correction blocks it too**: "not recommendable: environmental correction outstanding", naming the correction and that the caller's report of it as done lifts the block. Steps of stage 3 that are only proposed do not block: the status is then "recommendable, only after" them; (c) the harvest situation: `allows_harvest` as read, or `missing` when it is `null` or absent, and the time to harvest, computed only from the caller's planned harvest date minus the assessment date, or from the growth-stage harvest hand-off (`days_to_maturity` minus the days since `planted_on`), each stated with its source. The `days_to_maturity` fallback assumes one harvest at maturity: name as uncertainty that it ignores an early or continuous harvest (baby leaf, herbs, cut-and-come-again), and that the caller's harvest date is the better source. Never from the harvest-readiness read, whose fields are not recorded. Without an assessment date there is no time to harvest. (d) The product label and the local plant-protection rules: always listed as "outside the record — confirm before applying". It is shown for the person to check and never decides whether the measure is recommendable; (a) to (c), and for a release the setting rule below, decide that.
+- **Prerequisites**: (a) the identification meets the threshold, with the tier named; (b) stage 2 is done, unavailable or not needed, with the reason. **A stage 2 that was not assessed blocks the treatment**, which is then "not recommendable: environmental side not assessed", naming what would assess it (the health assessment's hand-off, or the plant's situation for a disease's `environmental_triggers`). **An outstanding correction blocks it too**: "not recommendable: environmental correction outstanding", naming the correction and that the caller's report of it as done lifts the block. Steps of stage 3 that are only proposed do not block: the status is then "recommendable, only after" them; (c) the harvest situation: `allows_harvest` as read, or `missing` when it is `null` or absent, and the time to harvest, computed only from the caller's planned harvest date minus the assessment date, or from the growth-stage harvest hand-off (`days_to_maturity` minus the days since `planted_on`), each stated with its source. The `days_to_maturity` fallback assumes one harvest at maturity: name as uncertainty that it ignores an early or continuous harvest (baby leaf, herbs, cut-and-come-again), and that the caller's harvest date is the better source. Never from the harvest-readiness read, whose fields are not recorded. **The hand-off counts only when its assessment date came from the `caller`**: one fixed by the newest observation can be months old, and the time to harvest is then not established (assessment date not from the caller). Without an assessment date there is no time to harvest. (d) The product label and the local plant-protection rules: always listed as "outside the record — confirm before applying". It is shown for the person to check and never decides whether the measure is recommendable; (a) to (c), and for a release the setting rule below, decide that.
 - **Safety constraints**, quoted verbatim from the record and never scaled, converted or invented: `safety_interval_days`, `protective_equipment[]`, `dosage_per_liter`, `application_method`, `active_ingredient`. A field the record does not carry is `not recorded`.
 - **Exclusions**. Check the interval here again, with the time to harvest of (c), even when the pest report already did: that report knows only the caller's dates. The treatment's status in this plan replaces the pest report's verdict on that treatment (the candidate's status stays as reported); where they differ, say so and name the time to harvest that decided it.
   - `safety_interval_days` greater than the time to harvest: **excluded**, and saying so is the result for that treatment.
@@ -96,24 +96,14 @@ The list an entry comes from decides its block. An entry of `treatments[]` is a 
 
 **An entry of `treatments[]` with `application_method: release`** keeps the treatment block, and its block also names the setting. The setting rule below is one more prerequisite for it, with the same words when it is not met.
 
-**The setting rule** holds for a release from either list. An **enclosed** setting meets it. Otherwise only an entry that itself names one of these organisms, in its name or `scientific_name`, meets it:
-
-| The entry itself names | open setting | setting not known |
-|---|---|---|
-| *Trichogramma*, any species | met | met |
-| *Chrysoperla carnea* or *Adalia bipunctata* | met, as larvae only | met; outdoors as larvae only |
-| anything else, a family or group included (`Chrysopidae`, `Coccinellidae`, `Phytoseiidae`) | not met | not met |
-
-Not met gives "not recommendable: open setting", with conservation in stage 3 instead, or "not recommendable: setting not known". Give as reason that released enemies can disperse and that native species should be used outdoors, never that the release would not work there. Where the rule is met by this table, say that the exception settles the setting and not the effect, and for the two limited to larvae that the person should order larvae, not eggs or adults. Never add an organism to the table.
+**The setting rule and the prey match** for a release are in `.claude/skills/pest-pressure-assess/references/release-rules.md`. Read that file before judging any release, from either list, and apply both rules as written there. Not met gives "not recommendable: open setting", with conservation in stage 3 instead, or "not recommendable: setting not known".
 
 **A release** is recommendable when all four of its prerequisites hold:
 
 - (a) the identification meets the threshold, with the tier named;
 - (b) the earlier stages, exactly as for a treatment: a stage 2 that was not assessed or has an outstanding correction blocks it with the same words, and proposed steps of stage 3 make it "recommendable, only after" them;
-- (c) `preys_on` lists the candidate: at least one value matches, as defined below the list. With values of which none matches, it is a finding against the catalogue, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
-- (d) the setting rule above is met. An enclosed setting inferred from a site type or location that names an enclosure (greenhouse, tent, indoors) is enough, and is named as uncertainty. `frost_sensitivity` and `hardiness_zones` describe the species, not where the plant stands, so they never settle it.
-
-**A value matches** when it names the pest itself or a group the pest belongs to, as a slug, a scientific name, a common name, a genus or a family; one matching value is enough. The values are catalogue slugs (`spider_mite`, `aphid`), so never expect the scientific name there: `spider_mite` and `Tetranychidae` both match `Tetranychus urticae`. A value naming another species does not match, even one of the same group (`thrips_frankliniella` for `Echinothrips americanus`), nor does one narrower than the pest as recorded, nor one whose meaning is not plain.
+- (c) `preys_on` lists the candidate: at least one value matches by the rule of that file. With values of which none matches, it is a finding against the catalogue, not a measure: it gets no block, and one observation in the findings. A `preys_on` that is null, empty or absent gives "not recommendable: prey not recorded";
+- (d) the setting rule above is met. An inferred enclosed setting is named as uncertainty.
 
 When several fail, name each. **The interval check does not apply to a release**, and its block says so: the harvest situation, `allows_harvest` and the safety constraints decide nothing here, because a beneficial record has no such fields. Never list them as `not recorded` or as missing data. Name the release rate and the timing as not in the record, and never supply them. When `scientific_name` is a family or another group, say that the entry names no species to release, and name each entry of `treatments[]` that names a species of that group, if there is one; such an entry stays a treatment with its own block and status, which may differ because it names the species. Never present the first entry of `beneficials[]` as the specialist: the order rests on the number of `preys_on` values, then on the name. The supplier's instructions and the local rules are listed as "outside the record — confirm before releasing" and decide nothing.
 
@@ -134,7 +124,7 @@ When several fail, name each. **The interval check does not apply to a release**
 
 ### 6. Weigh it
 
-Apply `decision-policy` to every recommendation: evidence (level, source, retrieved-at, one entry each), confidence from the highest level that supports it, uncertainty (what would change it), missing data (each input it did not have, with the observation that would supply it). Read pest tiers as levels from the table "How the existing ladders relate": tier 1 is level 3, tier 2 is level 4, tier 4 has no level, tier 5 is level 8.
+Apply `decision-policy` to every recommendation: evidence (level, source, retrieved-at, one entry each), confidence from the highest level that supports it, uncertainty (what would change it), missing data (each input it did not have, with the observation that would supply it). Read pest tiers as levels from the table "How the existing ladders relate": tier 1 is level 3, tier 2 is level 4, tier 3 as that table splits it, tier 4 has no level, tier 5 is level 8.
 
 ### 7. Report
 
@@ -189,7 +179,7 @@ Give one finding per step. A recommendable release counts as a justified measure
 - Never recommend a stage-4 measure while stage 2 is not assessed or a needed correction is outstanding, and never take a correction as done unless the caller says so.
 - Never recommend a treatment whose interval exceeds, or cannot be checked against, the time to harvest, unless `allows_harvest` is false as read or a recorded 0 meets an `application_method` of `release` or `cultural`, never read a missing interval as zero, and never read a missing `allows_harvest` as false.
 - Never apply the interval check to a release, and never lift it for an entry of `treatments[]` because that entry is biological.
-- Never recommend a release from either list in an open or unknown setting, unless the entry itself names an organism of the setting table.
+- Never recommend a release from either list in an open or unknown setting, unless the entry itself names an organism of the table in the release rules file.
 - Never offer two measures sharing an `active_ingredient` as alternatives.
 - Never read the current date into the facts.
 - Call no Home Assistant tool.

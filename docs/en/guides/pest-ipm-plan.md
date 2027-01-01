@@ -17,7 +17,7 @@ The run **only reads**. It treats nothing, releases nothing and records nothing,
 
 ## Expect "treatment not justified"
 
-A treatment is reached only at the pest check's own threshold: a recorded inspection naming the organism, or a photo showing it together with catalogue data that do not contradict it. This recipe reads no photo, so here the threshold is met only by a recorded inspection; for photo evidence, run the [plant health assessment](plant-health-assessment.md) with `entry_key`. A described symptom alone does not reach it. **Below the threshold the plan stops after the cultural and mechanical stage** and names the monitoring method that would raise the evidence — a sticky trap, checking the leaf undersides yourself with a hand lens, an inspection of the affected part. That is the ordinary result, and the monitoring step is the useful part.
+A treatment is reached only at the pest check's own threshold: the newest recorded inspection naming the organism as present, or a photo showing the organism itself together with catalogue data that do not contradict it. Either has to be [recent enough](pest-pressure-check.md#how-it-decides), counted back from `as_of`. This recipe reads no photo, so here the threshold is met only by an inspection; for photo evidence, run the [plant health assessment](plant-health-assessment.md) with `entry_key`. A described symptom alone does not reach it. **Below the threshold the plan stops after the cultural and mechanical stage** and names the monitoring method that would raise the evidence — a sticky trap, checking the leaf undersides yourself with a hand lens, an inspection of the affected part. That is the ordinary result, and the monitoring step is the useful part.
 
 Monitoring methods, and a pest's preference for dry or humid air, are **not recorded** in the pest catalogue; the plan labels them as general knowledge. A disease is better served: its record names the environmental triggers, and the environmental correction quotes them. **An environmental side that was not assessed blocks every treatment and every beneficial release**: correct the environment before treating the plant. **So does a correction that is needed but not done**: report it in `steps_done` once you have carried it out, or say why it is not possible, and run the plan again. An environment that could only be assessed in part counts as not assessed. Cultural steps such as removing leaves block nothing; the plan then says which of them come first. This recipe runs no health assessment, so for a pest the environmental side is always not assessed here, and neither a pest treatment nor a release is ever recommendable from this recipe alone; the report says what would assess it.
 
@@ -47,7 +47,7 @@ goose run --recipe pest-ipm-plan \
 | `suspicion` | no | the plan works from the plant's recorded inspection history alone |
 | `placement` | no | enclosed or open is inferred from the plant's site or location, and when neither names an enclosure, most releases are not recommendable (see below); introducing beneficials and conserving them are different advice |
 | `harvest_date` | no | the time to harvest comes from the cultivar's days to maturity, or is not established |
-| `as_of` | no | no time to harvest can be computed |
+| `as_of` | no | no inspection counts as current and no time to harvest can be computed, so no treatment and no release is recommended |
 | `steps_done` | no | no step counts as done, and a needed environmental correction blocks every treatment and release |
 
 ## Safety interval and harvest date

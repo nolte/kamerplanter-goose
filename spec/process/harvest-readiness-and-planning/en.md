@@ -81,7 +81,7 @@ Readers: authors of garden skills and recipes in this repository, the author of 
 ### G. Plug-in shape
 
 - **MUST** return, besides the result or the plan, findings in the shape the care planning spec defines in its section C
-- **MUST** give `ready` and `approaching` resting on a level 1 to 3 indicator as recommendations, and every other result as an observation
+- **MUST** give `ready` and `approaching` resting on a level 1 to 3 indicator as recommendations, unless a treatment the caller supplied is not known to have passed its interval (gate `blocked until <date>`, `unknown` for a supplied treatment, or `not computed` with a treatment supplied), and every other result as an observation
 - **MUST** leave the consequence of a finding absent unless an input states one, and **MUST** name the mutation as `no tool measured`, since the catalog holds no harvest write tool
 
 ### H. Determinism
