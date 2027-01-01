@@ -42,9 +42,9 @@ goose run --recipe planting-calendar \
 
 | Window | Fed by | What it does not cover |
 |--------|--------|------------------------|
-| Sowing (direct) | the sowing months of the growing period; the garden's frost dates for a frost-sensitive crop | what `frost_sensitivity` values mean, and the frost-date format, are not recorded: the frost bound is applied only where both read unambiguously |
-| Indoor sowing | the weeks before the last frost the species records, and the last frost date | the frost-date format |
-| Transplanting | the last frost date, for a frost-sensitive crop | how long a seedling needs: no field says, so only the start is given |
+| Sowing (direct) | the sowing months of the growing period; for a frost-sensitive crop, the garden's Eisheilige date, or the last frost date when that is missing | which values `frost_sensitivity` can take beyond `hardy` and `sensitive`: the frost bound is applied only where the value is unambiguous |
+| Indoor sowing | the weeks before the last frost the species records, and the last frost date | — |
+| Transplanting | the Eisheilige date, or else the last frost date, for a frost-sensitive crop | how long a seedling needs: no field says, so only the start is given |
 | Harvest | the harvest months of the growing period | the months on the species record as a whole are the union across periods, so a period is chosen first |
 | Maturity | the cultivar's days to maturity | what it counts from, sowing or transplanting, is not recorded: it is shown as a value and no harvest date is computed from it |
 

@@ -44,7 +44,7 @@ Das Profil hat sieben Parameter. Jeder wird als `known` oder `unknown` gemeldet;
 | Licht und Exposition | **Keine Quelle gemessen.** Eine Suche in der Server-Spezifikation nach Licht, Sonne, Schatten und Exposition findet kein Feld | Alles; der Aufrufer kann es liefern |
 | Verfügbare Fläche und Gefäßvolumen | **Keine Quelle gemessen.** Kein Flächen- oder Volumenfeld ist genannt | Alles; der Aufrufer kann es liefern |
 | Boden und Substrat | `list_substrates`, mit `ph_base`, `ec_base_ms`, `buffer_capacity` und `cec_meq_per_100g` gemäß dem [Nährstoffprozess](../nutrient-imbalance-detection/de.md); der `substrate_key` einer Pflanze aus `list_plants` | Welches Substrat ein Beet oder Gefäß enthält: Nur eine Pflanze trägt den Schlüssel |
-| Klima und lokale Saison | `get_sowing_calendar` mit einer `query` lieferte Frostdaten, gemäß dem [Prozess zur Artdaten-Prüfung](../species-baseline-verification/de.md); `list_hardiness_zones` listet Zonen | In welcher Zone der Garten liegt: Kein Feld sagt es. Die darüber hinausgehenden Antwortfelder beider Werkzeuge sind nicht festgehalten |
+| Klima und lokale Saison | `get_sowing_calendar` mit einer `query` lieferte `last_frost_date`, `first_frost_date` und `eisheilige_date`, gemäß dem [Prozess zur Artdaten-Prüfung](../species-baseline-verification/de.md); `list_hardiness_zones` listet Zonen | In welcher Zone der Garten liegt: Kein Feld sagt es. Was `year` ändert und welche Antwortfelder `list_hardiness_zones` hat, ist nicht festgehalten |
 | Wasserverfügbarkeit | **Keine Quelle gemessen.** Kein Bewässerungs- oder Wasserfeld ist genannt | Alles; der Aufrufer kann es liefern |
 | Umweltbedingte Einschränkungen | **Keine Quelle gemessen** als Feld; vom Aufrufer als Freitext geliefert | Alles |
 | Vorhandene Beobachtungen und Messungen | Die Felder des Gartenkontexts für aktuelle Messungen und historische Beobachtungen, je Pflanze gesammelt | Nicht auf Gartenebene gesammelt |
@@ -53,7 +53,7 @@ Das Profil hat sieben Parameter. Jeder wird als `known` oder `unknown` gemeldet;
 - **MUSS [MUST]** Licht und Exposition, Fläche oder Gefäßvolumen, Wasserverfügbarkeit und umweltbedingte Einschränkungen vom Aufrufer annehmen und **MUSS [MUST]** deren Quelle als `caller` kennzeichnen, nicht als Werkzeug
 - **DARF NICHT [MUST NOT]** Licht, Fläche, Volumen oder Wasserverfügbarkeit aus dem Namen eines Standorts, dem Namen eines Orts oder dem Typ eines Standorts ableiten
 - **MUSS [MUST]** die Winterhärtezone des Gartens als unbekannt melden, es sei denn, der Aufrufer liefert sie, da kein Werkzeug genannt ist, das sagt, in welcher Zone der Garten liegt
-- **MUSS [MUST]** `get_sowing_calendar` nur mit einer einschränkenden `query` aufrufen, weil der Server einen uneingeschränkten Aufruf verweigert, und **MUSS [MUST]** eine Verweigerung oder ein leeres Ergebnis als Grund melden, warum ein Klimawert unbekannt ist
+- **MUSS [MUST]** `get_sowing_calendar` nur mit einer einschränkenden `query` aufrufen, weil der Server einen uneingeschränkten Aufruf verweigert, **MUSS [MUST]** nach einem Artnamen einschränken und den Namen zuerst lesen, wenn nur ein Schlüssel gegeben ist, **MUSS [MUST]** die geplante Saison als `year` übergeben, wenn der Aufrufer eine hat, und **MUSS [MUST]** eine Verweigerung oder ein leeres Ergebnis als Grund melden, warum ein Klimawert unbekannt ist
 - **SOLLTE [SHOULD]** für vorhandene Beobachtungen und Messungen auf den Gartenkontext verweisen und **DARF NICHT [MUST NOT]** sie wiederholen
 
 ### B. Der Kandidatenpool
@@ -68,7 +68,7 @@ Bedingungen gehören zu zwei Klassen, und ein Kandidat wird gegen jede Klasse ge
 
 | Bedingung | Klasse | Felder | Was sie nicht abdeckt |
 |-----------|--------|--------|-----------------------|
-| Frostempfindlichkeit gegen die Frostdaten des Gartens | Hart, wo beides bekannt ist | `frost_sensitivity` an der Art; Frostdaten aus `get_sowing_calendar` | Der Wertevorrat von `frost_sensitivity` ist nicht festgehalten, die Bedingung wird also nur gebildet, wo ein Wert eindeutig lesbar ist; sonst ist sie unentschieden |
+| Frostempfindlichkeit gegen die Frostdaten des Gartens | Hart, wo beides bekannt ist | `frost_sensitivity` an der Art; Frostdaten aus `get_sowing_calendar` | Der Wertevorrat von `frost_sensitivity` ist über `hardy` und `sensitive` hinaus nicht festgehalten, die Bedingung wird also nur gebildet, wo ein Wert eindeutig lesbar ist; sonst ist sie unentschieden |
 | Winterhärtezone gegen die Zone des Gartens | Hart, wo beides bekannt ist | `hardiness_zones[]` an der Art; die vom Aufrufer gelieferte Zone | Die Zone des Gartens hat keine Katalogquelle |
 | Saat- und Erntezeitpunkt gegen das Erntefenster der Anbauenden | Präferenz | `direct_sow_months[]`, `harvest_months[]`, `bloom_months[]`, `sowing_indoor_weeks_before_last_frost` und der passende Eintrag von `growing_periods[]` | Die Monate auf oberster Ebene sind die Vereinigung über die Perioden, daher muss zuerst eine Periode gewählt werden |
 | Tage bis zur Reife gegen die frostfreie Spanne | Präferenz | `days_to_maturity` der Sorte; Frostdaten | Ab wann `days_to_maturity` zählt, Aussaat oder Pflanzung, ist nicht festgehalten |
@@ -80,19 +80,21 @@ Bedingungen gehören zu zwei Klassen, und ein Kandidat wird gegen jede Klasse ge
 - **MUSS [MUST]** einen Kandidaten bei einer verfehlten harten Bedingung ablehnen, **MUSS [MUST]** diese Bedingung mit Quelle und Belegstufe auflisten und **DARF NICHT [MUST NOT]** sie gegen eine Präferenz abwägen
 - **DARF NICHT [MUST NOT]** einen Kandidaten wegen einer Präferenz ablehnen; eine Präferenz ordnet und wird als erfüllt, nicht erfüllt oder unbekannt gemeldet
 - **DARF NICHT [MUST NOT]** eine harte Bedingung aus einem Feld bilden, das nicht als vorhanden beobachtet wurde, und **MUSS [MUST]** eine Bedingung, deren Art- oder Standortseite fehlt, als unentschieden melden
+- **MUSS [MUST]** Frost an der Frostgrenze des Gartens vergleichen, seinem `eisheilige_date` oder ersatzweise seinem `last_frost_date`: Eine winterharte Kultur erfüllt die Bedingung; eine empfindliche erfüllt sie, wenn eine Wachstumsperiode einen Erntemonat hat, der nach der Grenze endet und, wo der erste Frost bekannt ist, vor ihm beginnt, und verfehlt sie, wenn keine einen hat
+- **MUSS [MUST]** die Winterhärtezone nur für eine Kultur vergleichen, die über den Winter stehen muss, und nur, wenn der Aufrufer eine Zone geliefert hat, **MUSS [MUST]** sie sonst mit dem Grund als `not checked` melden und **MUSS [MUST]** sie nur dann als verfehlt werten, wenn die Zone des Gartens kälter ist als jede für die Art gelistete; zeigt der Datensatz nicht, ob die Kultur über den Winter steht, **MUSS [MUST]** eine kältere Zone stattdessen `undetermined` ergeben; diese Vergleichsregeln sind eigene Regeln dieses Repositorys, ohne Quelle
 - **DARF NICHT [MUST NOT]** das Fehlen eines Nachbareintrags oder irgendeiner Liste als Beleg für Unverträglichkeit oder Verträglichkeit werten
 - **MUSS [MUST]** vor dem Vergleich des Zeitpunkts den zutreffenden Eintrag von `growing_periods[]` wählen und **MUSS [MUST]** sagen, welcher verwendet wurde
 
 ### D. Eignung und Urteil
 
-- **MUSS [MUST]** jeder Bedingung eines von `met`, `failed` oder `undetermined` geben; ein unbekannter Standortparameter oder ein fehlendes Artfeld macht die Bedingung zu `undetermined`, nie zu `met` und nie zu `failed`
-- **MUSS [MUST]** jedem Kandidaten genau ein Urteil geben: `rejected`, wenn mindestens eine harte Bedingung verfehlt wurde, `eligible`, wenn jede bildbare harte Bedingung erfüllt ist und keine unentschieden bleibt, und sonst `undetermined`
+- **MUSS [MUST]** jeder Bedingung eines von `met`, `failed` oder `undetermined` geben; ein unbekannter Standortparameter oder ein fehlendes Artfeld macht die Bedingung zu `undetermined`, nie zu `met` und nie zu `failed`; nur die Zone kann auch `not checked` sein (Abschnitt C)
+- **MUSS [MUST]** jedem Kandidaten genau ein Urteil geben: `rejected`, wenn mindestens eine harte Bedingung verfehlt wurde, `eligible`, wenn mindestens eine harte Bedingung erfüllt und keine verfehlt oder unentschieden ist, wobei eine nicht geprüfte Zone nichts sperrt, und sonst `undetermined`
 - **DARF NICHT [MUST NOT]** `eligible` für einen Kandidaten mit einer unentschiedenen harten Bedingung zurückgeben
 - **MUSS [MUST]** die Gründe für das Urteil in Worten zurückgeben, die Anbauende prüfen können, jeweils an ein Feld und seinen Wert gebunden
 
 ### E. Der Kandidatendatensatz
 
-- **MUSS [MUST]** je Kandidat zurückgeben: den Artschlüssel, den Sortenschlüssel oder keinen, das Urteil, die Gründe, die verfehlten harten Bedingungen mit Quelle und Belegstufe, die unentschiedenen Bedingungen mit dem, was fehlt, und jede Präferenz als erfüllt, nicht erfüllt oder unbekannt mit ihrer Quelle
+- **MUSS [MUST]** je Kandidat zurückgeben: den Artschlüssel, den Sortenschlüssel oder keinen, das Urteil, die Gründe, die verfehlten harten Bedingungen mit Quelle und Belegstufe, die unentschiedenen Bedingungen mit dem, was fehlt, die nicht geprüften Bedingungen mit dem Grund, und jede Präferenz als erfüllt, nicht erfüllt oder unbekannt mit ihrer Quelle
 - **MUSS [MUST]** den Wert der Sorte verwenden, wenn die Sorte das Attribut trägt, sonst den Wert der Art, und **MUSS [MUST]** je verwendetem Attribut festhalten, welcher von beiden es war
 - **MUSS [MUST]** eine Konfidenz, abgeleitet aus der höchsten Belegstufe, die das Urteil stützt, eine Unsicherheitsaussage und eine Liste fehlender Daten zurückgeben, gemäß den [Entscheidungsregeln für den Garten](../garden-decision-policy/de.md)
 - **DARF NICHT [MUST NOT]** eine Konfidenz für ein Urteil angeben, das auf einem vom Aufrufer gelieferten Standortfakt ruht, ohne das zu sagen
@@ -109,6 +111,7 @@ Das Ergebnis hat drei Blöcke: das Standortprofil (Abschnitt A, sieben Parameter
 - [ ] Ein Standortprofil listet alle sieben Parameter; jeder ist bekannt oder unbekannt, bei bekannten mit Wert, Quelle und Abrufzeitpunkt
 - [ ] Licht und Exposition, Fläche oder Volumen, Wasserverfügbarkeit und umweltbedingte Einschränkungen sind nur bekannt, wenn der Aufrufer sie geliefert hat, und sind mit `caller` gekennzeichnet
 - [ ] Die Winterhärtezone des Gartens ist unbekannt, es sei denn, der Aufrufer hat sie geliefert
+- [ ] Ein Kandidat wird nicht zurückgehalten, weil keine Winterhärtezone geliefert wurde, und der Bericht nennt die Prüfung als nicht erfolgt
 - [ ] Kein Kandidat wird wegen einer Präferenz abgelehnt, und kein Kandidat mit einer unentschiedenen harten Bedingung ist geeignet
 - [ ] Jeder abgelehnte Kandidat listet die verfehlte harte Bedingung mit Quelle und Belegstufe
 - [ ] Jeder Kandidatendatensatz nennt je verwendetem Attribut, ob Sorte oder Art es geliefert hat
@@ -134,6 +137,6 @@ Das Ergebnis hat drei Blöcke: das Standortprofil (Abschnitt A, sieben Parameter
 - **In welcher Zone der Garten liegt.** `list_hardiness_zones` listet Zonen, und kein festgehaltenes Feld sagt, welche zum Garten gehört. Bis ein Werkzeug oder Feld es sagt, kommt die Zone vom Aufrufer.
 - **Ob andere Arten Licht-, Schatten-, Staunässe- oder Boden-pH-Felder tragen.** Zwei Arten wurden am 2026-08-07 geprüft, und keine trug sie. Offen, weil 208 von 210 nicht gelesen wurden; tragen einige sie, werden Bedingungen für diese Arten bildbar, und die Tabelle in Abschnitt C ändert sich.
 - **Ab wann `days_to_maturity` zählt.** Aussaat und Pflanzung ergeben verschiedene Spannen gegen die Frostdaten. Offen, weil keine Spezifikation den Startpunkt festhält.
-- **Die Antwortfelder von `list_hardiness_zones` und `get_sowing_calendar`.** Festgehalten ist nur, dass die Antwort des Saatkalenders Frostdaten enthält. Die genauen Felder sind nicht gemessen, weil der Server beim Schreiben dieser Spezifikation nicht erreichbar war.
+- **Die Antwortfelder von `list_hardiness_zones` und was `year` in `get_sowing_calendar` ändert.** Die drei Frostdaten des Saatkalenders sind mit einer Ablesung festgehalten; ob sie sich je Jahr unterscheiden und welches Jahr der Server ohne den Parameter nimmt, ist nicht gemessen.
 - **Ob `list_species` für den Pool bis zum Ende gelesen werden sollte.** Es lässt sich mit `limit` und `offset` blättern, aber nicht nach Namen filtern. Ein Name, den der Aufrufer nennt, wird über alle Seiten gesucht; der Pool ohne Namen bleibt eine begrenzte Seite und eine Stichprobe, weil das Beurteilen der Kandidaten kostet und nicht das Auflisten.
 - **Wie Fruchtfolgebedingungen in die Kulturwahl eingespeist werden.** Die [Fruchtfolgeplanung](../crop-rotation-planning/de.md) beurteilt Familien je Beet und Saison nach der Auswahl und speist nichts in ein Urteil hier zurück, daher ist die Fruchtfolge in der Kulturwahl unbekannt, und `compatible_companions` wird nur als Präferenz gelesen. Ob ein Fruchtfolgeurteil die Kandidatenliste je einengen soll, ist offen.

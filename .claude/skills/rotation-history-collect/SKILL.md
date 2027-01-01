@@ -24,7 +24,7 @@ Split every list at its commas and every entry at its colons; never pass the joi
 
 Call `mcp__kamerplanter__list_plants` with `tenant`, `limit 200` and `include_archived: true`. Page with `offset` while the response reports `truncated: true`, and stop after 20 pages, reporting the read as `partial` with that reason. The cap is a guard, not a measured limit. Record the read as `complete`, `partial: <reason>` or `failed: <error verbatim>`.
 
-Record, per plant: `plant_key`, `species_key`, `cultivar_key` if the record carries one, `location_key`, `planted_on`, and whether it is archived as the record states it. Which field marks a plant archived is not recorded: report `archived: not recorded` when no field says so, and never infer it from `matched` against `total_in_tenant`.
+Record, per plant: `plant_key`, `species_key`, `cultivar_key` if the record carries one, `location_key`, `planted_on`, and whether it is archived as the record states it. Which field marks a plant archived is not recorded. When no field says so, read the list once more the same way with `include_archived: false`: a plant in that list has archived `no`, a plant missing from it `yes`. When either read is not `complete`, report `not recorded` for a plant the second list does not name. Never infer it from `matched` against `total_in_tenant`.
 
 Then sort each plant's location:
 
@@ -60,7 +60,7 @@ CROPS:
     family_key:            present <value> (<tool>, <retrieved>, level 4, cultivar|species) | absent: <reason>
     nutrient_demand_level: present <value> (...) | absent: <reason>
     green_manure_suitable: present <value> (...) | absent: <reason>
-HISTORY CROPS:
+HISTORY CROPS:            (every distinct crop of the bed history and of MAPPED HISTORY)
   <species_key/cultivar_key|none>: <same three fields>
 MAPPED HISTORY:
   <bed>: <plant_key> <species_key/cultivar_key|none> season <year|unknown> archived <yes|no|not recorded> (list_plants, <retrieved>, level 5)
@@ -76,6 +76,7 @@ A bed with no mapped plant is listed under `MAPPED HISTORY` as `<bed>: none mapp
 
 ## Hard rules
 
+- Never leave a crop named under `MAPPED HISTORY` out of `HISTORY CROPS`: the plan judges a repeat by its family, and a family that was read and not reported turns a conflict into `unknown`.
 - Never fill an absent family, demand class or green-manure field. Absent goes into the absent-fields line with its reason.
 - Never read `compatible_companions[]` as a rotation relation.
 - Never attach a catalog plant to a bed except on exact `location_key` equality.

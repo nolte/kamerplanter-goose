@@ -45,7 +45,8 @@ parameters:
       bed:season:species_key or bed:season:species_key:cultivar_key, or
       bed:season:none for a season with no crop. The primary source of history;
       a bed you give history for is taken as complete for the seasons you did not
-      name.
+      name, except where the catalog shows a plant still standing. none for a
+      planned season says the bed is free.
 
   - key: rotation_years
     input_type: string

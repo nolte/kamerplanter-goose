@@ -1,6 +1,6 @@
 ---
 name: crop-selection
-description: "Judges candidate species and cultivars against a site profile and the grower's goals: each candidate gets a verdict (eligible, rejected or undetermined), its reasons, the hard constraints it failed with source and evidence level, and its preferences met, unmet or unknown. Use when a recipe or skill must say what could be grown on a site, why a crop was ruled out, or what is not known well enough to decide. Hard constraints reject and are never traded off; preferences only rank; an unknown site parameter or an absent species field leaves a constraint undetermined, never met and never failed."
+description: "Judges candidate species and cultivars against a site profile and the grower's goals: each candidate gets a verdict (eligible, rejected or undetermined), its reasons, the hard constraints it failed with source and evidence level, and its preferences met, unmet or unknown. Use when a recipe or skill must say what could be grown on a site, why a crop was ruled out, or what is not known well enough to decide. Hard constraints reject and are never traded off; preferences only rank; an unknown site parameter or an absent species field leaves a constraint undetermined, never met and never failed; the zone check is reported as not checked without a zone or for a crop sown and harvested within one year."
 ---
 
 # Select crops for a site
@@ -34,14 +34,24 @@ Call `mcp__kamerplanter__get_species_info` with the `species_key`, and `include_
 
 ### 4. Judge the hard constraints
 
-A hard constraint is formed only where the field was observed present and both sides are known. Otherwise it is `undetermined`.
+A hard constraint is formed only where the field was observed present and both sides are known. Otherwise it is `undetermined`, with one exception: the zone check can be `not checked` (below).
 
 | Constraint | Species side | Site side |
 |------------|--------------|-----------|
 | Frost sensitivity against the garden's frost dates | `frost_sensitivity` | the frost dates in the site profile |
 | Hardiness zone against the garden's zone | `hardiness_zones[]` | the garden's zone, only if the caller supplied it |
 
-The value set of `frost_sensitivity` is not recorded: form the constraint only where a value reads unambiguously, otherwise `undetermined`. No constraint is formed from light, shade, waterlogging or soil pH: `shade_tolerance`, `waterlogging_tolerance` and `soil_ph_preference` were measured absent on the two species probed, and substrate properties have no species-side requirement to meet. List those as not formed, not as met.
+**Frost.** The values seen so far are `hardy` and `sensitive`; the full set is not recorded, so any other value counts only where it reads unambiguously as one of the two. Otherwise `undetermined`. The **frost bound** is the profile's `eisheilige_date`, or its `last_frost_date` when the first is missing.
+
+- `hardy`: `met`.
+- `sensitive`: `met` when at least one growing period has a harvest month that ends after the frost bound and, where `first_frost_date` is known, begins before it. With no `first_frost_date`, judge by the frost bound alone and name "end of the season not checked" as uncertainty. `failed` when no growing period has such a month. `undetermined` when the frost bound or the harvest months are missing; for a plant not grown for harvest, use its bloom months instead and say so.
+
+**Hardiness zone.** It asks whether the plant survives a winter outdoors.
+
+- `not checked`, when the caller gave no zone, or when in every growing period every harvest month comes after the first sowing month, so that sowing and harvest lie within one calendar year. The first sowing month is the first of `direct_sow_months[]`; where those are missing, it is the month that lies `sowing_indoor_weeks_before_last_frost` weeks before `last_frost_date`. Name which of the two reasons holds. For the second write "sowing and harvest months lie within one year; the life cycle was not read", and add that a plant meant to stay over winter needs the check.
+- `met` when the garden's zone is not colder than the coldest zone listed; a zone without a letter covers both halves. `failed` when it is colder than every zone listed. Where no first sowing month can be read, or a harvest month equals it, nothing says whether the crop stands over winter: a colder zone is then `undetermined` instead of `failed`, missing "whether the crop overwinters". `undetermined` also when `hardiness_zones[]` is absent, when the caller's zone is not a listed zone, or when the missing letter decides.
+
+These comparison rules are this repository's own; no source was consulted for them. No constraint is formed from light, shade, waterlogging or soil pH: `shade_tolerance`, `waterlogging_tolerance` and `soil_ph_preference` were measured absent on the two species probed, and substrate properties have no species-side requirement to meet. List those as not formed, not as met.
 
 ### 5. Judge the preferences
 
@@ -54,10 +64,10 @@ A preference ranks; it never rejects. Report each as `met`, `unmet` or `unknown`
 
 ### 6. Decide the verdict
 
-Per constraint: `met`, `failed` or `undetermined`. Per candidate:
+Per constraint: `met`, `failed` or `undetermined`, for the zone also `not checked`. Per candidate:
 
 - `rejected` when at least one hard constraint failed. List it with its values, source tool, retrieval time and evidence level.
-- `eligible` when every hard constraint that could be formed is met and none is undetermined.
+- `eligible` when at least one hard constraint is met and none is failed or undetermined. A zone that was `not checked` does not block it; report it as missing data.
 - `undetermined` otherwise, including when no hard constraint could be formed at all.
 
 Never return `eligible` with an undetermined hard constraint. Apply `decision-policy` to the verdict: evidence with levels, a confidence derived from the highest level that supports it, what would change it, and the inputs that were missing. A verdict resting on a caller-supplied site fact says so.
@@ -76,6 +86,7 @@ CANDIDATE
   reasons:                     <one line each: field, value; met hard constraints are named here>
   failed_hard_constraints:     <constraint — values; tool; retrieved; evidence level>  (rejected)
   undetermined_constraints:    <constraint — what is missing>
+  constraints_not_checked:     hardiness zone — <no zone given | grown within one year> | none
   constraints_not_formed:      light, shade, waterlogging, soil pH
   preferences:                 <preference>: met | unmet | unknown — <why>; <tool>
   attribute_origins:           <attribute>: cultivar | species

@@ -42,9 +42,9 @@ goose run --recipe planting-calendar \
 
 | Fenster | Gespeist von | Was es nicht abdeckt |
 |---------|--------------|----------------------|
-| Aussaat (direkt) | den Saatmonaten der Wachstumsperiode; den Frostdaten des Gartens bei einer frostempfindlichen Kultur | was die Werte von `frost_sensitivity` bedeuten und das Format der Frostdaten sind nicht festgehalten: Die Frostgrenze wird nur angewendet, wo beides eindeutig lesbar ist |
-| Vorkultur | den Wochen vor dem letzten Frost, die die Art festhält, und dem Datum des letzten Frosts | das Format der Frostdaten |
-| Umpflanzen | dem Datum des letzten Frosts, bei einer frostempfindlichen Kultur | wie lange ein Sämling braucht: kein Feld sagt es, daher wird nur der Beginn angegeben |
+| Aussaat (direkt) | den Saatmonaten der Wachstumsperiode; bei einer frostempfindlichen Kultur dem Eisheiligen-Termin des Gartens oder, wenn er fehlt, dem Datum des letzten Frosts | welche Werte `frost_sensitivity` über `hardy` und `sensitive` hinaus haben kann: Die Frostgrenze wird nur angewendet, wo der Wert eindeutig ist |
+| Vorkultur | den Wochen vor dem letzten Frost, die die Art festhält, und dem Datum des letzten Frosts | — |
+| Umpflanzen | dem Eisheiligen-Termin oder ersatzweise dem Datum des letzten Frosts, bei einer frostempfindlichen Kultur | wie lange ein Sämling braucht: kein Feld sagt es, daher wird nur der Beginn angegeben |
 | Ernte | den Erntemonaten der Wachstumsperiode | die Monate im Artdatensatz insgesamt sind die Vereinigung über die Perioden, daher wird zuerst eine Periode gewählt |
 | Reife | den Tagen bis zur Reife der Sorte | ab wann sie zählen, Aussaat oder Umpflanzen, ist nicht festgehalten: Sie werden als Wert gezeigt, und daraus wird kein Erntedatum berechnet |
 

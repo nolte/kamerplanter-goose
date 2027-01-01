@@ -39,7 +39,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 | Eingabe | Quelle | Nicht belegt |
 |---------|--------|--------------|
 | Kandidatendatensätze | [Kulturwahl](../site-analysis-and-crop-selection/de.md), Abschnitte E und F | — |
-| Standortprofil, einschließlich der Frostdaten des Gartens | [Standortanalyse](../site-analysis-and-crop-selection/de.md), Abschnitt A | Das Format der Frostdaten: Festgehalten ist nur, dass `get_sowing_calendar` mit einer `query` sie lieferte |
+| Standortprofil, einschließlich der Frostdaten des Gartens | [Standortanalyse](../site-analysis-and-crop-selection/de.md), Abschnitt A | Ob sich die Frostdaten je Jahr unterscheiden; festgehalten sind je ein `last_frost_date` und `eisheilige_date` als ISO-Datum und ein `first_frost_date` von `null` |
 | Die bestehenden Pflanzdurchläufe des Gartens | `list_planting_runs` | Wie ein zurückgegebener Durchlauf aufgebaut ist; es nimmt `status`, `offset` und `limit` |
 | Beete und Gefäße | Nur der Aufrufer: Einträge `name:area_or_volume`, durch Kommas getrennt | Keine Quelle im gemessenen Katalog |
 | Ziel-Erntefenster | Nur der Aufrufer, in den Worten des Aufrufers | Keine Quelle |
@@ -57,12 +57,13 @@ Ein Fenster ist ein Anfang und ein Ende für einen Schritt einer Anbauweise eine
 
 | Fenster | Anbauweise | Felder, die es speisen | Was sie nicht abdecken |
 |---------|------------|------------------------|------------------------|
-| Aussaat | Direktsaat | `direct_sow_months[]` der gewählten Wachstumsperiode; die Frostdaten des Gartens bei einer frostempfindlichen Kultur | Was die Werte von `frost_sensitivity` bedeuten und das Format der Frostdaten sind nicht festgehalten, die Frostgrenze wird also nur angewendet, wo beides eindeutig lesbar ist |
-| Vorkultur | Vorkultur, dann Umpflanzen | `sowing_indoor_weeks_before_last_frost`; das Datum des letzten Frosts im Garten | Das Format der Frostdaten |
-| Umpflanzen | Vorkultur, dann Umpflanzen | Die Frostdaten des Gartens bei einer frostempfindlichen Kultur | Dasselbe, und wie lange ein Sämling vor dem Umpflanzen braucht: kein Feld sagt es |
+| Aussaat | Direktsaat | `direct_sow_months[]` der gewählten Wachstumsperiode; die Frostgrenze des Gartens bei einer frostempfindlichen Kultur | Der vollständige Wertevorrat von `frost_sensitivity`, die Grenze wird also nur angewendet, wo der Wert eindeutig lesbar ist |
+| Vorkultur | Vorkultur, dann Umpflanzen | `sowing_indoor_weeks_before_last_frost`; das `last_frost_date` des Gartens | — |
+| Umpflanzen | Vorkultur, dann Umpflanzen | Die Frostgrenze des Gartens bei einer frostempfindlichen Kultur | Dasselbe, und wie lange ein Sämling vor dem Umpflanzen braucht: kein Feld sagt es |
 | Ernte | Beide | `harvest_months[]` der gewählten Wachstumsperiode | Die Monate auf oberster Ebene sind die Vereinigung über die Perioden, daher muss zuerst eine Periode gewählt werden |
 | Ernte, aus der Reife | Beide | `days_to_maturity` der Sorte | Ab wann es zählt, Aussaat oder Umpflanzen, ist nicht festgehalten |
 
+- **MUSS [MUST]** als Frostgrenze einer frostempfindlichen Kultur das `eisheilige_date` des Gartens nehmen, oder sein `last_frost_date`, wenn jenes fehlt, und **MUSS [MUST]** sagen, welches; die Wochen einer Vorkultur zählen vom `last_frost_date` zurück
 - **MUSS [MUST]** eine angewendete Frostgrenze als Teil des Aussaatfensters angeben, als `from <MM-DD>` hinter den Monaten und ohne Jahr, und **MUSS [MUST]** die Monate weglassen, die vor ihr enden, damit ein Schritt, der aus dem Fenster Saattermine macht, nicht vor der Grenze beginnen kann
 - **MUSS [MUST]** den zutreffenden Eintrag von `growing_periods[]` wählen, **MUSS [MUST]** sagen, welchen, und **DARF NICHT [MUST NOT]** die Monate auf oberster Ebene verwenden, wenn Perioden existieren
 - **MUSS [MUST]** ein Fenster nur aus Feldern berechnen, deren Bedeutung festgehalten ist, und **MUSS [MUST]** ein Fenster, dessen Feld fehlt, nicht lesbar ist oder in der Bedeutung nicht festgehalten ist, als `unknown` mit der fehlenden Eingabe melden
@@ -145,9 +146,9 @@ Das Plandokument hat vier Blöcke, in dieser Reihenfolge und unter diesen Namen:
 
 ## Offene Fragen
 
-- **Das Format der Frostdaten des Saatkalenders.** Festgehalten ist nur, dass Frostdaten zurückkommen, und eine Anleitung in diesem Repository spricht vom letzten Frost, den Eisheiligen und dem ersten Frost als Ankern. Ob es einzelne Daten, Spannen oder Wochennummern sind, ist nicht festgehalten. Bis dahin wird ein davon begrenztes Fenster nur berechnet, wo die Antwort eindeutig lesbar ist.
+- **Ob sich die Frostdaten des Saatkalenders je Jahr unterscheiden.** Einmal gemessen, waren `last_frost_date` und `eisheilige_date` ISO-Daten und `first_frost_date` war `null`. Zu welchem Jahr sie ohne das Argument `year` gehören und ob ein anderes Jahr sie ändert, ist nicht gemessen.
 - **Ab wann `days_to_maturity` zählt.** Aussaat und Umpflanzen ergeben verschiedene Erntedaten. Offen, weil keine Spezifikation den Ausgangspunkt festhält; bis dahin stammt die Ernte aus `harvest_months[]`.
-- **Der Wertevorrat von `frost_sensitivity`.** Das Feld ist als vorhanden festgehalten, seine Werte nicht. Eine Frostgrenze für ein Fenster muss wissen, welche Werte „empfindlich“ bedeuten.
+- **Der Wertevorrat von `frost_sensitivity`.** Gesehen wurden `hardy` und `sensitive`; weitere Werte sind nicht festgehalten. Eine Frostgrenze für ein Fenster muss wissen, welche Werte „empfindlich“ bedeuten.
 - **Wie eine Wachstumsperiode bestimmt wird.** Die Einträge von `growing_periods[]` tragen festgehaltenermaßen eigene Monate; ob sie einen Namen oder Schlüssel tragen, ist nicht festgehalten. Diese Spezifikation bestimmt eine Periode über ihre Monate, damit eine Durchlaufkennung nicht von der Position abhängt, was eine Entscheidung ohne diese Tatsache ist.
 - **Der Aufbau eines Durchlaufs aus `list_planting_runs`.** Es lässt sich blättern und nach `status` filtern, aber wie ein zurückgegebener Durchlauf aufgebaut ist, ist nicht festgehalten; der Plan listet bestehende Durchläufe nur als Kontext auf.
 - **Wie sich `garden-plan-apply` an einem echten Garten verhält.** `create_planting_run` gibt es seit der Messung vom 2026-12-22, nach seinem Schema. Das Rezept ist nicht gelaufen: Ob ein Durchlauf ohne Startdatum und ohne Ort angenommen wird, was das Ergebnis zurückgibt und wie `list_planting_runs` einen angelegten Durchlauf zeigt, ist nicht gemessen, wie die Server-Spezifikation auflistet. Der erste Lauf, gelesen an seinem Probelauf-Schritt, klärt es.

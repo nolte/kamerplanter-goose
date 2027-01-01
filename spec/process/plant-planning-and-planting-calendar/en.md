@@ -39,7 +39,7 @@ Readers: authors of garden skills and recipes in this repository, the authors of
 | Input | Source | Not established |
 |-------|--------|-----------------|
 | Candidate records | [crop selection](../site-analysis-and-crop-selection/en.md), sections E and F | — |
-| Site profile, including the garden's frost dates | [site analysis](../site-analysis-and-crop-selection/en.md), section A | The format of the frost dates: only that `get_sowing_calendar` with a `query` returned them is recorded |
+| Site profile, including the garden's frost dates | [site analysis](../site-analysis-and-crop-selection/en.md), section A | Whether the frost dates differ by year; recorded are one `last_frost_date` and `eisheilige_date` as ISO dates and a `first_frost_date` of `null` |
 | The garden's existing planting runs | `list_planting_runs` | How a run it returns is shaped; it takes `status`, `offset` and `limit` |
 | Beds and containers | The caller only: entries `name:area_or_volume` separated by commas | No source in the measured catalog |
 | Target harvest window | The caller only, in the caller's words | No source |
@@ -57,12 +57,13 @@ A window is a start and an end for one step of one planting method of one growin
 
 | Window | Method | Fields that feed it | What they do not cover |
 |--------|--------|---------------------|------------------------|
-| Sowing | Direct sowing | `direct_sow_months[]` of the chosen growing period; the garden's frost dates for a frost-sensitive crop | What `frost_sensitivity` values mean and the frost-date format are unrecorded, so the frost bound is applied only where both read unambiguously |
-| Indoor sowing | Indoor sowing, then transplanting | `sowing_indoor_weeks_before_last_frost`; the garden's last frost date | The frost-date format |
-| Transplanting | Indoor sowing, then transplanting | The garden's frost dates for a frost-sensitive crop | The same, and how long a seedling needs before transplanting: no field says |
+| Sowing | Direct sowing | `direct_sow_months[]` of the chosen growing period; the garden's frost bound for a frost-sensitive crop | The full value set of `frost_sensitivity`, so the bound is applied only where the value reads unambiguously |
+| Indoor sowing | Indoor sowing, then transplanting | `sowing_indoor_weeks_before_last_frost`; the garden's `last_frost_date` | — |
+| Transplanting | Indoor sowing, then transplanting | The garden's frost bound for a frost-sensitive crop | The same, and how long a seedling needs before transplanting: no field says |
 | Harvest | Both | `harvest_months[]` of the chosen growing period | The top-level months are the union across periods, so a period must be chosen first |
 | Harvest, from maturity | Both | The cultivar's `days_to_maturity` | What it counts from, sowing or transplanting, is not recorded |
 
+- **MUST** take as the frost bound of a frost-sensitive crop the garden's `eisheilige_date`, or its `last_frost_date` when that is missing, and **MUST** say which; the weeks of an indoor sowing count back from `last_frost_date`
 - **MUST** state an applied frost bound as part of the sowing window, as `from <MM-DD>` after the months, without a year, and **MUST** leave out the months that end before it, so that a step which turns the window into sowing dates cannot start before the bound
 - **MUST** choose the entry of `growing_periods[]` that applies, **MUST** say which, and **MUST NOT** use the top-level months when periods exist
 - **MUST** compute a window only from fields whose meaning is recorded, and **MUST** report a window whose field is absent, unreadable or unrecorded in meaning as `unknown` with the missing input
@@ -145,9 +146,9 @@ The plan document has four blocks, in this order and under these names: `PLAN HE
 
 ## Open Questions
 
-- **The format of the sowing calendar's frost dates.** Only that frost dates come back is recorded, and a guide in this repository speaks of the last frost, the Eisheilige and the first frost as anchors. Whether they are single dates, ranges or week numbers is not recorded. Until it is, a window bounded by them is computed only where the response reads unambiguously.
+- **Whether the sowing calendar's frost dates differ by year.** Measured once, `last_frost_date` and `eisheilige_date` were ISO dates and `first_frost_date` was `null`. Which year they belong to without a `year` argument, and whether another year changes them, is not measured.
 - **What `days_to_maturity` counts from.** Sowing and transplanting give different harvest dates. Open because no spec records the starting point; until it does, harvest comes from `harvest_months[]`.
-- **The value set of `frost_sensitivity`.** The field is recorded as present, its values are not. A frost bound on a window needs to know which values mean "tender".
+- **The value set of `frost_sensitivity`.** `hardy` and `sensitive` were seen; other values are not recorded. A frost bound on a window needs to know which values mean "tender".
 - **How a growing period is identified.** The entries of `growing_periods[]` are recorded as carrying their own months; whether they carry a name or a key is not. This spec identifies a period by its months so that a run identifier does not depend on position, which is a choice made without that fact.
 - **The shape of a run from `list_planting_runs`.** It can be paged and filtered by `status`, but how a run it returns is shaped is not recorded; the plan lists existing runs as context only.
 - **How `garden-plan-apply` behaves against a live garden.** `create_planting_run` exists since the 2026-12-22 measurement, by its schema. The recipe has not been run: whether a run without a start date and without a location is accepted, what the result returns, and how `list_planting_runs` shows a created run are unmeasured, as the server spec lists. The first run, read at its dry-run step, settles them.

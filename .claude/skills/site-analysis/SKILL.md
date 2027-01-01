@@ -13,7 +13,8 @@ The garden's own fields come from `garden-context`; the context of one plant is 
 
 - **The garden context block** returned by `garden-context`, with the tenant already resolved. Without it, stop and say `garden-context` must run first; this skill does not re-collect the garden.
 - **Site facts from the caller**, each optional: light and exposure, available area or container volume, water availability, environmental constraints, the garden's hardiness zone. They are taken verbatim and marked source `caller`.
-- **A species name** to narrow the sowing calendar with (step 3), taken from the caller's candidates or from the garden's own plants.
+- **A species** to narrow the sowing calendar with (step 3), taken from the caller's candidates or from the garden's own plants: a name, or a `species_key`.
+- **A year**, optional: the season the caller plans. Without it, the calendar answers for a year of its own choice.
 
 ## Procedure
 
@@ -27,7 +28,7 @@ Light and exposure, area or container volume, water availability and environment
 
 ### 3. Climate and season
 
-Call `mcp__kamerplanter__get_sowing_calendar` with `tenant` and a `query` naming the species from the input. Without a `query` the server refuses the call, so with no species to narrow it by, climate is unknown with that as the reason. Record the frost dates exactly as the response gives them and rename nothing. The response also carries per-species bars; read the frost dates only. That frost dates are the garden's and not the species' is the documented reading of this tool, not a measurement made here.
+Call `mcp__kamerplanter__get_sowing_calendar` with `tenant`, a `query` naming the species from the input, and `year` when one was given. `query` is measured with a name only: for a `species_key`, first call `mcp__kamerplanter__get_species_info` with that key and `tenant`, and use the `scientific_name` it returns. If the first species gives no name or no result, try up to two more candidates. Without a `query` the server refuses the call, so with no species to narrow it by, climate is unknown with that as the reason. Record `last_frost_date`, `first_frost_date` and `eisheilige_date` exactly as the response gives them under `frost`, `null` included, and rename nothing. Name the year they belong to; when it is not the year asked for, say so. The response also carries per-species bars; read the frost dates only. That frost dates are the garden's and not the species' is the documented reading of this tool, not a measurement made here.
 
 Call `mcp__kamerplanter__list_hardiness_zones` once. It lists zones; it does not say which one the garden is in. The garden's zone is the caller's value when given, and unknown otherwise. When the caller gave a zone that is not among the zones listed, report that mismatch and treat the zone as unknown (kind `error`: not a listed zone), showing the caller's text in the reason. A zone that cannot be validated is not used to reject a crop.
 
@@ -69,7 +70,7 @@ The unknown line is its own line at the end, separate from the data. An unknown 
 ## Gotchas
 
 - `mcp__kamerplanter__get_sowing_calendar` answered `validation.error` to an unnarrowed call, naming the species count and a `limit` ceiling of 25 (`spec/mcp/kamerplanter-mcp-server/en.md`). With a `query` it returned frost dates and per-species bars (`spec/process/species-baseline-verification/en.md`, measured 2026-08-07).
-- The response fields of `mcp__kamerplanter__list_hardiness_zones` and the exact fields of the sowing calendar are not recorded in the specs. Report what comes back under its own names.
+- The response fields of `mcp__kamerplanter__list_hardiness_zones` are not recorded in the specs. Report what comes back under its own names. Whether `year` changes the frost dates, and which year the server takes without it, is not measured.
 - This skill itself was not run against a live instance; tool names come from the specs named above.
 
 ## Source
