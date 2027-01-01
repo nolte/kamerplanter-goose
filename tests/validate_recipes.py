@@ -38,6 +38,14 @@ SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
 # descriptions, and which ones did not follow their length (#89).
 SKILL_DESCRIPTION_LIMIT = 1024
 
+# After a context compaction Claude Code keeps the first 5,000 tokens of each
+# loaded skill and 25,000 tokens of all of them together
+# (https://code.claude.com/docs/en/skills). Counted here as four bytes a token,
+# which is an estimate: no tokenizer is part of this repository.
+SKILL_BYTES_LIMIT = 5_000 * 4
+LOADED_SKILLS_BYTES_LIMIT = 25_000 * 4
+RELOAD_SENTENCE = "If the text of a loaded skill is no longer in your context"
+
 TOOLS_SNAPSHOT = REPO_ROOT / "tests" / "kamerplanter-tools-list.json"
 
 # The two inputSchema keys that mark a Kamerplanter MCP tool as state-changing.
@@ -924,6 +932,83 @@ def skills_loaded_before_policy(prompt: str, skills: dict[str, str]) -> list[str
             r"\b(?:[Aa]pply|per|of|in)\s+`?decision-policy\b`?(?!'s)", skill_instruction_text(skills[name])
         )
     )
+
+
+def missing_reload_sentence(prompt: str, sizes: dict[str, int]) -> int:
+    """Bytes of the skills a prompt loads, when they exceed what survives a
+    compaction and the prompt does not say to load a lost skill again; else 0."""
+    loaded = set(re.findall(r"\bthe\s+skill\s+`([\w-]+)`", prompt))
+    total = sum(sizes.get(name, 0) for name in loaded)
+    if total <= LOADED_SKILLS_BYTES_LIMIT or RELOAD_SENTENCE in " ".join(prompt.split()):
+        return 0
+    return total
+
+
+def skill_reference_problems(text: str, references: dict[str, str]) -> list[str]:
+    """Problems between a SKILL.md and its own `references/` files.
+
+    `references` maps a file name to its text. A named file has to exist, a
+    file has to be named, and a file names no state-changing tool: the guards on
+    SKILL.md do not read it, so a call placed there would pass unseen.
+    """
+    problems = [
+        f"`references/{name}` is never named in SKILL.md, so no run reads it."
+        for name in sorted(references)
+        if not re.search(rf"references/{re.escape(name)}\b", text)
+    ]
+    for name, body in sorted(references.items()):
+        tools = sorted(
+            tool
+            for tool in {*STATE_CHANGING_TOOLS, *HA_UNCLASSIFIED_INTENTS}
+            if tool_pattern(tool).search(body)
+        )
+        if tools:
+            problems.append(
+                f"`references/{name}` names forbidden tools ({', '.join(tools)}). "
+                "Name them in SKILL.md, where the policy checks read them."
+            )
+    return problems
+
+
+def check_skill_sizes(findings: Findings) -> None:
+    if not SKILLS_DIR.is_dir():
+        return
+    sizes = {}
+    for path in sorted(SKILLS_DIR.glob("*/SKILL.md")):
+        where = f".claude/skills/{path.parent.name}"
+        text = path.read_text(encoding="utf-8")
+        sizes[path.parent.name] = size = len(text.encode("utf-8"))
+        if size > SKILL_BYTES_LIMIT:
+            findings.error(
+                where,
+                f"SKILL.md has {size} bytes, more than {SKILL_BYTES_LIMIT} (about "
+                "5,000 tokens). A context compaction keeps only that much of a "
+                "skill. Move detail into `references/`.",
+            )
+        references = {
+            file.name: file.read_text(encoding="utf-8")
+            for file in (path.parent / "references").glob("*.md")
+        }
+        for problem in skill_reference_problems(text, references):
+            findings.error(where, problem)
+        for body in (text, *references.values()):
+            for target in re.findall(r"`((?:\.claude/skills/|references/)[\w./-]+\.md)`", body):
+                base = path.parent if target.startswith("references/") else REPO_ROOT
+                if not (base / target).is_file():
+                    findings.error(where, f"names `{target}`, which does not exist.")
+    for path in sorted(RECIPES_DIR.glob("*.yaml")):
+        try:
+            recipe = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            continue  # check_recipe already reports it
+        prompt = recipe.get("prompt") if isinstance(recipe, dict) else None
+        if isinstance(prompt, str) and (total := missing_reload_sentence(prompt, sizes)):
+            findings.error(
+                f"recipes/{path.name}",
+                f"loads {total} bytes of skills, more than the "
+                f"{LOADED_SKILLS_BYTES_LIMIT} a context compaction keeps, and does "
+                f'not say "{RELOAD_SENTENCE}, …".',
+            )
 
 
 def check_policy_load_order(findings: Findings) -> None:
@@ -2908,6 +2993,27 @@ POLICY_ORDER_CASES = [
 ]
 
 
+RELOAD_CASES = [
+    ("small set", "Load the skill `a`.", 0),
+    ("large set", "Load the skill `a`. Load the skill `b`.", 110_000),
+    ("same skill twice", "Load the skill `b`. Load the skill `b` again.", 0),
+    (
+        "large set with the sentence, wrapped",
+        "Load the skill `a`. Load the skill `b`. If the text of a loaded\n"
+        "skill is no longer in your context, load it again.",
+        0,
+    ),
+]
+
+REFERENCE_CASES = [
+    ("named and clean", "Read `references/x.md`.", {"x.md": "Read the plant."}, 0),
+    ("never named", "Read the plant.", {"x.md": "Read the plant."}, 1),
+    ("a longer name does not count", "Read `references/ax.md`.", {"x.md": "Read."}, 1),
+    ("names an intent", "Read `references/x.md`.", {"x.md": "Call `TimeTillErnte`."}, 1),
+    ("names a write", "Read `references/x.md`.", {"x.md": "Call `create_plant`."}, 1),
+]
+
+
 def recipe_case_findings(
     prompt_body: str, instructions_body: str, filename: str = "selftest-check.yaml"
 ) -> list[str]:
@@ -3067,6 +3173,21 @@ def run_self_test() -> int:
         return 1
     print(f"OK — {len(POLICY_ORDER_CASES)} policy order cases hold.")
 
+    for name, prompt_body, expected in RELOAD_CASES:
+        actual = missing_reload_sentence(prompt_body, {"a": 20_000, "b": 90_000})
+        if actual != expected:
+            failures += 1
+            print(f"  FAIL {name}\n       expected {expected}, got {actual}")
+    for name, text, references, expected in REFERENCE_CASES:
+        actual = skill_reference_problems(text, references)
+        if len(actual) != expected:
+            failures += 1
+            print(f"  FAIL {name}\n       expected {expected}, got {actual}")
+    if failures:
+        print(f"\n{failures} skill size or reference case(s) failed.")
+        return 1
+    print(f"OK — {len(RELOAD_CASES) + len(REFERENCE_CASES)} skill size and reference cases hold.")
+
     for name, prompt_body, instructions_body, required, forbidden, *filename in RECIPE_CASES:
         reported = "\n".join(
             recipe_case_findings(prompt_body, instructions_body, *filename)
@@ -3107,6 +3228,7 @@ def main() -> int:
     check_skills(findings)
     check_permitting_skill_loads(findings)
     check_policy_load_order(findings)
+    check_skill_sizes(findings)
     check_agents(findings)
     run_goose_validate(findings)
 
