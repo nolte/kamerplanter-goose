@@ -72,8 +72,8 @@ prompt: |
   A finding that names only a preference is not a finding.
 
   Step 5 — Write the report.
-  To `.audits/grower-persona-review/`, named for the target and the persona, in
-  the section order the skill specifies. The open-research-points section is
+  To `.audits/grower-persona-review/`, named for the target and the persona as
+  the skill says, in the section order the skill specifies. The open-research-points section is
   mandatory and may be empty; it may never be absent.
 
   Hard constraints for this entire run:

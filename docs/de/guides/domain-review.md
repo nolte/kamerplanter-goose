@@ -57,7 +57,7 @@ Jede Perspektive ordnet ihre Befunde nach Konsequenz ein, mit denselben fünf R�
 | **Solved well** | Benannt, damit es niemand später entfernt |
 | **Wish** | Wäre hilfreich; sein Fehlen ist kein Mangel |
 
-Der geschriebene Bericht landet unter `.audits/grower-persona-review/<target>-<persona>.md`. Sein Abschnitt **open research points** ist verpflichtend und darf leer sein, aber nie fehlen: Jede Tatsachenaussage über eine Pflanze braucht drei unabhängige Quellen, und eine ohne diese Quellen landet dort statt in den Befunden. Die Reaktion der Persona selbst braucht keine Quelle — „ich wüsste nicht, was dieses Wort bedeutet“ *ist* der Beleg.
+Der geschriebene Bericht landet unter `.audits/grower-persona-review/<target>-<persona>.md`; `<target>` ist der Pfad ohne Dateiendung und führenden Punkt, wobei jedes `/` durch `-` ersetzt wird, zum Beispiel `recipes-pest-pressure-check`. Sein Abschnitt **open research points** ist verpflichtend und darf leer sein, aber nie fehlen: Jede Tatsachenaussage über eine Pflanze braucht drei unabhängige Quellen, und eine ohne diese Quellen landet dort statt in den Befunden. Nur eine Warnung, dass eine Pflanze giftig ist, kommt mit einer verlässlichen Quelle aus. Die Reaktion der Persona selbst braucht keine Quelle — „ich wüsste nicht, was dieses Wort bedeutet“ *ist* der Beleg.
 
 Der Lauf selbst druckt eine kurze Feldtabelle (Persona, Ziel, ob der Skill geladen wurde, der Berichtspfad, Zahl der Blocker, Zahl der offenen Rechercheposten), den schwerwiegendsten Blocker in einem Satz und eine Schlusszeile:
 

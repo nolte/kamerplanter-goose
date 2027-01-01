@@ -14,7 +14,7 @@ Specifications for this repository. The canonical language is `en`; `de.md` is a
 | process | [crop-rotation-planning](process/crop-rotation-planning/en.md) | Crop Rotation Planning | [Fruchtfolgeplanung](process/crop-rotation-planning/de.md) | draft | local | 2027-01-01 |
 | process | [garden-and-season-review](process/garden-and-season-review/en.md) | Garden and Season Review | [Garten- und Saisonrückschau](process/garden-and-season-review/de.md) | draft | local | 2027-01-01 |
 | process | [garden-decision-policy](process/garden-decision-policy/en.md) | Garden Decision Policy | [Entscheidungsregeln für den Garten](process/garden-decision-policy/de.md) | draft | local | 2027-01-01 |
-| process | [grower-persona-review](process/grower-persona-review/en.md) | Grower Persona Review | [Persona-Review aus Anbausicht](process/grower-persona-review/de.md) | draft | local | 2026-08-09 |
+| process | [grower-persona-review](process/grower-persona-review/en.md) | Grower Persona Review | [Persona-Review aus Anbausicht](process/grower-persona-review/de.md) | draft | local | 2027-01-01 |
 | process | [growth-stage-and-weather-impact](process/growth-stage-and-weather-impact/en.md) | Growth Stage and Weather Impact | [Wachstumsstadium und Wetterwirkung](process/growth-stage-and-weather-impact/de.md) | draft | local | 2027-01-01 |
 | process | [harvest-readiness-and-planning](process/harvest-readiness-and-planning/en.md) | Harvest Readiness and Planning | [Erntereife und Ernteplanung](process/harvest-readiness-and-planning/de.md) | draft | local | 2027-01-01 |
 | process | [nutrient-imbalance-detection](process/nutrient-imbalance-detection/en.md) | Nutrient Imbalance Detection | [Erkennung von Nährstoff-Ungleichgewichten](process/nutrient-imbalance-detection/de.md) | draft | local | 2027-01-01 |
@@ -26,6 +26,6 @@ Specifications for this repository. The canonical language is `en`; `de.md` is a
 | process | [site-analysis-and-crop-selection](process/site-analysis-and-crop-selection/en.md) | Site Analysis and Crop Selection | [Standortanalyse und Kulturwahl](process/site-analysis-and-crop-selection/de.md) | draft | local | 2027-01-01 |
 | process | [species-baseline-verification](process/species-baseline-verification/en.md) | Species Baseline Verification | [Überprüfung der Speziesbaseline](process/species-baseline-verification/de.md) | draft | local | 2027-01-01 |
 | process | [watering-and-fertilization-decisions](process/watering-and-fertilization-decisions/en.md) | Watering and Fertilisation Decisions | [Entscheidungen zu Bewässerung und Düngung](process/watering-and-fertilization-decisions/de.md) | draft | local | 2027-01-01 |
-| process | [woody-plant-care-assessment](process/woody-plant-care-assessment/en.md) | Woody-Plant Care Assessment | [Beurteilung der Gehölzpflege](process/woody-plant-care-assessment/de.md) | draft | local | 2026-12-31 |
+| process | [woody-plant-care-assessment](process/woody-plant-care-assessment/en.md) | Woody-Plant Care Assessment | [Beurteilung der Gehölzpflege](process/woody-plant-care-assessment/de.md) | draft | local | 2027-01-01 |
 
 <!-- Regenerate with the `spec` skill (operation 4). Do not edit by hand. -->

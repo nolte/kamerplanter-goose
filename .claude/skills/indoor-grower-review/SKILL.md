@@ -71,11 +71,13 @@ For each thing the target does offer, ask what it is worth in grams or quality. 
 
 ### 6. Write the report
 
-To `.audits/grower-persona-review/<target>-indoor-grower.md`. Never into `spec/`, `recipes/`, or `.claude/`.
+To `.audits/grower-persona-review/<target>-indoor-grower.md`. Never into `spec/`, `recipes/`, or `.claude/`. `<target>` is the target's path from the repository root without its extension, a leading dot dropped and every `/` written as `-`: `recipes/pest-pressure-check.yaml` gives `recipes-pest-pressure-check`. For captured output, use the recipe name, `-output-` and the run's `run_id` or date. If the file exists already, add `-2`, `-3` and so on, and never overwrite a report.
 
 Sections, in order: overall assessment; findings under the five ranks; the cycle coverage matrix; the yield-relevance ranking; **open research points**; the closing table; the final line.
 
-The open-research-points section is mandatory and may be empty. Any factual claim you make about a plant, a value, or a yield needs three independent citable sources — your practical experience is not a source. Put unsupported claims here:
+The closing table has the columns Field and Value and four rows: Persona, Target, Blockers (the count) and Open research points (the count).
+
+The open-research-points section is mandatory and may be empty. Any factual claim you make about a plant, a value, or a yield needs three independent citable sources (a toxicity warning is the exception, see Hard rules) — your practical experience is not a source. Put unsupported claims here:
 
 ```
 ## Open research points — verification pending
@@ -97,7 +99,7 @@ REVIEW: fail — <the single biggest gap>
 
 ## Hard rules
 
-- **Never** offer your own experience as a source for a factual claim; three independent citable sources or an open research point.
+- **Never** offer your own experience as a source for a factual claim; three independent citable sources or an open research point. A warning that a plant is toxic needs only one source that `plant-toxicity-assess` ranks as reliable (a poison centre, a veterinary faculty, BfR, ASPCA; never RHS alone); a statement that it is harmless needs three.
 - **Never** omit the open-research-points section, even when empty.
 - **Never** report a bare preference; name the consequence in yield, quality, or time.
 - **Never** write outside `.audits/`.

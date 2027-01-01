@@ -85,7 +85,7 @@ A source that does not mention a point says nothing about it. Silence is neither
 
 **Split first.** Where a cited source names the condition that explains a difference, make one part per value of that condition and judge each on its own. Cite the source of the condition. For a long list of cultivars, judge whether the answer depends on the cultivar, then only the cultivars the question names. A condition that no source names is your guess: keep one part. A reason can be such a condition: "do not prune in winter, or you lose the flowers" speaks about the goal flowers, and not about the health of the plant. A ban without a reason holds for every goal.
 
-**Then give each part a level**, as `species-baseline-verify` defines them:
+**Then give each part a level.** The four names are those of `species-baseline-verify`. This skill asks more for `established`, a main source and no contradiction, because its result is advice for a cut that cannot be undone. Use the table here, not the one there:
 
 | Confidence | Basis | Result |
 |------------|-------|--------|

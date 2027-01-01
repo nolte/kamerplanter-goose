@@ -57,7 +57,7 @@ Each lens ranks every finding by consequence, using the same five ranks, and nam
 | **Solved well** | Named so nobody removes it later |
 | **Wish** | Would help; its absence is not a defect |
 
-The written report lands at `.audits/grower-persona-review/<target>-<persona>.md`. Its **open research points** section is mandatory and may be empty, but may never be absent: any factual claim about a plant needs three independent sources, and one that does not have them goes there instead of into the findings. A persona's own reaction needs no sources — "I would not know what that word means" *is* the evidence.
+The written report lands at `.audits/grower-persona-review/<target>-<persona>.md`, where `<target>` is the path without its extension and leading dot, with `-` for every `/`, for example `recipes-pest-pressure-check`. Its **open research points** section is mandatory and may be empty, but may never be absent: any factual claim about a plant needs three independent sources, and one that does not have them goes there instead of into the findings. Only a warning that a plant is toxic needs just one reliable source. A persona's own reaction needs no sources — "I would not know what that word means" *is* the evidence.
 
 The run itself prints a short field table (persona, target, whether the skill loaded, the report path, blocker count, open-research-point count), the single most severe blocker in one sentence, and one closing line:
 

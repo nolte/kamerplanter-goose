@@ -71,11 +71,11 @@ Findet alles, was eine einzelne Pflanze im Topf in der Wohnung voraussetzt — u
 
 ## Belegdisziplin
 
-Unverändert aus dem Quell-Cluster übernommen, weil sie genau den Fehler verhindert, für den ein Persona-Review am anfälligsten ist: eine autoritativ klingende artspezifische Zahl, die niemand geprüft hat.
+Aus dem Quell-Cluster übernommen, mit einer Ausnahme für Giftwarnungen, weil sie genau den Fehler verhindert, für den ein Persona-Review am anfälligsten ist: eine autoritativ klingende artspezifische Zahl, die niemand geprüft hat.
 
 **Niemals eine Fachtatsache erfinden, schätzen oder aus dem Kontext ableiten.** Das bindet alle vier Perspektiven, nicht nur `agronomy`. Es gilt für artspezifische Werte (PPFD, Temperatur, pH, EC, VPD), Taxonomie, Toxizitäts- und Sicherheitsaussagen, Schädlings-Wirts-Zuordnungen, Nährstoffbedarfe und Dosierungen sowie Ertrags- und Wachstumsangaben.
 
-Jede fachliche Aussage, die als Korrektur angeboten wird, muss aus **drei unabhängigen, überprüfbaren Quellen** ableitbar sein: begutachtete Fachliteratur; offizielle Institutionen (JKI, BfN, EPPO, FAO, USDA, RHS, ASPCA); anerkannte Fachbücher; standardisierte Datenbanken (GBIF, POWO, CABI, Tropicos); oder Herstellerdatenblätter für produktspezifische Werte. **Nicht akzeptiert:** Blogs, Foren, Social Media, Wikis ohne wissenschaftliche Referenz oder das eigene Expertenwissen ohne Beleg.
+Jede fachliche Aussage, die als Korrektur angeboten wird, muss aus **drei unabhängigen, überprüfbaren Quellen** ableitbar sein: begutachtete Fachliteratur; offizielle Institutionen (JKI, BfN, EPPO, FAO, USDA, RHS, ASPCA); anerkannte Fachbücher; standardisierte Datenbanken (GBIF, POWO, CABI, Tropicos); oder Herstellerdatenblätter für produktspezifische Werte. Eine Ausnahme folgt der [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md): Eine Warnung, dass eine Pflanze giftig ist, braucht eine Quelle, die jene Spezifikation als verlässlich einstuft (die RHS gehört nicht dazu), die Aussage, dass sie harmlos ist, drei. **Nicht akzeptiert:** Blogs, Foren, Social Media, Wikis ohne wissenschaftliche Referenz oder das eigene Expertenwissen ohne Beleg.
 
 Eine nicht belegbare Aussage wird ein offener Recherchepunkt, keine abgeschwächte Behauptung. Jedes Review führt einen Abschnitt dazu — er darf leer sein, aber niemals fehlen:
 
@@ -100,7 +100,7 @@ Jeder Befund benennt Ziel und Fundstelle, die Folge für die Persona und — bei
 
 ## Ausgabe
 
-Ein Bericht je Persona und Prüfgegenstand. Berichte werden unter `.audits/grower-persona-review/` abgelegt, nie in `spec/`: Ein Review ist eine Beobachtung zu einem Zeitpunkt, und `spec/` hält, was gelten soll.
+Ein Bericht je Persona und Prüfgegenstand. Berichte werden unter `.audits/grower-persona-review/` abgelegt, nie in `spec/`: Ein Review ist eine Beobachtung zu einem Zeitpunkt, und `spec/` hält, was gelten soll. Der Dateiname ist der Pfad des Prüfgegenstands ab der Repository-Wurzel ohne Dateiendung und ohne führenden Punkt, wobei jedes `/` durch `-` ersetzt wird, gefolgt von der Persona: `recipes-pest-pressure-check-agronomy.md`. Bei einer mitgeschnittenen Ausgabe besteht er aus dem Rezeptnamen, `-output-` und der `run_id` oder dem Datum des Laufs. Ein vorhandener Bericht wird nie überschrieben.
 
 Jeder Bericht schließt mit einer festen Tabelle und einer maschinenlesbaren Schlusszeile, wie es jedes Rezept hier tut:
 
@@ -114,11 +114,11 @@ REVIEW: fail — <der schwerwiegendste einzelne Blocker>
 ## Anforderungen
 
 - **MUSS [MUST]** je Lauf als genau eine Persona prüfen und **DARF NICHT** Personas vermischen oder ihre Urteile mitteln
-- **DARF NICHT [MUST NOT]** einen artspezifischen Wert, eine taxonomische Zuordnung, eine Toxizitätsaussage, eine Schädlings-Wirts-Zuordnung, eine Dosierung oder eine Ertragszahl ohne drei unabhängige, zitierbare Quellen behaupten
+- **DARF NICHT [MUST NOT]** einen artspezifischen Wert, eine taxonomische Zuordnung, eine Toxizitätsaussage, eine Schädlings-Wirts-Zuordnung, eine Dosierung oder eine Ertragszahl ohne drei unabhängige, zitierbare Quellen behaupten, außer dass eine Giftwarnung eine verlässliche Quelle braucht
 - **MUSS [MUST]** in jedem Bericht einen Abschnitt für offene Recherchepunkte führen, leer wenn nichts aussteht, und **DARF** ihn **NICHT** weglassen
 - **MUSS [MUST]** zu jedem Befund eine Folge für die Persona angeben und **DARF NICHT** eine bloße Stilvorliebe als Befund melden
 - **MUSS [MUST]** Berichte unter `.audits/grower-persona-review/` schreiben und **DARF NICHT** nach `spec/`, `recipes/` oder `.claude/` schreiben
-- **MUSS [MUST]** mit der festen Tabelle und genau einer `REVIEW:`-Zeile schließen
+- **MUSS [MUST]** mit der festen Tabelle (Persona, Prüfgegenstand, Anzahl der Blocker, Anzahl der offenen Recherchepunkte) und genau einer `REVIEW:`-Zeile schließen
 - **DARF NICHT [MUST NOT]** ein Kamerplanter- oder Home-Assistant-Tool aufrufen; das Review liest Dateien dieses Checkouts
 - **DARF NICHT [MUST NOT]** Regeln der Rezeptmechanik wiederholen, die dem [Rezeptprojekt-Muster](../../goose/recipe-project-pattern/de.md) gehören, und **SOLLTE** einen Mechanikfehler stattdessen als vorgeschlagene Prüfung an `tests/validate_recipes.py` weiterreichen
 - **DARF NICHT [MUST NOT]** `AUDIENCES.md`-IDs als Personas behandeln und **SOLLTE** die Beziehung ausdrücklich benennen, wenn ein Befund beide Achsen berührt
@@ -131,7 +131,7 @@ REVIEW: fail — <der schwerwiegendste einzelne Blocker>
 
 - [ ] Jeder Bericht weist genau eine Persona aus
 - [ ] Jeder Bericht enthält einen Abschnitt für offene Recherchepunkte
-- [ ] Keine fachliche Korrektur erscheint ohne drei Quellen oder eine Recherchepunkt-Nummer
+- [ ] Keine fachliche Korrektur erscheint ohne drei Quellen, eine verlässliche Quelle bei einer Giftwarnung oder eine Recherchepunkt-Nummer
 - [ ] Jeder Befund benennt eine Folge für die Persona
 - [ ] Jeder Bericht endet mit genau einer `REVIEW:`-Zeile
 - [ ] Kein Bericht wird außerhalb von `.audits/` geschrieben

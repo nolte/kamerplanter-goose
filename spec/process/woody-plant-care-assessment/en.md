@@ -53,7 +53,7 @@ A condition that no source names is a guess, and the parts it would create stay 
 
 ### Confidence and result
 
-The levels are those of [species baseline verification](../species-baseline-verification/en.md):
+The level names are those of [species baseline verification](../species-baseline-verification/en.md). `established` asks for more here, a main source and no contradiction, because the result is advice for a cut that cannot be undone:
 
 | Confidence | Basis | Result |
 |------------|-------|--------|
