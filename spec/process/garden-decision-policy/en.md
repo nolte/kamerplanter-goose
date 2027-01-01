@@ -109,11 +109,11 @@ The ladders in [the nutrient process](../nutrient-imbalance-detection/en.md) and
 | Existing tier | Nutrient process | Pest process | Hierarchy level |
 |---------------|------------------|--------------|-----------------|
 | Measured value from a diary entry | Tier 1 | — | 1, or 2 when no longer current |
-| Recorded inspection naming the organism | — | Tier 1 | 3 |
+| Newest recorded inspection naming the organism, when it speaks for today | — | Tier 1 | 3 |
 | Plan target against reconstructed supply | Tier 2 | — | The level of its weakest input (section A): at most 4, the plan target's level |
 | Catalogue fields | — | Tier 2 | 4 |
 | Care-log pattern | Tier 3 | — | 3 |
-| Situation fit: category, phase, season, care history, enclosure | — | Tier 3 | 4 and 5, with care history at 3 |
+| Situation fit: category, phase, season, care history, enclosure | — | Tier 3 | 4 and 5, with care history at 3; an inspection or photo that no longer speaks for today at most 4 |
 | Visible symptoms read from an image | Tier 4 | Tier 4 | No level: a reading (section A); level 3 once confirmed |
 | Species demand level and phase expectation | Tier 5 | — | 4 |
 | General knowledge of the taxon, labelled as not from the record | — | Tier 5 | 8 |

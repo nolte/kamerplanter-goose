@@ -72,13 +72,28 @@ Jede Aussage wird danach eingestuft, worauf sie ruht. Eine niedrigere Stufe best
 
 | Stufe | Beleg | Gewicht |
 |-------|-------|---------|
-| 1 | Eine erfasste Inspektion, die den Organismus benennt, mit Druckniveau und Befunden | Belegt die Anwesenheit für sich allein |
+| 1 | Die neueste erfasste Inspektion, wenn sie den Organismus als vorhanden benennt und für heute spricht (siehe unten) | Belegt die Anwesenheit für sich allein |
 | 2 | Katalogfelder — `pest_type`, `lifecycle_days`, `optimal_temp_*`, `damage_symptoms` oder die `environmental_triggers` einer Krankheit | Bestätigt oder falsifiziert einen Kandidaten; belegt keine Anwesenheit |
-| 3 | Situationspassung — `plant_category` der Art, Phase, Jahreszeit, Pflegehistorie, Aufstellungsraum | Engt die Kandidatenmenge ein, wählt nie aus ihr aus |
+| 3 | Situationspassung — `plant_category` der Art, Phase, Jahreszeit, Pflegehistorie, Aufstellungsraum sowie eine Inspektion oder ein Foto, das nicht für heute spricht | Engt die Kandidatenmenge ein, wählt nie aus ihr aus |
 | 4 | Sichtbare Symptome auf einem Foto | Lokalisiert und staffelt; belegt Anwesenheit nur für einen als solchen sichtbaren Organismus, nie für einen aus dem Schaden erschlossenen |
 | 5 | Allgemeines Wissen über das Taxon außerhalb des Datensatzes — Wirtsspektrum, Feuchte-Ökologie, Nachweismethode, Gegenspieler jenseits von `beneficials[]` | Nur Denkhilfe. **Immer als nicht belegt gekennzeichnet** |
 
-**Eine Behandlung wird nur vorgeschlagen, wenn die Bestimmung auf Stufe 1 ruht oder auf Stufe 4 plus einer unwidersprochenen Stufe 2.** Darunter ist die Beobachtung das Ergebnis, die es auflösen würde — und das ist meist eine benannte Nachweismethode, kein weiteres Foto.
+**Wann eine Inspektion oder ein Foto für heute spricht.** Eine Schädlingspopulation verändert sich innerhalb einer Generation, ein alter Befund ist daher Vorgeschichte. Die neueste Inspektion ersetzt jede ältere: Benennt sie den Organismus nicht als vorhanden, belegt nichts Älteres seine Anwesenheit, weder eine Inspektion, die es tat, noch ein Foto von einem früheren Datum. Eine Inspektion oder ein Foto spricht für heute, wenn ihr eigenes Datum oder das Datum des Tagebucheintrags mit dem Foto höchstens um die `lifecycle_days` des Kandidaten, bei einer Krankheit um ihre `incubation_period_days`, vor dem Beurteilungsdatum des Aufrufers liegt und nicht danach. Fehlt ihr Datum, das Beurteilungsdatum oder dieses Feld, spricht sie nicht für heute, und der Bericht sagt, was fehlt. Die Grenze ist eine Regel dieses Repositorys, gewählt, weil der Datensatz den Wert trägt; eine Quelle wurde dafür nicht herangezogen.
+
+**Eine Behandlung wird nur vorgeschlagen, wenn die Bestimmung auf Stufe 1 ruht oder auf einem Foto der Stufe 4, das den Organismus selbst zeigt und nie nur seinen Schaden, plus einer unwidersprochenen Stufe 2, und wenn kein Falsifikationstest dem Kandidaten widerspricht.** Das ist die Behandlungsschwelle. Darunter ist die Beobachtung das Ergebnis, die es auflösen würde — und das ist meist eine benannte Nachweismethode, kein weiteres Foto.
+
+## Der Status eines Kandidaten
+
+Jeder geprüfte Kandidat trägt genau einen Status, seinen Katalogschlüssel und seine Stufe. Andere Prozesse lesen diese Werte, deshalb sind sie hier festgelegt und nirgends sonst:
+
+| Status | Wann |
+|--------|------|
+| `rejected` | ein Test schloss den Kandidaten aus, und keine Inspektion der Stufe 1 benennt ihn |
+| `identified` | die Behandlungsschwelle ist erreicht |
+| `not contradicted` | mindestens ein Test konnte laufen, keiner widerspricht dem Kandidaten, und die Schwelle ist nicht erreicht |
+| `undetermined` | jeder andere Fall: Kein Test konnte laufen und die Schwelle ist nicht erreicht, der Kandidat steht nicht im Katalog, oder eine Inspektion der Stufe 1 benennt ihn und ein Test widerspricht ihm |
+
+`identified` und eine erreichte Schwelle sind also dieselbe Aussage, und ein Lauf ohne Beurteilungsdatum erreicht keine von beiden.
 
 ## Die Falsifikationstests
 
@@ -164,6 +179,9 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - **MUSS [MUST]** jede Aussage zu Wirtsspektrum, Feuchte-Ökologie, Nachweismethode oder Gegenanzeige als nicht belegt kennzeichnen, da gemessen keines dieser Felder auf `get_pest` existiert
 - **DARF NICHT [MUST NOT]** eine Feuchtepräferenz eines Schädlings als belegt darstellen; für eine Krankheit **MUSS** es `environmental_triggers` zitieren, wo vorhanden
 - **MUSS [MUST]** in der Ausgabe *nicht widerlegt* von *bestimmt* unterscheiden und **MUSS** die nicht laufbaren Tests auflisten
+- **MUSS [MUST]** jedem Kandidaten genau einen Status der Tabelle „Der Status eines Kandidaten“ geben, mit seinem `pest_key` oder `disease_key`, in einem festen Berichtsblock, den andere Skills lesen
+- **MUSS [MUST]** nur die neueste Inspektion zählen, und eine Inspektion oder ein Foto nur, wenn es nach der Festlegung unter „Die Belegleiter“ für heute spricht, und **DARF NICHT [MUST NOT]** ohne ein Beurteilungsdatum des Aufrufers eine Behandlung empfehlen
+- **DARF NICHT [MUST NOT]** die Behandlungsschwelle auf einem Foto erreichen, das nur Schaden zeigt
 - **MUSS [MUST]** `safety_interval_days` gegen die Erntesituation prüfen, außer wenn `allows_harvest` falsch ist, und **MUSS** eine Behandlung ausschließen, deren Karenz die verbleibende Zeit überschreitet
 - **DARF NICHT [MUST NOT]** eine Behandlung empfehlen, wenn sich diese Prüfung nicht durchführen lässt, weil die Karenz oder die Zeit bis zur Ernte nicht bekannt ist, und **MUSS [MUST]** das als „interval cannot be checked“ ausweisen
 - **MUSS [MUST]** eine als 0 festgehaltene Karenz ohne Zeit bis zur Ernte bestehen lassen, wenn `application_method` `release` oder `cultural` ist, und **DARF NICHT [MUST NOT]** das auf eine andere oder fehlende Methode oder auf eine nicht festgehaltene Karenz ausdehnen
@@ -197,6 +215,8 @@ Das Verfahren schreibt nichts. Eine Inspektion oder einen Tagebucheintrag zu erf
 - [ ] Ein Katalogfehler wird als Befund gemeldet, nicht an Ort und Stelle korrigiert
 - [ ] Kein Rezept unter dieser Spezifikation ruft ein zustandsänderndes Tool auf
 - [ ] Die Ausgabe unterscheidet *nicht widerlegt* von *bestimmt*
+- [ ] Eine Inspektion, die nicht die neueste ist, zu alt ist oder sich nicht gegen ein Beurteilungsdatum datieren lässt, führt zu keiner Behandlung, und ein Foto, das nur Schaden zeigt, auch nicht
+- [ ] Jeder Kandidat im Bericht trägt einen der vier Statuswerte, seinen Schlüssel und seine Stufe
 
 ## Offene Fragen
 

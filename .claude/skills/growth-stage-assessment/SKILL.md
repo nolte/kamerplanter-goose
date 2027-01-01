@@ -104,6 +104,7 @@ GROWTH STAGE ASSESSMENT
   uncertainty:    <what would change the result>
   missing:        <each input it did not have, with the observation that would supply it>
 HAND-OFF: HARVEST PLANNING
+  assessed as of: <date> (caller | newest observation) | none
   recorded stage / estimated stage / result / direction
   days in phase: <n> of typical_duration_days <m> | not computed (<reason>)
   days since planted_on: <n> of days_to_maturity <m> (cultivar) | not computed (<reason>)

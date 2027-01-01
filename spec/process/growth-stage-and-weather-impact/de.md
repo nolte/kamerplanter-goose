@@ -81,8 +81,8 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 - **MUSS [MUST]** neben dem Ergebnis Befunde in der Form liefern, die die Spezifikation zur Pflegeplanung in ihrem Abschnitt C festlegt
 - **MUSS [MUST]** `recorded stage questionable` und eine Exposition, die an einer Schwelle der Stufe 4 gemessen ist, für eine Pflanze, die der Aufrufer draußen oder geschützt verortet, als Empfehlungen liefern und jedes andere Ergebnis als Beobachtung
 - **MUSS [MUST]** die Folge eines Befunds fehlen lassen, wenn keine Eingabe eine nennt
-- **MUSS [MUST]** einen Übergabeblock für die Ernteplanung liefern, der das erfasste und das geschätzte Stadium, das Ergebnis und seine Richtung, die Tage in der Phase gegen `typical_duration_days`, die Tage seit `planted_on` gegen das `days_to_maturity` der Sorte, die aufsummierten Wachstumsgradtage mit ihren Eingaben und die Photoperiode enthält, jedes mit Grund als fehlend, wo es fehlt
-- **MUSS [MUST]** einen Übergabeblock für die Pflanzengesundheit liefern, der die Expositionen und, getrennt davon, die Symptome mit einer etwaigen „consistent with“-Verknüpfung enthält
+- **MUSS [MUST]** einen Übergabeblock für die Ernteplanung liefern, der das Beurteilungsdatum mit seiner Herkunft (`caller` oder `newest observation`), das erfasste und das geschätzte Stadium, das Ergebnis und seine Richtung, die Tage in der Phase gegen `typical_duration_days`, die Tage seit `planted_on` gegen das `days_to_maturity` der Sorte, die aufsummierten Wachstumsgradtage mit ihren Eingaben und die Photoperiode enthält, jedes mit Grund als fehlend, wo es fehlt
+- **MUSS [MUST]** einen Übergabeblock für die Pflanzengesundheit liefern, der den Standort, wie der Aufrufer ihn angab, den Status jedes der sechs Faktoren, die Expositionen und, getrennt davon, die Symptome mit einer etwaigen „consistent with“-Verknüpfung enthält
 
 ### G. Determinismus
 

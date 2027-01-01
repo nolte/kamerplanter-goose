@@ -42,6 +42,15 @@ parameters:
       with the plant key each belongs to. A needed environmental correction
       blocks every treatment and release until it is reported here.
 
+  - key: as_of
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      The date to judge against (YYYY-MM-DD), usually today. Without it no
+      inspection counts as current and no time to harvest is computed, so no
+      treatment and no release is recommended.
+
 # No `extensions:` block on purpose — see extensions.yaml.
 
 instructions: |
@@ -68,6 +77,7 @@ prompt: |
   - plant keys to check: "{{ plants }}"
   - weather and forecast: "{{ weather }}"
   - steps done or not possible: "{{ steps_done }}"
+  - assessment date: "{{ as_of }}"
 
   Hard constraints for this entire run:
   - Call NO tool that changes state. This run reports; it applies nothing.
@@ -126,7 +136,8 @@ prompt: |
      keep its read report line.
   3. Load the skill `nutrient-imbalance-assess` and follow it against that
      context and those measurements. Keep its report as it returned it.
-  4. Load the skill `pest-pressure-assess` and follow it against that context.
+  4. Load the skill `pest-pressure-assess` and follow it against that context,
+     with the assessment date above if it is not empty.
      Keep its report as it returned it. Its candidate, tier and tests reach
      the care plan as an observation only; every measure for this plant comes
      from item 10, never from this report.
@@ -137,8 +148,8 @@ prompt: |
      those measurements and the nutrient report of item 3. Keep its decision and
      its finding as it returned them. It makes no tool call.
   7. Load the skill `growth-stage-assessment` and follow it with that context
-     and those measurements, and no caller facts. It makes its two phase reads
-     itself. Keep its assessment, its hand-off block and its finding as it
+     and those measurements, and no caller facts but the assessment date above
+     if it is not empty. It makes its two phase reads itself. Keep its assessment, its hand-off block and its finding as it
      returned them.
   8. Load the skill `weather-impact-analysis` and follow it with that context
      and the caller's weather above if it is not empty, with no Home
@@ -146,13 +157,14 @@ prompt: |
      conditional and is an observation, never a recommendation. Keep its
      factors, its hand-off block and its findings as it returned them.
   9. Load the skill `plant-health-assessment` and follow it with the blocks of
-     items 1 to 8 already collected for this plant, and no caller facts. It
-     makes no tool call; make no new call for it. Keep its differential, its
+     items 1 to 8 already collected for this plant, and no caller facts but the
+     assessment date above if it is not empty. It makes no tool call; make no new call for it. Keep its differential, its
      hand-off block for IPM planning and its finding, an observation, as it
      returned them.
   10. Load the skill `pest-ipm-planning` and follow it with the pest report of
      item 4, the context of item 1, the hand-off blocks of items 7 and 9, the
-     steps done above, and no planned harvest date and no setting. Hand over
+     steps done above, the assessment date above if it is not empty, and no
+     planned harvest date and no setting. Hand over
      the statements that name this plant or say they hold for all plants. A
      statement that names no plant counts when only one plant is checked;
      with several, hand it over marked as not assigned to a plant, so that

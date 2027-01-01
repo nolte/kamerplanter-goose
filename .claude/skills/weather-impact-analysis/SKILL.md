@@ -93,6 +93,8 @@ SYMPTOMS (NOT FROM WEATHER)
   <symptom, source, level> | none supplied
   link: <symptom> consistent with <exposure> | none
 HAND-OFF: PLANT HEALTH
+  placement: outdoors | sheltered | indoors (caller) | not stated
+  factors:   <each of the six: exposure | no exposure in the supplied data | no source>
   exposures: <factor and impact, one per exposure>
   symptoms:  <as above, kept separate>
 FINDING

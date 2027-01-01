@@ -33,6 +33,9 @@ goose run --recipe pest-pressure-check \
 | `plant_key` | yes | — |
 | `suspicion` | no | the run works from the plant's recorded inspection history alone |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
+| `as_of` | no | no inspection counts as current, so no treatment is recommended. Usually today's date |
+| `harvest_date` | no | the time to harvest is not known, so most treatments on a plant grown for harvest are not recommendable. Needs `as_of` |
+| `placement` | no | enclosed or open is inferred from the plant's site or location |
 
 `suspicion` takes either a symptom you observed or an organism you suspect. Describing what you saw is usually the better input: naming the organism invites the run to confirm it, describing the symptom lets it rule candidates out.
 
@@ -42,19 +45,19 @@ Every claim is ranked by what it rests on, and a lower tier never overrides a hi
 
 | Tier | Evidence | Weight |
 |:----:|----------|--------|
-| 1 | A recorded inspection naming the organism, with pressure level and findings | Establishes presence on its own |
+| 1 | The newest recorded inspection, when it names the organism as present and is recent enough | Establishes presence on its own |
 | 2 | Catalogue fields — `pest_type`, `lifecycle_days`, `optimal_temp_*`, `damage_symptoms`, or a disease's `environmental_triggers` | Confirms or falsifies a candidate; never establishes presence |
 | 3 | Situation fit — species category, phase, season, care history, enclosure | Narrows the candidate set, never selects from it |
 | 4 | Visible symptoms from a photo | Localise and stage. Establish presence only for an organism visible as itself, never for one inferred from its damage |
 | 5 | General knowledge of the taxon that is not in the record | Reasoning aid only, and always labelled "not recorded" |
 
-**A treatment is proposed only on tier 1, or on tier 4 plus an uncontradicted tier 2.** Below that the deliverable is the observation that would resolve it — usually a named monitoring method, not another photo.
+**A treatment is proposed only on tier 1, or on a photo that shows the organism itself plus an uncontradicted tier 2.** A photo of damage alone is not enough. An inspection or a photo is recent enough when it is no older, counted back from `as_of`, than one generation of the pest (`lifecycle_days`) or the incubation period of the disease. An older one is history, and so is everything before the newest inspection. Without `as_of` nothing counts as recent, and no treatment is proposed. Below the threshold the deliverable is the observation that would resolve it — usually a named monitoring method, not another photo.
 
 The pest catalogue is thinner than the disease catalogue, and the recipe says so rather than filling the gap. `get_pest` carries no host plants, no humidity ecology, no monitoring hints and no affected plant parts, so any argument resting on those runs at tier 5. `get_disease` carries `environmental_triggers`, `incubation_period_days`, and `pathogen_type`, so the same moisture argument runs at tier 2 for a disease. The report states which of the two it is in.
 
 ## Read the outcome
 
-The report opens with a field table — candidate, status, evidence tier, inspection count, and the tests the record could not support — then gives the reasoning in at most five sentences, each rejected candidate with the test that rejected it, and the recommended measures in IPM order with their safety intervals checked against the plant's harvest situation. A treatment whose interval cannot be checked is named but not recommended: its interval is not recorded, or the time to harvest is not known. A plant whose record does not say whether it is harvested is checked as if it were. This recipe takes no harvest date, so on a plant that is or may be harvested it normally recommends only releases and cultural measures recorded with 0 days, and no spray, drench or granule. For a plant outdoors, or one whose record names no enclosure, only three releases are possible, two of them as larvae only; see [where a release is recommendable](pest-ipm-plan.md#safety-interval-and-harvest-date). It does not assess the environment either, so it reminds you to check and correct that first; to give a harvest date, use [`pest-ipm-plan`](pest-ipm-plan.md).
+The report opens with a field table — candidate, status, evidence tier, inspection count, and the tests the record could not support — then gives the reasoning in at most five sentences, each rejected candidate with the test that rejected it, and the recommended measures in IPM order with their safety intervals checked against the plant's harvest situation. A treatment whose interval cannot be checked is named but not recommended: its interval is not recorded, or the time to harvest is not known. A plant whose record does not say whether it is harvested is checked as if it were. Without `harvest_date`, a plant that is or may be harvested gets at most releases and cultural measures recorded with 0 days, and no spray, drench or granule. For a plant outdoors, or one whose record names no enclosure, only three releases are possible, two of them as larvae only; see [where a release is recommendable](pest-ipm-plan.md#safety-interval-and-harvest-date). It does not assess the environment either, so it reminds you to check and correct that first; for an ordered plan, use [`pest-ipm-plan`](pest-ipm-plan.md).
 
 | Closing line | Means |
 |--------------|-------|

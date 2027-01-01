@@ -81,8 +81,8 @@ Readers: authors of garden skills and recipes in this repository, the authors of
 - **MUST** return, besides the result, findings in the shape the care planning spec defines in its section C
 - **MUST** give `recorded stage questionable` and an exposure judged against a level 4 threshold for a plant the caller places outdoors or sheltered as recommendations, and every other result as an observation
 - **MUST** leave the consequence of a finding absent unless an input states one
-- **MUST** return a hand-off block for harvest planning holding the recorded and estimated stage, the result and its direction, the days in the phase against `typical_duration_days`, the days since `planted_on` against the cultivar's `days_to_maturity`, the accumulated growing degree days with their inputs, and the photoperiod, each absent with its reason where it is
-- **MUST** return a hand-off block for plant health holding the exposures and, separately, the symptoms with any "consistent with" link
+- **MUST** return a hand-off block for harvest planning holding the assessment date with its origin (`caller` or `newest observation`), the recorded and estimated stage, the result and its direction, the days in the phase against `typical_duration_days`, the days since `planted_on` against the cultivar's `days_to_maturity`, the accumulated growing degree days with their inputs, and the photoperiod, each absent with its reason where it is
+- **MUST** return a hand-off block for plant health holding the placement as the caller gave it, the status of each of the six factors, the exposures and, separately, the symptoms with any "consistent with" link
 
 ### G. Determinism
 

@@ -79,7 +79,8 @@ The nutrient, pest and species-baseline processes keep their own ladders for the
 | In the process | Reads as |
 |----------------|----------|
 | A measured value in a diary entry (nutrient tier 1) | Level 1, or level 2 when no longer current |
-| A recorded inspection naming the organism (pest tier 1) | Level 3 |
+| The newest recorded inspection naming the organism, when it speaks for today (pest tier 1) | Level 3 |
+| Situation fit (pest tier 3) | Levels 4 and 5, care history level 3; an inspection or photo that no longer speaks for today at most level 4, and never as evidence of presence today |
 | Care-log pattern (nutrient tier 3) | Level 3 |
 | Catalogue fields, species demand and phase expectation (pest tier 2, nutrient tier 5) | Level 4 |
 | Visible symptoms read from an image (tier 4 in both) | No level: a reading; level 3 once confirmed |

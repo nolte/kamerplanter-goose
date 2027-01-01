@@ -70,7 +70,7 @@ goose run --recipe harvest-readiness-check \
 | Closing line | Means |
 |--------------|-------|
 | `HARVEST READINESS: ready (gate: clear) — <plant_key>` | an observation says the crop is ripe, and no treatment blocks it |
-| `HARVEST READINESS: ready (gate: blocked until <date>) — <plant_key>` | ripe, but wait for the safety interval to pass |
+| `HARVEST READINESS: ready (gate: blocked until <date>) — <plant_key>` | ripe, but wait for the safety interval to pass; the report then recommends no harvest |
 | `HARVEST READINESS: approaching (gate: …) — <plant_key>` | ripening; look again soon |
 | `HARVEST READINESS: not ready (gate: …) — <plant_key>` | not ripening yet |
 | `HARVEST READINESS: not harvestable (gate: …) — <plant_key>` | the species is not grown for a harvest |
