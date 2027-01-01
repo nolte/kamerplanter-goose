@@ -1,7 +1,7 @@
 version: "1.0.0"
 title: "Pest IPM Plan"
 description: >-
-  Read-only: turns a pest or disease suspicion on one plant into an integrated pest management plan in four ordered stages — confirmation and monitoring, environmental correction, cultural and mechanical controls, targeted treatment — after the pest check has judged the candidate. A treatment is reached only when the pest check's own threshold is met, and every treatment carries its prerequisites and its safety constraints quoted from the record: the safety interval against the time to harvest, protective equipment, dosage, application method and active ingredient. A treatment whose interval exceeds the time to harvest is excluded, and one whose interval is not recorded or cannot be checked against the time to harvest, or whose environmental side was not assessed, is not recommendable. Nothing is applied or recorded: a monitoring step names the inspection a later apply step would record, and nothing calls it. No Home Assistant tool is called, and it has no apply recipe. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
+  Read-only: turns a pest or disease suspicion on one plant into an integrated pest management plan in four ordered stages — confirmation and monitoring, environmental correction, cultural and mechanical controls, targeted treatment — after the pest check has judged the candidate. A treatment is reached only when the pest check's own threshold is met, and every treatment carries its prerequisites and its safety constraints quoted from the record: the safety interval against the time to harvest, protective equipment, dosage, application method and active ingredient. A treatment whose interval exceeds the time to harvest is excluded, and one whose interval is not recorded or cannot be checked against the time to harvest, or whose environmental side was not assessed or needs a correction you have not reported as done, is not recommendable. An interval recorded as 0 days needs no harvest date for a release or a cultural measure. Nothing is applied or recorded: a monitoring step names the inspection a later apply step would record, and nothing calls it. No Home Assistant tool is called, and it has no apply recipe. Must run with the working directory set to this repository checkout, because it loads project skills from .claude/skills/.
 
 parameters:
   - key: plant_key
@@ -32,8 +32,10 @@ parameters:
     description: >-
       Enclosed (greenhouse, tent, indoors) or open (outdoors), in your words.
       Introducing beneficials and conserving them are different advice; without
-      it, the setting is inferred from the plant's site or location, and a
-      release is not recommendable when neither names an enclosure.
+      it, the setting is inferred from the plant's site or location. Outdoors,
+      or when neither names an enclosure, a release is not recommendable,
+      except Trichogramma, and Chrysoperla carnea and Adalia bipunctata as
+      larvae.
 
   - key: harvest_date
     input_type: string
@@ -51,7 +53,17 @@ parameters:
     description: >-
       The date to judge against (YYYY-MM-DD). Without it, no time to harvest
       can be computed, and a treatment is not recommendable on a plant that is
-      harvestable or whose record does not say whether it is.
+      harvestable or whose record does not say whether it is, unless its
+      recorded interval is 0 days for a release or a cultural measure.
+
+  - key: steps_done
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      Environmental, cultural or mechanical steps you have already carried out,
+      or cannot carry out and why, in your words. A needed environmental
+      correction blocks every treatment and release until it is reported here.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
@@ -82,6 +94,7 @@ prompt: |
   - setting: "{{ placement }}"
   - planned harvest date: "{{ harvest_date }}"
   - assessment date: "{{ as_of }}"
+  - steps done or not possible: "{{ steps_done }}"
 
   Hard constraints for this entire run:
   - Call NO tool that changes state. This run plans; it records nothing, not
@@ -140,8 +153,8 @@ prompt: |
   Step 5 — Plan.
   Load the skill `pest-ipm-planning` and follow it with the pest report of
   step 2, the context of step 1, the harvest hand-off of step 3 if there was
-  one, and the setting, planned harvest date and assessment date above,
-  passing only the ones that are not empty. Its own reads are the catalogue
+  one, and the setting, planned harvest date, assessment date and steps done
+  above, passing only the ones that are not empty. Its own reads are the catalogue
   records of the candidate the pest report names.
 
   Step 6 — Report.
