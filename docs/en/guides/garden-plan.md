@@ -82,7 +82,7 @@ Save the report `garden-plan` printed, in either view, as a text file. Read it, 
 ```sh
 goose run --recipe garden-plan-apply \
   --params plan_file=plans/2027-garden-plan.txt \
-  --params approved_runs="allium-porrum/none/direct_sow/3-10" \
+  --params approved_runs="allium-porrum/none/direct_sow/s3+4-h8+9+10" \
   --params season=2027 \
   --params quantities="allium-porrum=40" \
   --params id_prefixes="allium-porrum=LEEK" \

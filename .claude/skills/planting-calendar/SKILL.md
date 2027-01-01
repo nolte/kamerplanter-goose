@@ -27,6 +27,8 @@ Call `mcp__kamerplanter__get_species_info` with the `species_key`, and `include_
 
 If the record has `growing_periods[]`, compute the windows below for each entry, and identify an entry by the months it carries, never by its position. The top-level months are the union across periods: do not use them when periods exist. With no periods, use the top-level months and call the period `none`.
 
+Spell a period in exactly one way, because it becomes part of a run identifier that a later apply run compares letter by letter: `s<direct_sow_months>-h<harvest_months>`, both lists as the record gives them before any frost bound, ascending, each month once as a plain number, joined by `+`. A list the entry lacks is `none`. Examples: `s3+4-h8+9+10`, `snone-h7+8`. Never write a range. Two entries with the same spelling differ in nothing this skill reads; compute them once.
+
 ### 4. Compute the windows
 
 A window is computed only from a field whose meaning is recorded. Otherwise it is `unknown`, and the reason names the missing input.
@@ -41,6 +43,8 @@ A window is computed only from a field whose meaning is recorded. Otherwise it i
 
 Read the frost dates exactly as the site profile gives them and rename nothing. Their format is not recorded: when a date cannot be read as a date, every window that needs it is `unknown` for that reason. Use no typical date, no typical duration and no offset that no field supplies.
 
+**An applied frost bound is part of the sowing window.** Write the window as its months followed by `from <MM-DD>`, the bound's month and day without a year, and leave out every month that ends before it: sowing months 4, 5 and 6 with a last frost on 15 May give `5, 6 from 05-15`. A later step turns the months into dates and reads only this line. When no month is left, the window is `unknown`, reason `every sowing month ends before the last frost date`.
+
 ### 5. Compare with the harvest window
 
 If the caller gave a target harvest window and the months of the harvest window are known and the caller's text reads as months, report the preference as `met`, `unmet` or `unknown`. It never drops a candidate.
@@ -52,7 +56,7 @@ Return one block with these fields, in this order, for each candidate and period
 ```
 PLANTING CALENDAR: <tenant> (given | discovered)
 CANDIDATE: <species_key> / <cultivar_key | none>   verdict: <eligible | undetermined | rejected | none given>
-  PERIOD: <the months it carries | none>
+  PERIOD: <s<months>-h<months> | none>
     sowing_window:      known | unknown   <value>; rule; fields; source; retrieved; level; or reason
     indoor_sowing:      known | unknown   <value>; rule; fields; source; retrieved; level; or reason
     transplant_window:  known | unknown   <start; end unknown>; rule; fields; source; retrieved; level; or reason

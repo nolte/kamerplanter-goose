@@ -33,7 +33,7 @@ goose run --no-session --max-turns 25 -q \
 | `entry_key` | nein | der Lauf nimmt den ältesten wartenden Eintrag aus der Warteschlange |
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug über `list_tenants` |
 
-Einen Eintrag benennst du ausdrücklich mit `--params entry_key=<key>`.
+Einen Eintrag benennst du ausdrücklich mit `--params entry_key=<key>`. Hält ein anderer Worker diesen Eintrag, endet der Lauf mit `NOT CLAIMED` und nimmt keinen anderen an seiner Stelle.
 
 Der Lauf druckt eine Tabelle je Schritt und schließt mit `SUBMITTED: completed`, `SUBMITTED: failed` oder `NOT CLAIMED: <reason>`.
 
@@ -102,7 +102,7 @@ Jede Form schließt mit Zeilen, die sich greppen lassen — ein geplanter Lauf w
 
 Greppe nach dem Wortlaut der Form, die du tatsächlich gestartet hast. Beide berichten dieselben Größen und formulieren sie unterschiedlich — nur die `REMAINING`-Zeile des Skripts trägt den Zusatz `still pending with photos`, dieser Suchstring trifft also nie einen `diary-analysis-queue-apply`-Lauf.
 
-Auch ihr dritter Zähler zählt Unterschiedliches. Das `not claimed` des Skripts ist ein Eintrag, dessen Einzellauf `NOT CLAIMED` gedruckt hat — fotolose Einträge hat es vorher aussortiert, es geht also um eine fremde Lease oder eine Ablehnung. Das `skipped` des Rezepts ist ein Eintrag, den es nie beansprucht hat, weil `photo_count` 0 war.
+Auch ihr dritter Zähler zählt Unterschiedliches. Das `not claimed` des Skripts ist ein Eintrag, dessen Einzellauf `NOT CLAIMED` gedruckt hat — fotolose Einträge hat es vorher aussortiert, es geht also um eine fremde Lease oder eine Ablehnung. Das `skipped` des Rezepts ist ein Eintrag, den es nie beansprucht hat, weil `photo_count` 0 war oder die Beanspruchung nicht gelang.
 
 `REMAINING` zählt, was tatsächlich abgeschlossen wurde, nicht was versucht wurde: Bei einem fehlgeschlagenen Lauf läuft die Lease ab und der Eintrag kehrt in die Warteschlange zurück, und ein `NOT CLAIMED`-Lauf hielt nie eine.
 

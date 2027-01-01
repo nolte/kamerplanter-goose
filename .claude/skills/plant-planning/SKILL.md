@@ -72,7 +72,7 @@ APPLY CONTRACT
   Applying is a separate step: the recipe garden-plan-apply takes this plan once a person has approved it and records the runs that person names. This plan writes nothing.
 ```
 
-The `APPLY CONTRACT` holds one `RUN` line for every run under `PLANTING RUNS`, in the same order, each window copied from that run and never recomputed, with a month window written as month numbers. It names no tool: the tools are the apply recipe's.
+The `APPLY CONTRACT` holds one `RUN` line for every run under `PLANTING RUNS`, in the same order, each window copied from that run and never recomputed, with a month window written as month numbers and a `from <MM-DD>` bound kept. It names no tool: the tools are the apply recipe's.
 
 Return no field that was not read; list an unread field as absent with its reason. Facts that two runs over the same blocks must agree on are the run identifiers, methods, windows, locations, the not-planned reasons and the confidence levels; retrieval times and prose may differ.
 

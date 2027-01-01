@@ -33,7 +33,7 @@ goose run --no-session --max-turns 25 -q \
 | `entry_key` | no | the run takes the oldest entry waiting in the queue |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 
-Name an entry explicitly with `--params entry_key=<key>`.
+Name an entry explicitly with `--params entry_key=<key>`. If another worker holds that entry, the run ends with `NOT CLAIMED` and takes no other entry instead.
 
 The run prints a per-step table and closes with `SUBMITTED: completed`, `SUBMITTED: failed`, or `NOT CLAIMED: <reason>`.
 
@@ -102,7 +102,7 @@ Every shape closes with lines you can grep, so a scheduled run is judged without
 
 Grep for the wording of the shape you actually ran. The two report the same quantities and phrase them differently — only the script's `REMAINING` line carries the `still pending with photos` suffix, so that exact string never matches a `diary-analysis-queue-apply` run.
 
-Their third counter also counts different things. The script's `not claimed` is an entry whose single-entry run printed `NOT CLAIMED` — it filtered photo-less entries out before starting, so this is a lease another worker held or a refusal. The recipe's `skipped` is an entry it never claimed because `photo_count` was 0.
+Their third counter also counts different things. The script's `not claimed` is an entry whose single-entry run printed `NOT CLAIMED` — it filtered photo-less entries out before starting, so this is a lease another worker held or a refusal. The recipe's `skipped` is an entry it never claimed because `photo_count` was 0 or its claim did not succeed.
 
 `REMAINING` counts what actually completed, not what was attempted: a failed run's lease expires and requeues its entry, and a `NOT CLAIMED` run never held one.
 

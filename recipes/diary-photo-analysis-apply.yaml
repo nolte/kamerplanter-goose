@@ -86,6 +86,8 @@ prompt: |
   pending entry. Use worker_id "diary-photo-analysis/{{ run_id }}" and
   lease_seconds 900. Stop before claiming and report the reason if the key
   lacks `mcp.write`, or if the selected entry has no photos.
+  If an entry_key was given and its claim is rejected, claim no other entry:
+  go to the report and close with `NOT CLAIMED: <reason>`.
 
   Step 2 — Context.
   Load the skill `plant-context-collect` and follow it for the claimed entry's
