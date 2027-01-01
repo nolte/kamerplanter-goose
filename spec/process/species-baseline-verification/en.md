@@ -26,7 +26,7 @@ Readers: authors of recipes that consume a species baseline, and anyone reviewin
 
 - A baseline field is judged against the species' actual biology, not merely against the schema that allowed it
 - A missing field is reported as unpopulated, never read as a negative fact
-- Lifecycle windows are resolved against the instance's own frost dates rather than against a generic calendar
+- Lifecycle windows are resolved against the garden's own frost dates rather than against a generic calendar
 - Every botanical claim carries a confidence level and its sources, and only the highest level licenses a proposed correction
 - Cross-field contradictions are surfaced, because a field can be individually plausible and jointly impossible
 - The difference between the botanical cycle and the cultivated one is stated where they diverge, since most edible biennials are grown as annuals
@@ -71,11 +71,11 @@ Three tools carry what the species record does not:
 
 | Tool | Supplies | Measured |
 |------|----------|----------|
-| `get_sowing_calendar` | Per-species sowing, planting-out and harvest bars for one year, plus `frost.last_frost_date`, `frost.first_frost_date`, `frost.eisheilige_date` | `2026-05-01`, `null`, `2026-05-15` for the reference instance. **Refuses an unnarrowed call** — without `query` it answers `validation.error` naming the 148 species covered and a `limit` ceiling of 25 |
+| `get_sowing_calendar` | Per-species sowing, planting-out and harvest bars for one year, plus `frost.last_frost_date`, `frost.first_frost_date`, `frost.eisheilige_date` | `2026-05-01`, `null`, `2026-05-15` on 2026-08-07, called without `site_key`: generic defaults, not the garden's ([the server spec](../../mcp/kamerplanter-mcp-server/en.md)). **Refuses an unnarrowed call** — without `query` it answers `validation.error` naming the 148 species covered and a `limit` ceiling of 25 |
 | `list_overwintering_profiles` | Per plant: `hardiness_zone_min`, `hardiness_rating`, `winter_action` + `winter_action_month`, `spring_action` + `spring_action_month`, `auto_generated`, `user_overridden`, `derived_path` | 5 profiles; the ones seen were `auto_generated: true`, `user_overridden: false` |
 | `list_phase_definitions` | The lifecycle engine's vocabulary — `name`, `display_name`, `typical_duration_days`, `stress_tolerance`, `watering_interval_days`, `tags[]` | 29 definitions, including `dormancy` (120 days) and `active_growth` (180 days) |
 
-`frost.eisheilige_date` is the instance's own answer to the mid-May frost question, and it is what a sowing recommendation is checked against — not a remembered rule of thumb. `first_frost_date` was `null` at measurement, so the autumn half of the calendar has no anchor and any claim about lifting tubers before first frost is unanchored.
+`frost.eisheilige_date` is the server's answer to the mid-May frost question, and it is what a sowing recommendation is checked against — not a remembered rule of thumb. `first_frost_date` is `null` without a `site_key`, and with one when the site stores none; with the garden's key it was measured present. Where it is `null`, the autumn half of the calendar has no anchor and any claim about lifting tubers before first frost is unanchored.
 
 An overwintering profile with `auto_generated: true` and `user_overridden: false` is a derivation, not an observation. It is evidence about what the system inferred, and it inherits any error in the species baseline it was derived from — which makes it a corroborating source, never an independent one.
 
@@ -129,7 +129,7 @@ Run against what the record actually carries. A check whose field is absent is r
 
 - Bloom before harvest for a fruiting species; the two overlapping is normal for a leaf or cut-and-come-again crop and suspicious for a fruit.
 - Each entry in `growing_periods[]` internally coherent, and the top-level months equal to their union.
-- `direct_sow_months` and `sowing_indoor_weeks_before_last_frost` consistent with `frost.last_frost_date` and `frost.eisheilige_date` from the instance's own calendar.
+- `direct_sow_months` and `sowing_indoor_weeks_before_last_frost` consistent with `frost.last_frost_date` and `frost.eisheilige_date` from the sowing calendar, read with the garden's `site_key` where it is known.
 - `allows_harvest` against `growth_habit` and the presence of `harvest_months`.
 
 ### Cross-field
@@ -166,8 +166,8 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - **MUST** refer a question of whether a plant is toxic, and any doubt about a stored `toxicity` or `allergen_info`, to [plant toxicity assessment](../plant-toxicity-assessment/en.md)
 - **MUST** select the applicable entry from `growing_periods[]` before judging any observation against `direct_sow_months` or `harvest_months`, when more than one period exists
 - **MUST** check `sowing_depth_cm` against `light_germination` and report the light-germinator-buried contradiction as a high-severity finding
-- **MUST** read frost dates from `get_sowing_calendar` for the instance rather than assuming a regional rule, and **MUST** state when `first_frost_date` is `null` rather than substituting one
-- **MUST** pass `query` to `get_sowing_calendar`, since measured an unnarrowed call is refused with `validation.error`
+- **MUST** read frost dates from `get_sowing_calendar` rather than assuming a regional rule, **MUST** pass the garden's `site_key` when one is known, **MUST** label each date by the cases of [site analysis](../site-analysis-and-crop-selection/en.md) §A, and **MUST NOT** call a labelled date the garden's or the instance's own, and **MUST** state when `first_frost_date` is `null` rather than substituting one
+- **MUST** pass `query` to `get_sowing_calendar`, since measured an unnarrowed call is refused with `validation.error`, and **MUST** pass a name and not a `species_key`, which finds nothing and raises no error
 - **MUST** state the botanical and the cultivated cycle separately where they diverge
 - **MUST NOT** call any state-changing tool; corrections are proposals directed at `nolte/kamerplanter`
 - **SHOULD** list checks that could not run because their field is absent, separately from checks that ran and passed
@@ -185,8 +185,8 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 - [ ] Absent fields are reported as unpopulated and listed separately from passed checks
 - [ ] No run reports a plant as non-toxic on the basis of a missing, `null`, or default `false` `toxicity` value
 - [ ] A species with multiple `growing_periods[]` is judged against the applicable period, not the union
-- [ ] Every `get_sowing_calendar` call passes `query`
-- [ ] Frost-relative timing claims cite the instance's own `last_frost_date` or `eisheilige_date`
+- [ ] Every `get_sowing_calendar` call passes `query` with a name, and the garden's `site_key` when one is known
+- [ ] Frost-relative timing claims cite the `last_frost_date` or `eisheilige_date` read with the garden's `site_key` when one is known, and carry the label that date has
 - [ ] A `null` `first_frost_date` is stated as unanchored rather than substituted
 - [ ] The botanical and cultivated cycle are both stated wherever they differ
 - [ ] No recipe under this spec calls a state-changing tool
@@ -196,7 +196,6 @@ Proposed corrections are directed at `nolte/kamerplanter`, where the species dat
 
 - Whether the environmental-physiology fields — photosynthesis type, light compensation point, salt tolerance, soil pH preference — exist upstream. The source procedure checks all of them; none was observable here, so those dimensions are currently unreachable rather than passing.
 - Whether `cycle_type` exists under another name, or whether the inference chain in this spec is the only route. If it exists, most of the lifecycle resolution collapses into a lookup.
-- Why `first_frost_date` is `null` while `last_frost_date` and `eisheilige_date` are populated, and whether it becomes available later in the year. Autumn timing depends entirely on it.
 - Whether `derived_path` on an overwintering profile identifies which rule produced it, which would make the derivation auditable rather than merely flagged.
 - How a proposed correction should reach `nolte/kamerplanter` — an issue, a pull request against the seed data, or a report a human carries over. The `github` MCP extension is declared here, so the mechanism exists; the convention does not.
 
