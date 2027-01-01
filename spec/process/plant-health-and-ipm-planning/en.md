@@ -134,7 +134,7 @@ Readers: authors of garden skills and recipes in this repository, and the people
 - [ ] Below the threshold the plan names a monitoring method, labelled as not recorded
 - [ ] Every treatment from `treatments[]`, biological ones included, carries its prerequisites and its safety constraints quoted verbatim, and is excluded or not recommendable when its interval exceeds or cannot be checked against the time to harvest, including when the interval is not recorded, unless `allows_harvest` is false or a recorded 0 meets an `application_method` of `release` or `cultural`
 - [ ] An assessed environmental correction that the caller does not report as done blocks every treatment and release as "environmental correction outstanding", and a report of it as done or unavailable lifts the block
-- [ ] One cause left not assessed blocks, even when the other was ruled out or its correction is done; for a disease with recorded triggers the causes are those triggers, and a disease without any is never passed for that reason
+- [ ] One cause left not assessed blocks, even when the other was ruled out or its correction is done; for a disease with recorded triggers the causes are those triggers plus either candidate that is `supported` or `suspicion`, and a disease without any is never passed for that reason
 - [ ] A recorded treatment that applies a substance meets the threshold and the environmental block even when its `treatment_type` is `mechanical`
 - [ ] A proposed cultural or mechanical step blocks nothing, and the measure is reported as recommendable only after it
 - [ ] A missing `allows_harvest` (null or absent) is checked like true, is named as missing in the treatment's block, and never lifts the interval check by itself
