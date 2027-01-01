@@ -85,7 +85,7 @@ A garden context is a normalised view of one garden. It is a value passed betwee
 | Site and location | `site_key`, `location_key` from `list_plants` / `get_plant`; `list_plants_at_location` | Attributes of the site itself: no read tool named |
 | Beds and containers | No source measured | Whether a location is a bed or a container is not a field the server spec names |
 | Crops and cultivars | `list_plants` (`species_key`), `get_species_info`, `list_cultivars`, `get_cultivar` | — |
-| Planting runs | `list_planting_runs` | Pagination behaviour is not measured |
+| Planting runs | `list_planting_runs` | Takes `status`, `offset` and `limit` (default 25, 1–100); the shape of a returned run is not measured |
 | Growth stage | `current_phase_key` from `list_plants`. Per plant, not at garden level: `get_plant_phase_status`, `get_plant_phase_history` | An `unresolved` phase state is an absent stage, not a normal one |
 | Current measurements | None at garden level: `not collected`. Per plant: diary entries (`list_diary_entries`, `get_diary_entry`) | The key set of `measurements` |
 | Historical observations | None at garden level: `not collected`. Per plant: `get_plant_inspections`, `list_diary_entries`, `get_plant_care_log` | — |

@@ -73,6 +73,7 @@ A claim that does not succeed leaves the run holding nothing, usually because an
 
 Call `get_diary_entry` for the entry, then gather what the reading needs:
 
+- `get_plant` for the entry's `plant_key` — the entry names the cultivar but carries neither its key nor the substrate
 - `get_species_info` for the `species_key` — the species baseline
 - `list_phase_definitions` to resolve `current_phase` into its definition, which carries `stress_tolerance`, `watering_interval_days`, and `typical_duration_days`
 - `get_cultivar` when `cultivar_key` is set — traits and `days_to_maturity` narrow the species expectation
@@ -138,7 +139,7 @@ A finding's `confidence` is about the evidence, not about the model's fluency. T
 
 - **A finding** — the image shows something, and the instance context makes it a departure from normal. Confidence reflects how unambiguous the visible feature is.
 - **A gap** — the question is legitimate but the image cannot answer it (the leaf undersides are not visible, the photo is out of focus, the crop excludes the soil). Reported as a gap with what would resolve it, never as a low-confidence finding.
-- **A refusal** — the image does not depict the plant, or depicts no plant at all. `status: "failed"` with an `error` saying so.
+- **A refusal** — no image depicts a recognisable plant, or none depicts one clearly enough to judge. `status: "failed"` with an `error` saying so. When every plant shown is of another species than recorded, that is not a refusal but the one finding of a completed analysis, since no other expectation applies. When one could be the recorded species, it is the one analysed.
 
 A run that finds nothing wrong submits `completed` with an empty findings list and a summary saying the plant appears normal for its species and phase. Healthy is a result.
 

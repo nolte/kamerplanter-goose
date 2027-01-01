@@ -59,7 +59,7 @@ The profile has seven parameters. Each is reported `known` or `unknown`; a `know
 ### B. The candidate pool
 
 - **MUST** take the pool from the caller when the caller names species or cultivars
-- **MAY**, when the caller names none, read one bounded page of `list_species`, which was measured returning 210 species on 2026-08-07 and whose parameters are not recorded, and **MUST** then report the pool as a sample with its size and say that the rest was not considered
+- **MAY**, when the caller names none, read one bounded page of `list_species`, which was measured returning 210 species on 2026-08-07 and takes `limit`, `offset` and `tenant`, and **MUST** then report the pool as a sample with its size and say that the rest was not considered
 - **MUST NOT** report a pool read this way as the catalog or as the full set of options
 
 ### C. Hard constraints and preferences
@@ -135,5 +135,5 @@ The result has three blocks: the site profile (section A, seven parameters), the
 - **Whether other species carry light, shade, waterlogging or soil pH fields.** Two species were probed on 2026-08-07 and none carried them. Open because 208 of 210 were not read; if some carry them, constraints become formable for those species and the table in section C changes.
 - **What `days_to_maturity` counts from.** Sowing and transplant give different spans against the frost dates. Open because no spec records the start point.
 - **The response fields of `list_hardiness_zones` and `get_sowing_calendar`.** Only the existence of frost dates in the sowing calendar's response is recorded. The exact fields are unmeasured because the server was unreachable when this spec was written.
-- **The parameters of `list_species`.** Whether it can be narrowed, paged or filtered is not recorded, which is why the pool read is one bounded page and a sample.
+- **Whether `list_species` should be read to its end for the pool.** It can be paged with `limit` and `offset` but not filtered by name. A name the caller gives is looked up through all pages; the pool without names stays one bounded page and a sample, because judging candidates is what costs, not listing them.
 - **How rotation constraints will be fed into crop selection.** [Crop rotation planning](../crop-rotation-planning/en.md) judges families per bed and season after selection and feeds nothing back into a verdict here, so rotation is unknown in crop selection and `compatible_companions` is read only as a preference. Whether a rotation verdict should ever narrow the candidate list is open.

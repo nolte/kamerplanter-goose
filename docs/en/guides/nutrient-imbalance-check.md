@@ -46,7 +46,7 @@ The run collects the plant's context, then reads its diary for a measured value,
 
 **At tier 3 or below the run proposes no dosage.** It names the measurement that would resolve the direction instead. That refusal is the deliverable, not a failed run.
 
-Tier 1 is why the recipe reads the diary itself: it lists the plant's entries, opens up to the eight most recent, and stops at the first `measurements` value carrying an unambiguous unit and a date inside the current phase. Values it cannot pin down are discarded and reported as discarded — a bare `ec: 1.8` may be millisiemens or microsiemens, from the tank or from the runoff, and guessing turns tier 1 evidence into a confident wrong answer.
+Tier 1 is why the recipe reads the diary itself: it lists the plant's entries, and opens the eight most recent, without stopping at the first usable value: a clean tank reading in one entry says nothing about a salty runoff in the next. Values it cannot pin down are discarded and reported as discarded — a bare `ec: 1.8` may be millisiemens or microsiemens, from the tank or from the runoff, and guessing turns tier 1 evidence into a confident wrong answer.
 
 ## Read the outcome
 

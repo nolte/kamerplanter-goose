@@ -140,10 +140,10 @@ A field may be plausible alone and impossible in company. The pairs worth checki
 
 ## Resolving the lifecycle
 
-Where the cycle is not recorded, it is established in this order, and the order matters because each step can settle the question without the next:
+Where the cycle is not recorded, it is established in this order, and the order matters because a later step is needed only when the earlier ones leave the question open. The first and the third read one plant and only support or contradict; they are skipped, and reported as not run, when only a species is given:
 
-1. **The instance's own assignment.** The plant's `current_phase` against `list_phase_definitions` — a plant assigned `dormancy` is being treated as perennial by the system, whatever the species record implies.
-2. **`growing_periods[]` and the month fields.** Sowing and harvest inside one calendar year with no dormancy indicates an annual; a bloom window in the year after sowing indicates a biennial; recurring bloom and harvest with a dormancy phase indicates a perennial.
+1. **The instance's own assignment.** The plant's `current_phase` against `list_phase_definitions`, only when the caller names a plant. An assigned `dormancy` supports perennial and settles nothing: a biennial also rests over winter, and a phase can be assigned wrongly.
+2. **`growing_periods[]` and the month fields.** Sowing and harvest inside one calendar year shows cultivation as an annual and leaves the botanical cycle open; a bloom window in the year after sowing indicates a biennial; recurring bloom and harvest with a dormancy phase indicates a perennial.
 3. **`list_overwintering_profiles`** for the plant, remembering that an `auto_generated` profile corroborates and does not establish.
 4. **Researched, under the three-source rule**, where the record is silent or self-contradictory.
 

@@ -24,7 +24,7 @@ Both blocks must be present. A missing block is a stop, not something to collect
 
 ### 2. Fix the pool
 
-Use the caller's pool. For a name instead of a key, read one bounded page of `mcp__kamerplanter__list_species` and match the name exactly; a name that does not match is a candidate with verdict `undetermined`, reason "not resolved". The parameters of `list_species` are not recorded in the specs, so pass nothing but what is needed and report the page size you got.
+Use the caller's pool. For a name instead of a key, page through `mcp__kamerplanter__list_species` with `tenant`, `limit` 100 and a rising `offset` until every name is found or the list ends, and match each name exactly; a name that does not match is a candidate with verdict `undetermined`, reason "not resolved". The tool takes no name filter. If a page fails, say that the list was not read to its end, so "not resolved" is no statement about the catalog.
 
 When the caller gave no pool, read one bounded page of `mcp__kamerplanter__list_species` and use it as a **sample**. Say so in the pool block, with its size, and that the rest of the catalog was not considered. Judge at most 10 candidates per run, a guard and not a measured limit, and list the rest as not considered.
 

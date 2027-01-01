@@ -30,6 +30,7 @@ goose run --recipe species-baseline-check \
 | Parameter | Required | Effect when omitted |
 |-----------|:--------:|---------------------|
 | `species_key` | yes | — |
+| `plant_key` | no | the plant's own phase and overwintering profile are reported as not checked |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 
 `tenant` is not decoration here: the sowing calendar's frost dates are per garden, and timing checks are anchored to your own last frost, Eisheilige, and first frost rather than to a rule of thumb.
@@ -38,7 +39,7 @@ goose run --recipe species-baseline-check \
 
 The species record returns only its populated fields, so an absent key means "not populated for this species" — never "does not apply". The run therefore lists which fields are present and which are absent **before** checking anything, and keeps checks that could not run separate from checks that ran and passed. Collapsing the two would turn a gap into a false assurance.
 
-Then it resolves the lifecycle, stopping at the first step that settles it: the instance's own assignment, then growing periods and month fields, then the overwintering profile, then research under the three-source rule. Botanical and cultivated cycle are stated separately where they differ — a leek is biennial and grown as an annual, and only one of those answers a harvest question.
+Then it resolves the lifecycle, first from the growing periods and month fields, then by research under the three-source rule where these leave the botanical cycle open. With a `plant_key`, the plant's assigned phase and its overwintering profile are read as well; they can support or contradict the result but never decide it, because a biennial rests over winter too. Botanical and cultivated cycle are stated separately where they differ — a leek is biennial and grown as an annual, and only one of those answers a harvest question.
 
 ## What licenses a correction
 

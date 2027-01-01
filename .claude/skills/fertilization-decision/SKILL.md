@@ -9,7 +9,7 @@ Turns what the nutrient process already established into a decision a person can
 
 ## Input
 
-- **The nutrient report** from `nutrient-imbalance-assess` for this plant: the direction, the evidence tier that established it, what it assumed about the base water, any proposed correction, and the dose it took from `calculate_mixing_protocol` if it called it. Without it, stop and say that `nutrient-imbalance-assess` must run first.
+- **The nutrient report** from `nutrient-imbalance-assess` for this plant: the direction, the evidence tier that established it, what it assumed about the base water, any proposed correction, the recorded feedings with the window they were read for, and the dose it took from `calculate_mixing_protocol` if it called it. Without it, stop and say that `nutrient-imbalance-assess` must run first.
 - **The plant context block** from `plant-context-collect` (species, phase, the care log summary with the most recent confirmed reminder per type and the snoozed entries, inspections, the gaps list) and **the diary read report** from `diary-measurements-read`.
 - **The garden context block** from `garden-context`, optional.
 - **Caller facts**, each optional, taken as written and marked `caller`: the EC of the water source, the tank and dosing state. The server has no source for them; absent ones are absent, never filled.
@@ -33,7 +33,7 @@ At tier 3 or below the nutrient process reports the direction as undetermined, s
 
 ### 3. The dose
 
-A concentration, a dose or a mixing order appears only as the result of `calculate_mixing_protocol` that the nutrient report carries. It works on EC-net, so state the base-water assumption it used and whether the caller supplied the water source EC. Without that result, the dose is `unknown`: give no number and no order from general knowledge. Never invent a concentration or a measurement. For recent fertilisation, read the care log's confirmed reminders; they carry no amount, so never state one the record does not hold.
+A concentration, a dose or a mixing order appears only as the result of `calculate_mixing_protocol` that the nutrient report carries. It works on EC-net, so state the base-water assumption it used and whether the caller supplied the water source EC. Without that result, the dose is `unknown`: give no number and no order from general knowledge. Never invent a concentration or a measurement. For recent fertilisation, read the recorded feedings of the nutrient report first: they carry dates and amounts. The care log's confirmed reminders carry no amount, and recorded feedings do not appear there. Say which of the two a statement rests on, and never state an amount the record does not hold.
 
 ### 4. Weigh it
 
@@ -67,7 +67,7 @@ Return no field that was not read. Facts that two runs over the same blocks must
 - Never call a tool. Everything is in the blocks.
 - Never re-derive, re-rank or override the direction or the tier rule of `nutrient-imbalance-assess`.
 - Never return `feed` without an established undersupply and without every named environmental cause being absent.
-- Never state a concentration, a dose or a mixing order that `calculate_mixing_protocol` did not return, and never state an amount the care log does not hold.
+- Never state a concentration, a dose or a mixing order that `calculate_mixing_protocol` did not return, and never state an amount the record does not hold.
 - Never fill an absent input, never invent a measurement, and never use a Home Assistant sensor as evidence.
 - Never read the current date into the decision facts.
 

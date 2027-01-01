@@ -15,31 +15,36 @@ Read-only throughout. Tools are on the `kamerplanter` MCP server as `mcp__kamerp
 
 Where a value cannot be established, mark it as missing and say what would settle it. **Never fill a window with a plausible month.**
 
+## Input
+
+- **species_key**, required, and the **tenant**.
+- **plant_key**, optional: a plant of this species. Steps 1 and 3 read one plant; without it, report both as `not run (no plant given)` and start at step 2. Never pick a plant yourself.
+
 ## Resolution order
 
-Each step can settle the question without the next. Stop at the first that does.
+Steps 2 and 4 can settle the question; steps 1 and 3 support or contradict, and both run whenever a plant was given. Skip step 4 only when step 2 settled the botanical cycle as well as the cultivated one.
 
-### 1. The instance's own assignment
+### 1. The instance's own assignment (needs a plant)
 
 The plant's `current_phase` from `mcp__kamerplanter__get_plant`, matched against `mcp__kamerplanter__list_phase_definitions` (29 definitions measured).
 
-**A plant assigned `dormancy` is being treated as perennial by the system**, whatever the species record implies. `active_growth` at 180 days and `dormancy` at 120 carry `typical_duration_days`, `stress_tolerance` and `watering_interval_days`; a phase whose `phase_started_at` plus `typical_duration_days` is already past reframes "not flowering yet" from normal to notable.
+**A plant assigned `dormancy` supports perennial and settles nothing.** A biennial also rests over winter, and a phase can be assigned wrongly. Any other phase says nothing about the cycle. `active_growth` at 180 days and `dormancy` at 120 carry `typical_duration_days`, `stress_tolerance` and `watering_interval_days`; a phase whose `phase_started_at` plus `typical_duration_days` lies before the date of the observation being judged reframes "not flowering yet" from normal to notable.
 
-This is the strongest single signal because it is what the system actually does with the plant.
+Carry the phase as support for, or a contradiction to, what step 2 or 4 establishes, and name a contradiction as a finding.
 
 ### 2. Growing periods and month fields
 
-From `mcp__kamerplanter__get_species_info`:
+From `mcp__kamerplanter__get_species_info`, called with `tenant`:
 
 | Pattern | Indicates |
 |---------|-----------|
-| Sowing and harvest inside one calendar year, no dormancy phase | Annual |
+| Sowing and harvest inside one calendar year | Cultivated as an annual. The botanical cycle stays open, since leek and onion show the same months: go to step 4 |
 | Bloom window in the year after sowing | Biennial |
-| Recurring bloom and harvest with a dormancy phase | Perennial |
+| Bloom and harvest recurring over several years in the record | Perennial |
 
 Read `growing_periods[]` before the top-level months. Measured, `Allium porrum` carries two periods — summer and winter leek — each with its own `direct_sow_months` and `harvest_months`; the top-level fields are their union and are too wide to reason with.
 
-### 3. Overwintering profile
+### 3. Overwintering profile (needs a plant)
 
 `mcp__kamerplanter__list_overwintering_profiles` returns per plant: `hardiness_zone_min`, `hardiness_rating`, `winter_action` with `winter_action_month`, `spring_action` with `spring_action_month`, plus `auto_generated`, `user_overridden` and `derived_path`.
 

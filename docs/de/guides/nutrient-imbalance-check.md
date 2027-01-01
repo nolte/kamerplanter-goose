@@ -46,7 +46,7 @@ Der Lauf sammelt den Kontext der Pflanze, liest dann ihr Tagebuch nach einem gem
 
 **Ab Stufe 3 abwärts schlägt der Lauf keine Dosierung vor.** Er benennt stattdessen die Messung, die die Richtung klären würde. Diese Verweigerung ist das Ergebnis, kein fehlgeschlagener Lauf.
 
-Stufe 1 ist der Grund, warum das Rezept das Tagebuch selbst liest: Es listet die Einträge der Pflanze, öffnet bis zu den acht jüngsten und hält beim ersten `measurements`-Wert an, der eine eindeutige Einheit und ein Datum innerhalb der aktuellen Phase trägt. Werte, die sich nicht festnageln lassen, werden verworfen — und als verworfen berichtet: Ein nacktes `ec: 1.8` kann Millisiemens oder Mikrosiemens sein, aus dem Tank oder aus der Drainage, und Raten macht aus einem Stufe-1-Beleg eine selbstbewusst falsche Antwort.
+Stufe 1 ist der Grund, warum das Rezept das Tagebuch selbst liest: Es listet die Einträge der Pflanze, öffnet die acht jüngsten und hört nicht beim ersten brauchbaren Wert auf: Ein unauffälliger Tankwert in einem Eintrag sagt nichts über eine salzige Drainage im nächsten. Werte, die sich nicht festnageln lassen, werden verworfen — und als verworfen berichtet: Ein nacktes `ec: 1.8` kann Millisiemens oder Mikrosiemens sein, aus dem Tank oder aus der Drainage, und Raten macht aus einem Stufe-1-Beleg eine selbstbewusst falsche Antwort.
 
 ## Das Ergebnis lesen
 

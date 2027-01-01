@@ -58,7 +58,7 @@ Readers: authors of garden skills and recipes in this repository, the people who
 - **MUST** return `do not feed` when the direction is oversupply or unavailability at adequate supply, or when an environmental cause is named (rule 5 of the decision policy), and **MUST** treat it as an ordinary result
 - **MUST** return `insufficient evidence` when the nutrient process leaves the direction undetermined or at a suspicion
 - **MUST** say which of insufficient nutrition, an environmental cause and an uncertain diagnosis the result rests on, or that insufficient nutrition is ruled out (oversupply)
-- **MUST** take recent fertilisation from the care log as confirmed reminders, which carry no amount, and **MUST NOT** state an amount the record does not hold
+- **MUST** take recent fertilisation from the recorded feedings the nutrient report carries, which hold dates and amounts, and from the care log's confirmed reminders, which carry no amount, **MUST** say which of the two a statement rests on, and **MUST NOT** state an amount the record does not hold
 - **MUST** prefer the conservative result when the evidence is incomplete
 
 ### D. Safety

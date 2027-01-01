@@ -58,7 +58,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 - **MUSS [MUST]** `do not feed` liefern, wenn die Richtung Überversorgung oder Nichtverfügbarkeit bei ausreichender Versorgung ist oder eine Umweltursache genannt ist (Regel 5 der Entscheidungsrichtlinie), und **MUSS [MUST]** es als gewöhnliches Ergebnis behandeln
 - **MUSS [MUST]** `insufficient evidence` liefern, wenn der Nährstoffprozess die Richtung unbestimmt oder bei einem Verdacht lässt
 - **MUSS [MUST]** sagen, auf welchem von unzureichender Ernährung, einer Umweltursache und einer unsicheren Diagnose das Ergebnis ruht, oder dass unzureichende Ernährung ausgeschlossen ist (Überversorgung)
-- **MUSS [MUST]** die jüngste Düngung aus dem Pflegeprotokoll als bestätigte Erinnerungen nehmen, die keine Menge tragen, und **DARF NICHT [MUST NOT]** eine Menge nennen, die der Datenbestand nicht hält
+- **MUSS [MUST]** die jüngste Düngung aus den erfassten Düngungen nehmen, die der Nährstoffbericht trägt und die Datum und Menge enthalten, und aus den bestätigten Erinnerungen des Pflegeprotokolls, die keine Menge tragen, **MUSS [MUST]** sagen, worauf von beidem eine Aussage ruht, und **DARF NICHT [MUST NOT]** eine Menge nennen, die der Datenbestand nicht hält
 - **MUSS [MUST]** das konservative Ergebnis bevorzugen, wenn der Beleg unvollständig ist
 
 ### D. Sicherheit

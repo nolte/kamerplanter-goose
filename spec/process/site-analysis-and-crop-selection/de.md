@@ -59,7 +59,7 @@ Das Profil hat sieben Parameter. Jeder wird als `known` oder `unknown` gemeldet;
 ### B. Der Kandidatenpool
 
 - **MUSS [MUST]** den Pool vom Aufrufer nehmen, wenn dieser Arten oder Sorten benennt
-- **KANN [MAY]**, wenn der Aufrufer keine benennt, eine begrenzte Seite von `list_species` lesen, das am 2026-08-07 mit 210 Arten gemessen wurde und dessen Parameter nicht festgehalten sind, und **MUSS [MUST]** den Pool dann als Stichprobe mit seiner Größe melden und sagen, dass der Rest nicht betrachtet wurde
+- **KANN [MAY]**, wenn der Aufrufer keine benennt, eine begrenzte Seite von `list_species` lesen, das am 2026-08-07 mit 210 Arten gemessen wurde und `limit`, `offset` und `tenant` annimmt, und **MUSS [MUST]** den Pool dann als Stichprobe mit seiner Größe melden und sagen, dass der Rest nicht betrachtet wurde
 - **DARF NICHT [MUST NOT]** einen so gelesenen Pool als den Katalog oder als die vollständige Auswahl melden
 
 ### C. Harte Bedingungen und Präferenzen
@@ -135,5 +135,5 @@ Das Ergebnis hat drei Blöcke: das Standortprofil (Abschnitt A, sieben Parameter
 - **Ob andere Arten Licht-, Schatten-, Staunässe- oder Boden-pH-Felder tragen.** Zwei Arten wurden am 2026-08-07 geprüft, und keine trug sie. Offen, weil 208 von 210 nicht gelesen wurden; tragen einige sie, werden Bedingungen für diese Arten bildbar, und die Tabelle in Abschnitt C ändert sich.
 - **Ab wann `days_to_maturity` zählt.** Aussaat und Pflanzung ergeben verschiedene Spannen gegen die Frostdaten. Offen, weil keine Spezifikation den Startpunkt festhält.
 - **Die Antwortfelder von `list_hardiness_zones` und `get_sowing_calendar`.** Festgehalten ist nur, dass die Antwort des Saatkalenders Frostdaten enthält. Die genauen Felder sind nicht gemessen, weil der Server beim Schreiben dieser Spezifikation nicht erreichbar war.
-- **Die Parameter von `list_species`.** Ob es eingeschränkt, geblättert oder gefiltert werden kann, ist nicht festgehalten; deshalb ist das Lesen des Pools eine begrenzte Seite und eine Stichprobe.
+- **Ob `list_species` für den Pool bis zum Ende gelesen werden sollte.** Es lässt sich mit `limit` und `offset` blättern, aber nicht nach Namen filtern. Ein Name, den der Aufrufer nennt, wird über alle Seiten gesucht; der Pool ohne Namen bleibt eine begrenzte Seite und eine Stichprobe, weil das Beurteilen der Kandidaten kostet und nicht das Auflisten.
 - **Wie Fruchtfolgebedingungen in die Kulturwahl eingespeist werden.** Die [Fruchtfolgeplanung](../crop-rotation-planning/de.md) beurteilt Familien je Beet und Saison nach der Auswahl und speist nichts in ein Urteil hier zurück, daher ist die Fruchtfolge in der Kulturwahl unbekannt, und `compatible_companions` wird nur als Präferenz gelesen. Ob ein Fruchtfolgeurteil die Kandidatenliste je einengen soll, ist offen.

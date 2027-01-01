@@ -40,7 +40,7 @@ Readers: authors of garden skills and recipes in this repository, the authors of
 |-------|--------|-----------------|
 | Candidate records | [crop selection](../site-analysis-and-crop-selection/en.md), sections E and F | — |
 | Site profile, including the garden's frost dates | [site analysis](../site-analysis-and-crop-selection/en.md), section A | The format of the frost dates: only that `get_sowing_calendar` with a `query` returned them is recorded |
-| The garden's existing planting runs | `list_planting_runs` | Its parameters and its pagination are not recorded |
+| The garden's existing planting runs | `list_planting_runs` | How a run it returns is shaped; it takes `status`, `offset` and `limit` |
 | Beds and containers | The caller only: entries `name:area_or_volume` separated by commas | No source in the measured catalog |
 | Target harvest window | The caller only, in the caller's words | No source |
 | Planting method preference | The caller only: `direct_sow` or `indoor_then_transplant` | No source |
@@ -149,7 +149,7 @@ The plan document has four blocks, in this order and under these names: `PLAN HE
 - **What `days_to_maturity` counts from.** Sowing and transplanting give different harvest dates. Open because no spec records the starting point; until it does, harvest comes from `harvest_months[]`.
 - **The value set of `frost_sensitivity`.** The field is recorded as present, its values are not. A frost bound on a window needs to know which values mean "tender".
 - **How a growing period is identified.** The entries of `growing_periods[]` are recorded as carrying their own months; whether they carry a name or a key is not. This spec identifies a period by its months so that a run identifier does not depend on position, which is a choice made without that fact.
-- **The parameters of `list_planting_runs`.** Whether it can be filtered or paged is not recorded, and neither is how a run it returns is shaped; the plan lists existing runs as context only.
+- **The shape of a run from `list_planting_runs`.** It can be paged and filtered by `status`, but how a run it returns is shaped is not recorded; the plan lists existing runs as context only.
 - **How `garden-plan-apply` behaves against a live garden.** `create_planting_run` exists since the 2026-12-22 measurement, by its schema. The recipe has not been run: whether a run without a start date and without a location is accepted, what the result returns, and how `list_planting_runs` shows a created run are unmeasured, as the server spec lists. The first run, read at its dry-run step, settles them.
 - **How rotation constraints will arrive.** [Crop rotation planning](../crop-rotation-planning/en.md) judges rotation per bed and season, and a run here is assigned no bed, so rotation stays unknown in every run; the two plans join on the `species_key/cultivar_key` prefix of the run identifier. Answered by [bed layout and succession planning](../bed-layout-and-succession-planning/en.md): the layout carries the rotation verdict per placement, copied from the rotation plan, and the runs of this plan stay `rotation: unknown`.
 - **How determinism is measured.** This spec defines the plan facts and requires them to be the same over the same input blocks. It is checked on a fixed fixture of input blocks written out as text, repeated runs compared; that shows the property for that fixture and not for a live garden, and the number of runs needed to call it stable is not settled here.
