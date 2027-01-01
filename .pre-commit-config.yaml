@@ -49,8 +49,8 @@ repos:
         # global site-packages.
         language: python
         # Keep in step with requirements-dev.txt: Renovate bumps both pins, but
-        # in separate pull requests (#104 there, #105 here). Until both are
-        # merged, the Pre-commit job and every local commit run a different
+        # in separate pull requests (#104 there, #105 here). Between the two
+        # merges, the Pre-commit job and every local commit run a different
         # wheel than Recipe contract. Both are required checks.
         additional_dependencies: ["PyYAML==6.0.5"]
         files: '^(recipes/|\.claude/skills/|\.claude/agents/|\.agents/agents/|tests/validate_recipes\.py$|extensions\.yaml$)'
