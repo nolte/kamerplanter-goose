@@ -101,14 +101,16 @@ prompt: |
   report would still carry the requested garden in its header.
 
   Pass include_archived {{ include_archived }} and limit 200. Page with
-  `offset` for as long as the response reports `truncated: true`, and stop when
-  it reports `truncated: false`.
+  `offset` until `matched` rows were returned, and stop at an empty page.
+  `truncated: false` does not mean that this page was the last. `truncated:
+  true` means the server searched only part of the garden: say in the closing
+  note that the sweep is partial, whatever the counts say.
 
   `matched` is how many plants this filter selects, and it is the only correct
   denominator. Do NOT page on `total_in_tenant`: that counts archived plants
   regardless of the filter, so it exceeds `matched` on a page that is already
   complete — measured on the reference garden, `matched: 9` against
-  `total_in_tenant: 11` with `truncated: false`. Paging on that difference
+  `total_in_tenant: 11`. Paging on that difference
   walks into empty responses and makes a complete sweep look short.
 
   Step 3 — Check each plant.

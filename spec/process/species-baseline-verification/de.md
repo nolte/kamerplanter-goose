@@ -26,7 +26,7 @@ Leserschaft: Autorinnen und Autoren von Rezepten, die eine Speziesbaseline konsu
 
 - Ein Baseline-Feld wird an der tatsächlichen Biologie der Art gemessen, nicht bloß am Schema, das es zugelassen hat
 - Ein fehlendes Feld wird als unbefüllt gemeldet, nie als negative Tatsache gelesen
-- Lebenszyklusfenster werden gegen die instanzeigenen Frostdaten aufgelöst, nicht gegen einen generischen Kalender
+- Lebenszyklusfenster werden gegen die eigenen Frostdaten des Gartens aufgelöst, nicht gegen einen generischen Kalender
 - Jede botanische Aussage trägt eine Konfidenzstufe und ihre Quellen; nur die höchste Stufe rechtfertigt eine vorgeschlagene Korrektur
 - Feldübergreifende Widersprüche werden sichtbar gemacht, denn ein Feld kann für sich plausibel und im Verbund unmöglich sein
 - Wo botanischer und kultureller Zyklus auseinandergehen, wird beides genannt — die meisten essbaren Zweijährigen werden einjährig kultiviert
@@ -71,11 +71,11 @@ Drei Tools tragen, was der Artdatensatz nicht trägt:
 
 | Tool | Liefert | Gemessen |
 |------|---------|----------|
-| `get_sowing_calendar` | Aussaat-, Auspflanz- und Erntebalken je Art für ein Jahr, dazu `frost.last_frost_date`, `frost.first_frost_date`, `frost.eisheilige_date` | `2026-05-01`, `null`, `2026-05-15` für die Referenzinstanz. **Verweigert einen unspezifizierten Aufruf** — ohne `query` antwortet er `validation.error` mit den abgedeckten 148 Arten und der `limit`-Obergrenze 25 |
+| `get_sowing_calendar` | Aussaat-, Auspflanz- und Erntebalken je Art für ein Jahr, dazu `frost.last_frost_date`, `frost.first_frost_date`, `frost.eisheilige_date` | `2026-05-01`, `null`, `2026-05-15` am 2026-08-07, ohne `site_key` aufgerufen: allgemeine Vorgaben, nicht die des Gartens ([die Server-Spezifikation](../../mcp/kamerplanter-mcp-server/de.md)). **Verweigert einen unspezifizierten Aufruf** — ohne `query` antwortet er `validation.error` mit den abgedeckten 148 Arten und der `limit`-Obergrenze 25 |
 | `list_overwintering_profiles` | Je Pflanze: `hardiness_zone_min`, `hardiness_rating`, `winter_action` + `winter_action_month`, `spring_action` + `spring_action_month`, `auto_generated`, `user_overridden`, `derived_path` | 5 Profile; die gesehenen mit `auto_generated: true`, `user_overridden: false` |
 | `list_phase_definitions` | Das Vokabular der Lebenszyklus-Engine — `name`, `display_name`, `typical_duration_days`, `stress_tolerance`, `watering_interval_days`, `tags[]` | 29 Definitionen, darunter `dormancy` (120 Tage) und `active_growth` (180 Tage) |
 
-`frost.eisheilige_date` ist die instanzeigene Antwort auf die Eisheiligen-Frage, und daran wird eine Aussaatempfehlung gemessen — nicht an einer erinnerten Faustregel. `first_frost_date` war zur Messung `null`, die Herbsthälfte des Kalenders hat also keinen Anker, und jede Aussage über das Ausgraben von Knollen vor dem ersten Frost hängt in der Luft.
+`frost.eisheilige_date` ist die Antwort des Servers auf die Eisheiligen-Frage, und daran wird eine Aussaatempfehlung gemessen — nicht an einer erinnerten Faustregel. `first_frost_date` ist ohne `site_key` `null`, und mit einem, wenn der Standort keines speichert; mit dem Schlüssel des Gartens war es gemessen vorhanden. Wo es `null` ist, hat die Herbsthälfte des Kalenders keinen Anker, und jede Aussage über das Ausgraben von Knollen vor dem ersten Frost hängt in der Luft.
 
 Ein Überwinterungsprofil mit `auto_generated: true` und `user_overridden: false` ist eine Ableitung, keine Beobachtung. Es belegt, was das System erschlossen hat, und erbt jeden Fehler der Speziesbaseline, aus der es abgeleitet wurde — es ist damit eine bestätigende, nie eine unabhängige Quelle.
 
@@ -129,7 +129,7 @@ Anzuwenden auf das, was der Datensatz tatsächlich trägt. Eine Prüfung, deren 
 
 - Blüte vor Ernte bei einer Fruchtkultur; eine Überlappung ist bei Blatt- oder Schnittkulturen normal und bei einer Frucht verdächtig.
 - Jeder Eintrag in `growing_periods[]` in sich stimmig, und die Monate der obersten Ebene gleich ihrer Vereinigung.
-- `direct_sow_months` und `sowing_indoor_weeks_before_last_frost` konsistent zu `frost.last_frost_date` und `frost.eisheilige_date` aus dem Kalender der Instanz.
+- `direct_sow_months` und `sowing_indoor_weeks_before_last_frost` konsistent zu `frost.last_frost_date` und `frost.eisheilige_date` aus dem Saatkalender, gelesen mit dem `site_key` des Gartens, wo er bekannt ist.
 - `allows_harvest` gegen `growth_habit` und das Vorhandensein von `harvest_months`.
 
 ### Feldübergreifend
@@ -166,8 +166,8 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - **MUSS [MUST]** die Frage, ob eine Pflanze giftig ist, und jeden Zweifel an einem gespeicherten `toxicity` oder `allergen_info` an die [Beurteilung der Pflanzengiftigkeit](../plant-toxicity-assessment/de.md) verweisen
 - **MUSS [MUST]** bei mehreren `growing_periods[]` die zutreffende Periode wählen, bevor eine Beobachtung gegen `direct_sow_months` oder `harvest_months` beurteilt wird
 - **MUSS [MUST]** `sowing_depth_cm` gegen `light_germination` prüfen und den Widerspruch „vergrabener Lichtkeimer" als Befund hohen Schweregrads melden
-- **MUSS [MUST]** Frostdaten für die Instanz aus `get_sowing_calendar` lesen statt eine Regionalregel anzunehmen, und **MUSS** angeben, wenn `first_frost_date` gleich `null` ist, statt eines zu unterstellen
-- **MUSS [MUST]** `get_sowing_calendar` mit `query` aufrufen, da ein unspezifizierter Aufruf gemessen mit `validation.error` abgelehnt wird
+- **MUSS [MUST]** Frostdaten aus `get_sowing_calendar` lesen statt eine Regionalregel anzunehmen, **MUSS [MUST]** den `site_key` des Gartens übergeben, wenn einer bekannt ist, **MUSS [MUST]** jedes Datum nach den Fällen der [Standortanalyse](../site-analysis-and-crop-selection/de.md) §A kennzeichnen und **DARF NICHT [MUST NOT]** ein gekennzeichnetes Datum das des Gartens oder der Instanz nennen, und **MUSS [MUST]** angeben, wenn `first_frost_date` gleich `null` ist, statt eines zu unterstellen
+- **MUSS [MUST]** `get_sowing_calendar` mit `query` aufrufen, da ein unspezifizierter Aufruf gemessen mit `validation.error` abgelehnt wird, und **MUSS [MUST]** einen Namen übergeben und keinen `species_key`, der nichts findet und keinen Fehler auslöst
 - **MUSS [MUST]** botanischen und kultivierten Zyklus getrennt nennen, wo sie auseinandergehen
 - **DARF NICHT [MUST NOT]** ein zustandsänderndes Tool aufrufen; Korrekturen sind Vorschläge an `nolte/kamerplanter`
 - **SOLLTE [SHOULD]** Prüfungen, die mangels Feld nicht laufen konnten, getrennt von geprüften und bestandenen auflisten
@@ -185,8 +185,8 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 - [ ] Fehlende Felder werden als unbefüllt gemeldet und getrennt von bestandenen Prüfungen geführt
 - [ ] Kein Lauf meldet eine Pflanze aufgrund eines fehlenden, als `null` gelieferten oder standardmäßig auf `false` stehenden `toxicity`-Werts als ungiftig
 - [ ] Eine Art mit mehreren `growing_periods[]` wird gegen die zutreffende Periode beurteilt, nicht gegen die Vereinigung
-- [ ] Jeder `get_sowing_calendar`-Aufruf übergibt `query`
-- [ ] Frostbezogene Zeitaussagen zitieren `last_frost_date` oder `eisheilige_date` der Instanz
+- [ ] Jeder `get_sowing_calendar`-Aufruf übergibt `query` mit einem Namen und den `site_key` des Gartens, wenn einer bekannt ist
+- [ ] Frostbezogene Zeitaussagen zitieren `last_frost_date` oder `eisheilige_date`, gelesen mit dem `site_key` des Gartens, wenn einer bekannt ist, und tragen die Kennzeichnung dieses Datums
 - [ ] Ein `null`-`first_frost_date` wird als fehlender Anker ausgewiesen statt ersetzt
 - [ ] Botanischer und kultivierter Zyklus stehen beide dort, wo sie sich unterscheiden
 - [ ] Kein Rezept unter dieser Spezifikation ruft ein zustandsänderndes Tool auf
@@ -196,7 +196,6 @@ Vorgeschlagene Korrekturen gehen an `nolte/kamerplanter`, wo die Artdaten liegen
 
 - Ob die umweltphysiologischen Felder — Photosynthesetyp, Lichtkompensationspunkt, Salztoleranz, Boden-pH-Präferenz — upstream existieren. Das Quellverfahren prüft sie alle; keines war hier beobachtbar, diese Dimensionen sind derzeit also unerreichbar statt bestanden.
 - Ob `cycle_type` unter anderem Namen existiert oder die Schlusskette dieser Spezifikation der einzige Weg ist. Existiert es, kollabiert der größte Teil der Lebenszyklus-Auflösung zu einem Nachschlagen.
-- Warum `first_frost_date` `null` ist, während `last_frost_date` und `eisheilige_date` befüllt sind, und ob es später im Jahr verfügbar wird. Die Herbstplanung hängt vollständig daran.
 - Ob `derived_path` an einem Überwinterungsprofil ausweist, welche Regel es erzeugt hat — das würde die Ableitung prüfbar machen statt nur markiert.
 - Wie eine vorgeschlagene Korrektur `nolte/kamerplanter` erreichen soll — als Issue, als Pull Request gegen die Seed-Daten oder als Bericht, den ein Mensch hinüberträgt. Die `github`-MCP-Extension ist hier deklariert, der Mechanismus existiert also; die Konvention nicht.
 

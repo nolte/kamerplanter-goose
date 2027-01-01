@@ -3,7 +3,7 @@ title: Season review
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-06
+last_updated: 2027-01-01
 ---
 
 # Season review
@@ -13,12 +13,12 @@ last_updated: 2026-11-06
 The run **only reads**. It writes the review nowhere — no file, no diary entry — has no apply recipe and calls no Home Assistant tool.
 
 !!! note "Not yet run against a live instance"
-    The recipe and the skill were written while the Kamerplanter MCP server was unreachable. Listing archived plants uses `include_archived`, which other recipes here use but the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md) does not record. Treat the first real run as the measurement.
+    The recipe and the skill were written while the Kamerplanter MCP server was unreachable. How the server lists archived plants, and that each carries the day it was archived, was measured separately on 2027-01-01, as the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md) records. Treat the first real run as the measurement.
 
 ## Before you start
 
 - **Start the run from this repository checkout.** The recipe loads the project skills `garden-context`, `plant-context-collect`, `diary-measurements-read`, `growth-stage-assessment`, `decision-policy` and `garden-review` from `.claude/skills/`. Started elsewhere, the skills are lost silently.
-- **Run it once without `plants` first.** It then lists the season's plants, archived ones marked, so you can pick up to five to review. Archived plants are listed on every run, also when you name plants; only the named ones (the first five by plant key, sorted as text) are reviewed.
+- **Run it once without `plants` first.** It then lists the season's plants, archived ones marked with the day they were archived, so you can pick up to five to review. Why a plant was archived is not recorded; say it in `notes` if it matters. Archived plants are listed on every run, also when you name plants; only the named ones (the first five by plant key, sorted as text) are reviewed.
 
 ## Run it
 

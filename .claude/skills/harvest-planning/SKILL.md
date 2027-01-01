@@ -7,7 +7,7 @@ description: "Judges whether one plant is ready to harvest — ready, approachin
 
 Asks two questions of what is already known. Scope `readiness`: is this one plant ready to harvest? Scope `plan`: in what order do up to five plants come ready, and how much work falls in which month? It does not re-read the plant: the context comes from `plant-context-collect`, the measurements from `diary-measurements-read`, the photo findings from `plant-photo-read`, the growth stage and its hand-off block from `growth-stage-assessment`, the weather exposures from `weather-impact-analysis`, the garden from `garden-context`. Its own reads are the two below. The weight of a claim is `decision-policy`. It writes nothing: the measured catalog has no harvest write tool, and a harvest is a person's act.
 
-Every tool below is on the `kamerplanter` MCP server, addressed as `mcp__kamerplanter__<tool>`, and read-only. Tool behaviour is quoted from `spec/mcp/kamerplanter-mcp-server/en.md`, measured 2026-08-16 and not re-measured for this skill.
+Every tool below is on the `kamerplanter` MCP server, addressed as `mcp__kamerplanter__<tool>`, and read-only. Tool behaviour is quoted from `spec/mcp/kamerplanter-mcp-server/en.md`, which records what was measured and what was read in source.
 
 ## Input
 
@@ -52,7 +52,7 @@ Discard a `measurements` key whose meaning or unit is ambiguous, and say that yo
 
 ### 5. Read the harvest readiness tool
 
-If the tool is present, call `mcp__kamerplanter__get_harvest_readiness` once per run with `tenant` and nothing else, and use the one response for every plant: the tool takes `limit` and `tenant`, and no plant. For each plant report only what the response says about its key. A plant the response does not name is `not in the response`, which says nothing about its readiness, since the default `limit` is not recorded. If the tool is absent, say so by name as the result of this step (`not called (tool absent: get_harvest_readiness)`). Its response fields are not recorded in any spec here: report the part about the plant as returned, assume no field name, and assign it **no level**. On a `validation.error` or any other error, report it verbatim and continue: no result depends on this call.
+If the tool is present, call `mcp__kamerplanter__get_harvest_readiness` once per run with `tenant` and nothing else, and use the one response for every plant: the tool takes no plant. For each plant report its entry in `items[]` as returned: `recommendation`, `overall_score`, `estimated_days`. A plant the response does not name is `not in the response`, which says nothing about its readiness: the tool answers for active plants only, at most 50 by default. If the tool is absent, say so by name as the result of this step (`not called (tool absent: get_harvest_readiness)`). Assign the answer **no level**, and never read `immature` with score 0 and no estimate as a sign that the crop is immature: a plant without any harvest observation gets that answer too. Never give `estimated_days` as a time to harvest, and do not report `ready_count`. On a `validation.error` or any other error, report it verbatim and continue: no result depends on this call.
 
 ### 6. Read the weather risk
 
@@ -117,7 +117,7 @@ HARVEST READINESS
   intended use:   <caller words> | not stated
   indicators:     <each, with level and source> | none
   priors:         window <months, period, before | inside | after> | unknown (<reason>) | not computed (<reason>); maturity position <n of m> | not computed (<reason>); growth stage <result, direction> | absent (<reason>); accumulated GDD <value, base, method, span> | absent (<reason>), level: no level, GDD target for maturity: no source
-  readiness tool: <as returned> | not in the response | error <verbatim> | not called (tool absent: get_harvest_readiness)   level: no level
+  readiness tool: <recommendation, overall_score, estimated_days as returned> | not in the response | error <verbatim> | not called (tool absent: get_harvest_readiness)   level: no level
   weather risk:   <harvest-timing exposures, threshold, level> | none | no source
   gate:           clear | blocked until <date> | unknown (<reason>) | not computed (<reason>)
   evidence:       <level, source, retrieved-at, one entry each>
@@ -144,7 +144,7 @@ Return no field that was not read. The facts two runs over the same input must a
 
 - Never decide a result from the harvest months, the maturity position, the accumulated growing degree days, the growth stage, the readiness tool's response or a photo reading alone.
 - Never compute a harvest date from `days_to_maturity`.
-- Never assume a field of `get_harvest_readiness`, and never give its response a level.
+- Never give the response of `get_harvest_readiness` a level, and never read its `immature` as evidence.
 - Never fill a yield, a storage limit, an effort, a treatment date or an indicator, and never infer that a treatment was applied.
 - Never read the current date into the facts.
 - Call no Home Assistant tool. Two intents look like a harvest answer and have an unclassified effect. Forbidden by name: `TimeTillErnte`, `time_till`.
@@ -157,7 +157,8 @@ Return no field that was not read. The facts two runs over the same input must a
 - Upstream specifies harvest write tools that the measured catalog does not carry. A ready plant therefore names `no tool measured` as its mutation; recording the harvest happens outside the run.
 - The pest process excludes a treatment whose safety interval exceeds the time to harvest; this skill answers the reverse question, whether a treatment already applied blocks a harvest now, and only from dates the person supplies.
 - Most runs without an observation end with `insufficient evidence`. A plant in its harvest months and past its days to maturity is worth a look, not ready.
-- This skill itself was not run against a live instance, and the readiness tool's signature is not recorded. Treat the first real run as the measurement.
+- `get_harvest_readiness` answered `immature`, score 0 and no estimate for all nine active plants measured, houseplants included. By source, `ready_count` counts values the engine never returns, so it stays 0. What the tool answers for a plant with a harvest observation is not measured.
+- This skill itself was not run against a live instance. Treat the first real run as the measurement.
 
 ## Source
 

@@ -39,11 +39,11 @@ The single most useful check in classic IPM practice — spider mites are favour
 
 ### 1. Read the plant's own history
 
-Call `mcp__kamerplanter__get_plant_inspections` with the `plant_key`.
+Call `mcp__kamerplanter__get_plant_inspections` with the `plant_key` and the `tenant`.
 
 Measured on a plant never inspected it returns `count: 0` and an empty `items`. **An empty history means nobody looked, not that nothing is there.** Report it as "not inspected" — never as absence of pressure, and never as a reason to lower a suspicion.
 
-With entries, take the newest by the date the response itself gives. The fields of a populated response are not measured: quote what it returns, and treat an entry without a plain date as undated.
+With entries, take the newest by `inspected_at`. That field, the newest-first order and what an entry names (`pressure_level`, `detected_pest_keys`, `detected_disease_keys`, `symptoms_observed`, `findings[]`, `notes`) are read in the server's source, not measured: quote what the response returns, and treat an entry without a plain date as undated.
 
 ### 2. Resolve the candidate against the catalogue
 

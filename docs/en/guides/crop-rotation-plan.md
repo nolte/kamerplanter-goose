@@ -3,7 +3,7 @@ title: Crop rotation plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Crop rotation plan
@@ -15,7 +15,7 @@ The plan is a **document for review**. It records nothing. Recording the placeme
 This run **only reads**. It changes no record.
 
 !!! note "Not yet run against a live instance"
-    The recipe and its two new skills, `rotation-history-collect` and `crop-rotation-planning`, were written while the Kamerplanter MCP server was unreachable. Tool names and species fields come from the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md) and the [species baseline spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/species-baseline-verification/en.md), measured on 2026-08-07 on two species. Whether every species carries a family, and what an archived plant carries, is not measured. Treat the first real run as the measurement.
+    The recipe and its two new skills, `rotation-history-collect` and `crop-rotation-planning`, were written while the Kamerplanter MCP server was unreachable. Tool names and species fields come from the [server spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/en.md) and the [species baseline spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/species-baseline-verification/en.md), measured on 2026-08-07 on two species. Whether every species carries a family is not measured. That an archived plant carries the day it was archived was measured on 2027-01-01. Treat the first real run as the measurement.
 
 ## Before you start
 
@@ -52,7 +52,7 @@ The keys above are examples; use the species keys your garden's catalog carries.
 ## Supply the bed history and the interval
 
 - **Bed history** is `bed:season:crop`, comma-separated, for example `bed-1:2026:solanum-lycopersicum`. Write `bed:season:none` for a season the bed stood empty. A bed's history counts from its earliest entry on: from that season, the run takes what you wrote as complete, so a season you did not name held no crop. Seasons before your earliest entry stay unknown, so `bed-2:2026:none` covers 2026 onward and nothing before. A bed with no history at all stays `unknown` wherever the interval reaches before the planned seasons.
-- **The catalog's history** is used too, but only where a plant's location key is exactly the bed name. Every other location is listed as context. The season of a catalog plant is the year it was planted, and a plant that is not archived also counts for every year since, up to the day of the run. Archive plants you have removed, or write the bed's later seasons into `bed_history`, which takes precedence. A failed or incomplete read is reported and never read as "nothing grew here".
+- **The catalog's history** is used too, but only where a plant's location key is exactly the bed name. Every other location is listed as context. The season of a catalog plant is the year it was planted, and it also counts for every year since: a plant that is not archived up to the day of the run, an archived one up to and including the year it was archived. A plant that is not archived also blocks its bed in a planned season up to the year of the run. One archived on or before the day of the run no longer does; the slot names it as removed. It still counts for the repeat check in that season: a crop of the same family is not `clear` there, unless `rotation_years` is 1 or you entered that season in `bed_history`. So archive a plant when you remove it, or enter `<bed>:<season>:none` in `bed_history`, which takes precedence. A failed or incomplete read is reported and never read as "nothing grew here".
 - **`rotation_years`** is the smallest distance in seasons at which one family may stand in a bed again. With `4`, a family planted in 2026 is a conflict in 2027, 2028 and 2029, and allowed in 2030. No number is built in, because the catalog holds none.
 - **`demand_sequence`** is an order of demand classes compared as text with the catalog's `nutrient_demand_level`, for example `heavy_feeder,medium_feeder,light_feeder,green_manure`. After a crop of one class, the next class in the order is preferred; `green_manure` also matches a crop the catalog marks as suitable for green manure. It only ranks and never makes a conflict.
 - **`constraints`** are separated by semicolons. `pin=bed-1:2027:solanum-tuberosum` places that crop there, whatever its verdict, and lists any rule it breaks. `exclude=bed-3:brassica-oleracea` keeps that crop out of that bed. Any other text is listed as not evaluated.

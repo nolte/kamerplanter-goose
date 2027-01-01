@@ -3,7 +3,7 @@ title: Beetplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Beetplan
@@ -20,7 +20,7 @@ Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 ## Bevor Sie anfangen
 
 - **Starten Sie den Lauf aus diesem Repository-Checkout.** Das Rezept lädt elf Projekt-Skills aus `.claude/skills/` — die neun des [Folgesaatplans](succession-plan.md) und dazu `companion-spacing-collect` und `bed-layout-planning` —, und die Skill-Auffindung ist relativ zum Arbeitsverzeichnis des Goose-Prozesses. Anderswo gestartet, gehen die Skills still verloren, und der Lauf liefert trotzdem eine plausible Antwort.
-- **Wissen Sie, was der Katalog dem Lauf nicht sagen kann.** Der Katalog hat keine Beete, keine Fläche und kein Volumen, keine Abstände, kein Licht, keinen Zugang und keine Bewässerung und keine Liste schlechter Nachbarn. Er hat eine Liste verträglicher Nachbarn mit einem Wert und eine Saatdichte, deren Einheit nicht festgehalten ist. Alles andere kommt von Ihnen, oder es bleibt unbekannt.
+- **Wissen Sie, was der Katalog dem Lauf nicht sagen kann.** Der Katalog hat keine Beete, kein Volumen, keine Abstände, keinen Zugang und keine Liste schlechter Nachbarn. Fläche, Licht und Bewässerung hat er für einen einzelnen Ort, wo sie leer sein können (eine Fläche von 0 heißt, dass keine gespeichert ist), und der Lauf verwendet sie nicht. Er hat eine Liste verträglicher Nachbarn mit einem Wert und eine Saatdichte, deren Einheit nicht festgehalten ist. Alles andere kommt von Ihnen, oder es bleibt unbekannt.
 
 ## Ausführen
 

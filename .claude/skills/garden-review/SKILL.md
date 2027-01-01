@@ -31,7 +31,7 @@ One record per reviewed plant, ordered by plant key as text. Each field is prese
 |-------|------|
 | plant, species, cultivar, location name, `planted_on` | the plant context block |
 | recorded phase | the plant context block's `current_phase` |
-| archived | the season listing: `archived` or `live`; in scope `garden`, `not collected` |
+| archived | the season listing's `removed_on`: `null` is `live`; a date is `archived <date>`, with its position `before`, `in` or `after` the span; without the field, `not recorded`. In scope `garden`, `not collected` |
 | care confirmations | the care log: per `reminder_type`, the count of confirmations and the latest `confirmed_at` (level 3) |
 | snoozes | the care log entries whose `action` is `snoozed` (level 3) |
 | inspections | the recorded inspections, each with its date and what it names (level 3); an empty list is no recorded pest, not a clean bill of health |
@@ -41,6 +41,8 @@ One record per reviewed plant, ordered by plant key as text. Each field is prese
 | plant health | the caller's plant health finding for this plant, its overall result and surviving candidates as given, marked `caller`; otherwise absent (`no source: no plant health finding supplied`) |
 | yield | the caller's `plant_key:amount unit`, level 3, marked `caller`; never a diary `measurements` key |
 | notes | the caller's notes for this plant, marked `caller` |
+
+A plant archived after the span was still standing in it: never report it as lost in the span. Why a plant was archived is not recorded; say so rather than call it a failure.
 
 A diary read of at most eight entries may not reach back over a season: state the coverage, and never assume the unread entries.
 
@@ -68,7 +70,7 @@ Build the next-cycle block from the records and lessons only:
 - **goals**: free text, drawn only from the lessons and the caller's notes; absent with the reason when nothing supplies them.
 - **constraints**: free text carrying only recorded or caller-stated site and environmental observations (a wet June, slugs, shade); never a lesson, which goes to `goals` or stays in `LESSONS`. Absent with the reason when nothing supplies it.
 - **harvest_window**: in the caller's month words, drawn only from the caller's notes and statements; a harvest result carries a readiness and a date, and no window. Absent with the reason otherwise.
-- **location history**: one line per reviewed plant with a location name, `location_name:season:species_key[:cultivar_key]`, where `season` is the span's year or the span itself, and in scope `garden` the year of the date the review runs up to; with no such date, report the block absent (`no diary entry and no assessment date`). Each line is labelled "location, not bed": the record has no bed source.
+- **location history**: one line per reviewed plant with a location name, `location_name:season:species_key[:cultivar_key]`, where `season` is the span's year or the span itself, and in scope `garden` the year of the date the review runs up to; with no such date, report the block absent (`no diary entry and no assessment date`). In scope `season`, a plant archived before the span gives no line. Each line is labelled "location, not bed": the record has no bed source.
 
 The block is text. Nothing writes it anywhere.
 
@@ -81,7 +83,7 @@ REVIEW HEADER
   garden:       <tenant> (given | discovered)
   scope:        garden (up to <date>, caller | newest entry) | season <span>
   listing:      complete | partial: <reason> | failed: <error verbatim> | not collected (scope garden)
-  archived:     <every plant the listing marks archived, key and species, reviewed or not> | none | not collected (scope garden)
+  archived:     <every plant with a date in `removed_on`, reviewed or not: key, species, that date, before | in | after the span> | none | not collected (scope garden)
   reviewed:     <plant keys>; not reviewed: <plant key: reason, each> | none named (garden level only; the plants parameter supplies them)
   absent:       <the blocks or fields that were not supplied, each with its reason>
   not claimed:  byte-identical prose outside the review facts
@@ -125,7 +127,7 @@ The `<n>` of a lesson numbers lessons by plant key (garden-wide lessons last), t
 - A review of a garden tended only through reminders is mostly care-log confirmations and `no evidence` crops. That is the honest result, not a failure.
 - Writing the review as a diary entry would be the obvious way to keep it, and that write is exactly what this skill must not do; persisting a review is a follow-up with its own apply recipe.
 - Location history uses location names because the record has no bed source. Where location names equal bed names, the lines read like bed history; they are not a contract with any crop rotation work.
-- Whether an archived plant carries an archive date is not recorded, so a season review cannot tell when an archived plant left the garden; it says so instead of guessing.
+- `removed_on` is the day a plant was archived in the record, which the person may have done later than the plant left the garden.
 - This skill itself was not run against a live instance; it has no tool calls to get wrong, and its input blocks inherit that status.
 
 ## Source

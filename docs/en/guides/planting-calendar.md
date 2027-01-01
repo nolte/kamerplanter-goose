@@ -3,7 +3,7 @@ title: Planting calendar
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-10-14
+last_updated: 2027-01-01
 ---
 
 # Planting calendar
@@ -47,6 +47,8 @@ goose run --recipe planting-calendar \
 | Transplanting | the Eisheilige date, or else the last frost date, for a frost-sensitive crop | how long a seedling needs: no field says, so only the start is given |
 | Harvest | the harvest months of the growing period | the months on the species record as a whole are the union across periods, so a period is chosen first |
 | Maturity | the cultivar's days to maturity | what it counts from, sowing or transplanting, is not recorded: it is shown as a value and no harvest date is computed from it |
+
+The frost dates are your garden's own only when the run knows the key of the garden's site, which it takes from your plants. When they carry none, or stand at several sites, the sowing calendar returns generic defaults, and the report labels them, and every window that rests on them, as such. Even with the key, the server fills in a date the site does not store, so the report labels a last frost of 1 May and an Eisheilige date of 15 May `possibly a server default`. Any other date you store on the site in Kamerplanter is shown without the label. A stored 1 May or 15 May keeps it, because this server version's answer does not say whether the date was stored or filled in. Newer versions say so themselves: a stored date then has no label, and a filled-in one is labelled a generic default.
 
 A species with several growing periods has several sets of windows, each named by the months it carries. Cultivar values are used before species values, and the report says which.
 

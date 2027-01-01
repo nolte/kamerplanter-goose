@@ -3,7 +3,7 @@ title: Garden plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Garden plan
@@ -38,7 +38,7 @@ goose run --recipe garden-plan \
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 | `goals` | no | no goal is judged; none is reported met |
 | `harvest_window` | no | the harvest preference is reported unknown; it never drops a crop |
-| `light`, `area_or_volume`, `water`, `constraints` | no | the matching site parameter is unknown: the server has no field for them |
+| `light`, `area_or_volume`, `water`, `constraints` | no | the matching site parameter is unknown: the server has no field for them on a site, and the few it has on a single location are not used here |
 | `hardiness_zone` | no | the hardiness check is not made and no crop is held back for it; the report says so. No tool says which zone a garden is in |
 | `beds` | no | no beds are listed for bed layout |
 | `planting_method` | no | every method with a known sowing window is offered, each as its own run |

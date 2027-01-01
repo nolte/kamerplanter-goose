@@ -39,7 +39,7 @@ Leserinnen und Leser: Autorinnen und Autoren von Garten-Skills und -Rezepten in 
 | Eingabe | Quelle | Nicht belegt |
 |---------|--------|--------------|
 | Kandidatendatensätze | [Kulturwahl](../site-analysis-and-crop-selection/de.md), Abschnitte E und F | — |
-| Standortprofil, einschließlich der Frostdaten des Gartens | [Standortanalyse](../site-analysis-and-crop-selection/de.md), Abschnitt A | Ob sich die Frostdaten je Jahr unterscheiden; festgehalten sind je ein `last_frost_date` und `eisheilige_date` als ISO-Datum und ein `first_frost_date` von `null` |
+| Standortprofil, einschließlich der Frostdaten des Gartens | [Standortanalyse](../site-analysis-and-crop-selection/de.md), Abschnitt A | Ein Datum ist nur dann das des Gartens, wenn das Profil es ohne Kennzeichnung liefert; ein `site_key` allein macht es nicht dazu. Nur ihr Jahr folgt der geplanten Saison, nicht ihr Tag ([die Server-Spezifikation](../../mcp/kamerplanter-mcp-server/de.md)) |
 | Die bestehenden Pflanzdurchläufe des Gartens | `list_planting_runs` | Wie ein zurückgegebener Durchlauf aufgebaut ist; es nimmt `status`, `offset` und `limit` |
 | Beete und Gefäße | Nur der Aufrufer: Einträge `name:area_or_volume`, durch Kommas getrennt | Keine Quelle im gemessenen Katalog |
 | Ziel-Erntefenster | Nur der Aufrufer, in den Worten des Aufrufers | Keine Quelle |
@@ -63,7 +63,7 @@ Ein Fenster ist ein Anfang und ein Ende für einen Schritt einer Anbauweise eine
 | Ernte | Beide | `harvest_months[]` der gewählten Wachstumsperiode | Die Monate auf oberster Ebene sind die Vereinigung über die Perioden, daher muss zuerst eine Periode gewählt werden |
 | Ernte, aus der Reife | Beide | `days_to_maturity` der Sorte | Ab wann es zählt, Aussaat oder Umpflanzen, ist nicht festgehalten |
 
-- **MUSS [MUST]** als Frostgrenze einer frostempfindlichen Kultur das `eisheilige_date` des Gartens nehmen, oder sein `last_frost_date`, wenn jenes fehlt, und **MUSS [MUST]** sagen, welches; die Wochen einer Vorkultur zählen vom `last_frost_date` zurück
+- **MUSS [MUST]** als Frostgrenze einer frostempfindlichen Kultur das `eisheilige_date` des Gartens nehmen, oder sein `last_frost_date`, wenn jenes fehlt, und **MUSS [MUST]** sagen, welches; die Wochen einer Vorkultur zählen vom `last_frost_date` zurück; kennzeichnet das Standortprofil das verwendete Datum (`generic default, not the garden's` oder `possibly a server default`), **MUSS [MUST]** die Kennzeichnung im Fenster und als Unsicherheit des Durchlaufs mitgeführt werden, **MUSS [MUST]** der Eintrag des Profils bei den fehlenden Daten dazu übernommen werden, und das Datum **DARF NICHT [MUST NOT]** das des Gartens genannt werden
 - **MUSS [MUST]** eine angewendete Frostgrenze als Teil des Aussaatfensters angeben, als `from <MM-DD>` hinter den Monaten und ohne Jahr, und **MUSS [MUST]** die Monate weglassen, die vor ihr enden, damit ein Schritt, der aus dem Fenster Saattermine macht, nicht vor der Grenze beginnen kann
 - **MUSS [MUST]** den zutreffenden Eintrag von `growing_periods[]` wählen, **MUSS [MUST]** sagen, welchen, und **DARF NICHT [MUST NOT]** die Monate auf oberster Ebene verwenden, wenn Perioden existieren
 - **MUSS [MUST]** ein Fenster nur aus Feldern berechnen, deren Bedeutung festgehalten ist, und **MUSS [MUST]** ein Fenster, dessen Feld fehlt, nicht lesbar ist oder in der Bedeutung nicht festgehalten ist, als `unknown` mit der fehlenden Eingabe melden
@@ -119,6 +119,7 @@ Das Plandokument hat vier Blöcke, in dieser Reihenfolge und unter diesen Namen:
 
 - [ ] Jedes Fenster in einem Plan nennt seine Regel, seine Felder, seine Quelle, seinen Abrufzeitpunkt und seine Belegstufe, und ein Fenster, das sich nicht berechnen lässt, ist unbekannt mit der fehlenden Eingabe
 - [ ] Kein Fenster entsteht aus einem typischen Datum, einer typischen Dauer oder einem Versatz, und kein Erntedatum aus `days_to_maturity`
+- [ ] Ein Fenster, das auf einem gekennzeichneten Frostdatum beruht, trägt die Kennzeichnung des Standortprofils und dessen Eintrag bei den fehlenden Daten
 - [ ] Die verwendete Wachstumsperiode ist für jeden Kandidaten mit Perioden benannt
 - [ ] Nur `eligible`-Kandidaten mit bekanntem Aussaatfenster oder Datum der Vorkultur haben einen Durchlauf; jeder andere Kandidat ist mit einem Grund aufgelistet
 - [ ] Eine Durchlaufkennung ändert sich nicht, wenn sich die Reihenfolge der Eingabe ändert
@@ -135,9 +136,9 @@ Das Plandokument hat vier Blöcke, in dieser Reihenfolge und unter diesen Namen:
 
 ## Quelle
 
-- [Die Spezifikation des Kamerplanter-MCP-Servers](../../mcp/kamerplanter-mcp-server/de.md) — der Werkzeugkatalog, die Schreibwerkzeuge, die am 2026-12-22 gemessenen Planungs-Schreibtools mit den Feldern von `create_planting_run`, die Verweigerung eines uneingeschränkten `get_sowing_calendar` und die Mandantenfähigkeit
+- [Die Spezifikation des Kamerplanter-MCP-Servers](../../mcp/kamerplanter-mcp-server/de.md) — der Werkzeugkatalog, die Schreibwerkzeuge, die am 2026-12-22 gemessenen Planungs-Schreibtools mit den Feldern von `create_planting_run`, die Verweigerung eines uneingeschränkten `get_sowing_calendar`, dessen Frostdaten mit und ohne `site_key` und die Mandantenfähigkeit
 - [Der Prozess zur Artdaten-Prüfung](../species-baseline-verification/de.md) — die als vorhanden beobachteten Art- und Sortenfelder (`direct_sow_months[]`, `harvest_months[]`, `sowing_indoor_weeks_before_last_frost`, `growing_periods[]`, `frost_sensitivity`, `compatible_companions[]`, `days_to_maturity`) und `get_sowing_calendar` mit `query`, das Frostdaten lieferte, am 2026-08-07 an der Referenzinstanz gemessen
-- [Die Anleitung zur Artdaten-Prüfung](../../../docs/de/guides/species-baseline-check.md) — sagt, dass die Frostdaten des Saatkalenders je Garten gelten und nennt den letzten Frost, die Eisheiligen und den ersten Frost als Anker; das Format steht dort nicht
+- [Die Anleitung zur Artdaten-Prüfung](../../../docs/de/guides/species-baseline-check.md) — sagt, dass die Frostdaten des Saatkalenders nur dann die des Gartens sind, wenn der Lauf den Schlüssel des Standorts kennt, und dass der Server ein am Standort nicht gespeichertes Datum auffüllt; nennt den letzten Frost, die Eisheiligen und den ersten Frost als Anker; das Format steht dort nicht
 - [Die Spezifikation zu Standortanalyse und Kulturwahl](../site-analysis-and-crop-selection/de.md) — der Kandidatendatensatz, das Standortprofil und die Ausgabe, die diese Spezifikation liest
 - [Die Entscheidungsregeln für den Garten](../garden-decision-policy/de.md) — Belegstufen, die Ausgabe einer Empfehlung und der Gartenkontext
 - [Das Rezeptprojekt-Muster](../../goose/recipe-project-pattern/de.md)
@@ -146,7 +147,6 @@ Das Plandokument hat vier Blöcke, in dieser Reihenfolge und unter diesen Namen:
 
 ## Offene Fragen
 
-- **Ob sich die Frostdaten des Saatkalenders je Jahr unterscheiden.** Einmal gemessen, waren `last_frost_date` und `eisheilige_date` ISO-Daten und `first_frost_date` war `null`. Zu welchem Jahr sie ohne das Argument `year` gehören und ob ein anderes Jahr sie ändert, ist nicht gemessen.
 - **Ab wann `days_to_maturity` zählt.** Aussaat und Umpflanzen ergeben verschiedene Erntedaten. Offen, weil keine Spezifikation den Ausgangspunkt festhält; bis dahin stammt die Ernte aus `harvest_months[]`.
 - **Der Wertevorrat von `frost_sensitivity`.** Gesehen wurden `hardy` und `sensitive`; weitere Werte sind nicht festgehalten. Eine Frostgrenze für ein Fenster muss wissen, welche Werte „empfindlich“ bedeuten.
 - **Wie eine Wachstumsperiode bestimmt wird.** Die Einträge von `growing_periods[]` tragen festgehaltenermaßen eigene Monate; ob sie einen Namen oder Schlüssel tragen, ist nicht festgehalten. Diese Spezifikation bestimmt eine Periode über ihre Monate, damit eine Durchlaufkennung nicht von der Position abhängt, was eine Entscheidung ohne diese Tatsache ist.

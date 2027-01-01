@@ -22,11 +22,11 @@ Call `mcp__kamerplanter__list_tenants`. Take the `tenant` slug from the caller w
 
 ### 2. Read the plants
 
-Call `mcp__kamerplanter__list_plants` with `limit 200` and `include_archived` false. Page with `offset` while the response reports `truncated: true`, and stop after 20 pages: report the field as incomplete with that as the reason rather than looping. The cap is a guard, not a measured limit. `matched` is the denominator; `total_in_tenant` counts archived plants and is not.
+Call `mcp__kamerplanter__list_plants` with `limit 200` and `include_archived` false. Page with `offset` until `matched` rows were returned, and stop after 20 pages or at an empty page. Fewer rows than `matched`, or `truncated: true` (the server searched only part of the garden), make the list partial: report the field as incomplete with that reason. The cap is a guard, not a measured limit. `matched` is the denominator; `total_in_tenant` counts archived plants and is not.
 
 Record, per plant: `species_key`, `site_key`, `location_key`, `substrate_key`, `planted_on`, `current_phase_key`. These fields come back on the list response, so a per-plant `mcp__kamerplanter__get_plant` adds a round trip and nothing else.
 
-This step fills **site and location** (the keys only), **growth stage** (the phase key only) and the plant side of **crops and cultivars** and **soil and substrate**.
+This step fills **site and location** (the keys only: list each distinct `site_key` and each distinct `location_key`, because a later step reads the garden's frost dates by its `site_key`), **growth stage** (the phase key only) and the plant side of **crops and cultivars** and **soil and substrate**.
 
 ### 3. Crops and cultivars
 
@@ -46,15 +46,18 @@ Call `mcp__kamerplanter__get_due_care_tasks`. A due task is a request from the s
 
 ### 7. Everything the garden level does not hold
 
-Mark these fields absent and give the reason. The reason names its kind: `no source` (the measured catalog offers none), `not collected` (a source exists but is read per plant, not at garden level) or `not measured` (a tool exists, but was never called):
+Mark these fields absent and give the reason. The reason names its kind: `no source` (the measured catalog offers none) or `not collected` (a source exists but is read per plant or per location, not at garden level):
 
 | Field | Reason |
 |-------|--------|
 | Beds and containers | `no source`: the server spec names no tool that says whether a location is a bed or a container |
 | Weather | `no source` |
 | Current measurements, historical observations | `not collected`: per-plant evidence, collected by `plant-context-collect` and the diary, not at garden level |
-| Site attributes (beyond the keys) | `not measured`: `get_location` is described as returning a location's type, area, light and frost exposure, but was never called, and no tool reads a site |
+| Site attributes (beyond the keys) | `no source`: no tool reads a site's own |
+| Location attributes (type, area, orientation, light, irrigation, frost exposure) | `not collected`: `mcp__kamerplanter__get_location` reads them for one `location_key` |
 | User goals and constraints | Present only if the caller supplied them; otherwise `no source` |
+
+A step that does read a location reports an empty attribute as absent: `area_m2` 0.0, `frost_exposed` `null` and an empty text mean that no value is stored, never an area of zero or a place not exposed to frost. `light_type` `natural` and `irrigation_system` `manual` are the server's defaults: report them as possibly a value nobody entered.
 
 ### 8. Report
 
@@ -85,7 +88,7 @@ The absent-fields line is its own line at the end, separate from the data. A mis
 
 ## Gotchas
 
-- `mcp__kamerplanter__list_plants` carries `matched` and `total_in_tenant`; only `matched` is the page-completion denominator, measured on the reference garden for `recipes/plant-master-data-check.yaml` as `matched: 9` against `total_in_tenant: 11` with `truncated: false`; that earlier measurement is the only one behind this step.
+- `mcp__kamerplanter__list_plants` carries `matched` and `total_in_tenant`; only `matched` is the page-completion denominator, measured as 9 against 11. `truncated: false` does not mean the last page: with `limit` 4 the server returned 4 of 9 rows and `false`. By source it turns true above 1,000 plants in the garden, of which only the first 1,000 are searched.
 - `mcp__kamerplanter__get_plant_phase_status` can answer `phase_state: unresolved`, which reads as a normal result and is not. This skill reads the phase key from the list response and does not call it; a caller that narrows to a plant checks it there.
 - The tenant argument is optional only when the key grants exactly one garden. With several, omitting it fails.
 - This skill itself was not run against a live instance; tool names and field names come from `spec/mcp/kamerplanter-mcp-server/en.md` and `recipes/plant-master-data-check.yaml`.

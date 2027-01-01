@@ -19,8 +19,8 @@ parameters:
     default: ""
     description: >-
       A plant of this species in the garden. Its phase and overwintering
-      profile support or contradict the lifecycle; without it both checks are
-      reported as not run.
+      profile support or contradict the lifecycle, and its site decides whose
+      frost dates are read; without it both checks are reported as not run.
 
   - key: tenant
     input_type: string
@@ -28,7 +28,9 @@ parameters:
     default: ""
     description: >-
       Kamerplanter garden slug, used for the sowing calendar's frost dates.
-      Leave empty to let the run discover it from list_tenants.
+      Leave empty to let the run discover it from list_tenants. In a garden
+      with several sites, give plant_key too: otherwise the frost dates are
+      the server's generic defaults, and the report says so.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
@@ -46,7 +48,7 @@ instructions: |
 
 prompt: |
   Verify the baseline for species "{{ species_key }}", using garden
-  "{{ tenant }}" for the instance's own frost dates. Read-only run. Use MCP
+  "{{ tenant }}" for its frost dates. Read-only run. Use MCP
   tools and web research only: do not shell out, and read or write no local file
   other than loading the named skills and the files they instruct you to
   read.
@@ -81,31 +83,58 @@ prompt: |
     or research it and cite it.
   - Never print an API key or token, not even partially.
 
-  Step 1 — Verify the baseline.
+  Step 1 — Garden and site.
+  Call `mcp__kamerplanter__list_tenants`.
+  {% if tenant %}
+  The garden is "{{ tenant }}", if that slug is among those returned. If it is
+  not, there is no garden: name the slugs that were returned, and never use
+  one of them instead.
+  {% else %}
+  The garden is the single slug returned. With several or none, there is no
+  garden: name the slugs that were returned and pick none.
+  {% endif %}
+  Without a garden, skip the rest of this step, call no tool that needs one
+  (the sowing calendar, the plant, its overwintering profile), and report the
+  frost checks and the plant's checks as not run, with that reason.
+  With a garden, find the `site_key`:
+  - With plant "{{ plant_key }}" not empty: the `site_key` of
+    `mcp__kamerplanter__get_plant` for it. If the call fails, report the error
+    verbatim and go on with the listing below.
+  - Otherwise, or when that call failed or its record carries none, call
+    `mcp__kamerplanter__list_plants` with the garden, `include_archived` false
+    and `limit` 200. Page with `offset` until `matched` rows were returned, for
+    at most 20 pages, and collect the distinct `site_key` values. Exactly one
+    is the site. `truncated: true`, or fewer rows than `matched`, means the
+    list is partial: a further site may be missing, so there is no site key.
+  None, or several: there is no site key. Never pick one; name the keys found.
+
+  Step 2 — Verify the baseline.
   Load the skill `species-baseline-verify` and follow it for
-  "{{ species_key }}". List which fields are present and which are absent before
-  checking anything, and keep checks that could not run separate from checks
+  "{{ species_key }}", with the garden and the site key of step 1, if any.
+  List which fields are present and which are absent before checking anything, and keep checks that could not run separate from checks
   that ran and passed.
 
-  Step 2 — Resolve the lifecycle.
+  Step 3 — Resolve the lifecycle.
   Load the skill `plant-lifecycle-resolve` and follow it for the same species,
-  with plant "{{ plant_key }}" if that is not empty. Without it, steps 1 and 3
-  of the skill are not run. Follow the skill's rule for when research is
+  garden and site key, with plant "{{ plant_key }}" if that is not empty.
+  Without it, steps 1 and 3 of the skill are not run. Follow the skill's rule for when research is
   needed. State the botanical
   and the cultivated cycle separately where they differ.
 
-  Step 3 — Report.
+  Step 4 — Report.
   Print this and nothing after it:
 
   ## Species Baseline — {{ species_key }}
 
   | Field | Value |
   |-------|-------|
+  | Garden | the slug, given or discovered; or none, why, and the slugs returned |
+  | Site | the site key used, and whether it came from the plant or is the garden's only one; or none, and why |
   | Species | scientific name and common names |
   | Fields present | count |
   | Fields absent | the ones whose checks could not run, by name |
   | Cycle | botanical, and cultivated where it differs |
-  | Frost anchors | last_frost_date, eisheilige_date, first_frost_date or "unanchored" |
+  | Frost anchors | last_frost_date, eisheilige_date, first_frost_date or "unanchored"; the site key they were read with, or why none was known; on each date its label, if any: `generic default, not the garden's` or `possibly a server default` |
   | Toxicity | stored `toxicity` and `allergen_info`, or "no data"; mark a stored false as "false (may be the default, not an all-clear)"; always add "not judged here, run plant-toxicity-check with <scientific name>" |
   | Findings | count by severity |
 

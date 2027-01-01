@@ -36,7 +36,7 @@ For a planned candidate, make one run for each growing period and each method th
 
 A run's **identifier** is the species key, the cultivar key or `none`, the method and the period, joined by `/`, with the period copied unchanged from the calendar block's `PERIOD` line. Never build it from the order of the input, a counter or the time.
 
-Each run carries, copied from the calendar block and not recomputed: the method, the sowing window, the indoor sowing date, the transplant window, the harvest window, and for each one its rule, fields, source, retrieval time and level. Add per run:
+Each run carries, copied from the calendar block and not recomputed: the method, the sowing window, the indoor sowing date, the transplant window, the harvest window, and for each one its rule, fields, source, retrieval time and level, and its frost label (`generic default, not the garden's` or `possibly a server default`) where the calendar put one. A labelled window makes the label an uncertainty of the run, and the calendar's missing-data entry for it is the run's too. Add per run:
 
 - **location**: `unassigned`. Assigning plants to beds is bed layout's work; the beds the caller supplied are listed in the plan header and not used here.
 - **succession note**: a succession is named only where the calendar's own dates make two windows of one candidate follow each other: the last harvest month of one period before the first sowing month of another period. Name it on **both** runs of the pair: the earlier run says `precedes <run id>`, the later run says `follows <run id>`. A run in no such pair says `none`. Months that cannot be compared are no succession. Never name one that the dates do not show.
@@ -59,7 +59,7 @@ PLAN HEADER
   existing runs: <from the garden context, as context | not read>
 PLANTING RUNS
   RUN <run_id>
-    method / sowing_window / indoor_sowing / transplant_window / harvest_window   (each with rule, fields, source, retrieved, level, or unknown and why)
+    method / sowing_window / indoor_sowing / transplant_window / harvest_window   (each with label if any, rule, fields, source, retrieved, level, or unknown and why)
     location:     unassigned
     succession:   precedes <run id> | follows <run id> | none
     rotation:     unknown
@@ -72,7 +72,7 @@ APPLY CONTRACT
   Applying is a separate step: the recipe garden-plan-apply takes this plan once a person has approved it and records the runs that person names. This plan writes nothing.
 ```
 
-The `APPLY CONTRACT` holds one `RUN` line for every run under `PLANTING RUNS`, in the same order, each window copied from that run and never recomputed, with a month window written as month numbers and a `from <MM-DD>` bound kept. It names no tool: the tools are the apply recipe's.
+The `APPLY CONTRACT` holds one `RUN` line for every run under `PLANTING RUNS`, in the same order, each window copied from that run and never recomputed, with a month window written as month numbers and a `from <MM-DD>` bound kept; a frost label stays with the run and is not copied into the line. It names no tool: the tools are the apply recipe's.
 
 Return no field that was not read; list an unread field as absent with its reason. Facts that two runs over the same blocks must agree on are the run identifiers, methods, windows, locations, the not-planned reasons and the confidence levels; retrieval times and prose may differ.
 

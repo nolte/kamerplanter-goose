@@ -160,13 +160,14 @@ prompt: |
   Step 3 — All plants, archived included.
   {% if season %}
   Call `mcp__kamerplanter__list_plants` in that garden with
-  `include_archived: true` and `limit 200`. Page with `offset` while the
-  response reports `truncated: true`, and stop after 20 pages. Report the
-  listing as `complete`, `partial: <reason>` (the page cap was reached, or a
-  later page failed) or `failed: <error verbatim>`. Keep, per plant, its key,
-  `species_key`, `planted_on` and whether the listing marks it archived, as
-  returned. Whether this parameter is accepted is not recorded in the server
-  spec; an error here is the measurement.
+  `include_archived: true` and `limit 200`. Page with `offset` until
+  `matched` rows were returned, and stop after 20 pages. Report the listing as
+  `complete`, `partial: <reason>` (the page cap was reached, a later page
+  failed, or the response reports `truncated: true`: the server searched only
+  part of the garden) or `failed: <error verbatim>`. Keep, per plant, its key,
+  `species_key`, `planted_on` and `removed_on`, as returned: a `removed_on` of
+  `null` is a live plant, a date the day it was archived. A record without
+  the field has its archived state not recorded.
   {% else %}
   No season given: SKIP.
   {% endif %}
@@ -177,10 +178,11 @@ prompt: |
   reviewed; every further key is `not reviewed (limit of five)`. If the list
   {% if season %}
   is empty, no plant is reviewed, step 5 is SKIP, and the report lists the
-  plants of step 3 whose `planted_on` falls on or before the season's end, so
-  a person can name them. Whether or not plants are named, every plant step 3
-  marks archived is reported, marked archived; it is reviewed only if it is
-  among the reviewed keys.
+  plants of step 3 whose `planted_on` falls on or before the season's end and
+  whose `removed_on` is not before its start, so a person can name them.
+  Whether or not plants are named, every plant with a `removed_on` date is
+  reported as archived, with that date and whether it lies before, in or after
+  the season; it is reviewed only if it is among the reviewed keys.
   {% else %}
   is empty, no plant is reviewed and step 5 is SKIP.
   {% endif %}
@@ -235,9 +237,11 @@ prompt: |
   the lessons, the next-cycle block and the domain status.
   {% if season %}
   Show the NEXT CYCLE block verbatim. Then every archived plant of step 3,
-  each with its key, species and whether it was reviewed, also when plants
-  were named; when no plant was named, also the live plants of the season,
-  each with its key and species.
+  each with its key, species, the day it was archived, whether that day lies
+  before, in or after the season, and whether it was reviewed, also when
+  plants were named. One archived after the season was not lost in it, and
+  why a plant was archived is not recorded. When no plant was named, also the
+  other plants step 4 lists for the season, each with its key and species.
   {% endif %}
   Then, per plant reviewed, its read report line, and any tool error reported
   verbatim.

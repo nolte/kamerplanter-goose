@@ -3,7 +3,7 @@ title: IPM-Plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2027-01-01
 ---
 
 # IPM-Plan
@@ -58,7 +58,7 @@ Jede Behandlung im Plan, auch eine biologische, trägt einen festen Block:
 - **Sicherheitsauflagen**, genau so aus dem Datenbestand zitiert, wie er sie hält, nie skaliert oder umgerechnet: die Wartezeit in Tagen, die Schutzausrüstung, die Dosierung je Liter, die Anwendungsart und der Wirkstoff.
 - **Ausschlüsse**: Eine Behandlung, deren Wartezeit länger ist als die Zeit bis zur Ernte, wird **ausgeschlossen**. An einer Pflanze, die geerntet werden darf, ist eine Behandlung **nicht empfehlbar**, wenn die Zeit bis zur Ernte nicht bekannt ist oder der Datenbestand für sie keine Wartezeit trägt, weil sich ihre Wartezeit nicht prüfen lässt. Dasselbe gilt, wenn der Datenbestand nicht sagt, ob die Pflanze geerntet werden darf; der Plan nennt das dann als fehlend. Eine fehlende Wartezeit wird nie als null gelesen. Ein Fall braucht kein Erntedatum: eine mit 0 Tagen festgehaltene Wartezeit an einer Freilassung oder einer Kulturmaßnahme, etwa einer Raubmilbe, einem Netz oder einer Falle. Der Katalog zählt auch das Betupfen mit Spiritus als Kulturmaßnahme; der Plan weist darauf hin. Spritz-, Gieß- und Streumittel bekommen keine solche Ausnahme. Zwei Behandlungen mit demselben Wirkstoff werden nie als Alternativen angeboten.
 
-Die Zeit bis zur Ernte ist dein `harvest_date` minus `as_of` oder, ohne Erntedatum, die Tage bis zur Reife der Sorte minus die Tage seit dem Pflanzen. Dieser Ersatzweg setzt eine Ernte bei Reife voraus und übergeht eine frühe oder fortlaufende Ernte — Babyleaf, Kräuter, Schnittsalat —, gib für solche `harvest_date` an. Sie wird nie aus dem Erntereife-Tool des Servers genommen, dessen Antwort hier nirgends festgehalten ist.
+Die Zeit bis zur Ernte ist dein `harvest_date` minus `as_of` oder, ohne Erntedatum, die Tage bis zur Reife der Sorte minus die Tage seit dem Pflanzen. Dieser Ersatzweg setzt eine Ernte bei Reife voraus und übergeht eine frühe oder fortlaufende Ernte — Babyleaf, Kräuter, Schnittsalat —, gib für solche `harvest_date` an. Sie wird nie aus dem Erntereife-Tool des Servers genommen, das auch für eine Pflanze ohne jede Erntebeobachtung `immature` mit Wert 0 meldet.
 
 Eine **Nützlingsfreilassung** ist hier keine Behandlung und braucht keine Wartezeit: Der Datenbestand trägt für sie keine, ebenso wenig wie die Sicherheitsauflagen oben. Sie ist empfehlbar, wenn die Schwelle erreicht ist, keine Umweltkorrektur unbeurteilt ist oder aussteht, der Nützling laut Datenbestand den Schädling frisst und der Standort dazu passt, wie im nächsten Absatz beschrieben. Wie viele wann freizulassen sind, steht nicht im Datenbestand; folge der Anleitung des Anbieters und den örtlichen Regeln.
 

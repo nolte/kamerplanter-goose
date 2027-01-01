@@ -3,7 +3,7 @@ title: Harvest readiness check
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2027-01-01
 ---
 
 # Harvest readiness check
@@ -63,7 +63,7 @@ goose run --recipe harvest-readiness-check \
 - **Weather is a risk, never ripeness.** A frost or a storm you report becomes a harvest-timing risk next to the answer; it never moves the answer.
 - **The gate needs your dates.** The record holds no application dates, so the gate reads only the treatments you list and their safety interval from `get_treatment`. One blocking treatment blocks the harvest. A treatment whose interval cannot be read makes the gate `unknown`, never `clear`: `clear` needs every listed interval known and passed.
 - **Growing degree days are context.** If the growth stage computed them from your temperatures, they are shown as a prior with no level; no growing-degree-day target for maturity is recorded, so they never decide.
-- **The readiness tool is reported as it comes back.** `get_harvest_readiness` is called when the server offers it (its absence is reported by name), but its fields are not recorded anywhere here, so it carries no weight and an error from it does not stop the run.
+- **The readiness tool is reported as it comes back.** `get_harvest_readiness` is called when the server offers it (its absence is reported by name), but its answer never decides anything: it also says `immature` with score 0 for a plant without any harvest observation, so that answer is no evidence that the crop is unripe. An error from it does not stop the run.
 
 ## Read the outcome
 

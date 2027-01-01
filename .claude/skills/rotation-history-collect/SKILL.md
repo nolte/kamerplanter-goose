@@ -7,7 +7,7 @@ description: "Collects what a crop rotation needs from one Kamerplanter garden o
 
 Reads, once and with sources, what a rotation plan is judged against. Gathering is a separate unit of work from planning: this skill never selects a crop for a bed, never judges a rotation and never writes. Planning is `crop-rotation-planning`, the garden's general context is `garden-context`, the weight of a claim is `decision-policy`.
 
-Every tool below is on the `kamerplanter` MCP server and is addressed as `mcp__kamerplanter__<tool>`. All of them are read-only. **Not re-measured**: tool and field names come from `spec/mcp/kamerplanter-mcp-server/en.md` and `spec/process/species-baseline-verification/en.md`; what an archived plant carries and what an inspection record carries beyond pressure level, symptoms and structured findings is unrecorded.
+Every tool below is on the `kamerplanter` MCP server and is addressed as `mcp__kamerplanter__<tool>`. All of them are read-only. Tool and field names come from `spec/mcp/kamerplanter-mcp-server/en.md` and `spec/process/species-baseline-verification/en.md`; the fields of an inspection record are read in the server's source, not measured.
 
 ## Input
 
@@ -22,9 +22,9 @@ Split every list at its commas and every entry at its colons; never pass the joi
 
 ### 1. The plants of the garden, archived included
 
-Call `mcp__kamerplanter__list_plants` with `tenant`, `limit 200` and `include_archived: true`. Page with `offset` while the response reports `truncated: true`, and stop after 20 pages, reporting the read as `partial` with that reason. The cap is a guard, not a measured limit. Record the read as `complete`, `partial: <reason>` or `failed: <error verbatim>`.
+Call `mcp__kamerplanter__list_plants` with `tenant`, `limit 200` and `include_archived: true`. Page with `offset` until `matched` rows were returned, and stop after 20 pages or at an empty page. Fewer rows than `matched`, or `truncated: true` (the server searched only part of the garden), make the read `partial` with that reason. The cap is a guard, not a measured limit. Record the day of the read, and the read as `complete`, `partial: <reason>` or `failed: <error verbatim>`.
 
-Record, per plant: `plant_key`, `species_key`, `cultivar_key` if the record carries one, `location_key`, `planted_on`, and whether it is archived as the record states it. Which field marks a plant archived is not recorded. When no field says so, read the list once more the same way with `include_archived: false`: a plant in that list has archived `no`, a plant missing from it `yes`. When either read is not `complete`, report `not recorded` for a plant the second list does not name. Never infer it from `matched` against `total_in_tenant`.
+Record, per plant: `plant_key`, `species_key`, `cultivar_key` if the record carries one, `location_key`, `planted_on`, and `removed_on`: `null` is archived `no`, a date is archived on that day. A record that lacks the field is archived `not recorded`. Never infer it from `matched` against `total_in_tenant`.
 
 Then sort each plant's location:
 
@@ -46,7 +46,7 @@ Do not read `compatible_companions[]` for this purpose; it is about planting sid
 
 ### 3. Inspections at mapped beds
 
-For each plant at a mapped location, call `mcp__kamerplanter__get_plant_inspections` with `plant_key` and `tenant`. Record per plant: `none recorded` for an empty history, the inspection records as returned (date, and what the record names: a pest, a disease, a pressure level, symptoms, findings), `partial: <reason>` when the response says it is incomplete, or the tool error verbatim. A failed or partial read is missing data for that bed, never "none recorded". Do not judge the content: no host range is recorded on `get_pest` or `get_disease`, so this skill does not say which future crop a recorded pressure affects. Do not call it for unmapped plants.
+For each plant at a mapped location, call `mcp__kamerplanter__get_plant_inspections` with `plant_key`, `tenant` and `limit` 100, the maximum. Record per plant: `none recorded` for an empty history, the inspection records as returned (date, and what the record names: a pest, a disease, a pressure level, symptoms, findings), `partial: <reason>` when its `total` is higher than the number of `items[]` returned, or the tool error verbatim. A failed or partial read is missing data for that bed, never "none recorded". Do not judge the content: no host range is recorded on `get_pest` or `get_disease`, so this skill does not say which future crop a recorded pressure affects. Do not call it for unmapped plants.
 
 ### 4. Report
 
@@ -54,7 +54,7 @@ Return one block:
 
 ```
 ROTATION HISTORY: <tenant> (given | discovered)
-CATALOG READ: complete | partial: <reason> | failed: <error>
+CATALOG READ: complete | partial: <reason> | failed: <error>, on <YYYY-MM-DD>
 CROPS:
   <species_key/cultivar_key|none>:
     family_key:            present <value> (<tool>, <retrieved>, level 4, cultivar|species) | absent: <reason>
@@ -63,7 +63,7 @@ CROPS:
 HISTORY CROPS:            (every distinct crop of the bed history and of MAPPED HISTORY)
   <species_key/cultivar_key|none>: <same three fields>
 MAPPED HISTORY:
-  <bed>: <plant_key> <species_key/cultivar_key|none> season <year|unknown> archived <yes|no|not recorded> (list_plants, <retrieved>, level 5)
+  <bed>: <plant_key> <species_key/cultivar_key|none> season <year|unknown> archived <no|on YYYY-MM-DD|not recorded> (list_plants, <retrieved>, level 5)
 UNMAPPED LOCATION HISTORY:
   <location_key|no location_key>: <plant_key> <species_key> season <year|unknown>   (context only)
 INSPECTIONS:
@@ -90,7 +90,7 @@ A bed with no mapped plant is listed under `MAPPED HISTORY` as `<bed>: none mapp
 
 - `family_key` and `nutrient_demand_level` were observed on two species in a union table; whether every species carries them is unrecorded. A block with many `absent` families is the honest result, not a failed run.
 - `matched` counts what the filter returned and `total_in_tenant` counts every plant; with `include_archived: true` the two may agree. Neither marks an individual plant archived.
-- Whether an archived plant keeps `location_key` and `planted_on` is not recorded. An archived plant without them is unmapped or season `unknown`, never dropped.
+- Of two archived plants measured, both kept `planted_on` and one had no `location_key`; whether it ever had one is not established. Such a plant is unmapped, never dropped, so a bed's catalog history can miss a crop and the caller's history stays primary. No record says why a plant was archived.
 - This skill itself was not run against a live instance.
 
 ## Source

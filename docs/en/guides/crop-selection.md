@@ -3,7 +3,7 @@ title: Crop selection
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-10-13
+last_updated: 2027-01-01
 ---
 
 # Crop selection
@@ -37,7 +37,7 @@ goose run --recipe crop-selection \
 | `crops` | the sowing calendar cannot be narrowed by a species of yours, so the frost dates come from a plant of the garden, or are unknown; a bounded sample of the species catalog is judged, and the report says it is a sample |
 | `goals` | no goal is judged; none is reported met |
 | `harvest_window` | timing is reported unknown |
-| `light`, `area_or_volume`, `water`, `constraints` | the matching site parameter is reported unknown: the server has no field for them |
+| `light`, `area_or_volume`, `water`, `constraints` | the matching site parameter is reported unknown: the server has no field for them on a site, and the few it has on a single location are not used here |
 | `hardiness_zone` | the hardiness-zone check is not made and no candidate is held back for it; the report says so. No tool says which zone a garden is in |
 
 Your own words for light, area and water are taken as written and marked as coming from you. The run does not turn "sunny" into hours or a bed into square metres.
@@ -51,7 +51,7 @@ Seven parameters, each `known` or `unknown`.
 | Light and exposure | only you |
 | Area and container volume | only you |
 | Soil and substrate | the substrates the garden's plants reference; a bed's own substrate is not known |
-| Climate and season | the sowing calendar's frost dates, narrowed by a species name; the zone only from you |
+| Climate and season | the sowing calendar's frost dates, narrowed by a species name: your garden's own only when the run knows the key of its site, otherwise generic defaults, labelled as such; the zone only from you |
 | Water availability | only you |
 | Environmental constraints | only you, as free text |
 | Existing observations and measurements | collected per plant, so not collected at garden level |
@@ -64,6 +64,8 @@ Seven parameters, each `known` or `unknown`.
 | **Preference** | timing against your harvest window; days to maturity against the frost-free span; companion fit; your goals | unknown |
 
 **Frost:** a frost-sensitive crop passes when it has a harvest month after your garden's Eisheilige date (or the last frost date when that is missing) and before the first frost, where that is known. **Zone:** it is compared only for a crop that has to stand over winter. A crop sown and harvested within one year, such as tomatoes, is not rejected for it. When the record does not show whether a crop overwinters, a colder zone leaves it undetermined. Otherwise a crop fails when your zone is colder than every zone its record lists. These two comparisons are this repository's own rules.
+
+**Whose frost dates:** the dates are your garden's own only when the run knows the key of its site. Even with the key, the server fills in a date the site does not store, so the report labels a last frost of 1 May and an Eisheilige date of 15 May `possibly a server default`. Any other date you store on the site in Kamerplanter is shown without the label. A stored 1 May or 15 May keeps it, because this server version's answer does not say whether the date was stored or filled in. Newer versions say so themselves: a stored date then has no label, and a filled-in one is labelled a generic default.
 
 A failed hard constraint rejects the candidate and is listed with its values and source. A preference only ranks and never rejects. Where a cultivar carries a value, it is used instead of the species value, and the report says which one it used.
 

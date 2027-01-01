@@ -41,8 +41,8 @@ parameters:
     requirement: optional
     default: ""
     description: >-
-      Light and exposure of the site, in your words. The server holds no field for
-      it; it is taken as written and marked as coming from you.
+      Light and exposure of the site, in your words. The server holds none for a
+      site; it is taken as written and marked as coming from you.
 
   - key: area_or_volume
     input_type: string
@@ -215,8 +215,10 @@ prompt: |
 
   Then the succession opportunities the plan names and no others (precedes /
   follows, with both run identifiers), the windows that were not placed with the
-  reason, and the candidates that were not planned. If any window is unknown,
-  say that the season view is incomplete and name them. Then the apply
+  reason, and the candidates that were not planned. Name every run with a
+  window the plan labels `generic default, not the garden's` or
+  `possibly a server default`, with that label and the missing data the plan
+  names for it. If any window is unknown, say that the season view is incomplete and name them. Then the apply
   contract exactly as the skill returned it, block name included. Any tool
   error is reported verbatim.
 
@@ -234,6 +236,9 @@ prompt: |
   | Run | Method | Sowing | Indoor sowing | Transplanting | Harvest | Succession | Rotation | Location | Confidence |
   |-----|--------|--------|---------------|---------------|---------|------------|----------|----------|------------|
   | the run identifier | direct_sow / indoor_then_transplant | known: value, or unknown: reason | known: date, or unknown: reason | known: start, or unknown: reason | known: months, or unknown: reason | precedes / follows run, or none | unknown | unassigned | level and what it rests on |
+
+  Keep the label `generic default, not the garden's` or
+  `possibly a server default` in the cell of every window that carries it.
 
   Then the candidates that were not planned, one row each with the reason
   (rejected and the failed constraint, undetermined and the missing input, or

@@ -3,7 +3,7 @@ title: Prüfung der Erntereife
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2027-01-01
 ---
 
 # Prüfung der Erntereife
@@ -63,7 +63,7 @@ goose run --recipe harvest-readiness-check \
 - **Wetter ist ein Risiko, nie Reife.** Ein Frost oder ein Sturm, den du angibst, wird zu einem Risiko für den Erntezeitpunkt neben der Antwort; er verschiebt die Antwort nie.
 - **Die Sperre braucht deine Daten.** Der Datenbestand hält keine Ausbringungsdaten fest, daher liest die Sperre nur die Behandlungen, die du aufführst, und ihre Wartezeit aus `get_treatment`. Eine sperrende Behandlung sperrt die Ernte. Eine Behandlung, deren Wartezeit nicht gelesen werden kann, macht die Sperre `unknown`, nie `clear`: `clear` verlangt, dass jede aufgeführte Wartezeit bekannt und abgelaufen ist.
 - **Wachstumsgradtage sind Kontext.** Hat das Wachstumsstadium sie aus deinen Temperaturen berechnet, werden sie als Vorannahme ohne Stufe gezeigt; kein Ziel an Wachstumsgradtagen für die Reife ist festgehalten, daher entscheiden sie nie.
-- **Das Reife-Tool wird so gemeldet, wie es zurückkommt.** `get_harvest_readiness` wird aufgerufen, wenn der Server es anbietet (sein Fehlen wird mit Namen gemeldet), doch seine Felder sind hier nirgends festgehalten, daher trägt es kein Gewicht, und ein Fehler daraus hält den Lauf nicht an.
+- **Das Reife-Tool wird so gemeldet, wie es zurückkommt.** `get_harvest_readiness` wird aufgerufen, wenn der Server es anbietet (sein Fehlen wird mit Namen gemeldet), doch seine Antwort entscheidet nie etwas: Es meldet `immature` mit Wert 0 auch für eine Pflanze ohne jede Erntebeobachtung, diese Antwort ist also kein Beleg dafür, dass die Kultur unreif ist. Ein Fehler daraus hält den Lauf nicht an.
 
 ## Das Ergebnis lesen
 

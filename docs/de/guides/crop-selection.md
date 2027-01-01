@@ -3,7 +3,7 @@ title: Kulturwahl
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-10-13
+last_updated: 2027-01-01
 ---
 
 # Kulturwahl
@@ -37,7 +37,7 @@ goose run --recipe crop-selection \
 | `crops` | der Saatkalender kann nicht durch eine Ihrer Arten eingegrenzt werden, die Frostdaten stammen also von einer Pflanze des Gartens oder sind unbekannt; eine begrenzte Stichprobe des Artenkatalogs wird beurteilt, und der Bericht sagt, dass es eine Stichprobe ist |
 | `goals` | kein Ziel wird beurteilt; keines wird als erfüllt gemeldet |
 | `harvest_window` | der Zeitpunkt wird als unbekannt gemeldet |
-| `light`, `area_or_volume`, `water`, `constraints` | der zugehörige Standortparameter wird als unbekannt gemeldet: Der Server hat dafür kein Feld |
+| `light`, `area_or_volume`, `water`, `constraints` | der zugehörige Standortparameter wird als unbekannt gemeldet: Der Server hat dafür am Standort kein Feld, und die wenigen Felder eines einzelnen Ortes werden hier nicht verwendet |
 | `hardiness_zone` | die Prüfung der Winterhärtezone entfällt und hält keinen Kandidaten zurück; der Bericht sagt das. Kein Werkzeug sagt, in welcher Zone ein Garten liegt |
 
 Ihre eigenen Worte für Licht, Fläche und Wasser werden wie geschrieben übernommen und als von Ihnen stammend gekennzeichnet. Der Lauf macht aus „sonnig“ keine Stunden und aus einem Beet keine Quadratmeter.
@@ -51,7 +51,7 @@ Sieben Parameter, jeder `known` oder `unknown`.
 | Licht und Exposition | nur von Ihnen |
 | Fläche und Gefäßvolumen | nur von Ihnen |
 | Boden und Substrat | die Substrate, auf die die Pflanzen des Gartens verweisen; das eigene Substrat eines Beets ist nicht bekannt |
-| Klima und Saison | die Frostdaten des Saatkalenders, eingegrenzt durch einen Artnamen; die Zone nur von Ihnen |
+| Klima und Saison | die Frostdaten des Saatkalenders, eingegrenzt durch einen Artnamen: nur dann die Ihres Gartens, wenn der Lauf den Schlüssel seines Standorts kennt, sonst allgemeine Standardwerte, als solche gekennzeichnet; die Zone nur von Ihnen |
 | Wasserverfügbarkeit | nur von Ihnen |
 | Umweltbedingte Einschränkungen | nur von Ihnen, als Freitext |
 | Vorhandene Beobachtungen und Messungen | je Pflanze gesammelt, auf Gartenebene also nicht gesammelt |
@@ -64,6 +64,8 @@ Sieben Parameter, jeder `known` oder `unknown`.
 | **Präferenz** | Zeitpunkt gegen Ihr Erntefenster; Tage bis zur Reife gegen die frostfreie Spanne; Passung der Nachbarn; Ihre Ziele | unbekannt |
 
 **Frost:** Eine frostempfindliche Kultur besteht, wenn sie einen Erntemonat nach dem Eisheiligen-Termin Ihres Gartens hat (ersatzweise nach dem letzten Frost) und, wo er bekannt ist, vor dem ersten Frost. **Zone:** Sie wird nur für eine Kultur verglichen, die über den Winter stehen muss. Eine Kultur, die im selben Jahr gesät und geerntet wird, etwa Tomaten, wird ihretwegen nicht abgelehnt. Zeigt der Datensatz nicht, ob eine Kultur überwintert, bleibt sie bei einer kälteren Zone unentschieden. Sonst fällt eine Kultur durch, wenn Ihre Zone kälter ist als jede Zone, die ihr Datensatz nennt. Diese beiden Vergleiche sind eigene Regeln dieses Repositorys.
+
+**Wessen Frostdaten:** Die Daten sind nur dann die Ihres Gartens, wenn der Lauf den Schlüssel seines Standorts kennt. Auch mit dem Schlüssel füllt der Server ein Datum auf, das am Standort nicht gespeichert ist, daher kennzeichnet der Bericht einen letzten Frost am 1. Mai und einen Eisheiligen-Termin am 15. Mai als `possibly a server default`. Jedes andere Datum, das Sie in Kamerplanter am Standort speichern, erscheint ohne Kennzeichnung. Ein gespeicherter 1. Mai oder 15. Mai behält sie, weil die Antwort dieser Serverversion nicht sagt, ob das Datum gespeichert oder aufgefüllt ist. Neuere Versionen sagen es selbst: Ein gespeichertes Datum trägt dann keine Kennzeichnung, ein aufgefülltes die als allgemeiner Standardwert.
 
 Eine verfehlte harte Bedingung lehnt den Kandidaten ab und wird mit ihren Werten und ihrer Quelle aufgelistet. Eine Präferenz ordnet nur und lehnt nie ab. Trägt eine Sorte einen Wert, wird er statt des Artwerts verwendet, und der Bericht sagt, welchen er verwendet hat.
 

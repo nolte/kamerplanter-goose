@@ -340,6 +340,10 @@ prompt: |
   |-----|----------|-----|-----------|------|----------|--------------|------------|--------|-------|
   | the bed | n m2, n l, or unknown, with its source (caller or rotation plan) | the run identifier | the months, or unknown and why | n m2, n l, or unknown and the missing input | the verdict with rule and level | every predecessor run identifier, latest harvest end first, or none | the sum and each pair's score, or unknown | yes / no | caller or a number |
 
+  Name every placement whose uncertainty carries the label
+  `generic default, not the garden's` or `possibly a server default`, with
+  that label.
+
   Then the capacity per bed and month exactly as the skill returned it. Then
   the conflicts, one row each, the rotation plan's included; write "none"
   when there are none; a pinned crop whose method is not chosen appears there

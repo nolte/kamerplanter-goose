@@ -42,6 +42,8 @@ List every item the caller holds with its source and retrieval time. An item wit
 
 A claim that rests on several items takes the level of the weakest, and so does a value derived from them, such as a reconstructed supply; inside the process that owns the derivation, its own tier still decides. A model reading of a photo has no level in this hierarchy: report it as a reading. It may corroborate or contradict, never decide alone, and when it meets level-8 knowledge report both without ranking them. A reading a person or a recorded inspection has confirmed is level 3.
 
+A value the server fills in as a generic default has no level either: it is no evidence about this garden. Report it with its label. A claim that also rests on ranked items takes the level of those items, and names the label as uncertainty.
+
 ### 3. Check the six rules
 
 Stop and change the recommendation, not the evidence, when one is broken:

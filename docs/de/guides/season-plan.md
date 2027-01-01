@@ -3,7 +3,7 @@ title: Saisonplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Saisonplan
@@ -37,7 +37,7 @@ goose run --recipe garden-plan \
 | `tenant` | nein | der Lauf ermittelt den Garten-Slug aus `list_tenants` |
 | `goals` | nein | kein Ziel wird beurteilt; keines wird als erfüllt gemeldet |
 | `harvest_window` | nein | die Erntepräferenz wird als unbekannt gemeldet; sie scheidet nie eine Kultur aus |
-| `light`, `area_or_volume`, `water`, `constraints` | nein | der zugehörige Standortparameter ist unbekannt: Der Server hat dafür kein Feld |
+| `light`, `area_or_volume`, `water`, `constraints` | nein | der zugehörige Standortparameter ist unbekannt: Der Server hat dafür am Standort kein Feld, und die wenigen Felder eines einzelnen Ortes werden hier nicht verwendet |
 | `hardiness_zone` | nein | die Härtezonen-Prüfung entfällt und hält keine Kultur zurück; der Bericht sagt das. Kein Werkzeug sagt, in welcher Zone ein Garten liegt |
 | `beds` | nein | für die Beetaufteilung werden keine Beete aufgeführt |
 | `planting_method` | nein | jede Anbauweise mit bekanntem Aussaatfenster wird angeboten, jede als eigener Durchlauf |

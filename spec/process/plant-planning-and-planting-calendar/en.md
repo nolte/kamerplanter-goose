@@ -39,7 +39,7 @@ Readers: authors of garden skills and recipes in this repository, the authors of
 | Input | Source | Not established |
 |-------|--------|-----------------|
 | Candidate records | [crop selection](../site-analysis-and-crop-selection/en.md), sections E and F | — |
-| Site profile, including the garden's frost dates | [site analysis](../site-analysis-and-crop-selection/en.md), section A | Whether the frost dates differ by year; recorded are one `last_frost_date` and `eisheilige_date` as ISO dates and a `first_frost_date` of `null` |
+| Site profile, including the garden's frost dates | [site analysis](../site-analysis-and-crop-selection/en.md), section A | A date is the garden's only when the profile gives it without a label; a `site_key` alone does not make it so. Only their year follows the planned season, not their day ([the server spec](../../mcp/kamerplanter-mcp-server/en.md)) |
 | The garden's existing planting runs | `list_planting_runs` | How a run it returns is shaped; it takes `status`, `offset` and `limit` |
 | Beds and containers | The caller only: entries `name:area_or_volume` separated by commas | No source in the measured catalog |
 | Target harvest window | The caller only, in the caller's words | No source |
@@ -63,7 +63,7 @@ A window is a start and an end for one step of one planting method of one growin
 | Harvest | Both | `harvest_months[]` of the chosen growing period | The top-level months are the union across periods, so a period must be chosen first |
 | Harvest, from maturity | Both | The cultivar's `days_to_maturity` | What it counts from, sowing or transplanting, is not recorded |
 
-- **MUST** take as the frost bound of a frost-sensitive crop the garden's `eisheilige_date`, or its `last_frost_date` when that is missing, and **MUST** say which; the weeks of an indoor sowing count back from `last_frost_date`
+- **MUST** take as the frost bound of a frost-sensitive crop the garden's `eisheilige_date`, or its `last_frost_date` when that is missing, and **MUST** say which; the weeks of an indoor sowing count back from `last_frost_date`; when the site profile labels the date used (`generic default, not the garden's` or `possibly a server default`), **MUST** carry the label in the window and as an uncertainty of the run, **MUST** copy the profile's missing-data entry for it, and **MUST NOT** call the date the garden's
 - **MUST** state an applied frost bound as part of the sowing window, as `from <MM-DD>` after the months, without a year, and **MUST** leave out the months that end before it, so that a step which turns the window into sowing dates cannot start before the bound
 - **MUST** choose the entry of `growing_periods[]` that applies, **MUST** say which, and **MUST NOT** use the top-level months when periods exist
 - **MUST** compute a window only from fields whose meaning is recorded, and **MUST** report a window whose field is absent, unreadable or unrecorded in meaning as `unknown` with the missing input
@@ -119,6 +119,7 @@ The plan document has four blocks, in this order and under these names: `PLAN HE
 
 - [ ] Every window in a plan names its rule, its fields, its source, its retrieval time and its evidence level, and a window that cannot be computed is unknown with the missing input
 - [ ] No window is built from a typical date, duration or offset, and no harvest date from `days_to_maturity`
+- [ ] A window that rests on a labelled frost date carries the site profile's label and its missing-data entry
 - [ ] The growing period used is named for every candidate that has periods
 - [ ] Only `eligible` candidates with a known sowing window or indoor sowing date have a run; every other candidate is listed with one reason
 - [ ] A run identifier does not change when the order of the input changes
@@ -135,9 +136,9 @@ The plan document has four blocks, in this order and under these names: `PLAN HE
 
 ## Source
 
-- [The Kamerplanter MCP server spec](../../mcp/kamerplanter-mcp-server/en.md) — the tool catalog, the write tools, the planning writes measured on 2026-12-22 with the fields of `create_planting_run`, the refusal of an unnarrowed `get_sowing_calendar`, and tenancy
+- [The Kamerplanter MCP server spec](../../mcp/kamerplanter-mcp-server/en.md) — the tool catalog, the write tools, the planning writes measured on 2026-12-22 with the fields of `create_planting_run`, the refusal of an unnarrowed `get_sowing_calendar`, its frost dates with and without `site_key`, and tenancy
 - [The species baseline process](../species-baseline-verification/en.md) — the species and cultivar fields observed present (`direct_sow_months[]`, `harvest_months[]`, `sowing_indoor_weeks_before_last_frost`, `growing_periods[]`, `frost_sensitivity`, `compatible_companions[]`, `days_to_maturity`) and `get_sowing_calendar` with a `query` returning frost dates, measured against the reference instance on 2026-08-07
-- [The species baseline check guide](../../../docs/en/guides/species-baseline-check.md) — says the sowing calendar's frost dates are per garden and name the last frost, the Eisheilige and the first frost as anchors; the format is not given there
+- [The species baseline check guide](../../../docs/en/guides/species-baseline-check.md) — says the sowing calendar's frost dates are the garden's own only when the run knows the site's key, and that the server fills in a date the site does not store; names the last frost, the Eisheilige and the first frost as anchors; the format is not given there
 - [The site analysis and crop selection spec](../site-analysis-and-crop-selection/en.md) — the candidate record, the site profile and the output this spec reads
 - [The garden decision policy](../garden-decision-policy/en.md) — evidence levels, the recommendation output and the garden context
 - [The recipe project pattern](../../goose/recipe-project-pattern/en.md)
@@ -146,7 +147,6 @@ The plan document has four blocks, in this order and under these names: `PLAN HE
 
 ## Open Questions
 
-- **Whether the sowing calendar's frost dates differ by year.** Measured once, `last_frost_date` and `eisheilige_date` were ISO dates and `first_frost_date` was `null`. Which year they belong to without a `year` argument, and whether another year changes them, is not measured.
 - **What `days_to_maturity` counts from.** Sowing and transplanting give different harvest dates. Open because no spec records the starting point; until it does, harvest comes from `harvest_months[]`.
 - **The value set of `frost_sensitivity`.** `hardy` and `sensitive` were seen; other values are not recorded. A frost bound on a window needs to know which values mean "tender".
 - **How a growing period is identified.** The entries of `growing_periods[]` are recorded as carrying their own months; whether they carry a name or a key is not. This spec identifies a period by its months so that a run identifier does not depend on position, which is a choice made without that fact.

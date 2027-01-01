@@ -128,7 +128,7 @@ Give one finding per step. A recommendable release counts as a justified measure
 - Most plans stop after stage 3: without a recorded inspection the pest process rarely reaches tier 1, and a photo alone is tier 4. `TREATMENT: not justified` is the ordinary result, and the monitoring step is the useful part.
 - The `pest-ipm-plan` recipe runs no health assessment, so for a pest there is no hand-off and stage 2 stays `not assessed`: a stage-4 treatment or release against a pest is then never recommendable from that recipe alone, whatever steps the caller reports as done. That is deliberate (rule 5 of `decision-policy`). The daily check runs the health assessment first and hands it over, but without supplied weather or a watering measurement both candidates there are usually `not assessable`, with the same effect.
 - The value set of `treatment_type` is not recorded, so "stage not determinable from the record" is expected for some values until a live run shows them.
-- The harvest-readiness read exists in the catalog, but its response fields are not recorded; a time to harvest is never taken from it.
+- A time to harvest is never taken from `get_harvest_readiness`: a plant without any harvest observation gets the same answer as an immature one, and no estimate.
 - This skill itself was not run against a live instance; treat the first real run as the measurement.
 
 ## Source
