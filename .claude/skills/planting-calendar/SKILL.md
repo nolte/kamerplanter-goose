@@ -9,7 +9,7 @@ Turns candidate crops into windows, and says where each one came from. It propos
 
 ## Input
 
-- **The site profile block** from `site-analysis`, with the garden's frost dates as it returned them. Without it, stop and say `site-analysis` must run first.
+- **The site profile block** from `site-analysis`, with the frost dates as it returned them, their labels included. Without it, stop and say `site-analysis` must run first.
 - **The candidates**: entries separated by commas, each a `species_key`, or a `species_key` and a `cultivar_key` joined by a colon (`<species_key>:<cultivar_key>`). Split at the commas and at the first colon of each entry and pass the parts to the tools one by one, never the joined text. When the entries come from `crop-selection`, each carries its verdict.
 - **The target harvest window**, optional, in the caller's words, marked source `caller`.
 
@@ -36,16 +36,18 @@ A window is computed only from a field whose meaning is recorded. Otherwise it i
 | Window | Method | Rule |
 |--------|--------|------|
 | Sowing | Direct sowing | The months of `direct_sow_months[]` of the period. For a frost-sensitive crop the frost bound below is a lower bound, applied only if `frost_sensitivity` is `sensitive` or reads unambiguously as tender and the date is readable; otherwise say "frost bound not applied" and why |
-| Indoor sowing | Indoor, then transplant | The garden's `last_frost_date` minus `sowing_indoor_weeks_before_last_frost` weeks: one date. Unknown if either is absent or unreadable |
+| Indoor sowing | Indoor, then transplant | The profile's `last_frost_date` minus `sowing_indoor_weeks_before_last_frost` weeks: one date. Unknown if either is absent or unreadable |
 | Transplanting | Indoor, then transplant | For a frost-sensitive crop, not before the frost bound. The end is not recorded: report the start only, the end unknown |
 | Harvest | Both | The months of `harvest_months[]` of the period |
 | Maturity | Both | The cultivar's `days_to_maturity` is reported as a value. What it counts from is not recorded, so no harvest date is computed from it and the comparison is `unknown` |
 
-**The frost bound** of a frost-sensitive crop is the site profile's `eisheilige_date`, the garden's own date for the last late frosts in mid-May. When it is missing, use `last_frost_date` and say so. The weeks of an indoor sowing always count back from `last_frost_date`, because the field's name says so.
+**The frost bound** of a frost-sensitive crop is the site profile's `eisheilige_date`, the date for the last late frosts in mid-May. When it is missing, use `last_frost_date` and say so. The weeks of an indoor sowing always count back from `last_frost_date`, because the field's name says so.
 
 Read the frost dates exactly as the site profile gives them and rename nothing. Measured, they are ISO dates of one year, and a date can be `null`. When one cannot be read as a date, every window that needs it is `unknown` for that reason. Use no typical date, no typical duration and no offset that no field supplies.
 
 **An applied frost bound is part of the sowing window.** Write the window as its months followed by `from <MM-DD>`, the bound's month and day without a year, and leave out every month that ends before it: sowing months 4, 5 and 6 with a frost bound of 15 May give `5, 6 from 05-15`. A later step turns the months into dates and reads only this line. When no month is left, the window is `unknown`, reason `every sowing month ends before the frost bound`.
+
+**A labelled frost date stays labelled.** When the site profile labels a frost date (`generic default, not the garden's` or `possibly a server default`), put that label on every window that rests on it (an indoor sowing date, a transplant start, a sowing window with an applied bound), name it as uncertainty and copy the profile's missing-data entry for it. A generic default has no evidence level: the window takes the level of its other fields. Write the label after the window's value, never inside it.
 
 ### 5. Compare with the harvest window
 
@@ -53,15 +55,15 @@ If the caller gave a target harvest window and the months of the harvest window 
 
 ### 6. Report
 
-Return one block with these fields, in this order, for each candidate and period; apply `decision-policy` to every known window (evidence level, a confidence derived from the highest level that supports it, uncertainty, missing data).
+`label` is present only on a window that rests on a labelled frost date. Return one block with these fields, in this order, for each candidate and period; apply `decision-policy` to every known window (evidence level, a confidence derived from the highest level that supports it, uncertainty, missing data).
 
 ```
 PLANTING CALENDAR: <tenant> (given | discovered)
 CANDIDATE: <species_key> / <cultivar_key | none>   verdict: <eligible | undetermined | rejected | none given>
   PERIOD: <s<months>-h<months> | none>
-    sowing_window:      known | unknown   <value>; rule; fields; source; retrieved; level; or reason
-    indoor_sowing:      known | unknown   <value>; rule; fields; source; retrieved; level; or reason
-    transplant_window:  known | unknown   <start; end unknown>; rule; fields; source; retrieved; level; or reason
+    sowing_window:      known | unknown   <value>; label; rule; fields; source; retrieved; level; or reason
+    indoor_sowing:      known | unknown   <value>; label; rule; fields; source; retrieved; level; or reason
+    transplant_window:  known | unknown   <start; end unknown>; label; rule; fields; source; retrieved; level; or reason
     harvest_window:     known | unknown   <value>; rule; fields; source; retrieved; level; or reason
     maturity:           days_to_maturity <n> (cultivar | species); comparison unknown (start point not recorded)
     harvest_preference: met | unmet | unknown
@@ -77,6 +79,7 @@ UNKNOWN WINDOWS: <candidate / period / window (reason), ...>
 - Never fill an unknown window with a typical date, a typical duration or an offset.
 - Never compute a harvest date from `days_to_maturity`.
 - Never use the top-level months when growing periods exist.
+- Never call a labelled frost date the garden's, and never drop its label.
 - Never report a field the skill did not read.
 - Never propose a planting run, a bed or a succession; hand the calendar to `plant-planning`.
 - Never call `mcp__kamerplanter__get_sowing_calendar` yourself: the frost dates come from the site profile.

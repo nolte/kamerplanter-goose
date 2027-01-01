@@ -41,7 +41,7 @@ Apart from clause 1, a slot that is `open` or `occupied` admits nothing. Record,
 
 For every slot, walk the pairs of runs (X, Y) whose crops are both admissible in it and that are not `method not chosen`, ordered by X's run identifier, then Y's, as text. X precedes Y when both occupancies are known and X's end month is lower than Y's start month. Each such pair is one `SEQUENTIAL` succession of that slot. Pairs of runs of one crop are included; for them, copy plant-planning's own `precedes` and `follows` notes verbatim beside the succession.
 
-Each succession carries: the slot; both run identifiers; X's harvest window and Y's sowing or transplant window, each copied with its rule, fields, source and level; both rotation verdicts with their levels; the season; and the gap in months (Y's start minus X's end).
+Each succession carries: the slot; both run identifiers; X's harvest window and Y's sowing or transplant window, each copied with its rule, fields, source and level, and its frost label (`generic default, not the garden's` or `possibly a server default`) if it has one; both rotation verdicts with their levels; the season; and the gap in months (Y's start minus X's end).
 
 Never propose a succession from general knowledge, from a window the block reports unknown, or across a crop the slot does not admit.
 
@@ -49,7 +49,7 @@ Never propose a succession from general knowledge, from a window the block repor
 
 For every run with method `direct_sow`, a known sowing window, a known occupancy, and a crop admissible in at least one slot. Sowing dates lie only inside the run's occupancy months, never outside; a run whose occupancy is unknown, or spans the season boundary, gets no staggered entry and is reported only under `NOT SUCCEEDED` if it is in no sequential succession.
 
-- With `stagger_weeks` n: split the window's months into contiguous blocks. For each block, the first sowing date is the first day of the block's first month in the season, or the window's `from <MM-DD>` frost bound in the season when that is later; the others follow every n weeks, while the date stays within the block's last month. For months 5 and 6 `from 05-15`, the first date is 15 May, never 1 May. List the dates as ISO dates, each with the window's rule, fields, source and level, and n with source `caller`. A block with one date only is listed with `one sowing — interval longer than the window`.
+- With `stagger_weeks` n: split the window's months into contiguous blocks. For each block, the first sowing date is the first day of the block's first month in the season, or the window's `from <MM-DD>` frost bound in the season when that is later; the others follow every n weeks, while the date stays within the block's last month. For months 5 and 6 `from 05-15`, the first date is 15 May, never 1 May. List the dates as ISO dates, each with the window's rule, fields, source, level and frost label if it has one, and n with source `caller`. A block with one date only is listed with `one sowing — interval longer than the window`.
 - Without `stagger_weeks`: one entry, `staggering possible within <months> — interval not supplied`.
 
 A run with method `indoor_then_transplant` gets no staggered entry: its indoor sowing is one date. A staggered succession occupies its run's own area; it does not split the run's quantity.
@@ -69,7 +69,7 @@ Every candidate in plant-planning's `NOT PLANNED` is carried over verbatim as co
 
 ### 6. Levels
 
-The elements of a succession are its windows (their levels as the block gives them), the rotation verdicts (their levels), the season (`caller`) and, for a staggered one, n (`caller`). The level of a succession is `caller` when any element is `caller`, otherwise the weakest level among them, the highest number. Apply `decision-policy` to each succession: confidence from the highest level that supports it, uncertainty, missing data.
+The elements of a succession are its windows (their levels as the block gives them), the rotation verdicts (their levels), the season (`caller`) and, for a staggered one, n (`caller`). The level of a succession is `caller` when any element is `caller`, otherwise the weakest level among them, the highest number. Apply `decision-policy` to each succession: confidence from the highest level that supports it, uncertainty (a labelled window included), missing data.
 
 ### 7. Report
 
@@ -84,7 +84,7 @@ SUCCESSION HEADER
   not evaluated:   <entries verbatim | none>
 SUCCESSIONS
   SEQUENTIAL <bed>/<season> <run X> -> <run Y>
-    windows:     <X harvest_window ...; Y sowing or transplant window ...>   (rule, fields, source, level)
+    windows:     <X harvest_window ...; Y sowing or transplant window ...>   (label if any, rule, fields, source, level)
     gap:         <months>
     rotation:    <X crop>: <verdict> rule <n> level <l>; <Y crop>: <verdict> rule <n> level <l>
     plan notes:  <plant-planning precedes/follows notes verbatim | none>
@@ -92,7 +92,7 @@ SUCCESSIONS
     confidence / uncertainty / missing_data
   STAGGERED <run id>
     dates:       <ISO dates, ...> | staggering possible within <months> — interval not supplied
-    window:      <sowing_window> (rule, fields, source, level); stagger_weeks <n> (caller)
+    window:      <sowing_window> (label if any, rule, fields, source, level); stagger_weeks <n> (caller)
     level:       <caller | n>
 NOT SUCCEEDED
   <run id>: <reason>

@@ -40,17 +40,17 @@ Per bed, the history is the caller's entries for it plus the mapped catalog plan
 
 A bed's history is **established from** the season of its earliest entry with a known season: a caller entry, `none` included, or a mapped catalog plant when the catalog read was `complete`. From that season on, the history is taken as complete: a season it does not name held no crop, unless a mapped plant still stood there (below). Say in `BED HISTORY` that this is an assumption, and on what it rests (`caller`, or `list_plants` level 5). **Every season before it is `unknown`, never empty**, and so is every season of a bed with no such entry. A single `bed:2026:none` establishes 2026 onward and nothing before. A partial or failed catalog read never establishes anything; its mapped plants still count as entries. A planned season always has a state of its own: a pin, a selection, `open` (no crop) or `occupied`.
 
-**How long a mapped plant stood.** The **read year** is the year the catalog was read, from the history block.
+**How long a mapped plant stood.** The **read day** is the date on the history block's `CATALOG READ` line, the **read year** its year.
 
 - Archived `no`: it is an entry in every season from its own to the read year, because the record says it is still there. With season `unknown`, it is an entry in the read year as well.
 - Archived `not recorded`: it is an entry in its own season, and every later season up to the read year that is not planned is `unknown`. In a planned season up to the read year it may still stand, so it is an entry there too and occupies the bed: name it as `<plant_key> possibly still standing; archived state not recorded`.
-- Archived `yes`: it is an entry in its own season only. When it was removed is not recorded; say so in `BED HISTORY`.
+- Archived `on <date>`: it is an entry in every season from its own to the year of that date, that year included, and in none after it. With season `unknown`, it counts with certainty in the year of that date only, may have stood in any season before it, and establishes nothing. In a planned season, when the date is on or before the read day, the plant is gone and **does not occupy** the bed: the slot is filled like any other, names it under `removed` as `<plant_key> removed on <date>`, and the entry is history for later seasons only. A date after the read day still occupies.
 
 A caller entry for a later season of that bed, `none` included, settles that season instead: a `none` for a planned season says the bed is free, so the slot is filled like any other and no mapped plant occupies it. In a planned season after the read year, a plant with archived `no` does not occupy the bed: list it under that slot's `missing_data` as `<plant_key> still recorded as standing; assumed removed before <season>`.
 
-A history entry other than `none` in a planned season **occupies** that bed and season: nothing is selected there, the slot is reported `occupied`, and the entry counts as history for later seasons.
+Apart from such a removed plant, a history entry other than `none` in a planned season **occupies** that bed and season: nothing is selected there, the slot is reported `occupied`, and the entry counts as history for later seasons.
 
-A history entry with season `unknown` may fall in any window, so it makes every verdict in its bed that is not already `conflict` or `repeat — interval unknown` `unknown` (rule 4), whatever its family.
+A history entry with season `unknown` **reaches** every window, unless it is archived `on <date>`: then it reaches only a window that holds the year of that date or an earlier season. A verdict whose window it reaches is `unknown` (rule 4), whatever its family, when it is not already `conflict` or `repeat — interval unknown`.
 
 A bed **has a caution** when the history block lists at least one recorded inspection for a plant mapped to it. A bed has **missing inspections** when the inspection read of a plant mapped to it failed or was partial.
 
@@ -61,7 +61,7 @@ For a crop c of family f, in bed B, in planned season S. The **window** is the s
 1. f is `unknown` → `unknown`, missing `family_key of <c>`.
 2. N supplied, and an entry in the window has family f → `conflict`, naming that entry.
 3. N not supplied, and any earlier entry has family f → `repeat — interval unknown`, naming that entry. Never `conflict`, never `clear`.
-4. An entry in the window has family `unknown`, or B has a history entry with season `unknown` → `unknown`, missing the family or the season of that entry.
+4. An entry in the window has family `unknown`, or a history entry of B with season `unknown` reaches the window (section 2) → `unknown`, missing the family or the season of that entry.
 5. The window holds a season that is `unknown` for B (section 2: before B's history is established, B has none, or the archived state of a mapped plant is not recorded) → `unknown`, missing `bed history for <B> before <season>`, or `archived state of <plant_key>`. Without N the window reaches back without end, so without an interval no crop is ever `clear` or `caution`.
 6. B has missing inspections → `unknown`, missing `inspections of <plant_key>`.
 7. B has a caution → `caution`, missing `host range: not recorded`. A recorded pressure never makes a conflict.
@@ -76,7 +76,7 @@ A caution on B is listed beside every verdict in B, whichever verdict it is. Eac
 | 1 | the `get_species_info` read that lacks `family_key` for c; N if supplied |
 | 2 | c's `family_key`; the matching entry; N |
 | 3 | c's `family_key`; the matching entry |
-| 4, 5, 6 | c's `family_key`; every entry in the window, including the entry with unknown family or season; N if supplied |
+| 4, 5, 6 | c's `family_key`; every entry in the window, including one with unknown family, and every entry with unknown season that reaches it; N if supplied |
 | 7 | c's `family_key`; every entry in the window; the entry that establishes B's history; N; the inspection |
 | 8 | c's `family_key`; every entry in the window; the entry that establishes B's history, when the window reaches before the first planned season; N |
 
@@ -121,13 +121,14 @@ ROTATION HEADER
   not evaluated:   <entries verbatim | none>
 BED HISTORY
   <bed>: established from <season> (caller | list_plants level 5) | not established — <why>
-    <season>: <species_key/cultivar_key|none> family <family_key|unknown> (source caller | list_plants level 5; for a mapped plant: archived yes | no | not recorded)
+    <season>: <species_key/cultivar_key|none> family <family_key|unknown> (source caller | list_plants level 5; for a mapped plant: archived no | on YYYY-MM-DD | not recorded)
     caution: <inspection records, level 3, host range: not recorded | none>
   assumption: from the season it is established, a history is taken as complete; seasons before it are unknown
   unmapped location history: <as received, context only>
 ROTATION PLAN
   SLOT <bed>/<season>
     selected:    <family_key> | unknown/<crop key> | open | occupied
+    removed:     <plant_key> removed on <date>, ... | none
     pinned:      yes | no
     crops:       <species_key/cultivar_key>: <verdict> — rule <n>; level <n | caller>; <elements, sources, levels>; missing <...>
     demand:      met | unmet | unknown | not evaluated
@@ -156,7 +157,7 @@ Return no field that was not read; list an unread field as absent with its reaso
 - Never move a pin, and never hide what a pin breaks.
 - Never read `compatible_companions` as a rotation relation.
 - Never place runs, area or spacing.
-- Never let input order or the current date decide a plan fact; the read year comes from the history block.
+- Never let input order or the current date decide a plan fact; the read day comes from the history block.
 - Never write an apply recipe's effect as done: the plan changes nothing, and says what recording it would take.
 - Never list a placement in the `APPLY CONTRACT` that the `ROTATION PLAN` did not select or pin.
 

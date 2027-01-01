@@ -18,25 +18,26 @@ Every tool below is on the `kamerplanter` MCP server and is addressed as `mcp__k
 
 ### 1. List the entries
 
-Call `mcp__kamerplanter__list_diary_entries` with `plant_key` and `tenant`. Its default page size and its order are not measured. While the response shows that more entries exist than were returned, page with `offset`, and stop after 5 pages: then report the list as incomplete.
+Call `mcp__kamerplanter__list_diary_entries` with `plant_key`, `tenant` and `limit` 100, the maximum. Page with `offset` until as many entries were returned as the response's `total` states, and stop after 5 pages or at an empty page before that: then report the list as incomplete, with both numbers.
 
 Do **not** filter by entry type. `measurements` is an open field carried by any entry regardless of its type, so an EC or pH value recorded against an observation or a note is exactly the reading this step exists to find, and a type filter would hide it.
 
-The tool also takes `limit`, `analysis_state`, `created_from`, `created_to`, `entry_type`, `species_key` and `tag`. Leave them out: a filter can hide the reading, and the accepted range of `limit` is not measured. There is no sort parameter. Report a `validation.error` verbatim as a step result and continue with what came back.
+The tool also takes `analysis_state`, `created_from`, `created_to`, `entry_type`, `species_key` and `tag`. Leave them out: a filter can hide the reading. There is no sort parameter; entries come newest first by `created_at`. Report a `validation.error` verbatim as a step result and continue with what came back.
 
 ### 2. Open the most recent entries
 
-Order the listed entries by their own date, newest first. For at most the eight most recent, call `mcp__kamerplanter__get_diary_entry` with the entry key and read the `measurements` object. Open all of them, in parallel where the client allows it, and do not stop at the first usable value: a clean tank EC in one entry says nothing about the salty runoff in the next, and a height says nothing about either.
+For at most the eight most recent entries by `created_at`, call `mcp__kamerplanter__get_diary_entry` with the entry key and read the `measurements` object. Open all of them, in parallel where the client allows it, and do not stop at the first usable value: a clean tank EC in one entry says nothing about the salty runoff in the next, and a height says nothing about either.
 
 ### 3. Report
 
-Return, as its own line: how many entries were listed, how many were opened, and how many carried no `measurements`. That line is what tells the caller the diary was read. Then the measurements found, each with its entry key and date, exactly as recorded, with no normalisation: `measurements` has no declared schema, and ambiguous values are discarded by the assessment that reads them, not here.
+Return, as its own line: how many entries were listed out of the `total`, how many were opened, and how many carried no `measurements`. That line is what tells the caller the diary was read. Then the measurements found, each with its entry key and date, exactly as recorded, with no normalisation: `measurements` has no declared schema, and ambiguous values are discarded by the assessment that reads them, not here.
 
 An empty result after a real read is ordinary. It means no tier 1 evidence; recorded feedings, which `nutrient-imbalance-assess` reads itself, can still reach tier 2. Report a tool error verbatim and say that the diary was not read.
 
 ## Hard rules
 
-- Never filter the list by entry type, and never pass a date filter or a guessed `limit`.
+- Never filter the list by entry type, and never pass a date filter.
+- Never report a list shorter than its `total` as complete.
 - Never open more than eight entries, and never stop before all of them are read.
 - Never interpret, convert or discard a measurement; report it as recorded.
 - Never report an empty list as "read" unless the listing call succeeded.
@@ -45,7 +46,8 @@ An empty result after a real read is ordinary. It means no tier 1 evidence; reco
 
 ## Gotchas
 
-- The parameter names of `mcp__kamerplanter__list_diary_entries` come from the checked-in `tools/list` snapshot of 2026-12-22. Its defaults, its order and its paging fields are not measured.
+- The parameter names of `mcp__kamerplanter__list_diary_entries` come from the checked-in `tools/list` snapshot of 2026-12-22; its order, `total` and the range of `limit` (1 to 100, default 20) were measured on 2027-01-01.
+- A listed entry already carries `measurements`. Opening it stays required by the governing spec; the list is not a substitute for the read.
 - This skill itself was not run against a live instance; tool names come from `spec/mcp/kamerplanter-mcp-server/en.md`.
 
 ## Source

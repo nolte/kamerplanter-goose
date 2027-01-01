@@ -36,7 +36,7 @@ Without the plant-planning, rotation or succession block, stop and name the skil
 
 ### 2. Occupancy and need
 
-A run's **occupancy** is a range of months within the season: from the lowest month of its sowing window (`direct_sow`) or the month of its transplant start (`indoor_then_transplant`) to the highest month of its harvest window, the months exactly as the block gives them. An unknown bound makes it `unknown`, missing that window; a harvest month lower than the start month, or a sowing or transplant month higher than the highest harvest month, makes it `unknown — spans the season boundary` (direct sowing in 4, 5 and 8 with harvest in 6 and 7; sowing in 11, 12, 1 and 2 with harvest in 5 and 6). Two occupancies **overlap** when they share a month; an unknown occupancy overlaps every month.
+A run's **occupancy** is a range of months within the season: from the lowest month of its sowing window (`direct_sow`) or the month of its transplant start (`indoor_then_transplant`) to the highest month of its harvest window, the months exactly as the block gives them. When the window that gives a bound carries a frost label (`generic default, not the garden's` or `possibly a server default`), the placement names that label as uncertainty. An unknown bound makes it `unknown`, missing that window; a harvest month lower than the start month, or a sowing or transplant month higher than the highest harvest month, makes it `unknown — spans the season boundary` (direct sowing in 4, 5 and 8 with harvest in 6 and 7; sowing in 11, 12, 1 and 2 with harvest in 5 and 6). Two occupancies **overlap** when they share a month; an unknown occupancy overlaps every month.
 
 A run's **need** in a bed:
 

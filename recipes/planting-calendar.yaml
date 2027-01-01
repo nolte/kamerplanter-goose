@@ -87,7 +87,8 @@ prompt: |
   Load the skill `decision-policy` and keep it: this step and the next apply it.
   Then load the skill `site-analysis` and follow it with that block and the
   candidate crops, so that it can narrow the sowing calendar by a species. Keep
-  the site profile it returns, with the frost dates exactly as it gives them.
+  the site profile it returns, with the frost dates exactly as it gives them,
+  their labels included.
 
   Step 3 — Calendar.
   Load the skill `planting-calendar` and follow it with the site profile, the
@@ -105,6 +106,9 @@ prompt: |
   | Candidate / period | Sowing | Indoor sowing | Transplanting | Harvest | Harvest preference | Confidence |
   |--------------------|--------|---------------|---------------|---------|--------------------|------------|
   | species / cultivar or none, and the period's months | known: value, or unknown: reason | known: date, or unknown: reason | known: start, or unknown: reason | known: months, or unknown: reason | met / unmet / unknown | level and what it rests on |
+
+  Keep the label `generic default, not the garden's` or
+  `possibly a server default` in the cell of every window that carries it.
 
   Then, per candidate and period: the rule and the fields behind each known
   window, its source, its retrieval time and its evidence level, and which

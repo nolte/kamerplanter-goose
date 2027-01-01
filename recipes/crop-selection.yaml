@@ -45,8 +45,8 @@ parameters:
     requirement: optional
     default: ""
     description: >-
-      Light and exposure of the site, in your words. The server holds no field
-      for it; it is taken as written and marked as coming from you.
+      Light and exposure of the site, in your words. The server holds none
+      for a site; it is taken as written and marked as coming from you.
 
   - key: area_or_volume
     input_type: string
@@ -173,13 +173,17 @@ prompt: |
   | Environmental constraints | known / unknown | what was read or supplied, or - | evidence level, or - | time, or - | tool or caller, or kind and reason |
   | Existing observations and measurements | known / unknown | what was read or supplied, or - | evidence level, or - | time, or - | tool or caller, or kind and reason |
 
+  Keep the label `generic default, not the garden's` or
+  `possibly a server default` on every frost date and every constraint that
+  carries it, and print the profile's missing-data line below the table.
+
   Pool: whether the candidates came from the caller or are a sample, and how
   many were judged and how many were not considered.
 
   Then one table row per candidate:
 
   | Candidate | Verdict | Failed hard constraints | Undetermined constraints | Not checked | Confidence |
-  |-----------|---------|-------------------------|--------------------------|------------|
+  |-----------|---------|-------------------------|--------------------------|-------------|------------|
   | species key / cultivar key or none | eligible / rejected / undetermined | constraint, values, source, level | constraint and what is missing | hardiness zone and why, or none | level and what it rests on |
 
   Then, per candidate, the reasons and the preferences met, unmet or unknown,

@@ -1,6 +1,6 @@
 ---
 name: species-baseline-verify
-description: "Checks whether the species baseline Kamerplanter holds is agronomically plausible — germination parameters, sowing depth against light requirement, hardiness against native habitat, timing against the instance's own frost dates — before a later step reasons on top of it. Use when a recipe depends on species master data being right, when a value looks implausible, or when asked whether a species record can be trusted. Reports absent fields as unpopulated rather than as negative facts, and proposes a correction only under the three-source rule."
+description: "Checks whether the species baseline Kamerplanter holds is agronomically plausible — germination parameters, sowing depth against light requirement, hardiness against native habitat, timing against the garden's frost dates — before a later step reasons on top of it. Use when a recipe depends on species master data being right, when a value looks implausible, or when asked whether a species record can be trusted. Reports absent fields as unpopulated rather than as negative facts, and proposes a correction only under the three-source rule."
 ---
 
 # Verify a species baseline
@@ -76,11 +76,20 @@ Only where `seed_profile` exists.
 
 `base_temp_gdd` against the same: measured 5.0 for leek, 15.0 for the peace lily. A tropical species with a temperate base temperature accumulates growth degree days that never happened.
 
-### 5. Check timing against the instance's own calendar
+### 5. Check timing against the frost dates
 
-Call `mcp__kamerplanter__get_sowing_calendar` **with a `query`** — measured, an unnarrowed call is refused with `validation.error` naming the 148 species covered and a `limit` ceiling of 25.
+Call `mcp__kamerplanter__get_sowing_calendar` with `tenant`, the record's `scientific_name` as `query`, and the garden's `site_key` when the caller or a garden context block names one, and only one. An unnarrowed call is refused, and a `species_key` as `query` finds nothing and raises no error.
 
-It returns `frost.last_frost_date`, `frost.first_frost_date`, and `frost.eisheilige_date` for this instance. Check `direct_sow_months` and `sowing_indoor_weeks_before_last_frost` against those dates, not against a remembered regional rule. Measured, `first_frost_date` was `null` — when it is, say the autumn half of the calendar is unanchored rather than substituting a date.
+It returns `frost.last_frost_date`, `frost.first_frost_date`, and `frost.eisheilige_date`. **With a `site_key`, a date is the garden's unless a label applies; name the site.** Judge each date on its own:
+
+- `generic default, not the garden's`, with no evidence level: read without a `site_key`, or marked as filled by the response (`last_frost_source: default`, `eisheilige_assumed: true`). Missing: the `site_key`, or the site's own date when one was passed.
+- `possibly a server default`, still used, as site data, with the label named as uncertainty: the response lacks that field, and the last frost is 05-01 or the Eisheilige date 05-15, which the server fills in when the site stores none. Missing: whether the site stores it.
+
+A `null` gets no label. Call none of these dates observed or measured in the garden: a stored one can be the typical date of its hardiness zone.
+
+Repeat the label in every finding that rests on the date.
+
+Check `direct_sow_months` and `sowing_indoor_weeks_before_last_frost` against those dates, not against a remembered regional rule. When `first_frost_date` is `null`, say the autumn half of the calendar is unanchored rather than substituting a date.
 
 Bloom before harvest for a fruiting species; overlap is normal for a leaf or cut-and-come-again crop and suspicious for a fruit. `allows_harvest` consistent with `growth_habit` and the presence of `harvest_months`.
 
@@ -102,7 +111,7 @@ Rank by consequence: a value that would cause a failed sowing, a dead plant, or 
 - **Never** propose a correction below *established*. Report the doubt and leave the value.
 - **Never** read a missing field as a negative fact. In particular, **never** report a plant as non-toxic because `toxicity` is absent or `null`; refer the question to `plant-toxicity-assess`.
 - **Never** judge an observation against the union of `growing_periods[]` when more than one exists.
-- **Never** call `mcp__kamerplanter__get_sowing_calendar` without `query`.
+- **Never** call `mcp__kamerplanter__get_sowing_calendar` without a name as `query`, and **never** call a labelled frost date the garden's.
 - **Never** substitute a frost date for a `null` one.
 - **Never** call a tool that changes state. Forbidden by name: `mcp__kamerplanter__confirm_care_task`, `mcp__kamerplanter__add_plant_diary_entry`, `mcp__kamerplanter__archive_plant`, `mcp__kamerplanter__set_plant_location`, `mcp__kamerplanter__create_site`, `mcp__kamerplanter__claim_diary_analysis`, `mcp__kamerplanter__submit_diary_analysis`, `mcp__kamerplanter__transition_plant_phase`, `mcp__kamerplanter__assign_species_phase_sequence`, `mcp__kamerplanter__assign_nutrient_plan`, `mcp__kamerplanter__record_feeding_event`, `mcp__kamerplanter__create_inspection`, `mcp__kamerplanter__clone_nutrient_plan`, `mcp__kamerplanter__set_nutrient_plan_phase_targets`, `mcp__kamerplanter__create_substrate_mix`, `mcp__kamerplanter__set_plant_substrate`, `mcp__kamerplanter__create_location`, `mcp__kamerplanter__create_plant`, `mcp__kamerplanter__create_planting_run`, `mcp__kamerplanter__create_succession_plan`, `mcp__kamerplanter__generate_succession_runs`.
 - Report an absent tool as an explicit step result naming the tool. Never substitute another.

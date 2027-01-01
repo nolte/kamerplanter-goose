@@ -1,6 +1,6 @@
 ---
 name: plant-lifecycle-resolve
-description: "Establishes a Kamerplanter plant's lifecycle — annual, biennial or perennial, its sowing, bloom and harvest windows, dormancy and frost sensitivity — where the species record does not state it outright, by inferring from the phase assignment, the growing periods and the instance's own frost dates before falling back to cited research. Use when a recipe must judge whether a plant is on schedule, when overwintering or lifting is due, or whether a sowing window has passed. States the botanical and the cultivated cycle separately and marks every unverified value rather than guessing it."
+description: "Establishes a Kamerplanter plant's lifecycle — annual, biennial or perennial, its sowing, bloom and harvest windows, dormancy and frost sensitivity — where the species record does not state it outright, by inferring from the phase assignment, the growing periods and the garden's frost dates before falling back to cited research. Use when a recipe must judge whether a plant is on schedule, when overwintering or lifting is due, or whether a sowing window has passed. States the botanical and the cultivated cycle separately and marks every unverified value rather than guessing it."
 ---
 
 # Resolve a plant's lifecycle
@@ -18,6 +18,7 @@ Where a value cannot be established, mark it as missing and say what would settl
 ## Input
 
 - **species_key**, required, and the **tenant**.
+- **site_key**, optional: the garden's site, from the caller, a garden context block that names exactly one, or the record of the given plant.
 - **plant_key**, optional: a plant of this species. Steps 1 and 3 read one plant; without it, report both as `not run (no plant given)` and start at step 2. Never pick a plant yourself.
 
 ## Resolution order
@@ -56,13 +57,20 @@ Only where the record is silent or self-contradictory. Resolve the accepted scie
 
 Research per plant: life form; germination and sowing windows, including whether the species is started indoors or direct-sown and any stratification or vernalisation requirement; bloom window; harvest window; dormancy and overwintering method; frost sensitivity.
 
-## Anchor timing to this instance, not to a rule of thumb
+## Anchor timing to the garden, not to a rule of thumb
 
-Call `mcp__kamerplanter__get_sowing_calendar` **with a `query`** — measured, an unnarrowed call is refused with `validation.error` naming the 148 species covered and a `limit` ceiling of 25.
+Call `mcp__kamerplanter__get_sowing_calendar` with `tenant`, the record's `scientific_name` as `query`, and the `site_key` when one is known. An unnarrowed call is refused, and a `species_key` as `query` finds nothing and raises no error. When `species-baseline-verify` already read the dates in this run, use those.
 
-It returns the instance's own `frost.last_frost_date`, `frost.first_frost_date` and `frost.eisheilige_date`, plus per-species bars. Measured for the reference instance: `2026-05-01`, `null`, `2026-05-15`.
+It returns `frost.last_frost_date`, `frost.first_frost_date` and `frost.eisheilige_date`, plus per-species bars. **With a `site_key`, a date is the garden's unless a label applies; name the site.** Judge each date on its own:
 
-`eisheilige_date` is this instance's answer to the mid-May frost question, and a sowing or planting-out recommendation is checked against it rather than against a remembered date. **Measured, `first_frost_date` was `null`** — when it is, every autumn claim (lifting tubers, bringing containers in, last harvest) is unanchored, and saying so is the answer. Do not substitute a date.
+- `generic default, not the garden's`, with no evidence level: read without a `site_key`, or marked as filled by the response (`last_frost_source: default`, `eisheilige_assumed: true`). Missing: the `site_key`, or the site's own date when one was passed.
+- `possibly a server default`, still used, as site data, with the label named as uncertainty: the response lacks that field, and the last frost is 05-01 or the Eisheilige date 05-15, which the server fills in when the site stores none. Missing: whether the site stores it.
+
+A `null` gets no label. Call none of these dates observed or measured in the garden: a stored one can be the typical date of its hardiness zone.
+
+Carry the label into every window anchored to the date.
+
+`eisheilige_date` answers the mid-May frost question, and a sowing or planting-out recommendation is checked against it rather than against a remembered date. When `first_frost_date` is `null`, every autumn claim (lifting tubers, bringing containers in, last harvest) is unanchored, and saying so is the answer. Do not substitute a date.
 
 `sowing_indoor_weeks_before_last_frost` is counted back from `last_frost_date`; a direct-sowing window is counted forward from it.
 
@@ -81,13 +89,13 @@ State, per resolved value: the value, which step established it, the confidence,
 - values researched, with sources and confidence
 - values that could not be established, naming what would settle each
 
-Close with the resolved cycle — botanical and cultivated where they differ — and the windows anchored to the instance's frost dates.
+Close with the resolved cycle — botanical and cultivated where they differ — and the windows anchored to the frost dates, naming the site and each date's label, if any.
 
 ## Hard rules
 
 - **Never** invent a month, a window, or a cycle type. Establish it or mark it missing.
 - **Never** treat an `auto_generated` overwintering profile as independent evidence.
-- **Never** call `mcp__kamerplanter__get_sowing_calendar` without `query`.
+- **Never** call `mcp__kamerplanter__get_sowing_calendar` without a name as `query`, and **never** call a labelled frost date the garden's.
 - **Never** substitute a date for a `null` `first_frost_date`; report the autumn half as unanchored.
 - **Never** judge against the union of `growing_periods[]` when more than one exists.
 - **Never** collapse the botanical and cultivated cycle into one value where they differ.

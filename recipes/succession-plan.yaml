@@ -285,6 +285,10 @@ prompt: |
   |------|------|------|---------|--------------|----------|-------|
   | sequential / staggered | bed/season, or the slots the run is admitted to | earlier -> later run identifier, or the run identifier | each window with its rule and level | the gap in months, the sowing dates, or "interval not supplied" | each crop's verdict with rule and level | caller or a number |
 
+  Keep the label `generic default, not the garden's` or
+  `possibly a server default` in the Windows cell of every window that
+  carries it.
+
   Then the runs that were not succeeded, one row each with the reason. Then
   the succession header exactly as the skill returned it, including the
   not-evaluated entries, the not-planned candidates carried over, and the
