@@ -127,9 +127,9 @@ Once a candidate survives, the control side is better served by the record than 
 
 Indoor and outdoor differ in kind here, not degree: under glass or in a tent, beneficials are *introduced* deliberately and the question is which species and when; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 
-**Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical before biological, biological before chemical. A recommendation that opens with a chemical, without stating why the earlier tiers are exhausted or unavailable, is incomplete regardless of whether the chemical works.
+**Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical before biological, biological before chemical. A recommendation that opens with a chemical, without stating why the earlier tiers are exhausted or unavailable, is incomplete regardless of whether the chemical works. This process does not assess the environmental side, so its report says that an environmental cause is checked and corrected first.
 
-`safety_interval_days` is the pre-harvest Karenz and is checked against the plant, not quoted in the abstract. When `allows_harvest` is true and a harvest is near, a treatment whose interval exceeds the remaining time is excluded, and saying so is the recommendation. Unless `allows_harvest` is false, an interval or a time to harvest that is not known means the interval cannot be checked, and the treatment is named but not recommended. A missing `allows_harvest` (`null`, absent, or a failed species read) is handled like true: it says nothing about whether the plant is eaten.
+`safety_interval_days` is the pre-harvest Karenz and is checked against the plant, not quoted in the abstract. When `allows_harvest` is true and a harvest is near, a treatment whose interval exceeds the remaining time is excluded, and saying so is the recommendation. Unless `allows_harvest` is false, an interval or a time to harvest that is not known means the interval cannot be checked, and the treatment is named but not recommended. One case passes without a time to harvest: an interval recorded as 0 on an entry whose `application_method` is `release` or `cultural`. These two methods stand for measures that leave no residue to break down before the harvest. Measured on 2026-12-31, every entry with one of these two methods carried 0. Sprays, drenches and granules get no such exception even at 0, because the record does not show whether that 0 was checked: of two potassium soap sprays, one carries 0 and the other 1. The line follows the recorded method, so dabbing with spirit, recorded as `cultural`, passes too although it applies a substance; the report names that as uncertainty and never says that no product is applied. A missing `allows_harvest` (`null`, absent, or a failed species read) is handled like true: it says nothing about whether the plant is eaten.
 
 Two measures sharing an active ingredient or a mode of action must not be recommended in sequence as if they were alternatives; that is how resistance is selected for. Where `active_ingredient` is `null`, the mode of action is unknown from the record and the rotation claim cannot be made.
 
@@ -154,6 +154,8 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - **MUST** distinguish *not contradicted* from *identified* in the output, and **MUST** list the tests that could not be run
 - **MUST** check `safety_interval_days` against the plant's harvest situation unless `allows_harvest` is false, and **MUST** exclude a treatment whose interval exceeds the time remaining
 - **MUST NOT** recommend a treatment when that check cannot be made, because the interval or the time to harvest is not known, and **MUST** say so as "interval cannot be checked"
+- **MUST** let an interval recorded as 0 pass without a time to harvest when `application_method` is `release` or `cultural`, and **MUST NOT** extend this to another or a missing method, or to an interval that is not recorded
+- **MUST** say beside its recommended measures that an environmental cause is checked and corrected first, since this process does not assess it
 - **MUST** take the time to harvest only from a harvest date and an assessment date the caller supplies, and **MUST NOT** estimate it from `harvest_months` or the current date
 - **MUST** handle an `allows_harvest` that is `null` or absent, including after a failed species read, like true and name it as missing, and **MUST NOT** read it as false
 - **MUST NOT** call `confirm_care_task`, `add_plant_diary_entry`, or any other state-changing tool from a recipe under this spec
@@ -175,7 +177,7 @@ The process writes nothing. Recording an inspection or a diary entry is a separa
 - [ ] No claim about host range, humidity ecology, or monitoring method is presented as recorded
 - [ ] A disease assessment citing a moisture condition cites `environmental_triggers`
 - [ ] Every named treatment carries its `safety_interval_days` and a statement about the plant's harvest situation
-- [ ] No treatment is recommended whose interval cannot be checked, unless `allows_harvest` is false, and a missing `allows_harvest` is named as missing and never read as false
+- [ ] No treatment is recommended whose interval cannot be checked, unless `allows_harvest` is false or a recorded 0 meets an `application_method` of `release` or `cultural`, and a missing `allows_harvest` is named as missing and never read as false
 - [ ] Recommendations respect the IPM ordering, or state why not
 - [ ] Beneficial recommendations are checked against `preys_on` by the match rule, the matching value is quoted, an entry whose values do not match is reported against the catalogue, and one without values as prey not recorded
 - [ ] A catalogue defect is reported as a finding, not corrected in place
