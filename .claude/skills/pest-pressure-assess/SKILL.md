@@ -86,7 +86,7 @@ Enclosed and open settings differ in kind: under glass or in a tent beneficials 
 | *Chrysoperla carnea* or *Adalia bipunctata* | met, as larvae only | met; outdoors as larvae only |
 | anything else, a family or group included (`Chrysopidae`, `Coccinellidae`, `Phytoseiidae`) | not met | not met |
 
-Where the rule is not met, do not recommend the release: report it with "open setting" or "setting not known", because released enemies can disperse and native species should be used outdoors, never because it would not work there. An exception settles the setting and not the effect. For the two limited to larvae, say that the person should order larvae, not eggs or adults.
+Where the rule is not met, do not recommend the release: report it with "open setting" or "setting not known", because released enemies can disperse and native species should be used outdoors, never because it would not work there. An exception settles the setting and not the effect. Where one of the two limited to larvae is recommended by exception, say that the person should order larvae, not eggs or adults.
 
 **Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical, then biological, then chemical. Opening with a chemical without stating why the earlier tiers are exhausted is incomplete regardless of efficacy. This skill does not assess the environmental side: beside the recommended measures, say that an environmental cause is checked and corrected first.
 
