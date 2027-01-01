@@ -31,11 +31,11 @@ goose run --recipe species-baseline-check \
 |-----------|:-------:|---------------------------|
 | `species_key` | ja | — |
 | `plant_key` | nein | die Phase und das Überwinterungsprofil der Pflanze werden als nicht geprüft gemeldet, und der Standort wird über die Pflanzen des Gartens gesucht |
-| `tenant` | nein | der Lauf verwendet den einzigen Garten, für den dein Schlüssel gilt; gilt dein Schlüssel für mehrere Gärten, wird jede Frostprüfung als nicht gelaufen gemeldet |
+| `tenant` | nein | der Lauf verwendet den einzigen Garten, für den dein Schlüssel gilt; gilt dein Schlüssel für mehrere Gärten, werden die Frostprüfungen und die Prüfungen von Phase und Überwinterung der Pflanze als nicht gelaufen gemeldet |
 
 Zeitprüfungen hängen am letzten Frost, den Eisheiligen und dem ersten Frost aus dem Aussaatkalender — nicht an einer Faustregel. Diese Daten sind nur dann die deines Gartens, wenn der Lauf den Schlüssel des Gartenstandorts kennt. Er nimmt ihn von der Pflanze, die du nennst, sonst von den Pflanzen des Gartens, wenn sie alle an einem Standort stehen. Steht keine Pflanze an einem Standort oder stehen sie an mehreren, gibt es keinen Schlüssel: Die Daten sind dann allgemeine Standardwerte, und der Bericht kennzeichnet sie so. Auch mit dem Schlüssel füllt der Server ein Datum auf, das am Standort nicht gespeichert ist, daher kennzeichnet der Bericht einen letzten Frost am 1. Mai und einen Eisheiligen-Termin am 15. Mai als `possibly a server default`. Jedes andere Datum, das du in Kamerplanter am Standort speicherst, erscheint ohne Kennzeichnung. Ein gespeicherter 1. Mai oder 15. Mai behält sie, weil die Antwort dieser Serverversion nicht sagt, ob das Datum gespeichert oder aufgefüllt ist. Neuere Versionen sagen es selbst: Ein gespeichertes Datum trägt dann keine Kennzeichnung, ein aufgefülltes die als allgemeiner Standardwert. Der Bericht nennt den Garten und den Standort, die er verwendet hat.
 
-Ein `tenant`, den dein Schlüssel nicht abdeckt, wird nicht durch einen anderen Garten ersetzt: Der Lauf verwendet keinen, nennt die Gärten, die er lesen darf, und meldet die Frostprüfungen als nicht gelaufen.
+Ein `tenant`, den dein Schlüssel nicht abdeckt, wird nicht durch einen anderen Garten ersetzt: Der Lauf verwendet keinen, nennt die Gärten, die er lesen darf, und meldet die Frostprüfungen und die Prüfungen von Phase und Überwinterung der Pflanze als nicht gelaufen.
 
 ## Was geprüft wird
 

@@ -176,7 +176,7 @@ prompt: |
 
   | Bed | Season | Selected | Crops and verdicts | Demand | Pinned | Confidence |
   |-----|--------|----------|--------------------|--------|--------|------------|
-  | the bed | the year | a family key, unknown/<crop key>, open, or occupied; and each plant the slot names as removed, with its date | each crop key with its verdict (clear, conflict, repeat — interval unknown, caution, unknown), rule number and level | met / unmet / unknown / not evaluated | yes / no | the verdict level (a number or caller) and what it rests on |
+  | the bed | the year | a family key, unknown/<crop key>, open, or occupied; and each plant the slot names as removed, with its date and family | each crop key with its verdict (clear, conflict, repeat — interval unknown, caution, unknown), rule number and level | met / unmet / unknown / not evaluated | yes / no | the verdict level (a number or caller) and what it rests on |
 
   Then the conflicts, one row each with the bed, season, crop, rule, the
   evidence on both sides and whether it was pinned; write "none" when there

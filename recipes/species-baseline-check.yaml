@@ -98,8 +98,9 @@ prompt: |
   frost checks and the plant's checks as not run, with that reason.
   With a garden, find the `site_key`:
   - With plant "{{ plant_key }}" not empty: the `site_key` of
-    `mcp__kamerplanter__get_plant` for it.
-  - Otherwise, or when that record carries none, call
+    `mcp__kamerplanter__get_plant` for it. If the call fails, report the error
+    verbatim and go on with the listing below.
+  - Otherwise, or when that call failed or its record carries none, call
     `mcp__kamerplanter__list_plants` with the garden, `include_archived` false
     and `limit` 200. Page with `offset` until `matched` rows were returned, for
     at most 20 pages, and collect the distinct `site_key` values. Exactly one

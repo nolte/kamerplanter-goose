@@ -31,11 +31,11 @@ goose run --recipe species-baseline-check \
 |-----------|:--------:|---------------------|
 | `species_key` | yes | — |
 | `plant_key` | no | the plant's own phase and overwintering profile are reported as not checked, and the site is looked up through the garden's plants |
-| `tenant` | no | the run uses the only garden your key covers; if your key covers several gardens, every frost check is reported as not run |
+| `tenant` | no | the run uses the only garden your key covers; if your key covers several gardens, the frost checks and the plant's phase and overwintering checks are reported as not run |
 
 Timing checks are anchored to the sowing calendar's last frost, Eisheilige, and first frost rather than to a rule of thumb. These dates are your garden's own only when the run knows the key of the garden's site. It takes the key from the plant you name, or else from the garden's plants when they all stand at one site. When no plant stands at a site, or they stand at several, there is no key: the dates are then generic defaults, and the report labels them so. Even with the key, the server fills in a date the site does not store, so the report labels a last frost of 1 May and an Eisheilige date of 15 May `possibly a server default`. Any other date you store on the site in Kamerplanter is shown without the label. A stored 1 May or 15 May keeps it, because this server version's answer does not say whether the date was stored or filled in. Newer versions say so themselves: a stored date then has no label, and a filled-in one is labelled a generic default. The report names the garden and the site it used.
 
-A `tenant` your key does not cover is not replaced by another garden: the run uses none, names the gardens it may read, and reports the frost checks as not run.
+A `tenant` your key does not cover is not replaced by another garden: the run uses none, names the gardens it may read, and reports the frost checks and the plant's phase and overwintering checks as not run.
 
 ## What it checks
 

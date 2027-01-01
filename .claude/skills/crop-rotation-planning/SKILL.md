@@ -44,9 +44,9 @@ A bed's history is **established from** the season of its earliest entry with a 
 
 - Archived `no`: it is an entry in every season from its own to the read year, because the record says it is still there. With season `unknown`, it is an entry in the read year as well.
 - Archived `not recorded`: it is an entry in its own season, and every later season up to the read year that is not planned is `unknown`. In a planned season up to the read year it may still stand, so it is an entry there too and occupies the bed: name it as `<plant_key> possibly still standing; archived state not recorded`.
-- Archived `on <date>`: it is an entry in every season from its own to the year of that date, that year included, and in none after it. With season `unknown`, it counts with certainty in the year of that date only, may have stood in any season before it, and establishes nothing. In a planned season, when the date is on or before the read day, the plant is gone and **does not occupy** the bed: the slot is filled like any other, names it under `removed` as `<plant_key> removed on <date>`, and the entry is history for later seasons only. A date after the read day still occupies.
+- Archived `on <date>`: it is an entry in every season from its own to the year of that date, that year included, and in none after it. With season `unknown`, it counts with certainty in the year of that date only, may have stood in any season before it, and establishes nothing. In a planned season, when the date is on or before the read day, the plant **does not occupy** the bed: the slot is filled like any other, names it under `removed` as `<plant_key> removed on <date>` with its family, and compares it (section 3). A date after the read day still occupies.
 
-A caller entry for a later season of that bed, `none` included, settles that season instead: a `none` for a planned season says the bed is free, so the slot is filled like any other and no mapped plant occupies it. In a planned season after the read year, a plant with archived `no` does not occupy the bed: list it under that slot's `missing_data` as `<plant_key> still recorded as standing; assumed removed before <season>`.
+A caller entry for a later season of that bed, `none` included, settles that season instead: a `none` for a planned season says the bed is free, so no mapped plant occupies it. In a planned season it also settles a removed plant's own season: that plant then leaves the slot's `removed` line and every comparison for that season. In a planned season after the read year, a plant with archived `no` does not occupy the bed: list it under that slot's `missing_data` as `<plant_key> still recorded as standing; assumed removed before <season>`.
 
 Apart from such a removed plant, a history entry other than `none` in a planned season **occupies** that bed and season: nothing is selected there, the slot is reported `occupied`, and the entry counts as history for later seasons.
 
@@ -56,11 +56,11 @@ A bed **has a caution** when the history block lists at least one recorded inspe
 
 ### 3. The verdict of one crop for one bed and season
 
-For a crop c of family f, in bed B, in planned season S. The **window** is the seasons S−1 down to S−(N−1) when N is supplied (empty when N is 1), and every season before S when it is not. The **entries** are the history entries of B in the window and the plan's own placements (pinned or selected) in B in earlier planned seasons that fall in the window. Take the first that applies:
+For a crop c of family f, in bed B, in planned season S. The **window** is the seasons S−1 down to S−(N−1) when N is supplied (empty when N is 1), and every season before S when it is not. The **entries** are the history entries of B in the window and the plan's own placements (pinned or selected) in B in earlier planned seasons that fall in the window. **A plant the slot B/S lists under `removed` counts as an entry in the window** although it stood in S itself, except when N is 1, which allows a family every season. Take the first that applies:
 
 1. f is `unknown` → `unknown`, missing `family_key of <c>`.
 2. N supplied, and an entry in the window has family f → `conflict`, naming that entry.
-3. N not supplied, and any earlier entry has family f → `repeat — interval unknown`, naming that entry. Never `conflict`, never `clear`.
+3. N not supplied, and any entry in the window has family f → `repeat — interval unknown`, naming that entry. Never `conflict`, never `clear`.
 4. An entry in the window has family `unknown`, or a history entry of B with season `unknown` reaches the window (section 2) → `unknown`, missing the family or the season of that entry.
 5. The window holds a season that is `unknown` for B (section 2: before B's history is established, B has none, or the archived state of a mapped plant is not recorded) → `unknown`, missing `bed history for <B> before <season>`, or `archived state of <plant_key>`. Without N the window reaches back without end, so without an interval no crop is ever `clear` or `caution`.
 6. B has missing inspections → `unknown`, missing `inspections of <plant_key>`.
@@ -128,7 +128,7 @@ BED HISTORY
 ROTATION PLAN
   SLOT <bed>/<season>
     selected:    <family_key> | unknown/<crop key> | open | occupied
-    removed:     <plant_key> removed on <date>, ... | none
+    removed:     <plant_key> removed on <date>, family <family_key|unknown>, ... | none
     pinned:      yes | no
     crops:       <species_key/cultivar_key>: <verdict> — rule <n>; level <n | caller>; <elements, sources, levels>; missing <...>
     demand:      met | unmet | unknown | not evaluated
@@ -151,7 +151,7 @@ Return no field that was not read; list an unread field as absent with its reaso
 
 - Never call a tool. Everything is in the blocks.
 - Never supply a family, an interval, a demand order or a soil effect; absent is `unknown` or `not supplied`.
-- Never report `clear` for a crop of unknown family, for a window the history does not cover, or for a same-family repeat.
+- Never report `clear` for a crop of unknown family, for a window the history does not cover, or for a same-family repeat, one after a plant removed in that same season included, unless N is 1.
 - Never report a same-family repeat as `conflict` without a supplied interval.
 - Never let a recorded pressure or a demand preference produce a conflict.
 - Never move a pin, and never hide what a pin breaks.
