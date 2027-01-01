@@ -39,6 +39,11 @@ Call `mcp__kamerplanter__claim_diary_analysis` with:
 
 Keep the returned `lease_token`. Without it the result cannot be submitted and the lease can only expire.
 
+**A claim that does not succeed leaves this run holding nothing**, usually because another worker holds the entry. Report the error verbatim and assert no other cause. What follows depends on who chose the entry:
+
+- **The caller supplied the `entry_key`**: stop working on this entry, claim no other in its place, and report it as not claimed with the error verbatim. A caller that loops over several keys goes on with its own next key.
+- **You selected it from the queue in step 2**: take the next oldest entry, and say which one was passed over.
+
 ### 4. Hand off
 
 The caller performs its analysis. This skill's contract resumes at step 5 regardless of how that goes — including when a tool errors, the context runs short, or the material turns out to be unusable.
@@ -72,7 +77,7 @@ An analysis that found nothing wrong is `completed` with an empty `findings` lis
 
 ## Gotchas
 
-- `mcp__kamerplanter__claim_diary_analysis` is a lease plus compare-and-set. A second worker holding the same entry loses; treat a rejected claim as "someone else has it", pick the next entry, and say so.
+- `mcp__kamerplanter__claim_diary_analysis` is a lease plus compare-and-set. A second worker asking for the same entry loses; step 3 says what a rejected claim leads to.
 - `dry_run: true` on either write tool returns the planned effect without persisting — useful for a rehearsal, but a dry-run claim yields no usable `lease_token`, so do not mix a dry-run claim with a real submit.
 - An `idempotency_key` replays the original result for 24 hours for an identical call from the same account, tenant, and tool. Derive it from the entry and run so a retried run does not double-write.
 - `mcp__kamerplanter__list_pending_diary_analyses` returns no free text and no images by design. It is a work queue, not a data source; the entry's content comes from `mcp__kamerplanter__get_diary_entry`.

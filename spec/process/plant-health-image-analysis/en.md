@@ -67,6 +67,8 @@ Either take the `entry_key` given as a recipe parameter, or call `list_pending_d
 
 Call `claim_diary_analysis` with a `worker_id` that identifies this recipe and run, and a `lease_seconds` chosen to exceed the expected run, not the maximum. Keep the returned `lease_token`; without it the result cannot be submitted. From this point every exit path runs through stage 6.
 
+A claim that does not succeed leaves the run holding nothing, usually because another worker holds the entry; the error is reported verbatim, since the server's answer to a lost claim is not recorded. When the caller named the entry, the run ends there and says so: whoever named it asked about that entry and no other, and a queue script that starts one run per entry would count another entry's result as this one's. Only a run that chose the entry from the queue itself may take the next one.
+
 ### Stage 3 — Instance context
 
 Call `get_diary_entry` for the entry, then gather what the reading needs:
@@ -144,6 +146,7 @@ A run that finds nothing wrong submits `completed` with an empty findings list a
 
 - **MUST** read `mcp_permissions` from `list_tenants` and confirm `mcp.write` before claiming, since a claim that cannot be submitted parks the entry under a lease for up to an hour
 - **MUST** claim an entry with `claim_diary_analysis` before reading its photos, and **MUST** carry the returned `lease_token` to the submit call
+- **MUST** end the work on an entry the caller named when its claim is rejected, without claiming another in its place, and **MAY** take the next pending entry only when the run selected the rejected one from the queue itself
 - **MUST** call `submit_diary_analysis` on every path that claimed an entry, with `status: "failed"` and a populated `error` when the analysis could not be made
 - **MUST** set `lease_seconds` from the expected run duration rather than the 3600 maximum, so a crashed run frees the entry sooner
 - **MUST** pass a `worker_id` that identifies the recipe and the run, and populate `recipe_version` and `model` on submit, so a result can be traced to what produced it
@@ -168,6 +171,7 @@ A run that finds nothing wrong submits `completed` with an empty findings list a
 ## Acceptance Criteria
 
 - [ ] A run that claims an entry submits a result on every exit path, including tool failure and unusable images
+- [ ] A rejected claim on an entry the caller named leaves every other entry untouched
 - [ ] A run without `mcp.write` stops before claiming and names the missing permission
 - [ ] Every submitted finding's `rationale` names a photo id, a visible feature, and a context field
 - [ ] No submitted finding rests on species knowledge absent from the backend response

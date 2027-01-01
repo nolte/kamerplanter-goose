@@ -122,7 +122,10 @@ prompt: |
 
     a. Load the skill `diary-analysis-claim` and follow its claim step for this
        entry key. Use worker_id "diary-analysis-queue/{{ run_id }}/<entry_key>"
-       and lease_seconds 900.
+       and lease_seconds 900. If the claim does not succeed, you hold
+       nothing (usually another worker holds the entry): record it as SKIP
+       with the error verbatim, submit nothing for it, and continue with the
+       next selected entry.
     b. Load the skill `plant-context-collect` and follow it for the claimed
        entry's plant. Carry its gaps list forward.
     c. Load the skill `plant-photo-read` and follow it against that context.
@@ -134,7 +137,7 @@ prompt: |
   You have already loaded these skills after the first entry; follow them from
   what you loaded rather than reloading them for each entry.
 
-  If any step for an entry fails, submit that entry as `failed` with the cause
+  If any step fails for an entry you have claimed, submit that entry as `failed` with the cause
   in `error`, then continue the loop with the next entry.
 
   Step 4 — Report.

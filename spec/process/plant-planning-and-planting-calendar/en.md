@@ -63,6 +63,7 @@ A window is a start and an end for one step of one planting method of one growin
 | Harvest | Both | `harvest_months[]` of the chosen growing period | The top-level months are the union across periods, so a period must be chosen first |
 | Harvest, from maturity | Both | The cultivar's `days_to_maturity` | What it counts from, sowing or transplanting, is not recorded |
 
+- **MUST** state an applied frost bound as part of the sowing window, as `from <MM-DD>` after the months, without a year, and **MUST** leave out the months that end before it, so that a step which turns the window into sowing dates cannot start before the bound
 - **MUST** choose the entry of `growing_periods[]` that applies, **MUST** say which, and **MUST NOT** use the top-level months when periods exist
 - **MUST** compute a window only from fields whose meaning is recorded, and **MUST** report a window whose field is absent, unreadable or unrecorded in meaning as `unknown` with the missing input
 - **MUST NOT** use a typical date, a typical duration or an offset from general knowledge to fill or bound a window
@@ -75,7 +76,7 @@ A window is a start and an end for one step of one planting method of one growin
 
 - **MUST** produce a planting run only for a candidate whose verdict is `eligible` and who has a method with a known sowing window: a known direct sowing window, or for indoor sowing a known indoor sowing date
 - **MUST** list every other candidate under not planned, with one reason: `rejected` and the failed hard constraint, `undetermined` and the input that is missing, or `window unknown` and the missing input
-- **MUST** give each run an identifier built from the species key, the cultivar key or none, the planting method and the growing period, the period identified by the months it carries and not by its position, and **MUST NOT** build it from the order of the input or from the time
+- **MUST** give each run an identifier built from the species key, the cultivar key or none, the planting method and the growing period, the period identified by the months it carries and not by its position and spelled `s<sowing months>-h<harvest months>`, each list ascending and joined by `+`, `none` for a list the record lacks, and `none` alone without periods, so that two plans over the same record give the same identifier, and **MUST NOT** build it from the order of the input or from the time
 - **MUST** give each run its method, its windows with their rules, a location that is a bed the caller named or `unassigned`, a succession note, a rotation note, and for each date a rationale, a confidence derived from the highest evidence level that supports it, an uncertainty statement and a missing-data list, per [the garden decision policy](../garden-decision-policy/en.md)
 - **MUST** report rotation as unknown, and **MUST NOT** read `compatible_companions[]` as a rotation constraint
 - **MUST** name a succession opportunity only where the calendar's own dates make two windows follow each other, **MUST** name it on both runs of the pair (`precedes <run identifier>` on the earlier, `follows <run identifier>` on the later), and **MUST NOT** invent one

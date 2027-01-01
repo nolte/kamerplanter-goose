@@ -67,6 +67,8 @@ Entweder den als Rezeptparameter übergebenen `entry_key` nehmen oder `list_pend
 
 `claim_diary_analysis` aufrufen mit einer `worker_id`, die dieses Rezept und diesen Lauf identifiziert, und einem `lease_seconds`, das die erwartete Laufzeit übersteigt, nicht das Maximum. Das zurückgegebene `lease_token` festhalten; ohne es lässt sich das Ergebnis nicht einreichen. Ab hier führt jeder Ausgangspfad über Stufe 6.
 
+Gelingt eine Beanspruchung nicht, hält der Lauf nichts, meist weil ein anderer Worker den Eintrag hält; der Fehler wird wörtlich gemeldet, denn die Antwort des Servers auf eine verlorene Beanspruchung ist nicht festgehalten. Hat der Aufrufer den Eintrag benannt, endet der Lauf dort und sagt das: Wer ihn benannt hat, wollte genau diesen Eintrag, und ein Warteschlangenskript, das je Eintrag einen Lauf startet, würde sonst das Ergebnis eines fremden Eintrags diesem zurechnen. Nur ein Lauf, der den Eintrag selbst aus der Warteschlange gewählt hat, darf den nächsten nehmen.
+
 ### Stufe 3 — Instanzkontext
 
 `get_diary_entry` für den Eintrag aufrufen, dann zusammentragen, was die Lesart braucht:
@@ -144,6 +146,7 @@ Ein Lauf, der nichts Auffälliges findet, reicht `completed` mit leerer Befundli
 
 - **MUSS [MUST]** `mcp_permissions` aus `list_tenants` lesen und `mcp.write` bestätigen, bevor beansprucht wird, da eine Beanspruchung, die nicht eingereicht werden kann, den Eintrag bis zu einer Stunde unter einer Lease parkt
 - **MUSS [MUST]** einen Eintrag mit `claim_diary_analysis` beanspruchen, bevor dessen Fotos gelesen werden, und **MUSS [MUST]** das zurückgegebene `lease_token` bis zur Einreichung mitführen
+- **MUSS [MUST]** die Arbeit an einem vom Aufrufer benannten Eintrag beenden, wenn dessen Beanspruchung abgelehnt wird, ohne an seiner Stelle einen anderen zu beanspruchen, und **KANN [MAY]** den nächsten wartenden Eintrag nur nehmen, wenn der Lauf den abgelehnten selbst aus der Warteschlange gewählt hat
 - **MUSS [MUST]** `submit_diary_analysis` auf jedem Pfad aufrufen, der einen Eintrag beansprucht hat, mit `status: "failed"` und gefülltem `error`, wenn die Analyse nicht möglich war
 - **MUSS [MUST]** `lease_seconds` aus der erwarteten Laufzeit ableiten statt aus dem Maximum 3600, damit ein abgestürzter Lauf den Eintrag früher freigibt
 - **MUSS [MUST]** eine `worker_id` übergeben, die Rezept und Lauf identifiziert, und beim Einreichen `recipe_version` und `model` füllen, damit ein Ergebnis auf seinen Erzeuger zurückführbar bleibt
@@ -168,6 +171,7 @@ Ein Lauf, der nichts Auffälliges findet, reicht `completed` mit leerer Befundli
 ## Akzeptanzkriterien
 
 - [ ] Ein Lauf, der einen Eintrag beansprucht, reicht auf jedem Ausgangspfad ein Ergebnis ein, auch bei Tool-Fehlern und unbrauchbaren Bildern
+- [ ] Eine abgelehnte Beanspruchung eines vom Aufrufer benannten Eintrags lässt jeden anderen Eintrag unberührt
 - [ ] Ein Lauf ohne `mcp.write` bricht vor der Beanspruchung ab und benennt die fehlende Berechtigung
 - [ ] Die `rationale` jedes eingereichten Befunds benennt eine Foto-Id, ein sichtbares Merkmal und ein Kontextfeld
 - [ ] Kein eingereichter Befund beruht auf Artwissen, das in der Backend-Antwort fehlt

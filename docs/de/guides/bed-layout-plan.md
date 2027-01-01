@@ -106,7 +106,7 @@ Speichern Sie den Bericht, den `bed-layout-plan` ausgegeben hat, als Textdatei. 
 ```sh
 goose run --recipe bed-layout-plan-apply \
   --params plan_file=plans/layout-2027.txt \
-  --params approved_placements="bed-1/allium-porrum/none/direct_sow/3-10" \
+  --params approved_placements="bed-1/allium-porrum/none/direct_sow/s3+4-h8+9+10" \
   --params bed_locations="bed-1=<location_key>" \
   --params id_prefixes="allium-porrum=LEEK" \
   --params run_id=2026-12-22-a
