@@ -13,7 +13,7 @@
 #
 # Usage:  scripts/analyse-queue.sh [max_entries] [tenant]
 # Needs:  KAMERPLANTER_URL, KAMERPLANTER_API_KEY, GOOSE_ADDITIONAL_CONFIG_FILES
-#         (direnv loads all three from .envrc)
+#         (docs/en/getting-started/index.md lists every variable a run needs)
 
 set -euo pipefail
 
@@ -37,8 +37,8 @@ esac
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUN_ID="queue-$(date +%Y%m%d-%H%M%S)"
 
-: "${KAMERPLANTER_URL:?set it, or run: direnv allow}"
-: "${KAMERPLANTER_API_KEY:?set it, or run: direnv allow}"
+: "${KAMERPLANTER_URL:?is not set, see docs/en/getting-started/index.md}"
+: "${KAMERPLANTER_API_KEY:?is not set, see docs/en/getting-started/index.md}"
 
 # The recipes load project skills from .claude/skills/, and skill discovery is
 # relative to the Goose process's working directory — so every run starts here.
