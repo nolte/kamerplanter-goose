@@ -36,7 +36,9 @@ repos:
       # The trigger set must cover everything the validator inspects, not just
       # the recipes: it also checks skill frontmatter for
       # `disable-model-invocation`, and that project agents sit where this
-      # provider can see them. A narrower pattern lets a skill or agent that
+      # provider can see them. It derives the write tools from the tools/list
+      # snapshot and looks for every recipe in the README and the reference
+      # pages. A narrower pattern lets a skill or agent that
       # breaks the contract commit clean and fail only in CI.
       - id: validate-recipes
         name: validate goose recipes against the house pattern
@@ -53,5 +55,5 @@ repos:
         # merges, the Pre-commit job and every local commit run a different
         # wheel than Recipe contract. Both are required checks.
         additional_dependencies: ["PyYAML==6.0.5"]
-        files: '^(recipes/|\.claude/skills/|\.claude/agents/|\.agents/agents/|tests/validate_recipes\.py$|extensions\.yaml$)'
+        files: '^(recipes/|\.claude/skills/|\.claude/agents/|\.agents/agents/|tests/validate_recipes\.py$|tests/kamerplanter-tools-list\.json$|extensions\.yaml$|README\.md$|docs/(en|de)/references/index\.md$)'
         pass_filenames: false

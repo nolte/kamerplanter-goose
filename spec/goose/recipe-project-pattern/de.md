@@ -100,6 +100,8 @@ Unter dem Provider `claude-code` gemessen:
 
 Sichtbar sind nur Skills aus Plugins, die installiert und aktiviert sind; Skills, die in einer interaktiven Claude-Code-Sitzung über einen anderen Mechanismus erreichbar sind, nicht.
 
+**Auch die Hooks der Plugins eines Nutzers laufen in einem Rezept-Lauf.** Gemessen am 2027-01-01 mit Goose 1.45.0 in einem einzelnen `goose run` ohne Dialog, mit einer einzeiligen Aufgabe und einem für den Nutzer aktivierten Plugin: Dessen Protokoll hält den Start seiner Handler für `SessionStart`, `UserPromptSubmit` und `Stop` fest, und der `Stop`-Handler stellte drei Beiträge der Sitzung zum Speichern in eine Warteschlange. Der Server des Plugins lief nicht; ob Text aus früheren Sitzungen in die Eingabe gelangt, wurde also nicht gemessen. Daraus folgt: Ein Plugin, das Sitzungen speichert, speichert auch Rezept-Läufe. Welche Plugins aktiv sind, regeln die Einstellungen, zum Beispiel `enabledPlugins` in der `.claude/settings.local.json` des Projekts; ein Rezept-Feld dafür ist nicht bekannt.
+
 ### Agents aus einem Projekt-Checkout
 
 Dass ein Plugin-Agent unerreichbar ist, sagt nichts über einen Agent, der im Checkout selbst definiert ist. Goose dokumentiert eine eigene Agent-Ebene — Markdown-Dateien mit den Frontmatter-Schlüsseln `name`, `description` und `model`, aufgefunden unter `.agents/agents/`, `.goose/agents/` und `.claude/agents/` im Projekt sowie deren `~`-Entsprechungen, aufgerufen im Gespräch per `@name` oder per Delegationsbitte. Als Ort für neue Projekt-Agents nennt sie `.agents/agents/`.

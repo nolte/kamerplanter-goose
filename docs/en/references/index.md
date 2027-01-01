@@ -61,7 +61,7 @@ Each recipe has a guide of its own, linked from its name.
 
 Loaded by name from `.claude/skills/`. Discovery is relative to the Goose process's working directory.
 
-**Garden procedures** — read the Kamerplanter MCP server:
+**Garden procedures** — most read the Kamerplanter MCP server; the rest say so:
 
 | Skill | Answers |
 |-------|---------|
@@ -70,8 +70,8 @@ Loaded by name from `.claude/skills/`. Discovery is relative to the Goose proces
 | `nutrient-imbalance-assess` | Which direction a nutrient problem runs |
 | `pest-pressure-assess` | Whether a pest suspicion survives its falsification tests |
 | `species-baseline-verify` | Whether the species record can be trusted |
-| `plant-toxicity-assess` | Whether a species is toxic to children, dogs, cats, or grazing animals |
-| `woody-plant-care-assess` | When and how hard to cut a woody plant, and whether it is winter-hardy |
+| `plant-toxicity-assess` | Whether a species is toxic to children, dogs, cats, or grazing animals; judges from web sources |
+| `woody-plant-care-assess` | When and how hard to cut a woody plant, and whether it is winter-hardy; judges from web sources |
 | `plant-lifecycle-resolve` | Annual, biennial or perennial, and the windows that follow |
 | `diary-analysis-claim` | The claim-and-submit handshake for the analysis queue |
 | `garden-context` | What is known about a garden, and what is absent |

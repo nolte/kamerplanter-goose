@@ -61,7 +61,7 @@ Zu jedem Rezept gibt es eine eigene Anleitung, verlinkt über seinen Namen.
 
 Werden namentlich aus `.claude/skills/` geladen. Die Auffindung ist relativ zum Arbeitsverzeichnis des Goose-Prozesses.
 
-**Gartenverfahren** — lesen den Kamerplanter-MCP-Server:
+**Gartenverfahren** — die meisten lesen den Kamerplanter-MCP-Server, bei den übrigen steht es dabei:
 
 | Skill | Beantwortet |
 |-------|-------------|
@@ -70,8 +70,8 @@ Werden namentlich aus `.claude/skills/` geladen. Die Auffindung ist relativ zum 
 | `nutrient-imbalance-assess` | In welche Richtung ein Nährstoffproblem läuft |
 | `pest-pressure-assess` | Ob ein Schädlingsverdacht seine Falsifikationstests übersteht |
 | `species-baseline-verify` | Ob dem Artdatensatz zu trauen ist |
-| `plant-toxicity-assess` | Ob eine Art für Kinder, Hunde, Katzen oder Weidetiere giftig ist |
-| `woody-plant-care-assess` | Wann und wie stark ein Gehölz geschnitten wird und ob es winterhart ist |
+| `plant-toxicity-assess` | Ob eine Art für Kinder, Hunde, Katzen oder Weidetiere giftig ist; stützt sich auf Webquellen |
+| `woody-plant-care-assess` | Wann und wie stark ein Gehölz geschnitten wird und ob es winterhart ist; stützt sich auf Webquellen |
 | `plant-lifecycle-resolve` | Einjährig, zweijährig oder mehrjährig — und die daraus folgenden Fenster |
 | `diary-analysis-claim` | Das Claim-and-Submit-Protokoll der Analyse-Warteschlange |
 | `garden-context` | Was über einen Garten bekannt ist und was fehlt |

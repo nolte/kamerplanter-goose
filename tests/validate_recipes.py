@@ -32,6 +32,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RECIPES_DIR = REPO_ROOT / "recipes"
 EXTENSIONS_FILE = REPO_ROOT / "extensions.yaml"
 SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
+# Pages that promise a reader the full set of recipes, each with how a row of
+# its recipe table opens. The reference pages link the guide, which tells a
+# recipe from the skill of the same name in the skill table below it.
+RECIPE_INDEX_PAGES = {
+    "README.md": "| `{name}` |",
+    "docs/en/references/index.md": "| [`{name}`](../guides/",
+    "docs/de/references/index.md": "| [`{name}`](../guides/",
+}
+# The README names these two in the text below its tables, on purpose.
+README_PROSE_RECIPES = {"provider-surface-check", "provider-plugin-check"}
 
 # The Agent Skills format's limit on a skill's `description`. No tighter
 # repository budget: a run's skill listing showed 5 of the 32 project
@@ -1009,6 +1019,25 @@ def check_skill_sizes(findings: Findings) -> None:
                 f"{LOADED_SKILLS_BYTES_LIMIT} a context compaction keeps, and does "
                 f'not say "{RELOAD_SENTENCE}, …".',
             )
+
+
+def unlisted_recipes(names: Iterable[str], page: str, row: str) -> list[str]:
+    """Recipe names without a table row in `page`; `row` is how one opens."""
+    lines = page.splitlines()
+    return sorted(
+        name
+        for name in names
+        if not any(line.startswith(row.format(name=name)) for line in lines)
+    )
+
+
+def check_recipes_listed(findings: Findings) -> None:
+    names = {path.stem for path in RECIPES_DIR.glob("*.yaml")}
+    for page, row in RECIPE_INDEX_PAGES.items():
+        expected = names - README_PROSE_RECIPES if page == "README.md" else names
+        text = (REPO_ROOT / page).read_text(encoding="utf-8")
+        for name in unlisted_recipes(expected, text, row):
+            findings.error(page, f"does not list the recipe `{name}`. Add a row for it.")
 
 
 def check_policy_load_order(findings: Findings) -> None:
@@ -3188,6 +3217,12 @@ def run_self_test() -> int:
         return 1
     print(f"OK — {len(RELOAD_CASES) + len(REFERENCE_CASES)} skill size and reference cases hold.")
 
+    # Neither a longer name, nor prose, nor a skill of the same name is a row.
+    page = "See `plan`.\n| [`plan-apply`](../guides/plan.md) | yes |\n| `plan` | a skill |\n"
+    if unlisted_recipes(["plan", "plan-apply"], page, "| [`{name}`](../guides/") != ["plan"]:
+        print("  FAIL a missing recipe row goes unnoticed")
+        return 1
+
     for name, prompt_body, instructions_body, required, forbidden, *filename in RECIPE_CASES:
         reported = "\n".join(
             recipe_case_findings(prompt_body, instructions_body, *filename)
@@ -3229,6 +3264,7 @@ def main() -> int:
     check_permitting_skill_loads(findings)
     check_policy_load_order(findings)
     check_skill_sizes(findings)
+    check_recipes_listed(findings)
     check_agents(findings)
     run_goose_validate(findings)
 
