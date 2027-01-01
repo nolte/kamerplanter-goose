@@ -45,7 +45,7 @@ goose run --recipe pest-ipm-plan \
 | `plant_key` | yes | — |
 | `tenant` | no | the run discovers the garden slug from `list_tenants` |
 | `suspicion` | no | the plan works from the plant's recorded inspection history alone |
-| `placement` | no | enclosed or open is inferred from the plant's site or location, and a release is not recommendable when neither names an enclosure; introducing beneficials and conserving them are different advice |
+| `placement` | no | enclosed or open is inferred from the plant's site or location, and when neither names an enclosure, most releases are not recommendable (see below); introducing beneficials and conserving them are different advice |
 | `harvest_date` | no | the time to harvest comes from the cultivar's days to maturity, or is not established |
 | `as_of` | no | no time to harvest can be computed |
 | `steps_done` | no | no step counts as done, and a needed environmental correction blocks every treatment and release |
@@ -60,7 +60,9 @@ Every treatment in the plan, biological ones included, carries a fixed block:
 
 The time to harvest is your `harvest_date` minus `as_of`, or, without a harvest date, the cultivar's days to maturity minus the days since planting. That fallback assumes one harvest at maturity and ignores an early or continuous harvest — baby leaf, herbs, cut-and-come-again — so give `harvest_date` for those. It is never taken from the server's harvest-readiness tool, whose answer is not recorded anywhere here.
 
-A **beneficial release** is not a treatment here and needs no safety interval: the record holds none for it, and none of the safety constraints above. It is recommendable when the threshold is met, no environmental correction is unassessed or outstanding, the record says the beneficial preys on the pest, and the plant stands enclosed. Outdoors, the plan advises conserving natural enemies instead. How many to release and when is not in the record; follow the supplier's instructions and the local rules.
+A **beneficial release** is not a treatment here and needs no safety interval: the record holds none for it, and none of the safety constraints above. It is recommendable when the threshold is met, no environmental correction is unassessed or outstanding, the record says the beneficial preys on the pest, and the setting suits it, as described next. How many to release and when is not in the record; follow the supplier's instructions and the local rules.
+
+**Where a release is recommendable.** The same rule holds for every release, also for one the catalogue lists as a treatment, such as a predatory mite. In a greenhouse, a tent or indoors, the setting is no obstacle. Outdoors, or when the setting is not known, only three are possible: *Trichogramma*, and the larvae of the green lacewing *Chrysoperla carnea* and of the two-spot ladybird *Adalia bipunctata*. The entry has to name the species; "ladybirds" in general is not enough. For every other release the plan advises conserving natural enemies instead, because released ones can disperse and native species should be used outdoors. An exception says nothing about how well the release works. Sources are in the [pest process spec](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/pest-pressure-assessment/en.md).
 
 Biological measures come before chemical ones. That a broad-spectrum product wipes out a beneficial release is general knowledge the record does not carry; the plan states it as such.
 

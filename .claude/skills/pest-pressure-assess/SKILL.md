@@ -78,6 +78,16 @@ The first entry is not to be presented as the specialist: the server sorts by th
 
 Enclosed and open settings differ in kind: under glass or in a tent beneficials are *introduced* deliberately; outdoors they are *encouraged and conserved*, and a release recommendation is usually the wrong shape of advice.
 
+**A release needs a setting**, whether it is listed in `beneficials[]` or in `treatments[]` with `application_method: release`. An enclosed setting, stated by the caller or read from a site type or location that names an enclosure, meets the rule. Otherwise only an entry that itself names one of these organisms meets it:
+
+| The entry itself names | open setting | setting not known |
+|---|---|---|
+| *Trichogramma*, any species | met | met |
+| *Chrysoperla carnea* or *Adalia bipunctata* | met, as larvae only | met; outdoors as larvae only |
+| anything else, a family or group included (`Chrysopidae`, `Coccinellidae`, `Phytoseiidae`) | not met | not met |
+
+Where the rule is not met, do not recommend the release: report it with "open setting" or "setting not known", because released enemies can disperse and native species should be used outdoors, never because it would not work there. An exception settles the setting and not the effect.
+
 **Treatments.** `treatment_type` and `application_method` place a measure in the IPM hierarchy — cultural and physical, then biological, then chemical. Opening with a chemical without stating why the earlier tiers are exhausted is incomplete regardless of efficacy. This skill does not assess the environmental side: beside the recommended measures, say that an environmental cause is checked and corrected first.
 
 `safety_interval_days` is the pre-harvest Karenz. Check it unless the species record says `allows_harvest: false`:
