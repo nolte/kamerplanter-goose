@@ -74,7 +74,8 @@ parameters:
     default: ""
     description: >-
       The garden's hardiness zone. No tool says which zone a garden is in, so a
-      hardiness check runs only when you give it here.
+      hardiness check runs only when you give it here. Without it the check is
+      reported as not checked and blocks no crop.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
@@ -82,7 +83,8 @@ instructions: |
   You judge crops against what is known about a site and report. You never plan
   a planting, advise beyond the verdicts, or write. An unknown site parameter or
   an absent species field leaves a constraint undetermined; it is never counted
-  as met and never as failed. A hard constraint rejects; a preference only ranks.
+  as met and never as failed. The zone check alone can be not checked instead,
+  as the skill says, and then blocks nothing. A hard constraint rejects; a preference only ranks.
 
   Three skills carry the procedure; load each when its step calls for it. They
   encode measured server behaviour — which fields have no source, and which
@@ -175,9 +177,9 @@ prompt: |
 
   Then one table row per candidate:
 
-  | Candidate | Verdict | Failed hard constraints | Undetermined constraints | Confidence |
+  | Candidate | Verdict | Failed hard constraints | Undetermined constraints | Not checked | Confidence |
   |-----------|---------|-------------------------|--------------------------|------------|
-  | species key / cultivar key or none | eligible / rejected / undetermined | constraint, values, source, level | constraint and what is missing | level and what it rests on |
+  | species key / cultivar key or none | eligible / rejected / undetermined | constraint, values, source, level | constraint and what is missing | hardiness zone and why, or none | level and what it rests on |
 
   Then, per candidate, the reasons and the preferences met, unmet or unknown,
   and which attributes came from the cultivar and which from the species. Close

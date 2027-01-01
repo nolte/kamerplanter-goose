@@ -10,7 +10,7 @@ last_updated: 2026-10-13
 
 Ob eine Kultur zu einem Standort passt, hängt von Fakten über den Standort ab, und die Fakten, nach denen man zuerst greift — Licht, Platz, Wasser —, sind genau die, die der Kamerplanter-Katalog nicht enthält. `crop-selection` baut ein Profil dessen, was über den Standort Ihres Gartens bekannt ist, beurteilt Kandidaten aus Arten und Sorten dagegen und liefert je Kandidat ein Urteil, die Gründe und die verfehlten Bedingungen. Was es nicht weiß, sagt es.
 
-Ein Kandidat gilt nie als geeignet auf einem Parameter, den niemand geliefert hat. Ein unbekannter Standortparameter oder ein fehlendes Artfeld lässt die Bedingung **unentschieden**: nicht erfüllt und nicht verfehlt.
+Ein Kandidat gilt nie als geeignet auf einem Parameter, den niemand geliefert hat. Ein unbekannter Standortparameter oder ein fehlendes Artfeld lässt die Bedingung **unentschieden**: nicht erfüllt und nicht verfehlt. Die einzige Ausnahme ist die Winterhärtezone: Ohne sie wird diese Prüfung als **nicht geprüft** gemeldet und sperrt nichts.
 
 Dieser Lauf **liest nur**. Er plant keine Pflanzung und ändert keinen Datensatz.
 
@@ -38,7 +38,7 @@ goose run --recipe crop-selection \
 | `goals` | kein Ziel wird beurteilt; keines wird als erfüllt gemeldet |
 | `harvest_window` | der Zeitpunkt wird als unbekannt gemeldet |
 | `light`, `area_or_volume`, `water`, `constraints` | der zugehörige Standortparameter wird als unbekannt gemeldet: Der Server hat dafür kein Feld |
-| `hardiness_zone` | die Prüfung der Winterhärtezone bleibt unentschieden: Kein Werkzeug sagt, in welcher Zone ein Garten liegt |
+| `hardiness_zone` | die Prüfung der Winterhärtezone entfällt und hält keinen Kandidaten zurück; der Bericht sagt das. Kein Werkzeug sagt, in welcher Zone ein Garten liegt |
 
 Ihre eigenen Worte für Licht, Fläche und Wasser werden wie geschrieben übernommen und als von Ihnen stammend gekennzeichnet. Der Lauf macht aus „sonnig“ keine Stunden und aus einem Beet keine Quadratmeter.
 
@@ -60,8 +60,10 @@ Sieben Parameter, jeder `known` oder `unknown`.
 
 | Art | Was | Wenn es sich nicht beurteilen lässt |
 |-----|-----|-------------------------------------|
-| **Harte Bedingung** | Frostempfindlichkeit gegen die Frostdaten des Gartens; Winterhärtezone gegen Ihre Zone | unentschieden |
+| **Harte Bedingung** | Frostempfindlichkeit gegen die Frostdaten des Gartens; Winterhärtezone gegen Ihre Zone | unentschieden; die Zone gilt als „nicht geprüft“, wenn Sie keine angeben oder die Kultur nicht überwintern muss |
 | **Präferenz** | Zeitpunkt gegen Ihr Erntefenster; Tage bis zur Reife gegen die frostfreie Spanne; Passung der Nachbarn; Ihre Ziele | unbekannt |
+
+**Frost:** Eine frostempfindliche Kultur besteht, wenn sie einen Erntemonat nach dem Eisheiligen-Termin Ihres Gartens hat (ersatzweise nach dem letzten Frost) und, wo er bekannt ist, vor dem ersten Frost. **Zone:** Sie wird nur für eine Kultur verglichen, die über den Winter stehen muss. Eine Kultur, die im selben Jahr gesät und geerntet wird, etwa Tomaten, wird ihretwegen nicht abgelehnt. Zeigt der Datensatz nicht, ob eine Kultur überwintert, bleibt sie bei einer kälteren Zone unentschieden. Sonst fällt eine Kultur durch, wenn Ihre Zone kälter ist als jede Zone, die ihr Datensatz nennt. Diese beiden Vergleiche sind eigene Regeln dieses Repositorys.
 
 Eine verfehlte harte Bedingung lehnt den Kandidaten ab und wird mit ihren Werten und ihrer Quelle aufgelistet. Eine Präferenz ordnet nur und lehnt nie ab. Trägt eine Sorte einen Wert, wird er statt des Artwerts verwendet, und der Bericht sagt, welchen er verwendet hat.
 
@@ -73,7 +75,7 @@ Der Bericht beginnt mit der Tabelle des Standortprofils, sagt, ob die Kandidaten
 
 | Urteil | Bedeutet |
 |--------|----------|
-| `eligible` | jede bildbare harte Bedingung ist erfüllt, und keine bleibt unentschieden |
+| `eligible` | mindestens eine harte Bedingung ist erfüllt, und keine ist verfehlt oder unentschieden; eine nicht geprüfte Winterhärtezone wird genannt |
 | `rejected` | mindestens eine harte Bedingung wurde verfehlt |
 | `undetermined` | etwas, das eine harte Bedingung braucht, ist unbekannt |
 

@@ -39,7 +39,7 @@ goose run --recipe garden-plan \
 | `goals` | no | no goal is judged; none is reported met |
 | `harvest_window` | no | the harvest preference is reported unknown; it never drops a crop |
 | `light`, `area_or_volume`, `water`, `constraints` | no | the matching site parameter is unknown: the server has no field for them |
-| `hardiness_zone` | no | the hardiness check is undetermined: no tool says which zone a garden is in |
+| `hardiness_zone` | no | the hardiness check is not made and no crop is held back for it; the report says so. No tool says which zone a garden is in |
 | `beds` | no | no beds are listed for bed layout |
 | `planting_method` | no | every method with a known sowing window is offered, each as its own run |
 | `view` | no | `runs`, this page; `months` lays the same plan on twelve months — see the [season plan](season-plan.md) |

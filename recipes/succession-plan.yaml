@@ -140,7 +140,9 @@ parameters:
     requirement: optional
     default: ""
     description: >-
-      The garden's hardiness zone. No tool says which zone a garden is in.
+      The garden's hardiness zone. No tool says which zone a garden is in, so a
+      hardiness check runs only when you give it here. Without it the check is
+      reported as not checked and blocks no crop.
 
 # No `extensions:` block on purpose — see extensions.yaml.
 
@@ -222,7 +224,7 @@ prompt: |
   Load the skill `site-analysis` and follow it with that block, the caller's
   site facts above (light, area or volume, water, the environmental
   constraints of the site, the hardiness zone; only the ones that are not
-  empty) and the candidate crops. Keep the site profile.
+  empty), the candidate crops, and the season above as the year. Keep the site profile.
 
   Step 3 — Crops.
   Load the skill `crop-selection` and follow it with the site profile, the
@@ -240,18 +242,23 @@ prompt: |
   Load the skill `plant-planning` and follow it with the calendar, the
   candidate records, the garden context, the beds, the harvest window and the
   method preference, passing only the ones that are not empty. Keep the plan.
+  When no crop has a run under PLANTING RUNS and no pin names a crop, skip the
+  steps up to the report and say there that nothing could be planned, with
+  each crop and its reason from NOT PLANNED.
 
   Step 7 — Rotation history.
   Load the skill `rotation-history-collect` and follow it with the tenant, the
-  candidate crops plus every crop named in a pin, the crops named in the bed
+  crops that have a run under PLANTING RUNS plus every crop named in a pin, the crops named in the bed
   history, and the bed names: the beds above, the beds in the bed history and
   the beds in a pin.
 
   Step 8 — Rotation.
   Load the skill `crop-rotation-planning` and follow it with the rotation
-  history block, the garden context block, the candidate crops, the season as
-  its only season, and the beds, bed history, rotation interval, demand order
-  and constraints, passing only the ones that are not empty. Keep the plan.
+  history block, the garden context block, the crops that have a run under
+  PLANTING RUNS plus every crop named in a pin, the season as its only season,
+  and the beds, bed history, rotation interval, demand order and constraints,
+  passing only the ones that are not empty. Any other crop without a run would
+  take a bed that nothing is then planted in. Keep the plan.
 
   Step 9 — Successions.
   Load the skill `succession-planning` and follow it with the plant-planning

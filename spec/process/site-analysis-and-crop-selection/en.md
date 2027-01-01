@@ -44,7 +44,7 @@ The profile has seven parameters. Each is reported `known` or `unknown`; a `know
 | Light and exposure | **No source measured.** A search of the server spec for light, sun, shade and exposure finds no field | Everything; the caller may supply it |
 | Available area and container volume | **No source measured.** No area or volume field is named | Everything; the caller may supply it |
 | Soil and substrate | `list_substrates`, with `ph_base`, `ec_base_ms`, `buffer_capacity` and `cec_meq_per_100g` per [the nutrient process](../nutrient-imbalance-detection/en.md); a plant's `substrate_key` from `list_plants` | Which substrate a bed or container holds: only a plant carries the key |
-| Climate and local season | `get_sowing_calendar` with a `query` returned frost dates, per [the species baseline process](../species-baseline-verification/en.md); `list_hardiness_zones` lists zones | Which zone the garden is in: no field says so. The response fields of both tools beyond the above are not recorded |
+| Climate and local season | `get_sowing_calendar` with a `query` returned `last_frost_date`, `first_frost_date` and `eisheilige_date`, per [the species baseline process](../species-baseline-verification/en.md); `list_hardiness_zones` lists zones | Which zone the garden is in: no field says so. What `year` changes, and the response fields of `list_hardiness_zones`, are not recorded |
 | Water availability | **No source measured.** No irrigation or water field is named | Everything; the caller may supply it |
 | Environmental constraints | **No source measured** as a field; supplied by the caller as free text | Everything |
 | Existing observations and measurements | The garden context's fields for current measurements and historical observations, collected per plant | Not collected at garden level |
@@ -53,7 +53,7 @@ The profile has seven parameters. Each is reported `known` or `unknown`; a `know
 - **MUST** accept light and exposure, area or container volume, water availability and environmental constraints from the caller, and **MUST** mark their source `caller` and not as a tool
 - **MUST NOT** derive light, area, volume or water availability from a site's name, a location's name, or the type of a site
 - **MUST** report the garden's hardiness zone as unknown unless the caller supplies it, since no tool is named that says which zone the garden is in
-- **MUST** call `get_sowing_calendar` only with a `query` that narrows it, because the server refuses an unnarrowed call, and **MUST** report a refusal or an empty result as the reason a climate value is unknown
+- **MUST** call `get_sowing_calendar` only with a `query` that narrows it, because the server refuses an unnarrowed call, **MUST** narrow by a species name, reading the name first when only a key is given, **MUST** pass the planned season as `year` when the caller has one, and **MUST** report a refusal or an empty result as the reason a climate value is unknown
 - **SHOULD** point to the garden context for existing observations and measurements, and **MUST NOT** restate them
 
 ### B. The candidate pool
@@ -68,7 +68,7 @@ Constraints are of two classes, and a candidate is judged against each class sep
 
 | Constraint | Class | Fields | What it does not cover |
 |------------|-------|--------|------------------------|
-| Frost sensitivity against the garden's frost dates | Hard, where both are known | `frost_sensitivity` on the species; frost dates from `get_sowing_calendar` | The value set of `frost_sensitivity` is not recorded, so the constraint is formed only where a value reads unambiguously; otherwise it is undetermined |
+| Frost sensitivity against the garden's frost dates | Hard, where both are known | `frost_sensitivity` on the species; frost dates from `get_sowing_calendar` | The value set of `frost_sensitivity` is not recorded beyond `hardy` and `sensitive`, so the constraint is formed only where a value reads unambiguously; otherwise it is undetermined |
 | Hardiness zone against the garden's zone | Hard, where both are known | `hardiness_zones[]` on the species; the zone supplied by the caller | The garden's zone has no catalog source |
 | Sowing and harvest timing against the grower's harvest window | Preference | `direct_sow_months[]`, `harvest_months[]`, `bloom_months[]`, `sowing_indoor_weeks_before_last_frost`, and the right entry of `growing_periods[]` | The top-level months are the union across periods, so a period must be chosen first |
 | Days to maturity against the frost-free span | Preference | the cultivar's `days_to_maturity`; frost dates | What `days_to_maturity` counts from, sowing or transplant, is not recorded |
@@ -80,19 +80,21 @@ Constraints are of two classes, and a candidate is judged against each class sep
 - **MUST** reject a candidate on a failed hard constraint, **MUST** list that constraint with its source and evidence level, and **MUST NOT** weigh it against a preference
 - **MUST NOT** reject a candidate on a preference; a preference ranks and is reported met, unmet or unknown
 - **MUST NOT** form a hard constraint from a field that was not observed present, and **MUST** report a constraint whose species or site side is missing as undetermined
+- **MUST** compare frost by the garden's frost bound, its `eisheilige_date` or else its `last_frost_date`: a hardy crop meets the constraint; a sensitive one meets it when a growing period has a harvest month that ends after the bound and, where the first frost is known, begins before it, and fails it when none has
+- **MUST** compare the hardiness zone only for a crop that has to stand over winter and only when the caller gave a zone, **MUST** report it otherwise as `not checked` with the reason, and **MUST** let it fail only when the garden's zone is colder than every zone listed for the species; when the record does not show whether the crop stands over winter, a colder zone **MUST** be `undetermined` instead; these comparison rules are this repository's own, without a source
 - **MUST NOT** treat the absence of a companion entry, or of any list, as evidence of incompatibility or compatibility
 - **MUST** select the applicable entry of `growing_periods[]` before comparing timing, and **MUST** say which entry was used
 
 ### D. Suitability and the verdict
 
-- **MUST** give each constraint one of `met`, `failed` or `undetermined`; an unknown site parameter or an absent species field makes the constraint `undetermined`, never `met` and never `failed`
-- **MUST** give each candidate one verdict: `rejected` when at least one hard constraint failed, `eligible` when every hard constraint that could be formed is met and none is undetermined, and `undetermined` otherwise
+- **MUST** give each constraint one of `met`, `failed` or `undetermined`; an unknown site parameter or an absent species field makes the constraint `undetermined`, never `met` and never `failed`; the zone alone may also be `not checked` (section C)
+- **MUST** give each candidate one verdict: `rejected` when at least one hard constraint failed, `eligible` when at least one hard constraint is met and none is failed or undetermined, a zone that was `not checked` blocking nothing, and `undetermined` otherwise
 - **MUST NOT** return `eligible` for a candidate with an undetermined hard constraint
 - **MUST** return the reasons for the verdict in words a grower can check, each tied to a field and its value
 
 ### E. The candidate record
 
-- **MUST** return, per candidate: the species key, the cultivar key or none, the verdict, the reasons, the failed hard constraints with source and evidence level, the undetermined constraints with what is missing, and each preference as met, unmet or unknown with its source
+- **MUST** return, per candidate: the species key, the cultivar key or none, the verdict, the reasons, the failed hard constraints with source and evidence level, the undetermined constraints with what is missing, the constraints not checked with the reason, and each preference as met, unmet or unknown with its source
 - **MUST** use the cultivar's value when the cultivar carries the attribute and the species value otherwise, and **MUST** record, per attribute used, which of the two it was
 - **MUST** return a confidence derived from the highest evidence level that supports the verdict, an uncertainty statement and a missing-data list, per [the garden decision policy](../garden-decision-policy/en.md)
 - **MUST NOT** state a confidence for a verdict that rests on a caller-supplied site fact without saying so
@@ -109,6 +111,7 @@ The result has three blocks: the site profile (section A, seven parameters), the
 - [ ] A site profile lists all seven parameters; each is known or unknown, with value, source and retrieval time when known
 - [ ] Light and exposure, area or volume, water availability and environmental constraints are known only when the caller supplied them, and are marked `caller`
 - [ ] The garden's hardiness zone is unknown unless the caller supplied it
+- [ ] A candidate is not held back because no hardiness zone was given, and the report names the check as not made
 - [ ] No candidate is rejected on a preference, and no candidate with an undetermined hard constraint is eligible
 - [ ] Every rejected candidate lists the failed hard constraint with its source and evidence level
 - [ ] Each candidate record names, per attribute used, whether the cultivar or the species supplied it
@@ -134,6 +137,6 @@ The result has three blocks: the site profile (section A, seven parameters), the
 - **Which zone the garden is in.** `list_hardiness_zones` lists zones and no recorded field says which one belongs to the garden. Until a tool or a field says so, the zone comes from the caller.
 - **Whether other species carry light, shade, waterlogging or soil pH fields.** Two species were probed on 2026-08-07 and none carried them. Open because 208 of 210 were not read; if some carry them, constraints become formable for those species and the table in section C changes.
 - **What `days_to_maturity` counts from.** Sowing and transplant give different spans against the frost dates. Open because no spec records the start point.
-- **The response fields of `list_hardiness_zones` and `get_sowing_calendar`.** Only the existence of frost dates in the sowing calendar's response is recorded. The exact fields are unmeasured because the server was unreachable when this spec was written.
+- **The response fields of `list_hardiness_zones`, and what `year` changes in `get_sowing_calendar`.** The sowing calendar's three frost dates are recorded with one reading; whether they differ by year, and which year the server takes without the parameter, is not measured.
 - **Whether `list_species` should be read to its end for the pool.** It can be paged with `limit` and `offset` but not filtered by name. A name the caller gives is looked up through all pages; the pool without names stays one bounded page and a sample, because judging candidates is what costs, not listing them.
 - **How rotation constraints will be fed into crop selection.** [Crop rotation planning](../crop-rotation-planning/en.md) judges families per bed and season after selection and feeds nothing back into a verdict here, so rotation is unknown in crop selection and `compatible_companions` is read only as a preference. Whether a rotation verdict should ever narrow the candidate list is open.

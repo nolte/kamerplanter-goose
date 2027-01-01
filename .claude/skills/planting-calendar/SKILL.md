@@ -35,15 +35,17 @@ A window is computed only from a field whose meaning is recorded. Otherwise it i
 
 | Window | Method | Rule |
 |--------|--------|------|
-| Sowing | Direct sowing | The months of `direct_sow_months[]` of the period. For a frost-sensitive crop the garden's last frost date is a lower bound, applied only if `frost_sensitivity` reads unambiguously as tender and the frost date is readable; otherwise say "frost bound not applied" and why |
-| Indoor sowing | Indoor, then transplant | The garden's last frost date minus `sowing_indoor_weeks_before_last_frost` weeks: one date. Unknown if either is absent or unreadable |
-| Transplanting | Indoor, then transplant | For a frost-sensitive crop, not before the last frost date. The end is not recorded: report the start only, the end unknown |
+| Sowing | Direct sowing | The months of `direct_sow_months[]` of the period. For a frost-sensitive crop the frost bound below is a lower bound, applied only if `frost_sensitivity` is `sensitive` or reads unambiguously as tender and the date is readable; otherwise say "frost bound not applied" and why |
+| Indoor sowing | Indoor, then transplant | The garden's `last_frost_date` minus `sowing_indoor_weeks_before_last_frost` weeks: one date. Unknown if either is absent or unreadable |
+| Transplanting | Indoor, then transplant | For a frost-sensitive crop, not before the frost bound. The end is not recorded: report the start only, the end unknown |
 | Harvest | Both | The months of `harvest_months[]` of the period |
 | Maturity | Both | The cultivar's `days_to_maturity` is reported as a value. What it counts from is not recorded, so no harvest date is computed from it and the comparison is `unknown` |
 
-Read the frost dates exactly as the site profile gives them and rename nothing. Their format is not recorded: when a date cannot be read as a date, every window that needs it is `unknown` for that reason. Use no typical date, no typical duration and no offset that no field supplies.
+**The frost bound** of a frost-sensitive crop is the site profile's `eisheilige_date`, the garden's own date for the last late frosts in mid-May. When it is missing, use `last_frost_date` and say so. The weeks of an indoor sowing always count back from `last_frost_date`, because the field's name says so.
 
-**An applied frost bound is part of the sowing window.** Write the window as its months followed by `from <MM-DD>`, the bound's month and day without a year, and leave out every month that ends before it: sowing months 4, 5 and 6 with a last frost on 15 May give `5, 6 from 05-15`. A later step turns the months into dates and reads only this line. When no month is left, the window is `unknown`, reason `every sowing month ends before the last frost date`.
+Read the frost dates exactly as the site profile gives them and rename nothing. Measured, they are ISO dates of one year, and a date can be `null`. When one cannot be read as a date, every window that needs it is `unknown` for that reason. Use no typical date, no typical duration and no offset that no field supplies.
+
+**An applied frost bound is part of the sowing window.** Write the window as its months followed by `from <MM-DD>`, the bound's month and day without a year, and leave out every month that ends before it: sowing months 4, 5 and 6 with a frost bound of 15 May give `5, 6 from 05-15`. A later step turns the months into dates and reads only this line. When no month is left, the window is `unknown`, reason `every sowing month ends before the frost bound`.
 
 ### 5. Compare with the harvest window
 

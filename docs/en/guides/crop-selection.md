@@ -10,7 +10,7 @@ last_updated: 2026-10-13
 
 Whether a crop suits a site depends on facts about the site, and the facts people reach for first — light, room, water — are the ones the Kamerplanter catalog does not hold. `crop-selection` builds a profile of what is known about your garden's site, judges candidate species and cultivars against it, and returns for each candidate a verdict, the reasons, and the constraints it failed. What it does not know, it says it does not know.
 
-A candidate is never called suitable on a parameter nobody supplied. An unknown site parameter or an absent species field leaves the constraint **undetermined**: not met, and not failed.
+A candidate is never called suitable on a parameter nobody supplied. An unknown site parameter or an absent species field leaves the constraint **undetermined**: not met, and not failed. The one exception is the hardiness zone: without it, that check is reported as **not checked** and blocks nothing.
 
 This run **only reads**. It plans no planting and changes no record.
 
@@ -38,7 +38,7 @@ goose run --recipe crop-selection \
 | `goals` | no goal is judged; none is reported met |
 | `harvest_window` | timing is reported unknown |
 | `light`, `area_or_volume`, `water`, `constraints` | the matching site parameter is reported unknown: the server has no field for them |
-| `hardiness_zone` | the hardiness-zone check is undetermined: no tool says which zone a garden is in |
+| `hardiness_zone` | the hardiness-zone check is not made and no candidate is held back for it; the report says so. No tool says which zone a garden is in |
 
 Your own words for light, area and water are taken as written and marked as coming from you. The run does not turn "sunny" into hours or a bed into square metres.
 
@@ -60,8 +60,10 @@ Seven parameters, each `known` or `unknown`.
 
 | Kind | What | If it cannot be judged |
 |------|------|------------------------|
-| **Hard constraint** | frost sensitivity against the garden's frost dates; hardiness zone against your zone | undetermined |
+| **Hard constraint** | frost sensitivity against the garden's frost dates; hardiness zone against your zone | undetermined; the zone is "not checked" when you give none or the crop need not overwinter |
 | **Preference** | timing against your harvest window; days to maturity against the frost-free span; companion fit; your goals | unknown |
+
+**Frost:** a frost-sensitive crop passes when it has a harvest month after your garden's Eisheilige date (or the last frost date when that is missing) and before the first frost, where that is known. **Zone:** it is compared only for a crop that has to stand over winter. A crop sown and harvested within one year, such as tomatoes, is not rejected for it. When the record does not show whether a crop overwinters, a colder zone leaves it undetermined. Otherwise a crop fails when your zone is colder than every zone its record lists. These two comparisons are this repository's own rules.
 
 A failed hard constraint rejects the candidate and is listed with its values and source. A preference only ranks and never rejects. Where a cultivar carries a value, it is used instead of the species value, and the report says which one it used.
 
@@ -73,7 +75,7 @@ The report opens with the site profile table, states whether the candidates came
 
 | Verdict | Means |
 |---------|-------|
-| `eligible` | every hard constraint that could be formed is met, and none is undetermined |
+| `eligible` | at least one hard constraint is met, and none is failed or undetermined; a hardiness zone that was not checked is named |
 | `rejected` | at least one hard constraint failed |
 | `undetermined` | something a hard constraint needs is unknown |
 

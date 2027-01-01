@@ -72,7 +72,8 @@ parameters:
     default: ""
     description: >-
       The garden's hardiness zone. No tool says which zone a garden is in, so a
-      hardiness check runs only when you give it here.
+      hardiness check runs only when you give it here. Without it the check is
+      reported as not checked and blocks no crop.
 
   - key: beds
     input_type: string
