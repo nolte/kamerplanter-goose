@@ -106,7 +106,7 @@ Every crop considered for a bed and season gets exactly one verdict, the first t
 | 7 | `caution` | None of the above, and the bed has a recorded inspection |
 | 8 | `clear` | None of the above |
 
-The comparison window is the seasons 1 to N−1 seasons earlier with an interval, and every earlier season without one. It holds the bed history and the plan's own placements in earlier planned seasons. A plant the slot names as removed in the judged season itself counts as if it lay in the window, except with an interval of 1, which allows a family every season; a caller entry for that bed and season, `none` included, takes its place, in the comparison too.
+The comparison window is the seasons 1 to N−1 seasons earlier with an interval, and every earlier season without one. It holds the bed history and the plan's own placements in earlier planned seasons. A plant the slot names as removed in the judged season itself counts as if it lay in the window, except with an interval of 1, which allows a family every season; a caller entry for that bed and season, `none` included, takes its place in the verdicts of that season only, and the removed plant still counts in that season for the verdicts of later seasons.
 
 What a verdict rests on, and the level each element carries: the crop's `family_key` and an entry's `family_key`, level 4; a caller history entry, N and a pinned placement, `caller`; a mapped catalog plant, level 5; a placement the plan selected, the level of the `family_key` it was selected on; an inspection, level 3. N, when supplied, is an element of every verdict, because it defines the window.
 
