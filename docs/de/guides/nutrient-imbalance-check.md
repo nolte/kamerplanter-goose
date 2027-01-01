@@ -57,6 +57,7 @@ Der Bericht beginnt mit einer Feldtabelle — Richtung, Belegstufe, zugewiesene 
 | `DIRECTION: undersupply (tier <n>)` | der Pflanze fehlt, womit sie wachsen soll |
 | `DIRECTION: oversupply (tier <n>)` | weiteres Düngen verschlimmert es |
 | `DIRECTION: unavailable-at-adequate-supply (tier <n>)` | die Nährstoffe sind da und die Pflanze kommt nicht heran — pH, Wurzelschaden oder Substrat |
+| `DIRECTION: on-target (tier <n>)` | die Versorgung entspricht dem Ziel des Plans, zusätzlich zu düngen ist nichts; ein gemeldetes Symptom hat dann eine andere Ursache |
 | `DIRECTION: undetermined (tier <n>)` | gefolgt von einer zweiten Zeile, die die eine klärende Messung benennt |
 
 ## Wenn nichts Brauchbares herauskommt

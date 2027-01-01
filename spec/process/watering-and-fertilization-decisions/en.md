@@ -36,14 +36,14 @@ Readers: authors of garden skills and recipes in this repository, the people who
 ### A. Inputs
 
 - **MUST** take the plant context block from `plant-context-collect`, the read report and measurements from `diary-measurements-read` and the garden context block from `garden-context` as given, and **MUST NOT** call a tool to fetch what one of them already holds
-- **MUST** accept only the facts the server has no source for as caller-supplied, marked `caller`: weather and forecast, the container or bed, irrigation constraints, user constraints, the EC of the water source, and the tank and dosing state
+- **MUST** accept only the facts the server has no source for as caller-supplied, marked `caller`: weather and forecast, the container or bed, irrigation constraints, user constraints, the assessment date, the EC of the water source, and the tank and dosing state
 - **MUST** report each absent input as absent with its reason, `no source` or `not collected`, and **MUST NOT** fill it
 - **MUST NOT** use a Home Assistant sensor as evidence about a plant, because no mapping from a sensor to a plant is recorded
 
 ### B. The watering decision
 
 - **MUST** return exactly one of `water now`, `wait` and `insufficient evidence`
-- **MUST** return `water now` only with evidence about the plant's present state, and **MUST** name that evidence in the result: a recent measurement in a diary entry of this plant counts as level 1
+- **MUST** return `water now` only with evidence about the plant's present state, and **MUST** name that evidence in the result: a recent measurement in a diary entry of this plant counts as level 1, and one recorded on the caller's assessment date is recent; a result that rests on a measurement **MUST** say whether it lies on the dry side of the caller's target, within it or on the wet side
 - **MUST** read the care log's confirmed reminders and their intervals as level 3, and the phase definition's `watering_interval_days` and the species and phase requirements as level 4 priors that **MUST NOT** decide alone
 - **MUST NOT** return `water now` because a reminder is due, because an interval or a schedule has elapsed, or because the plant is expected to be dry (rule 2 of the decision policy)
 - **MUST** return `insufficient evidence` when nothing is known about the plant's present state, and **MUST** name the observation that would supply it
@@ -55,9 +55,9 @@ Readers: authors of garden skills and recipes in this repository, the people who
 - **MUST** return exactly one of `feed`, `do not feed` and `insufficient evidence`
 - **MUST** take the nutrient report as given, and **MUST NOT** re-derive, re-rank or override its direction or its tier rule
 - **MUST** return `feed` only when the nutrient process has established undersupply as a direction and no environmental cause is named
-- **MUST** return `do not feed` when the direction is oversupply or unavailability at adequate supply, or when an environmental cause is named (rule 5 of the decision policy), and **MUST** treat it as an ordinary result
-- **MUST** return `insufficient evidence` when the nutrient process leaves the direction undetermined or at a suspicion
-- **MUST** say which of insufficient nutrition, an environmental cause and an uncertain diagnosis the result rests on, or that insufficient nutrition is ruled out (oversupply)
+- **MUST** return `do not feed` when the direction is oversupply, supply on target or unavailability at adequate supply, or when an environmental cause is named (rule 5 of the decision policy), whatever the direction, and **MUST** treat it as an ordinary result
+- **MUST** return `insufficient evidence` when the nutrient process leaves the direction undetermined or at a suspicion and no environmental cause is named
+- **MUST** say which of insufficient nutrition, an environmental cause and an uncertain diagnosis the result rests on, or that insufficient nutrition is ruled out (oversupply or supply on target)
 - **MUST** take recent fertilisation from the recorded feedings the nutrient report carries, which hold dates and amounts, and from the care log's confirmed reminders, which carry no amount, **MUST** say which of the two a statement rests on, and **MUST NOT** state an amount the record does not hold
 - **MUST** prefer the conservative result when the evidence is incomplete
 
@@ -101,7 +101,7 @@ Readers: authors of garden skills and recipes in this repository, the people who
 - [ ] A missing measurement is reported missing, and no soil moisture is read from an ambiguous `measurements` key
 - [ ] Every result carries evidence, confidence, uncertainty and missing data
 - [ ] The fertilisation decision takes the nutrient report as given and does not re-derive its direction or its tier rule
-- [ ] `feed` appears only with an established undersupply and no named environmental cause, and `do not feed` is returned for oversupply, unavailability and a named environmental cause
+- [ ] `feed` appears only with an established undersupply and no named environmental cause, and `do not feed` is returned for oversupply, supply on target, unavailability and a named environmental cause
 - [ ] The result says which of insufficient nutrition, an environmental cause and an uncertain diagnosis it rests on, or that insufficient nutrition is ruled out
 - [ ] No concentration, dose or mixing order appears except from `calculate_mixing_protocol`, with the base-water assumption stated, and an absent result gives an unknown dose
 - [ ] No Home Assistant sensor is used as evidence, and no input without a source is filled

@@ -98,7 +98,7 @@ prompt: |
 
   | Field | Value |
   |-------|-------|
-  | Direction | undersupply / oversupply / unavailable-at-adequate-supply / undetermined |
+  | Direction | undersupply / oversupply / unavailable-at-adequate-supply / on-target / undetermined |
   | Evidence tier | 1-5, and what the evidence was |
   | Plan | the plan phase and its target_ec_ms, or "none assigned" |
   | Substrate | the medium and the properties that mattered |

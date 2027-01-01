@@ -84,13 +84,15 @@ A run whose highest available tier is 3 or below reports a suspicion with its di
 
 ## Deciding the direction
 
-Three states must be distinguished, because their corrections differ and two of them share a symptom.
+Three states of imbalance must be distinguished, because their corrections differ and two of them share a symptom. A fourth result says that there is none.
 
 **Undersupply.** Symptoms consistent with a specific nutrient, supply below the phase target — low measured EC, feeding intervals longer than the plan, or a medium with low CEC that retains nothing — and no evidence of uptake blockage. Correction moves toward the phase target.
 
 **Oversupply.** Measured EC above the phase target, or a supply frequency exceeding the plan in a medium that buffers little, typically with marginal or tip necrosis on older and newer leaves alike, crust or deposit visible on the medium surface, and no improvement after feeding. Correction reduces concentration or flushes; feeding is contraindicated.
 
-**Unavailability at adequate supply.** Deficiency symptoms while supply meets the phase target. The candidates are pH outside the range the substrate's `ph_base` and `buffer_capacity` would predict, an EC high enough to impede uptake despite adequate ratios, or antagonism where one ion in surplus suppresses another. **The correction here is not more of the missing nutrient.** A run that cannot separate this state from undersupply says so and proposes no feeding.
+**Unavailability at adequate supply.** Deficiency symptoms while supply meets the phase target, with a finding that explains them. A symptom alone does not establish this state. The candidates are pH outside the range the substrate's `ph_base` and `buffer_capacity` would predict, an EC high enough to impede uptake despite adequate ratios, or antagonism where one ion in surplus suppresses another. **The correction here is not more of the missing nutrient.** A run that cannot separate this state from undersupply says so and proposes no feeding.
+
+**Supply on target.** Measured EC or reconstructed supply at the phase target, within the drift the substrate buffers, with no deficiency symptom reported, or with a symptom that no finding on uptake explains although the pH was measured and fits the substrate; nutrition then does not explain the symptom. With a symptom and no pH measurement the direction stays undetermined. There is nothing to feed beyond the plan. A measured pH that is off is named and corrected even when no symptom is reported. Without this result a run that finds everything in order could only say that it does not know.
 
 The separator between the first and the third is almost never the leaf. It is a pH or EC reading, and when none exists, obtaining one is the recommended action.
 
@@ -118,7 +120,7 @@ A proposed correction states the target it aims at, the tier of evidence behind 
 
 ## Requirements
 
-- **MUST** establish the direction — undersupply, oversupply, or unavailability at adequate supply — before proposing any correction, and **MUST NOT** derive that direction from visible symptoms alone
+- **MUST** establish the direction — undersupply, oversupply, or unavailability at adequate supply — before proposing any correction, and **MUST NOT** derive that direction from visible symptoms alone; supply on target **MUST** be reported as its own result, established at tier 1 or 2, and **MUST NOT** be inferred from the absence of symptoms
 - **MUST** tag every claim with the evidence tier it rests on, and **MUST NOT** let a lower tier override a higher one
 - **MUST** propose no dosage change when the highest available evidence tier is 3 or below, and **MUST** instead name the measurement that would resolve the direction
 - **MUST** read the substrate's `ph_base`, `ec_base_ms`, `buffer_capacity`, and `cec_meq_per_100g` before judging whether a supply level is excessive, since the same dose differs by medium; when the medium is unknown, tier 2 **MUST NOT** decide in either direction, a runoff reading still does, and a tank reading decides only towards oversupply, with no correction but to stop feeding

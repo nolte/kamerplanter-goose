@@ -141,15 +141,16 @@ prompt: |
   the block it returns, with its absent-fields line.
 
   Step 2 — Site.
-  Load the skill `site-analysis` and follow it with that block, the caller's
+  Load the skill `decision-policy` and keep it: this step and the next apply it.
+  Then load the skill `site-analysis` and follow it with that block, the caller's
   site facts above (only the ones that are not empty), and the candidate crops,
   so that it can narrow the sowing calendar by a species. Keep the site profile
   it returns.
 
   Step 3 — Candidates.
   Load the skill `crop-selection` and follow it with the site profile, the
-  garden context, the candidate crops, the goals and the harvest window. Then
-  load the skill `decision-policy` and apply it to each verdict, so that the
+  garden context, the candidate crops, the goals and the harvest window. Apply
+  `decision-policy` to each verdict, so that the
   evidence, confidence, uncertainty and missing data are returned in the shape
   it defines.
 

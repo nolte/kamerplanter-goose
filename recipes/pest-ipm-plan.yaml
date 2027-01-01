@@ -136,7 +136,8 @@ prompt: |
 
   Step 1 — Context.
   Load the skill `plant-context-collect` and follow it for plant
-  "{{ plant_key }}". Carry its gaps list forward.
+  "{{ plant_key }}". Carry its gaps list forward. Then load the skill
+  `decision-policy` and keep it: later steps apply it.
 
   Step 2 — Candidate.
   Load the skill `pest-pressure-assess` and follow it against that context,
@@ -153,7 +154,8 @@ prompt: |
   report this step as SKIP.
 
   Step 4 — Policy.
-  Load the skill `decision-policy` and keep it for the next step.
+  Apply `decision-policy`, already loaded, to the next step. If its text is no
+  longer in your context, load it again.
 
   Step 5 — Plan.
   Load the skill `pest-ipm-planning` and follow it with the pest report of

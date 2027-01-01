@@ -49,7 +49,7 @@ An empty result after a real read is ordinary. It means no tier 1 evidence. Reco
 
 ### 3. Read the substrate
 
-Call `mcp__kamerplanter__list_substrates` with `tenant` and match the plant's `substrate_key` from the context block; without `tenant` a mix the garden created itself is missing from the list. **Without a `substrate_key`, or with one that matches nothing, the medium is unknown**: name it as a gap, never guess it from the species, the location or a plan's `recommended_substrate_type`, and give no time for a correction to act. Then tier 2 is not reached in either direction, because the medium may hold reserves or none. Of the tier 1 readings, one from the runoff still decides; one from the tank decides only when its EC is above the target: report oversupply, with no correction but to feed nothing more until the medium is known. A tank EC below the target leaves the direction undetermined. `ph_base`, `ec_base_ms`, `buffer_capacity`, and `cec_meq_per_100g` decide how far a reading may drift before it means anything, and how fast a correction will act.
+Call `mcp__kamerplanter__list_substrates` with `tenant` and match the plant's `substrate_key` from the context block; without `tenant` a mix the garden created itself is missing from the list. **Without a `substrate_key`, or with one that matches nothing, the medium is unknown**: name it as a gap, never guess it from the species, the location or a plan's `recommended_substrate_type`, and give no time for a correction to act. Then tier 2 is not reached in either direction, because the medium may hold reserves or none. Of the tier 1 readings, one from the runoff still decides; one from the tank decides only when its EC is above the target: report oversupply, with no correction but to feed nothing more until the medium is known. A tank EC at or below the target leaves the direction undetermined. `ph_base`, `ec_base_ms`, `buffer_capacity`, and `cec_meq_per_100g` decide how far a reading may drift before it means anything, and how fast a correction will act.
 
 The same weekly dose is unremarkable in a high-CEC, well-buffered medium and an oversupply in an inert one. A plan's `recommended_substrate_type` states which it assumed; a mismatch with the actual medium undermines every target comparison and is a finding in its own right.
 
@@ -59,7 +59,18 @@ The same weekly dose is unremarkable in a high-CEC, well-buffered medium and an 
 |-------|-----------|------------|
 | **Undersupply** | Supply below the phase target — low measured EC, intervals longer than the plan, or a low-CEC medium retaining nothing — with no sign of blocked uptake | Move toward the phase target |
 | **Oversupply** | Measured EC above target, or frequency exceeding the plan in a weakly buffering medium; marginal or tip necrosis on old and new leaves alike; deposit on the medium surface; no improvement after feeding | Reduce concentration or flush. Feeding is contraindicated |
-| **Unavailability at adequate supply** | Deficiency symptoms while supply meets the target — pH outside what the substrate predicts, EC high enough to impede uptake, or ionic antagonism | **Not more of the missing nutrient.** Address availability |
+| **Unavailability at adequate supply** | Deficiency symptoms while supply meets the target, and a finding that explains them: a measured pH outside what the substrate predicts, an EC high enough to impede uptake, or a surplus ion that suppresses another | **Not more of the missing nutrient.** Address availability |
+| **Supply on target** | Measured EC, or a supply reconstructed from recorded amounts, at the phase target within the drift the substrate buffers, and either no deficiency symptom reported, or a symptom with a measured pH inside what the substrate predicts and no other finding that blocks uptake | No feeding beyond the plan's ordinary one. A measured pH that is off is still corrected |
+
+**Supply on target** rules an imbalance out, so it needs tier 1 or 2 like every other direction; no symptom alone never establishes it. Say when no pH was measured and when nobody looked for symptoms.
+
+**A deficiency symptom at a supply on target** is decided by what blocks the uptake, never by the symptom:
+
+- A finding that blocks uptake is named: the third state.
+- pH measured and inside what the substrate predicts, no other such finding: supply on target. Say that nutrition does not explain the symptom, and that antagonism is not excluded unless the ratios were measured.
+- pH not measured: the direction is undetermined, and the pH reading is the missing measurement.
+
+Without a symptom, a measured pH outside what the substrate predicts leaves the result at supply on target. Name the pH as an environmental finding with its correction, because it will block uptake if it stays.
 
 The separator between the first and third state is almost never the leaf. It is a pH or EC reading. Where none exists, obtaining one *is* the recommended action.
 

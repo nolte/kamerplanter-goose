@@ -42,6 +42,15 @@ parameters:
       plant kept to, in your words and unit. Without a target, a moisture
       reading has nothing to be compared with.
 
+  - key: as_of
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      The date to judge against (YYYY-MM-DD), usually today. A moisture reading
+      recorded on that date counts as current; without it the run cannot tell
+      whether a reading is recent.
+
 # No `extensions:` block on purpose — see extensions.yaml.
 
 instructions: |
@@ -67,6 +76,7 @@ prompt: |
   - weather and forecast: "{{ weather }}"
   - container or bed: "{{ container }}"
   - constraints and moisture target: "{{ constraints }}"
+  - assessment date: "{{ as_of }}"
 
   Hard constraints for this entire run:
   - Call NO tool that changes state.

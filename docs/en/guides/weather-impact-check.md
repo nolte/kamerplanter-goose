@@ -59,7 +59,7 @@ goose run --recipe weather-impact-check \
 | heat and cold events | a heatwave, a frost night or a cold snap |
 | forecast changes | a change between now and the forecast |
 
-- **A threshold has a source or it is not used.** The species' frost sensitivity or hardiness zones, or the phase's stress tolerance, read as recorded; general knowledge only when labelled as such. Without one, the impact is `not assessed`.
+- **A threshold has a source or it is not used.** The species' frost sensitivity or hardiness zones, or the phase's stress tolerance, read as recorded; a species recorded as `sensitive` counts as exposed at named frost or a minimum of 0 °C or less; general knowledge only when labelled as such. Without one, the impact is `not assessed`.
 - **Weather is not a symptom.** Symptoms come only from a photo reading, a diary entry or a recorded inspection, and they are listed in a block of their own. A symptom and an exposure are linked at most as "consistent with", which is a suspicion, not a diagnosis.
 - **Vapour pressure deficit** is computed only from a temperature and a humidity from the same time and place, with the formula stated, and reported without judgement: no target is recorded for it.
 - **A recommendation needs a threshold from the record and a plant you place outdoors or in a sheltered spot.** You cannot set a threshold yourself. Everything else is an observation.

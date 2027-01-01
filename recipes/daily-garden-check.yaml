@@ -32,6 +32,16 @@ parameters:
       has no source for them, and this check reads none from Home Assistant;
       they are taken as written and marked as coming from you.
 
+  - key: moisture_targets
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      The soil moisture you want each plant kept to, in your words and unit,
+      with the plant key each belongs to, separated by semicolons, for example
+      plant-1: 40 to 60 %. Without one, a moisture reading has nothing to be
+      compared with and the watering check ends at insufficient evidence.
+
   - key: steps_done
     input_type: string
     requirement: optional
@@ -76,6 +86,7 @@ prompt: |
   What the caller supplied (empty means not given):
   - plant keys to check: "{{ plants }}"
   - weather and forecast: "{{ weather }}"
+  - moisture targets: "{{ moisture_targets }}"
   - steps done or not possible: "{{ steps_done }}"
   - assessment date: "{{ as_of }}"
 
@@ -118,7 +129,8 @@ prompt: |
   Step 1 — Garden.
   Load the skill `garden-context` and follow it for garden "{{ tenant }}". Keep
   the block it returns, including its list of absent fields and the garden slug
-  it resolved.
+  it resolved. Then load the skill `decision-policy` and keep it: the checks of
+  step 3 and the care plan apply it.
 
   Step 2 — Which plants.
   Split "{{ plants }}" at the commas, trim each key, drop empty entries and
@@ -141,8 +153,12 @@ prompt: |
      Keep its report as it returned it. Its candidate, tier and tests reach
      the care plan as an observation only; every measure for this plant comes
      from item 10, never from this report.
-  5. Load the skill `watering-decision` and follow it with that context and
-     those measurements. Keep its decision and its finding as it returned them.
+  5. Load the skill `watering-decision` and follow it with that context,
+     those measurements, the moisture target above that names this plant, and
+     the assessment date above, passing the last two only when they are not
+     empty. A target that names no plant counts when only one plant is
+     checked; with several, it counts for none and is reported with the
+     statements that could not be assigned. Keep its decision and its finding as it returned them.
      It makes no tool call.
   6. Load the skill `fertilization-decision` and follow it with that context,
      those measurements and the nutrient report of item 3. Keep its decision and
@@ -185,8 +201,8 @@ prompt: |
   Never use the result of one domain in place of another that is not available.
 
   Step 5 — Policy.
-  Load the skill `decision-policy` and keep it for the next step: apply it to
-  every recommendation.
+  Apply `decision-policy`, already loaded, to every recommendation. If its text is no
+  longer in your context, load it again.
 
   Step 6 — Care plan.
   Load the skill `care-planning` and follow it with the garden context block,
@@ -205,8 +221,8 @@ prompt: |
   `NO ACTION, EVIDENCE INSUFFICIENT` and `DOMAINS` (one status per domain:
   nutrient, pest, watering, fertilisation, growth stage, weather, plant health,
   pest management). Then, per plant checked, its read report line from
-  `diary-measurements-read`, every statement of the steps done above that
-  could not be assigned to a plant, quoted and marked as not counted, and any
+  `diary-measurements-read`, every statement of the steps done and
+  every moisture target above that could not be assigned to a plant, quoted and marked as not counted, and any
   tool error reported verbatim.
 
   Close with the line `APPLY: none — this check reports and applies nothing`.

@@ -84,15 +84,17 @@ prompt: |
   the block it returns.
 
   Step 2 — Site.
-  Load the skill `site-analysis` and follow it with that block and the
+  Load the skill `decision-policy` and keep it: this step and the next apply it.
+  Then load the skill `site-analysis` and follow it with that block and the
   candidate crops, so that it can narrow the sowing calendar by a species. Keep
   the site profile it returns, with the frost dates exactly as it gives them.
 
   Step 3 — Calendar.
   Load the skill `planting-calendar` and follow it with the site profile, the
-  candidate crops and the harvest window. Then load the skill `decision-policy`
-  and apply it to every known window, so that the evidence, confidence,
+  candidate crops and the harvest window. Apply `decision-policy`
+  to every known window, so that the evidence, confidence,
   uncertainty and missing data are returned in the shape it defines.
+
   Step 4 — Report.
   Build the report only from what those skills returned. Do not call a tool to
   produce a date or a row they did not give you. Print this and nothing after

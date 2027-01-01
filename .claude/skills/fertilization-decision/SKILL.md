@@ -22,14 +22,17 @@ Take the direction and the tier from the nutrient report exactly as it states th
 
 ### 2. Decide
 
+Take the first row that applies:
+
 | The nutrient report says | Decision | Rests on |
 |--------------------------|----------|----------|
-| undersupply, established as a direction, and no environmental cause named | `feed` | insufficient nutrition |
 | oversupply | `do not feed` | insufficient nutrition ruled out (oversupply) |
-| unavailability at adequate supply, or any environmental cause named (a pH outside the range, an EC that impedes uptake, exhausted substrate shown by repeated snoozed repotting, antagonism) | `do not feed` | an environmental cause: correct it before treating the plant |
+| supply on target | `do not feed` | insufficient nutrition ruled out (supply on target): no feeding beyond the plan's ordinary one |
+| unavailability at adequate supply, or any environmental cause named, whatever the direction (a pH outside the range, an EC that impedes uptake, exhausted substrate shown by repeated snoozed repotting, antagonism) | `do not feed` | an environmental cause: correct it before treating the plant |
+| undersupply, established as a direction | `feed` | insufficient nutrition |
 | direction undetermined, or a suspicion | `insufficient evidence` | an uncertain diagnosis |
 
-At tier 3 or below the nutrient process reports the direction as undetermined, so such a plant ends in the last row. `do not feed` is an ordinary and often correct result. When the evidence is incomplete, prefer the conservative row: `do not feed` or `insufficient evidence` over `feed`. Say which of insufficient nutrition, an environmental cause and an uncertain diagnosis the result rests on.
+At tier 3 or below the nutrient process reports the direction as undetermined, so such a plant ends in the last row unless an environmental cause is named. Name every environmental cause beside an oversupply or a supply on target too. `do not feed` is an ordinary and often correct result. When the evidence is incomplete, prefer the conservative row: `do not feed` or `insufficient evidence` over `feed`. Say which of insufficient nutrition, an environmental cause and an uncertain diagnosis the result rests on.
 
 ### 3. The dose
 
@@ -47,7 +50,7 @@ Return, in this order:
 FERTILIZATION DECISION
   plant:       <plant key>
   decision:    feed | do not feed | insufficient evidence
-  rests on:    insufficient nutrition | insufficient nutrition ruled out (oversupply) | an environmental cause | an uncertain diagnosis
+  rests on:    insufficient nutrition | insufficient nutrition ruled out (oversupply | supply on target) | an environmental cause | an uncertain diagnosis
   nutrient:    <direction> (tier <n>), as the nutrient report stated it
   dose:        <the mixing protocol result, with its base-water assumption> | unknown
   evidence:    <level, source, retrieved-at, one entry each>

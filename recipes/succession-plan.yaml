@@ -221,7 +221,8 @@ prompt: |
   the block it returns.
 
   Step 2 — Site.
-  Load the skill `site-analysis` and follow it with that block, the caller's
+  Load the skill `decision-policy` and keep it: this step and later ones apply
+  it. Then load the skill `site-analysis` and follow it with that block, the caller's
   site facts above (light, area or volume, water, the environmental
   constraints of the site, the hardiness zone; only the ones that are not
   empty), the candidate crops, and the season above as the year. Keep the site profile.
@@ -232,7 +233,8 @@ prompt: |
   the candidate records with their verdicts.
 
   Step 4 — Policy.
-  Load the skill `decision-policy` and keep it for every later step.
+  Apply `decision-policy`, already loaded, to every later step. If its text is no
+  longer in your context, load it again.
 
   Step 5 — Calendar.
   Load the skill `planting-calendar` and follow it with the site profile, the

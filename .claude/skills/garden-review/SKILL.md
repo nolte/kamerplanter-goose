@@ -21,7 +21,7 @@ Without the garden context block, stop and say that `garden-context` must run fi
 
 ### 1. Check the span
 
-Scope `season` needs a span: `YYYY`, read as `YYYY-01-01..YYYY-12-31`, or `YYYY-MM-DD..YYYY-MM-DD` with the start not after the end. Anything else stops the review: say what is wrong with the span, and return only the review header with that problem. Scope `garden` runs up to the assessment date from the caller, or, without one, up to the newest dated entry read, and says which; never read today's date.
+Scope `season` needs a span: `YYYY`, read as `YYYY-01-01..YYYY-12-31`, or `YYYY-MM-DD..YYYY-MM-DD` with the start not after the end. Anything else stops the review: say what is wrong with the span, and return only the review header with that problem. Scope `garden` runs up to the assessment date from the caller, or, without one, up to the newest diary entry read, and says which; never read today's date.
 
 ### 2. Build one history record per plant
 
@@ -67,8 +67,8 @@ Build the next-cycle block from the records and lessons only:
   - `no evidence` otherwise. A yield figure alone is `no evidence`: an amount says nothing about whether it was good. With no plant reviewed, list the garden context's crops, each `no evidence (not reviewed)`.
 - **goals**: free text, drawn only from the lessons and the caller's notes; absent with the reason when nothing supplies them.
 - **constraints**: free text carrying only recorded or caller-stated site and environmental observations (a wet June, slugs, shade); never a lesson, which goes to `goals` or stays in `LESSONS`. Absent with the reason when nothing supplies it.
-- **harvest_window**: in the caller's month words, drawn only from the harvest results' windows and the caller's statements; absent with the reason otherwise.
-- **location history**: one line per reviewed plant with a location name, `location_name:season:species_key[:cultivar_key]`, where `season` is the span's year or the span itself, labelled "location, not bed": the record has no bed source.
+- **harvest_window**: in the caller's month words, drawn only from the caller's notes and statements; a harvest result carries a readiness and a date, and no window. Absent with the reason otherwise.
+- **location history**: one line per reviewed plant with a location name, `location_name:season:species_key[:cultivar_key]`, where `season` is the span's year or the span itself, and in scope `garden` the year of the date the review runs up to; with no such date, report the block absent (`no diary entry and no assessment date`). Each line is labelled "location, not bed": the record has no bed source.
 
 The block is text. Nothing writes it anywhere.
 
@@ -99,7 +99,7 @@ NEXT CYCLE
   goals:            <text> | absent (<reason>)
   constraints:      <text> | absent (<reason>)
   harvest_window:   <month words> | absent (<reason>)
-  location history (location, not bed):
+  location history (location, not bed): | absent (<reason>)
     <location_name:season:species_key[:cultivar_key]>
 DOMAIN STATUS
   care log: read | absent (<reason>); inspections: read | absent (<reason>); diary: <coverage>

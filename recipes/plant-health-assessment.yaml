@@ -129,7 +129,8 @@ prompt: |
 
   Step 1 — Context.
   Load the skill `plant-context-collect` and follow it for plant
-  "{{ plant_key }}". Carry its gaps list forward.
+  "{{ plant_key }}". Carry its gaps list forward. Then load the skill
+  `decision-policy` and keep it: later steps apply it.
 
   Step 2 — Recorded measurements.
   Load the skill `diary-measurements-read` and follow it for plant
@@ -171,7 +172,8 @@ prompt: |
   them.
 
   Step 8 — Policy.
-  Load the skill `decision-policy` and keep it for the next step.
+  Apply `decision-policy`, already loaded, to the next step. If its text is no
+  longer in your context, load it again.
 
   Step 9 — Differential.
   Load the skill `plant-health-assessment` and follow it with the blocks of

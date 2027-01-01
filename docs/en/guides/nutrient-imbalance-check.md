@@ -57,6 +57,7 @@ The report opens with a field table — direction, evidence tier, the assigned p
 | `DIRECTION: undersupply (tier <n>)` | the plant is short of what it is being asked to grow with |
 | `DIRECTION: oversupply (tier <n>)` | more feeding makes it worse |
 | `DIRECTION: unavailable-at-adequate-supply (tier <n>)` | the nutrients are there and the plant cannot reach them — pH, root damage, or the substrate |
+| `DIRECTION: on-target (tier <n>)` | the supply matches the plan's target, so nothing extra to feed; a symptom you reported then has another cause |
 | `DIRECTION: undetermined (tier <n>)` | followed by a second line naming the single measurement that would settle it |
 
 ## When it says nothing useful

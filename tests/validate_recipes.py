@@ -901,6 +901,56 @@ def stale_skill_allowances(
     )
 
 
+def skills_loaded_before_policy(prompt: str, skills: dict[str, str]) -> list[str]:
+    """Skills that apply `decision-policy` but are loaded before it.
+
+    `skills` maps a skill directory name to its SKILL.md. A skill applies the
+    policy when its instruction text says so ("Apply `decision-policy`", "rule 1
+    of", "the table in", "level per"); a pointer to what belongs to it
+    ("`decision-policy`'s", "see") is no application. A load is the phrase "the skill `<name>`", which is how every recipe here
+    words one; the first occurrence counts. A recipe that never loads the
+    policy fails for every such skill.
+    """
+    first: dict[str, int] = {}
+    for match in re.finditer(r"\bthe\s+skill\s+`([\w-]+)`", prompt):
+        first.setdefault(match[1], match.start())
+    policy = first.get("decision-policy", len(prompt))
+    return sorted(
+        name
+        for name, position in first.items()
+        if position < policy
+        and name in skills
+        and re.search(
+            r"\b(?:[Aa]pply|per|of|in)\s+`?decision-policy\b`?(?!'s)", skill_instruction_text(skills[name])
+        )
+    )
+
+
+def check_policy_load_order(findings: Findings) -> None:
+    if not (SKILLS_DIR.is_dir() and RECIPES_DIR.is_dir()):
+        return
+    skills = {
+        path.parent.name: path.read_text(encoding="utf-8")
+        for path in SKILLS_DIR.glob("*/SKILL.md")
+    }
+    for path in sorted(RECIPES_DIR.glob("*.yaml")):
+        try:
+            recipe = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            continue  # check_recipe already reports it
+        prompt = recipe.get("prompt") if isinstance(recipe, dict) else None
+        if not isinstance(prompt, str):
+            continue
+        for skill in skills_loaded_before_policy(prompt, skills):
+            findings.error(
+                f"recipes/{path.name}",
+                f"loads the skill `{skill}`, which applies `decision-policy`, "
+                "before it loads `decision-policy`. The policy is then not in "
+                "the context when the skill needs it, and the run shows no "
+                "error. Load `decision-policy` first.",
+            )
+
+
 def load_yaml(path: Path, findings: Findings) -> dict | None:
     try:
         return yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -2829,6 +2879,35 @@ def indent_block(text: str) -> str:
     )
 
 
+POLICY_ORDER_SKILLS = {
+    "judge": "## Procedure\n\nApply `decision-policy` to the result.\n",
+    "collect": "## Procedure\n\nRead the plant.\n",
+    "explains": "## Procedure\n\nRead.\n\n## Gotchas\n\nApply `decision-policy` later.\n",
+    "level": "## Procedure\n\nlevel: <evidence level per decision-policy>\n",
+    "rule": "## Procedure\n\nThat is rule 2 of `decision-policy`.\n",
+    "pointer": "## Procedure\n\nThe weight of a claim is `decision-policy`'s.\n",
+    "decision-policy": "## Procedure\n\nRank the evidence.\n",
+}
+
+POLICY_ORDER_CASES = [
+    ("policy first", "Load the skill `decision-policy`. Load the skill `judge`.", []),
+    ("policy after", "Load the skill `judge`. Load the skill `decision-policy`.", ["judge"]),
+    ("policy never", "Load the skill `judge`.", ["judge"]),
+    ("wrapped line", "Load the\nskill `judge`, then the skill\n`decision-policy`.", ["judge"]),
+    (
+        "loaded again later",
+        "Load the skill `decision-policy`. Load the skill `judge`. "
+        "Load the skill `decision-policy` again.",
+        [],
+    ),
+    ("collector may come first", "Load the skill `collect`, then the skill `decision-policy`.", []),
+    ("level wording", "Load the skill `level`, then the skill `decision-policy`.", ["level"]),
+    ("rule wording", "Load the skill `rule`, then the skill `decision-policy`.", ["rule"]),
+    ("pointer is no application", "Load the skill `pointer`.", []),
+    ("explanation is no application", "Load the skill `explains`.", []),
+]
+
+
 def recipe_case_findings(
     prompt_body: str, instructions_body: str, filename: str = "selftest-check.yaml"
 ) -> list[str]:
@@ -2978,6 +3057,16 @@ def run_self_test() -> int:
         return 1
     print(f"OK — {len(HA_SKILL_INTENT_CASES)} Home Assistant skill intent cases hold.")
 
+    for name, prompt_body, expected in POLICY_ORDER_CASES:
+        actual = skills_loaded_before_policy(prompt_body, POLICY_ORDER_SKILLS)
+        if actual != expected:
+            failures += 1
+            print(f"  FAIL {name}\n       expected {expected}, got {actual}")
+    if failures:
+        print(f"\n{failures} of {len(POLICY_ORDER_CASES)} policy order case(s) failed.")
+        return 1
+    print(f"OK — {len(POLICY_ORDER_CASES)} policy order cases hold.")
+
     for name, prompt_body, instructions_body, required, forbidden, *filename in RECIPE_CASES:
         reported = "\n".join(
             recipe_case_findings(prompt_body, instructions_body, *filename)
@@ -3017,6 +3106,7 @@ def main() -> int:
     check_extensions(findings)
     check_skills(findings)
     check_permitting_skill_loads(findings)
+    check_policy_load_order(findings)
     check_agents(findings)
     run_goose_validate(findings)
 

@@ -33,6 +33,7 @@ The measured catalog has one source of a plant's present state: a moisture value
 goose run --recipe watering-decision \
   --params plant_key=42 \
   --params tenant=my-garden \
+  --params as_of=2026-11-03 \
   --params constraints="keep the substrate moisture between 30 and 50 %"
 ```
 
@@ -43,6 +44,7 @@ goose run --recipe watering-decision \
 | `weather` | no | weather and forecast are unknown; the server has no source for them |
 | `container` | no | the container or bed is unknown; the server has no field for it |
 | `constraints` | no | no moisture target is stated, so a reading has nothing to be compared with (the measured record carries none) |
+| `as_of` | no | no assessment date: a reading counts as recent only when your own words say so |
 
 ## What it decides
 
@@ -54,6 +56,7 @@ goose run --recipe watering-decision \
 | no reading at all | `insufficient evidence` |
 
 - **A phase's watering interval, the species data and the phase requirements are priors.** They say what is normal and decide nothing alone; the report lists them as priors.
+- **A reading recorded on the date you pass as `as_of` counts as current.** An older one is reported with its date and does not decide. A reading wetter than the target gives `wait`, and the report says it is on the wet side.
 - **Weather you supply may change how sure the answer is, never the answer alone.**
 - **No sensor is used as evidence.** The record holds no mapping from a Home Assistant sensor to a plant, and a moisture value from an ambiguous diary key is discarded, not guessed at.
 
