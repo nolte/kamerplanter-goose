@@ -104,7 +104,10 @@ prompt: |
   order with each safety interval against the plant's harvest situation, and
   beside them that an environmental cause is checked and corrected first; each
   treatment not recommended because its interval is too long or cannot be
-  checked, with what is missing (the interval or the time to harvest); a missing
+  checked, with what is missing (the interval or the time to harvest); each
+  release, from `beneficials[]` or `treatments[]`, not recommended because the
+  setting is open or not known; for a release recommended outside an enclosed
+  setting, the limit to larvae where the skill has one; a missing
   `allows_harvest`, for a recommended treatment too; and any catalogue defect found, directed at nolte/kamerplanter.
 
   Close with one line, `PEST: <status> — <candidate or none> (tier <n>)`, and —
