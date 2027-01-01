@@ -32,6 +32,16 @@ parameters:
       has no source for them, and this check reads none from Home Assistant;
       they are taken as written and marked as coming from you.
 
+  - key: steps_done
+    input_type: string
+    requirement: optional
+    default: ""
+    description: >-
+      Environmental, cultural or mechanical steps you have already carried out
+      against a pest or disease, or cannot carry out and why, in your words and
+      with the plant key each belongs to. A needed environmental correction
+      blocks every treatment and release until it is reported here.
+
 # No `extensions:` block on purpose — see extensions.yaml.
 
 instructions: |
@@ -57,6 +67,7 @@ prompt: |
   What the caller supplied (empty means not given):
   - plant keys to check: "{{ plants }}"
   - weather and forecast: "{{ weather }}"
+  - steps done or not possible: "{{ steps_done }}"
 
   Hard constraints for this entire run:
   - Call NO tool that changes state. This run reports; it applies nothing.
@@ -140,8 +151,10 @@ prompt: |
      hand-off block for IPM planning and its finding, an observation, as it
      returned them.
   10. Load the skill `pest-ipm-planning` and follow it with the pest report of
-     item 4, the context of item 1, the hand-off blocks of items 7 and 9, and
-     no planned harvest date and no setting. Its own reads are the catalogue
+     item 4, the context of item 1, the hand-off blocks of items 7 and 9, the
+     steps done above that name this plant (a statement that names no plant
+     counts only when one plant is checked), and no planned harvest date and
+     no setting. Its own reads are the catalogue
      records of the candidate the pest report names, nothing else. Keep its
      plan and its findings as it returned them; they are the only source of a
      pest or disease measure (monitoring or treatment) for this plant. If this

@@ -84,6 +84,7 @@ Enclosed and open settings differ in kind: under glass or in a tent beneficials 
 
 - An interval that exceeds the time remaining to harvest excludes the treatment — and saying so *is* the recommendation.
 - An interval that is not recorded, or a time to harvest that is not known, gives **"interval cannot be checked"**: name the treatment with what is missing, and do not recommend it. A missing interval is never read as zero.
+- **An interval recorded as 0** passes without a time to harvest when `application_method` is `release` or `cultural` as read, because no product is applied: say "0 days recorded, no product applied". A spray, drench, granule or any other method, or one that is not recorded, gets no such exception.
 - A missing `allows_harvest` (`null`, absent, or the species read failed) is handled like true and named as missing. It is never read as false: an edible plant may be behind it.
 
 The time to harvest is the caller's planned harvest date minus the caller's assessment date. Without both it is not known: never estimate it from `harvest_months` or from today's date.
@@ -104,7 +105,7 @@ A catalogue defect found along the way is reported as a finding against the cata
 - **Never** state a pest's humidity preference, host range, or monitoring method as recorded. Those fields do not exist on `get_pest`.
 - **Never** report an empty inspection history as absence of pressure.
 - **Never** write *identified* where the evidence supports *not contradicted*.
-- **Never** recommend a treatment whose `safety_interval_days` exceeds the time to harvest or cannot be checked against it, unless `allows_harvest` is false as read, and **never** read a missing `allows_harvest` as false.
+- **Never** recommend a treatment whose `safety_interval_days` exceeds the time to harvest or cannot be checked against it, unless `allows_harvest` is false as read or a recorded 0 meets an `application_method` of `release` or `cultural`, and **never** read a missing `allows_harvest` as false.
 - **Never** correct a catalogue defect in place; report it.
 - When a symptom fits a nutrient explanation equally well, hand it to `nutrient-imbalance-assess` rather than deciding between them here.
 - Report an absent tool as an explicit step result naming the tool. Never substitute another.
