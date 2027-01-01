@@ -3,7 +3,7 @@ title: Pflanzenstammdaten-Prüfung
 audience: [plant-owner, self-hoster]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Pflanzenstammdaten-Prüfung

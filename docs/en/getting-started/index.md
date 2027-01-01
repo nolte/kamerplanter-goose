@@ -47,7 +47,7 @@ export GOOSE_ADDITIONAL_CONFIG_FILES="$PWD/extensions.yaml"
 
 The lines apply to this shell only. Run them again in a new terminal, from inside the clone, because `$PWD` must point to it.
 
-Without a password manager, type the key in without it being shown or stored in your shell history. In bash or zsh:
+Without a password manager, type the key in without it being shown or stored in your shell history. In bash or zsh, run one line at a time: after each, paste the value and press Enter. Nothing is shown while you do.
 
 ```sh
 read -rs KAMERPLANTER_API_KEY; export KAMERPLANTER_API_KEY

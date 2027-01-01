@@ -12,7 +12,7 @@ Nachschlagematerial: die mitgelieferten Rezepte, die gemeinsamen MCP-Extensions,
 
 ## Rezepte
 
-Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check`, `plant-master-data-check` und die `-apply`-Rezepte für Pläne, Bewässerung und Düngung (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) laden keinen und laufen von überall, solange `GOOSE_RECIPE_PATH` auf den Klon zeigt. Die drei Plan-Rezepte darunter lösen ein relatives `plan_file` gegen das Arbeitsverzeichnis auf.
+Ein Rezept, das Projekt-Skills lädt, muss mit diesem Repository-Checkout als Arbeitsverzeichnis gestartet werden, weil die Skill-Auffindung relativ zum Arbeitsverzeichnis des Goose-Prozesses erfolgt. `connectivity-check`, `provider-surface-check`, `plant-master-data-check` und die `-apply`-Rezepte für Pläne, Bewässerung und Düngung (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) laden keinen und laufen von überall, solange `GOOSE_RECIPE_PATH` auf `recipes/` im Klon zeigt. Die drei Plan-Rezepte darunter lösen ein relatives `plan_file` gegen das Arbeitsverzeichnis auf.
 
 `provider-plugin-check` lädt ebenfalls keinen Skill und braucht dieses Checkout trotzdem: Seine letzten drei Sonden dispatchen Agents, die in diesem Baum definiert sind. Anderswo gestartet meldet es sie als unerreichbar — eine falsche Messung, kein fehlgeschlagener Lauf, und für eines der beiden verglichenen Verzeichnisse nicht vom echten Ergebnis zu unterscheiden.
 

@@ -47,7 +47,7 @@ export GOOSE_ADDITIONAL_CONFIG_FILES="$PWD/extensions.yaml"
 
 Die Zeilen gelten nur für diese Shell. Führe sie in einem neuen Terminal erneut aus, und zwar im Klon, denn `$PWD` muss auf ihn zeigen.
 
-Ohne Passwortmanager gibst du den Key so ein, dass er weder angezeigt noch im Shell-Verlauf gespeichert wird. In bash oder zsh:
+Ohne Passwortmanager gibst du den Key so ein, dass er weder angezeigt noch im Shell-Verlauf gespeichert wird. Führe in bash oder zsh eine Zeile nach der anderen aus: Füge nach jeder den Wert ein und drücke Enter. Angezeigt wird dabei nichts.
 
 ```sh
 read -rs KAMERPLANTER_API_KEY; export KAMERPLANTER_API_KEY

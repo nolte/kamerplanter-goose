@@ -12,7 +12,7 @@ Reference material: the shipped recipes, the shared MCP extensions, the environm
 
 ## Recipes
 
-A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, `plant-master-data-check`, and the `-apply` recipes for plans, watering, and feeding (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) load none and run from anywhere, as long as `GOOSE_RECIPE_PATH` points at the clone. The three plan recipes among them resolve a relative `plan_file` against the working directory.
+A recipe that loads project skills must be started with this repository checkout as the working directory, because skill discovery is relative to the Goose process's working directory. `connectivity-check`, `provider-surface-check`, `plant-master-data-check`, and the `-apply` recipes for plans, watering, and feeding (`garden-plan-apply`, `crop-rotation-plan-apply`, `bed-layout-plan-apply`, `watering-decision-apply`, `fertilization-decision-apply`) load none and run from anywhere, as long as `GOOSE_RECIPE_PATH` points at the clone's `recipes/`. The three plan recipes among them resolve a relative `plan_file` against the working directory.
 
 `provider-plugin-check` loads no skill either and still needs this checkout: its last three probes dispatch agents defined in this tree. Started elsewhere it reports them as unreachable, which is a wrong measurement rather than a failed run — and indistinguishable from the genuine result for one of the two directories it compares.
 
