@@ -1,4 +1,12 @@
 {
+  "extraKnownMarketplaces": {
+    "nolte-shared": {
+      "source": {
+        "source": "github",
+        "repo": "nolte/claude-shared"
+      }
+    }
+  },
   "enabledPlugins": {
     "nolte-shared@nolte-shared": true
   }

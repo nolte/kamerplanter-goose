@@ -100,6 +100,8 @@ Under the `claude-code` provider, measured:
 
 Only skills from plugins that are installed and enabled are visible; skills reachable in an interactive Claude Code session by another mechanism are not.
 
+**Hooks of a user's plugins run inside a recipe run too.** Measured 2027-01-01 on Goose 1.45.0 with one headless `goose run`, a one-line prompt and one plugin enabled for the user: its log records the start of its `SessionStart`, `UserPromptSubmit` and `Stop` handlers, and the `Stop` handler queued three turns of the session for storage. The plugin's server was not running, so whether recalled text reaches the prompt was not measured. It follows that a plugin which stores sessions stores recipe runs as well. Which plugins are enabled is a matter of the settings, for example `enabledPlugins` in the project's `.claude/settings.local.json`; no recipe field for it is known.
+
 ### Agents from a project checkout
 
 A plugin agent being unreachable says nothing about an agent defined in the checkout itself. Goose documents an agent layer of its own — Markdown files with `name`, `description`, and `model` frontmatter, discovered under `.agents/agents/`, `.goose/agents/`, and `.claude/agents/` in the project plus their `~` counterparts, and invoked conversationally by `@name` or by asking Goose to delegate. It names `.agents/agents/` as the location new project agents should use.

@@ -80,18 +80,72 @@ goose recipe list -v                       # everything available, with its opti
 goose run --recipe <name> --explain        # what this one needs, before it costs anything
 ```
 
+**Start here and look after the records**
+
 | Recipe | Changes anything? | What it answers |
 |---|---|---|
 | `connectivity-check` | no | Can I reach both systems, and is my key still good? |
-| `nutrient-imbalance-check` | no | Is this plant underfed, overfed, or unable to take up what it already has? |
-| `pest-pressure-check` | no | Does this pest or disease suspicion actually hold up? |
-| `species-baseline-check` | no | Is what we know about this species plausible in the first place? |
-| `plant-toxicity-check` | no | Is this plant a danger to children, dogs, cats, or grazing animals? |
-| `woody-plant-care-check` | no | When and how hard should this shrub, hedge, or tree be cut, and does it survive the winter? |
+| `garden-context-check` | no | What is known about my garden, and what is missing? |
 | `plant-master-data-check` | no | Which plants are missing the records an answer would need? |
-| `domain-review` | writes a report file | How does a recipe read to an experienced grower? |
+| `species-baseline-check` | no | Is what we know about this species plausible in the first place? |
+
+**Day to day**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `daily-garden-check` | no | What deserves attention today, most urgent first? |
+| `watering-decision` | no | Should this plant be watered now? |
+| `watering-decision-apply` | **yes** | Confirms a care reminder after you acted on it |
+| `fertilization-decision` | no | Should this plant be fed? |
+| `fertilization-decision-apply` | **yes** | Records a feeding you carried out |
+| `weather-impact-check` | no | What does the weather you describe mean for these plants? |
+
+**When something looks wrong**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `plant-health-assessment` | no | What could explain this plant's condition, and what speaks against it? |
+| `nutrient-imbalance-check` | no | Is this plant underfed, overfed, on target, or unable to take up what it already has? |
+| `pest-pressure-check` | no | Does this pest or disease suspicion actually hold up? |
+| `pest-ipm-plan` | no | What should be done about it, and in which order? |
 | `diary-photo-analysis-apply` | **yes** | Looks at the photos in one diary entry and writes back what it found |
 | `diary-analysis-queue-apply` | **yes** | The same, for every entry waiting in the queue |
+
+**Plan the garden**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `crop-selection` | no | Which crops suit this site? |
+| `planting-calendar` | no | When can each crop be sown, planted out and harvested? |
+| `garden-plan` | no | Which planting runs follow from the crops I chose? |
+| `garden-plan-apply` | **yes** | Records the runs you approved |
+| `crop-rotation-plan` | no | Which plant family goes into which bed in which season? |
+| `crop-rotation-plan-apply` | **yes** | Records the placements you approved; creates a bed only when you ask for it |
+| `succession-plan` | no | What can follow what in the same bed, and what can be sown in stages? |
+| `bed-layout-plan` | no | Which run stands in which bed, and does it fit? |
+| `bed-layout-plan-apply` | **yes** | Records the layout you approved; creates a bed only when you ask for it |
+
+**Growth, harvest and looking back**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `growth-stage-check` | no | Does the recorded growth stage match the plant? |
+| `harvest-readiness-check` | no | Is this plant ready to harvest, and is a treatment's waiting period over? |
+| `harvest-plan` | no | In which order do these plants come ready? |
+| `garden-review` | no | What happened in this garden or season, and what follows from it? |
+
+**Look something up from outside sources**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `plant-toxicity-check` | no | Is this plant a danger to children, dogs, cats, or grazing animals? |
+| `woody-plant-care-check` | no | When and how hard should this shrub, hedge, or tree be cut, and does it survive the winter? |
+
+**Review a recipe**
+
+| Recipe | Changes anything? | What it answers |
+|---|---|---|
+| `domain-review` | writes a report file | How does a recipe read to an experienced grower? |
 
 Recipes ending in `-apply` change something in Kamerplanter, and say so in their description. `domain-review` is the one exception to the naming: it touches no garden, but it does write its report into `.audits/` in your checkout. Everything else only reads. Two more, `provider-surface-check` and `provider-plugin-check`, exist to check what an AI assistant can actually do here — useful after an upgrade, uninteresting otherwise.
 
@@ -192,7 +246,7 @@ Kamerplanter is more than one repository. This one is the recipe layer; the rest
 
 ## Status
 
-Early stage, and honest about it. Ten recipes work and are used against a real garden, but there is no released version yet, so names and options can change without warning. Every change is checked automatically before it lands.
+Early stage, and honest about it. Some of the recipes are used against a real garden. Others have not yet run against a live server, and their guides say so. There is no released version yet, so names and options can change without warning. Every change is checked automatically before it lands.
 
 Everything here was tried against Goose 1.45.0 with the `claude-code` provider. Another provider may behave differently in ways that are hard to spot — the recipes would still run and still answer.
 
