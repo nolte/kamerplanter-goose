@@ -3,7 +3,7 @@ title: Tagebuch-Analyse-Queue
 audience: [queue-operator, self-hoster]
 content_mode: how-to
 track: developer-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Tagebuch-Analyse-Queue
@@ -15,7 +15,8 @@ Diese Läufe **schreiben in deinen Garten**: Jeder beansprucht einen Eintrag, ü
 ## Bevor du startest
 
 - **Starte jeden Lauf aus diesem Repository-Checkout.** Die Rezepte laden Projekt-Skills aus `.claude/skills/`, und die Skill-Auffindung erfolgt relativ zum Arbeitsverzeichnis des Goose-Prozesses. Ein anderswo gestarteter Lauf verliert den Skill stillschweigend und liefert trotzdem eine plausible Antwort.
-- **Lade die Umgebung**: `direnv allow`. Sie liefert `KAMERPLANTER_URL`, `KAMERPLANTER_API_KEY` und `GOOSE_ADDITIONAL_CONFIG_FILES`, worüber die gemeinsame `extensions.yaml` geladen wird.
+- **Setze die Umgebung** wie in [Erste Schritte](../getting-started/index.md#2-umgebung-setzen). Setze alle Variablen, die dort stehen. Dazu gehören `HA_URL`, `HA_MCP_TOKEN` und `GITHUB_MCP_PAT`, die diese Rezepte nicht nutzen: Fehlt eine davon, stoppt jeder Lauf vor dem Start. Ohne `GOOSE_ADDITIONAL_CONFIG_FILES` startet ein Lauf zwar, hat aber keinen Zugriff auf Kamerplanter.
+- **Führe `direnv allow` nicht mit der `.envrc` aus dem Klon aus**, bevor du deine eigenen Zeilen eingetragen hast. Sie füllt `GITHUB_MCP_PAT` aus `gh auth token`, dein GitHub-Token würde also bei jedem Lauf mitgesendet. Verwende stattdessen `export GITHUB_MCP_PAT=""`.
 - **Der API-Key braucht die Berechtigung `mcp.write`.** Ohne sie stoppt ein Lauf, bevor er irgendetwas beansprucht, und meldet die fehlende Berechtigung.
 - **Weise die Verbindung zuerst nach**: `goose run --recipe connectivity-check`. Das benennt eine falsche URL, einen widerrufenen Key oder einen deaktivierten MCP-Server, bevor ein Analyselauf es falsch darstellt.
 
@@ -79,7 +80,7 @@ Erhöhe `max_entries` bewusst. Jeder Eintrag kostet eine vollständige Analyse i
 
 ## Nach Zeitplan laufen lassen
 
-Cron gibt einem Job weder das Arbeitsverzeichnis noch die `.envrc`-Umgebung mit, und beides ist hier tragend. Setze das Verzeichnis und lass `direnv exec` die Zugangsdaten liefern:
+Cron gibt einem Job weder das Arbeitsverzeichnis noch die `.envrc`-Umgebung mit, und beides ist hier tragend. Setze das Verzeichnis und lass `direnv exec` die Zugangsdaten liefern. Dafür brauchst du eine `.envrc` mit deinen eigenen Zeilen, die du einmal freigegeben hast, und zwar als der Benutzer, unter dem der Job läuft. Die Abfragen darin müssen ohne Rückfrage funktionieren. Schreib nie einen Key im Klartext in die Datei, denn git verfolgt sie:
 
 ```cron
 17 * * * * cd /pfad/zu/kamerplanter-goose && direnv exec . scripts/analyse-queue.sh 3 my-garden >> /var/log/kamerplanter-queue.log 2>&1

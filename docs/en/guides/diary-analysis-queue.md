@@ -3,7 +3,7 @@ title: Diary analysis queue
 audience: [queue-operator, self-hoster]
 content_mode: how-to
 track: developer-docs
-last_updated: 2026-08-16
+last_updated: 2027-01-01
 ---
 
 # Diary analysis queue
@@ -15,7 +15,8 @@ These runs **write to your garden**: each one claims an entry, submits an analys
 ## Before you start
 
 - **Start every run from this repository checkout.** The recipes load project skills from `.claude/skills/`, and skill discovery is relative to the Goose process's working directory. A run started elsewhere loses the skill silently and still produces a plausible answer.
-- **Load the environment**: `direnv allow`. It provides `KAMERPLANTER_URL`, `KAMERPLANTER_API_KEY` and `GOOSE_ADDITIONAL_CONFIG_FILES`, which the shared `extensions.yaml` is loaded through.
+- **Set the environment** as in [Getting Started](../getting-started/index.md#2-set-the-environment). Set every variable listed there. That includes `HA_URL`, `HA_MCP_TOKEN` and `GITHUB_MCP_PAT`, which these recipes do not use: if one of those is missing, every run stops before it starts. Without `GOOSE_ADDITIONAL_CONFIG_FILES`, a run starts but has no access to Kamerplanter.
+- **Do not run `direnv allow` on the `.envrc` from the clone** before you have put your own lines in. It fills `GITHUB_MCP_PAT` from `gh auth token`, so your GitHub token would be sent along on every run. Use `export GITHUB_MCP_PAT=""` instead.
 - **The API key needs the `mcp.write` permission.** Without it, a run stops before claiming anything and reports the missing permission.
 - **Prove the connection first**: `goose run --recipe connectivity-check`. It names a bad URL, a revoked key, or a disabled MCP server before an analysis run misreports it.
 
@@ -79,7 +80,7 @@ Raise `max_entries` deliberately. Every entry costs a full analysis in the same 
 
 ## Run it on a schedule
 
-Cron gives a job neither the working directory nor the `.envrc` environment, and both are load-bearing here. Set the directory and let `direnv exec` supply the credentials:
+Cron gives a job neither the working directory nor the `.envrc` environment, and both are load-bearing here. Set the directory and let `direnv exec` supply the credentials. This needs an `.envrc` with your own lines that you have allowed once, as the user the job runs as. The lookups in it must work without a prompt. Never write a key into the file as text, because git tracks it:
 
 ```cron
 17 * * * * cd /path/to/kamerplanter-goose && direnv exec . scripts/analyse-queue.sh 3 my-garden >> /var/log/kamerplanter-queue.log 2>&1
