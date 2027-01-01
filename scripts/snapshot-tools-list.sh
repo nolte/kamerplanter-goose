@@ -9,8 +9,8 @@
 # Needs KAMERPLANTER_URL and KAMERPLANTER_API_KEY (set by .envrc).
 set -euo pipefail
 
-: "${KAMERPLANTER_URL:?KAMERPLANTER_URL is not set; run direnv allow}"
-: "${KAMERPLANTER_API_KEY:?KAMERPLANTER_API_KEY is not set; run direnv allow}"
+: "${KAMERPLANTER_URL:?is not set, see docs/en/getting-started/index.md}"
+: "${KAMERPLANTER_API_KEY:?is not set, see docs/en/getting-started/index.md}"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out="$root/tests/kamerplanter-tools-list.json"
