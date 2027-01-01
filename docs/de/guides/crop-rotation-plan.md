@@ -3,7 +3,7 @@ title: Fruchtfolgeplan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Fruchtfolgeplan
@@ -15,7 +15,7 @@ Der Plan ist ein **Dokument zur Prüfung**. Er hält nichts fest. Die Platzierun
 Dieser Lauf **liest nur**. Er ändert keinen Datensatz.
 
 !!! note "Noch nicht an einer laufenden Instanz ausgeführt"
-    Das Rezept und seine beiden neuen Skills, `rotation-history-collect` und `crop-rotation-planning`, wurden geschrieben, während der Kamerplanter-MCP-Server nicht erreichbar war. Werkzeugnamen und Artfelder stammen aus der [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) und der [Spezifikation zur Artdaten-Prüfung](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/species-baseline-verification/de.md), am 2026-08-07 an zwei Arten gemessen. Ob jede Art eine Familie trägt und was eine archivierte Pflanze trägt, ist nicht gemessen. Behandeln Sie den ersten echten Lauf als die Messung.
+    Das Rezept und seine beiden neuen Skills, `rotation-history-collect` und `crop-rotation-planning`, wurden geschrieben, während der Kamerplanter-MCP-Server nicht erreichbar war. Werkzeugnamen und Artfelder stammen aus der [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) und der [Spezifikation zur Artdaten-Prüfung](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/process/species-baseline-verification/de.md), am 2026-08-07 an zwei Arten gemessen. Ob jede Art eine Familie trägt, ist nicht gemessen. Dass eine archivierte Pflanze den Tag ihrer Archivierung trägt, wurde am 2027-01-01 gemessen. Behandeln Sie den ersten echten Lauf als die Messung.
 
 ## Bevor Sie anfangen
 
@@ -52,7 +52,7 @@ Die Schlüssel oben sind Beispiele; verwenden Sie die Artschlüssel, die der Kat
 ## Beetvorgeschichte und Abstand liefern
 
 - **Die Beetvorgeschichte** ist `bed:season:crop`, durch Kommas getrennt, zum Beispiel `bed-1:2026:solanum-lycopersicum`. Schreiben Sie `bed:season:none` für eine Saison, in der das Beet leer stand. Die Vorgeschichte eines Beets zählt ab seinem frühesten Eintrag: Ab dieser Saison nimmt der Lauf, was Sie geschrieben haben, als vollständig, eine Saison, die Sie nicht genannt haben, trug also keine Kultur. Saisons vor Ihrem frühesten Eintrag bleiben unbekannt, `bed-2:2026:none` deckt also 2026 und danach ab und nichts davor. Ein Beet ganz ohne Vorgeschichte bleibt `unknown`, wo der Abstand vor die geplanten Saisons reicht.
-- **Die Vorgeschichte aus dem Katalog** wird auch verwendet, aber nur, wo der Standortschlüssel einer Pflanze genau dem Beetnamen entspricht. Jeder andere Standort wird als Kontext aufgeführt. Die Saison einer Katalogpflanze ist das Jahr, in dem sie gepflanzt wurde, und eine nicht archivierte Pflanze zählt auch für jedes Jahr seither bis zum Tag des Laufs. Archivieren Sie entfernte Pflanzen, oder tragen Sie die späteren Saisons des Beets in `bed_history` ein; diese Angabe hat Vorrang. Ein gescheitertes oder unvollständiges Lesen wird gemeldet und nie als „hier wuchs nichts“ gelesen.
+- **Die Vorgeschichte aus dem Katalog** wird auch verwendet, aber nur, wo der Standortschlüssel einer Pflanze genau dem Beetnamen entspricht. Jeder andere Standort wird als Kontext aufgeführt. Die Saison einer Katalogpflanze ist das Jahr, in dem sie gepflanzt wurde, und sie zählt auch für jedes Jahr seither: eine nicht archivierte Pflanze bis zum Tag des Laufs, eine archivierte bis einschließlich des Jahres, in dem sie archiviert wurde. Eine nicht archivierte Pflanze blockiert ihr Beet auch in einer geplanten Saison bis zum Jahr des Laufs. Eine, die spätestens am Tag des Laufs archiviert wurde, tut das nicht mehr; der Platz nennt sie als entfernt. Archivieren Sie also eine Pflanze, wenn Sie sie entfernen, oder tragen Sie `<bed>:<season>:none` in `bed_history` ein; diese Angabe hat Vorrang. Ein gescheitertes oder unvollständiges Lesen wird gemeldet und nie als „hier wuchs nichts“ gelesen.
 - **`rotation_years`** ist der kleinste Abstand in Saisons, in dem eine Familie wieder in einem Beet stehen darf. Mit `4` ist eine Familie, die 2026 gepflanzt wurde, 2027, 2028 und 2029 ein Konflikt und 2030 erlaubt. Keine Zahl ist eingebaut, weil der Katalog keine enthält.
 - **`demand_sequence`** ist eine Reihenfolge von Bedarfsklassen, als Text mit dem `nutrient_demand_level` des Katalogs verglichen, zum Beispiel `heavy_feeder,medium_feeder,light_feeder,green_manure`. Nach einer Kultur einer Klasse wird die nächste Klasse der Reihenfolge bevorzugt; `green_manure` passt auch zu einer Kultur, die der Katalog als für Gründüngung geeignet kennzeichnet. Sie ordnet nur und ergibt nie einen Konflikt.
 - **`constraints`** werden durch Semikolons getrennt. `pin=bed-1:2027:solanum-tuberosum` setzt diese Kultur dorthin, was auch immer ihr Urteil ist, und führt jede Regel auf, die sie bricht. `exclude=bed-3:brassica-oleracea` hält diese Kultur aus diesem Beet heraus. Jeder andere Text wird als nicht ausgewertet aufgeführt.

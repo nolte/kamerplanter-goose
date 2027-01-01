@@ -3,7 +3,7 @@ title: Pflanzkalender
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-10-14
+last_updated: 2027-01-01
 ---
 
 # Pflanzkalender
@@ -47,6 +47,8 @@ goose run --recipe planting-calendar \
 | Umpflanzen | dem Eisheiligen-Termin oder ersatzweise dem Datum des letzten Frosts, bei einer frostempfindlichen Kultur | wie lange ein Sämling braucht: kein Feld sagt es, daher wird nur der Beginn angegeben |
 | Ernte | den Erntemonaten der Wachstumsperiode | die Monate im Artdatensatz insgesamt sind die Vereinigung über die Perioden, daher wird zuerst eine Periode gewählt |
 | Reife | den Tagen bis zur Reife der Sorte | ab wann sie zählen, Aussaat oder Umpflanzen, ist nicht festgehalten: Sie werden als Wert gezeigt, und daraus wird kein Erntedatum berechnet |
+
+Die Frostdaten sind nur dann die Ihres Gartens, wenn der Lauf den Schlüssel des Gartenstandorts kennt, den er Ihren Pflanzen entnimmt. Tragen sie keinen oder stehen sie an mehreren Standorten, liefert der Aussaatkalender allgemeine Standardwerte, und der Bericht kennzeichnet sie und jedes Fenster, das auf ihnen beruht, entsprechend. Auch mit dem Schlüssel füllt der Server ein Datum auf, das am Standort nicht gespeichert ist, daher kennzeichnet der Bericht einen letzten Frost am 1. Mai und einen Eisheiligen-Termin am 15. Mai als `possibly a server default`. Jedes andere Datum, das Sie in Kamerplanter am Standort speichern, erscheint ohne Kennzeichnung. Ein gespeicherter 1. Mai oder 15. Mai behält sie, weil die Antwort dieser Serverversion nicht sagt, ob das Datum gespeichert oder aufgefüllt ist. Neuere Versionen sagen es selbst: Ein gespeichertes Datum trägt dann keine Kennzeichnung, ein aufgefülltes die als allgemeiner Standardwert.
 
 Eine Art mit mehreren Wachstumsperioden hat mehrere Mengen von Fenstern, jede benannt nach den Monaten, die sie trägt. Sortenwerte gelten vor Artwerten, und der Bericht sagt, welche.
 

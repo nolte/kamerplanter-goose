@@ -3,7 +3,7 @@ title: Bed layout plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-12-22
+last_updated: 2027-01-01
 ---
 
 # Bed layout plan
@@ -20,7 +20,7 @@ This run **only reads**. It changes no record.
 ## Before you start
 
 - **Start the run from this repository checkout.** The recipe loads eleven project skills from `.claude/skills/` — the nine of the [succession plan](succession-plan.md) plus `companion-spacing-collect` and `bed-layout-planning` — and skill discovery is relative to the Goose process's working directory. Started elsewhere, the skills are lost silently and the run still produces a plausible answer.
-- **Know what the catalog cannot tell the run.** The catalog has no beds, no area or volume, no spacing, no light, access or irrigation, and no list of bad neighbours. It has a list of compatible companions with a score, and a seed density whose unit is not recorded. Everything else comes from you, or it stays unknown.
+- **Know what the catalog cannot tell the run.** The catalog has no beds, no volume, no spacing, no access and no list of bad neighbours. It has an area, light and irrigation for a single location, which can be empty (an area of 0 means none is stored), and the run does not use them. It has a list of compatible companions with a score, and a seed density whose unit is not recorded. Everything else comes from you, or it stays unknown.
 
 ## Run it
 

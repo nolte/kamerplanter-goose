@@ -3,7 +3,7 @@ title: Saisonrückschau
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-06
+last_updated: 2027-01-01
 ---
 
 # Saisonrückschau
@@ -13,12 +13,12 @@ last_updated: 2026-11-06
 Der Lauf **liest nur**. Er schreibt die Rückschau nirgendwohin — keine Datei, kein Tagebucheintrag —, hat kein Anwendungsrezept und ruft kein Home-Assistant-Tool auf.
 
 !!! note "Noch nicht an einer Live-Instanz gelaufen"
-    Das Rezept und der Skill wurden geschrieben, als der Kamerplanter-MCP-Server nicht erreichbar war. Das Auflisten archivierter Pflanzen nutzt `include_archived`, das andere Rezepte hier verwenden, die [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) aber nicht festhält. Behandle den ersten echten Lauf als die Messung.
+    Das Rezept und der Skill wurden geschrieben, als der Kamerplanter-MCP-Server nicht erreichbar war. Wie der Server archivierte Pflanzen auflistet und dass jede den Tag ihrer Archivierung trägt, wurde am 2027-01-01 gesondert gemessen; die [Server-Spezifikation](https://github.com/nolte/kamerplanter-goose/blob/develop/spec/mcp/kamerplanter-mcp-server/de.md) hält es fest. Behandle den ersten echten Lauf als die Messung.
 
 ## Bevor du beginnst
 
 - **Starte den Lauf aus diesem Repository-Checkout.** Das Rezept lädt die Projekt-Skills `garden-context`, `plant-context-collect`, `diary-measurements-read`, `growth-stage-assessment`, `decision-policy` und `garden-review` aus `.claude/skills/`. Aus einem anderen Verzeichnis gestartet, gehen die Skills stillschweigend verloren.
-- **Führe es zuerst einmal ohne `plants` aus.** Dann listet es die Pflanzen der Saison auf, archivierte gekennzeichnet, sodass du bis zu fünf zur Betrachtung auswählen kannst. Archivierte Pflanzen werden bei jedem Lauf aufgelistet, auch wenn du Pflanzen nennst; betrachtet werden nur die genannten (die ersten fünf nach Pflanzenschlüssel, als Text sortiert).
+- **Führe es zuerst einmal ohne `plants` aus.** Dann listet es die Pflanzen der Saison auf, archivierte mit dem Tag ihrer Archivierung gekennzeichnet, sodass du bis zu fünf zur Betrachtung auswählen kannst. Warum eine Pflanze archiviert wurde, ist nicht festgehalten; schreib es in `notes`, wenn es wichtig ist. Archivierte Pflanzen werden bei jedem Lauf aufgelistet, auch wenn du Pflanzen nennst; betrachtet werden nur die genannten (die ersten fünf nach Pflanzenschlüssel, als Text sortiert).
 
 ## Ausführen
 

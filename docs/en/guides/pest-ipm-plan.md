@@ -3,7 +3,7 @@ title: Pest IPM plan
 audience: [plant-owner, recipe-author]
 content_mode: how-to
 track: user-docs
-last_updated: 2026-11-05
+last_updated: 2027-01-01
 ---
 
 # Pest IPM plan
@@ -58,7 +58,7 @@ Every treatment in the plan, biological ones included, carries a fixed block:
 - **Safety constraints**, quoted from the record exactly as it holds them, never scaled or converted: the safety interval in days, the protective equipment, the dosage per litre, the application method and the active ingredient.
 - **Exclusions**: a treatment whose safety interval is longer than the time left until the harvest is **excluded**. On a plant that may be harvested, a treatment is **not recommendable** when the time to harvest is not known, or when the record carries no safety interval for it, because its interval cannot be checked. The same holds when the record does not say whether the plant may be harvested; the plan then names that as missing. A missing interval is never read as zero. One case needs no harvest date: an interval recorded as 0 days on a release or a cultural measure, such as a predatory mite, a net or a trap. The catalogue also counts dabbing with spirit as cultural; the plan points that out. Sprays, drenches and granules get no such exception. Two treatments sharing an active ingredient are never offered as alternatives.
 
-The time to harvest is your `harvest_date` minus `as_of`, or, without a harvest date, the cultivar's days to maturity minus the days since planting. That fallback assumes one harvest at maturity and ignores an early or continuous harvest — baby leaf, herbs, cut-and-come-again — so give `harvest_date` for those. It is never taken from the server's harvest-readiness tool, whose answer is not recorded anywhere here.
+The time to harvest is your `harvest_date` minus `as_of`, or, without a harvest date, the cultivar's days to maturity minus the days since planting. That fallback assumes one harvest at maturity and ignores an early or continuous harvest — baby leaf, herbs, cut-and-come-again — so give `harvest_date` for those. It is never taken from the server's harvest-readiness tool, which answers `immature` with score 0 also for a plant without any harvest observation.
 
 A **beneficial release** is not a treatment here and needs no safety interval: the record holds none for it, and none of the safety constraints above. It is recommendable when the threshold is met, no environmental correction is unassessed or outstanding, the record says the beneficial preys on the pest, and the setting suits it, as described next. How many to release and when is not in the record; follow the supplier's instructions and the local rules.
 
