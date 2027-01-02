@@ -203,39 +203,57 @@ branches:
       required_linear_history: true
       restrictions: null
 
-# A repository RULESET runs alongside everything above, and is kept on purpose.
-# Both mechanisms are evaluated together and the more restrictive one wins.
+# Two repository RULESETS run alongside everything above, and are kept on
+# purpose. Both mechanisms are evaluated together and the more restrictive one
+# wins.
 #
 #   name:        default-branch-protection      (created 2026-08-06)
 #   target:      branch, active
-#   applies to:  refs/heads/develop, refs/heads/main
+#   applies to:  refs/heads/develop
 #   rules:       deletion, required_linear_history, pull_request, non_fast_forward
 #
-# It is not redundant. `required_pull_request_reviews` is null above, so the
+#   name:        presentation-branch-protection (created 2027-01-02)
+#   target:      branch, active
+#   applies to:  refs/heads/main
+#   rules:       deletion, required_linear_history, non_fast_forward
+#
+# Do NOT add `pull_request` for `main`. Until 2027-01-02 the first ruleset
+# covered both branches, and GitHub rejected the fast-forward push of
+# release-cd-refresh-master.yml for v0.1.0 with "Changes must be made through a
+# pull request". The cost: whoever can write to the repository can fast-forward
+# `main` directly.
+#
+# The first one is not redundant. `required_pull_request_reviews` is null above, so the
 # obligation to go through a pull request on `develop` comes from the ruleset
 # alone; the block above contributes the required status checks the ruleset has
 # no rule for. Neither covers both.
 #
-# It is deliberately NOT declared as a `rulesets:` section here, although
+# They are deliberately NOT declared as a `rulesets:` section here, although
 # probot/settings supports one. Two reasons, both read out of the app's source:
 #
 #   1. `Rulesets extends Diffable`, and Diffable removes every existing record
 #      the config does not list — so a `rulesets:` block that is inexact or
 #      incomplete DELETES rulesets rather than leaving them alone. Absent the
-#      key the plugin never runs at all, which is why the ruleset is safe today.
+#      key the plugin never runs at all, which is why they are safe today.
 #   2. The plugin sits in the same `Promise.all` as `repository` and `labels`,
 #      and `branches` is gated behind that promise resolving. A throw here would
 #      silently take branch protection down again — the exact failure this file
 #      spent #17 through #20 diagnosing.
 #
-# The trade is reproducibility: the ruleset would not come back on its own if
-# this repository were recreated. Recreate it with
+# The trade is reproducibility: the rulesets would not come back on their own if
+# this repository were recreated. Recreate them with
 #
 #   gh api --method POST repos/nolte/kamerplanter-goose/rulesets --input - <<'JSON'
 #   {"name":"default-branch-protection","target":"branch","enforcement":"active",
-#    "conditions":{"ref_name":{"include":["refs/heads/develop","refs/heads/main"],"exclude":[]}},
+#    "conditions":{"ref_name":{"include":["refs/heads/develop"],"exclude":[]}},
 #    "rules":[{"type":"deletion"},{"type":"required_linear_history"},
 #             {"type":"pull_request"},{"type":"non_fast_forward"}]}
+#   JSON
+#   gh api --method POST repos/nolte/kamerplanter-goose/rulesets --input - <<'JSON'
+#   {"name":"presentation-branch-protection","target":"branch","enforcement":"active",
+#    "conditions":{"ref_name":{"include":["refs/heads/main"],"exclude":[]}},
+#    "rules":[{"type":"deletion"},{"type":"required_linear_history"},
+#             {"type":"non_fast_forward"}]}
 #   JSON
 #
 # Re-read the live state with:
